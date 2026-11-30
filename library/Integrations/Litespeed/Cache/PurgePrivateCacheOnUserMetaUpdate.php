@@ -5,6 +5,7 @@ namespace Municipio\Integrations\Litespeed\Cache;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
+use WpService\Contracts\GetCurrentUserId;
 
 /**
  * Purges the current user's LiteSpeed private cache when user editable module meta changes.
@@ -23,7 +24,7 @@ class PurgePrivateCacheOnUserMetaUpdate implements Hookable
     ];
 
     public function __construct(
-        private AddAction&DoAction $wpService,
+        private AddAction&DoAction&GetCurrentUserId $wpService,
     ) {}
 
     /**
@@ -38,20 +39,25 @@ class PurgePrivateCacheOnUserMetaUpdate implements Hookable
     }
 
     /**
-     * Purge the private cache if the updated meta key is user editable module data.
+     * Purge the private cache if the current user's user editable module data was updated.
      *
      * LiteSpeed responds to the action by adding "X-LiteSpeed-Purge: private,*" to the response,
-     * which purges the private cache of the user making the request.
+     * which purges the private cache of the user making the request. Meta updated for another
+     * user is therefore skipped, since their private cache would not be affected.
      * If LiteSpeed is not active there is no listener and this does nothing.
      *
-     * @param int $metaId
-     * @param int $userId
-     * @param string $metaKey
+     * @param mixed ...$hookArgs Hook arguments: meta ID, user ID, meta key.
      * @return void
      */
-    public function purgePrivateCacheOnMetaUpdate(int $metaId, int $userId, string $metaKey): void
+    public function purgePrivateCacheOnMetaUpdate(mixed ...$hookArgs): void
     {
+        [, $userId, $metaKey] = $hookArgs + [null, null, null];
+
         if (!in_array($metaKey, self::META_KEYS, true)) {
+            return;
+        }
+
+        if ((int) $userId !== $this->wpService->getCurrentUserId()) {
             return;
         }
 
