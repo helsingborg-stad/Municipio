@@ -115,8 +115,12 @@
     @button([
         'attributeList' => [
             'data-js-new-chat' => true
+        ],
+        'icon' => 'edit_square',
+        'text' => $lang['newChat'],
+        'classList' => [
+            'u-margin__top--1'
         ]
     ])
-        test
     @endbutton
 @endelement
