@@ -33,6 +33,10 @@ class ChatHandler implements ChatHandlerInterface {
 		this.disable();
 	}
 
+	public isSessionEnded(): boolean {
+		return this.sessionEnded;
+	}
+
 	/** Clears the terminal lock for a newly created conversation. */
 	public startNewSession(): void {
 		this.sessionEnded = false;

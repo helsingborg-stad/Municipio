@@ -79,6 +79,18 @@ describe("ChatHandler", () => {
 		expect(chat.enable).toHaveBeenCalledTimes(1);
 	});
 
+	it("reports whether the session has ended", () => {
+		// Arrange
+		const handler = new ChatHandler(createChat());
+
+		// Act / Assert
+		expect(handler.isSessionEnded()).toBe(false);
+		handler.endSession();
+		expect(handler.isSessionEnded()).toBe(true);
+		handler.startNewSession();
+		expect(handler.isSessionEnded()).toBe(false);
+	});
+
 	it("forwards the detail of chat:message-added events to the listener", () => {
 		// Arrange
 		const chat = createChat();

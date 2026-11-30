@@ -13,6 +13,7 @@ interface PuzzelConfigInterface {
 interface BannerDataManagerInterface {
     getQueueBannerContent(position: number): Node;
     getAgentLeftContent(): Node;
+    getUserLeftContent(): Node;
     getErrorBannerContent(): Node;
     getNewChatButton(): Node;
     getClearChatButton(): Node;

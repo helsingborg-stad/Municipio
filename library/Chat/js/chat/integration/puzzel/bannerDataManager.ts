@@ -13,14 +13,25 @@ class BannerDataManager implements BannerDataManagerInterface {
     }
 
     public getAgentLeftContent(): Node {
-        const text = document.createTextNode(
-            getLocalizedString(
-                "agentLeftChatInactive",
-                "The agent has left and the chat is now inactive",
-            )
+        return this.getChatInactiveContent(
+            getLocalizedString("agentLeftChatInactive", "The agent has left and the chat is now inactive"),
         );
+    }
 
-        return this.buildNode(text, this.getNewChatButton(), this.getClearChatButton());
+    public getUserLeftContent(): Node {
+        return this.getChatInactiveContent(
+            getLocalizedString("userLeftChatInactive", "You have left and the chat is now inactive"),
+        );
+    }
+
+    /** The line break puts the buttons on their own row, below the text. */
+    private getChatInactiveContent(text: string): Node {
+        return this.buildNode(
+            document.createTextNode(text),
+            document.createElement("br"),
+            this.getNewChatButton(),
+            this.getClearChatButton(),
+        );
     }
 
     public getErrorBannerContent(): Node {
