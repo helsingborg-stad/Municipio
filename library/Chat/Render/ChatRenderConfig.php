@@ -77,7 +77,8 @@ class ChatRenderConfig implements ChatRenderConfigInterface
             'like' => $this->wpService->__('Like', 'municipio'),
             'dislike' => $this->wpService->__('Dislike', 'municipio'),
             'minimize' => $this->wpService->__('Minimize', 'municipio'),
-            'newChat' => $this->wpService->__('New chat', 'municipio')
+            'newChat' => $this->wpService->__('New chat', 'municipio'),
+            'clearChat' => $this->wpService->__('Clear chat', 'municipio')
         ];
     }
 }

@@ -62,6 +62,8 @@ const createPuzzel = ({
 			displayBanner: jest.fn(),
 			disable: jest.fn(),
 			enable: jest.fn(),
+			clearMessages: jest.fn(),
+			onElementClick: jest.fn(),
 		},
 		uiManager: {
 			setTitle: jest.fn(),
@@ -279,6 +281,40 @@ describe("Puzzel", () => {
 			expect(outgoingChatHandler.register).not.toHaveBeenCalled();
 			expect(puzzelConversationManager.listenForConversation).not.toHaveBeenCalled();
 			expect(getStorage()).toBeNull();
+		});
+	});
+
+	describe("clear chat", () => {
+		it("clears the stored conversation and the messages when the clear chat button is clicked", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, getStorage } = createPuzzel({
+				stored: storedConversation,
+			});
+
+			await puzzel.init();
+
+			expect(chatHandler.onElementClick).toHaveBeenCalledWith("[data-js-clear-chat]", expect.any(Function));
+
+			puzzelConversationManager.stopListening.mockClear();
+			puzzelConversationManager.resetConversationId.mockClear();
+			typingIndicatorHandler.clearTypingState.mockClear();
+			const onClearChat = chatHandler.onElementClick.mock.calls[0][1];
+
+			onClearChat(new Event("click"));
+
+			expect(puzzelConversationManager.stopListening).toHaveBeenCalledTimes(1);
+			expect(typingIndicatorHandler.clearTypingState).toHaveBeenCalledTimes(1);
+			expect(conversationStorageManager.clearLocalStorage).toHaveBeenCalledTimes(1);
+			expect(puzzelConversationManager.resetConversationId).toHaveBeenCalledTimes(1);
+			expect(chatHandler.clearMessages).toHaveBeenCalledTimes(1);
+			expect(getStorage()).toBeNull();
+		});
+
+		it("does not register the clear chat listener when the chat could not connect", async () => {
+			const { puzzel, chatHandler } = createPuzzel({ isAvailable: jest.fn().mockResolvedValue(false) });
+
+			await puzzel.init();
+
+			expect(chatHandler.onElementClick).not.toHaveBeenCalled();
 		});
 	});
 });

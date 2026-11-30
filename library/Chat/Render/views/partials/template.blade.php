@@ -123,4 +123,15 @@
         ]
     ])
     @endbutton
+    @button([
+        'attributeList' => [
+            'data-js-clear-chat' => true
+        ],
+        'icon' => 'delete',
+        'text' => $lang['clearChat'],
+        'classList' => [
+            'u-margin__top--1'
+        ]
+    ])
+    @endbutton
 @endelement

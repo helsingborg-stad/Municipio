@@ -15,6 +15,7 @@ interface BannerDataManagerInterface {
     getAgentLeftContent(): Node;
     getErrorBannerContent(): Node;
     getNewChatButton(): Node;
+    getClearChatButton(): Node;
 }
 
 interface InfoDataManagerInterface {

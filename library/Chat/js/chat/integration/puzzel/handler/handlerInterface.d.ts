@@ -37,4 +37,6 @@ interface ChatHandlerInterface {
 	onMessageAdded(listener: (message: any) => void): void;
 	onTyping(listener: () => void): void;
 	displayBanner(show: boolean): void;
+	clearMessages(): void;
+	onElementClick(selector: string, listener: (event: Event) => void): void;
 }

@@ -61,6 +61,21 @@ class ChatHandler implements ChatHandlerInterface {
 	public onTyping(listener: () => void): void {
 		this.chat.getElement().addEventListener("chat:typing", listener);
 	}
+
+	public clearMessages(): void {
+		this.chat.clearMessages();
+	}
+
+	/**
+	 * Delegated so it also works for elements added later, e.g. buttons cloned into the banner.
+	 */
+	public onElementClick(selector: string, listener: (event: Event) => void): void {
+		this.chat.getElement().addEventListener("click", (event: Event) => {
+			if (event.target instanceof Element && event.target.closest(selector)) {
+				listener(event);
+			}
+		});
+	}
 }
 
 export default ChatHandler;
