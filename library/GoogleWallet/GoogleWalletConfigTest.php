@@ -33,22 +33,14 @@ class GoogleWalletConfigTest extends TestCase
         parent::tearDown();
     }
 
-    /** Verifies that the service-account email is read from the key file inside the certificate directory. */
-    public function testReadsServiceAccountEmailFromKeyFile(): void
+    /** Verifies that the service-account email and private key are read from the key file, and that complete settings are accepted. */
+    public function testReadsServiceAccountFromKeyFileAndIsConfigured(): void
     {
-        static::assertSame('wallet@example.com', $this->createConfig('service-account.json')->getServiceAccountEmail());
-    }
+        $config = $this->createConfig('service-account.json');
 
-    /** Verifies that the service-account private key is read from the key file inside the certificate directory. */
-    public function testReadsPrivateKeyFromKeyFile(): void
-    {
-        static::assertSame(self::PRIVATE_KEY, $this->createConfig('service-account.json')->getServiceAccountPrivateKey());
-    }
-
-    /** Verifies that complete shared settings with a readable key file are accepted. */
-    public function testIsConfiguredWithValidSettings(): void
-    {
-        static::assertTrue($this->createConfig('service-account.json')->hasConfiguration());
+        static::assertSame('wallet@example.com', $config->getServiceAccountEmail());
+        static::assertSame(self::PRIVATE_KEY, $config->getServiceAccountPrivateKey());
+        static::assertTrue($config->hasConfiguration());
     }
 
     /** Verifies that a non-numeric issuer ID is rejected. */
@@ -80,19 +72,13 @@ class GoogleWalletConfigTest extends TestCase
         static::assertSame('', $config->getServiceAccountPrivateKey());
     }
 
-    /** Verifies that a key file that is not JSON is rejected. */
-    public function testIsNotConfiguredWhenKeyFileIsNotJson(): void
+    /** Verifies that a key file that is not JSON, or that has no PEM private key, is rejected. */
+    public function testIsNotConfiguredWithInvalidKeyFile(): void
     {
         file_put_contents($this->certificateDirectory . '/service-account.json', 'not json');
-
         static::assertFalse($this->createConfig('service-account.json')->hasConfiguration());
-    }
 
-    /** Verifies that a key file without a PEM private key is rejected. */
-    public function testIsNotConfiguredWhenPrivateKeyIsNotPem(): void
-    {
         $this->writeServiceAccountKeyFile(['client_email' => 'wallet@example.com', 'private_key' => 'not a key']);
-
         static::assertFalse($this->createConfig('service-account.json')->hasConfiguration());
     }
 

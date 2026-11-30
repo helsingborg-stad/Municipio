@@ -18,12 +18,6 @@ readonly class GoogleWalletConfig
         private string $serviceAccountKeyFile,
     ) {}
 
-    /** @return string The base directory that all Google Wallet paths are relative to. */
-    public function getCertificateDirectory(): string
-    {
-        return $this->certificateDirectory;
-    }
-
     /**
      * Resolves a path that is relative to the certificate directory.
      *

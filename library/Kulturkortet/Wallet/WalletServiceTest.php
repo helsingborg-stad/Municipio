@@ -8,6 +8,7 @@ use Municipio\AppleWallet\ApplePassDataStore;
 use Municipio\AppleWallet\ApplePassCardConfig;
 use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthNavigationInterface;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use WpService\Implementations\FakeWpService;
 
 /** Tests short-lived Apple Wallet pass URL creation. */
@@ -65,6 +66,25 @@ class WalletServiceTest extends TestCase
             ->createApplePassUrl(['barcode' => 'ticket-barcode'], $navigation);
 
         static::assertNull($url);
+        static::assertArrayNotHasKey('setTransient', $wpService->methodCalls);
+    }
+
+    /** Verifies that a ticket without an expiration date is rejected before any pass data is stored, as for Google Wallet. */
+    public function testRejectsTicketWithoutExpirationDateBeforeStoringPassData(): void
+    {
+        $wpService = new FakeWpService(['setTransient' => true]);
+        $config = $this->createMock(ApplePassCardConfig::class);
+        $config->method('hasConfiguration')->willReturn(true);
+        $navigation = $this->createMock(MunicipioAuthNavigationInterface::class);
+
+        try {
+            (new WalletService($config, new ApplePassDataStore($wpService, WalletService::APPLE_PASS_TRANSIENT_PREFIX)))
+                ->createApplePassUrl(['barcode' => 'ticket-barcode'], $navigation);
+            static::fail('Expected a RuntimeException for a ticket without an expiration date.');
+        } catch (RuntimeException $exception) {
+            static::assertSame('The ticket does not contain a valid expiration date.', $exception->getMessage());
+        }
+
         static::assertArrayNotHasKey('setTransient', $wpService->methodCalls);
     }
 }

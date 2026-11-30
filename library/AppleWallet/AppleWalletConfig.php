@@ -16,12 +16,6 @@ readonly class AppleWalletConfig
         private string $wwdrCertificateFile,
     ) {}
 
-    /** @return string The base directory that all Apple Wallet paths are relative to. */
-    public function getCertificateDirectory(): string
-    {
-        return $this->certificateDirectory;
-    }
-
     /**
      * Resolves a path that is relative to the certificate directory.
      *

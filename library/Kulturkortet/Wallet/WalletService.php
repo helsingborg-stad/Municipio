@@ -32,13 +32,17 @@ class WalletService
      * @param array $ticket Active Vitec ticket data.
      * @param MunicipioAuthNavigationInterface $navigation Builds the current-page URL.
      * @return string|null The pass URL, or null when Apple Wallet is unavailable.
-     * @throws RuntimeException When the temporary pass data cannot be stored.
+     * @throws RuntimeException When the ticket has no usable expiration date or the temporary pass data cannot be stored.
      */
     public function createApplePassUrl(array $ticket, MunicipioAuthNavigationInterface $navigation): ?string
     {
         $barcode = $ticket['barcode'] ?? null;
         if (!$this->config->hasConfiguration() || !is_string($barcode) || $barcode === '') {
             return null;
+        }
+
+        if (WalletDateFormatter::formatDateTime($ticket['validUntil'] ?? null) === null) {
+            throw new RuntimeException('The ticket does not contain a valid expiration date.');
         }
 
         $token = $this->applePassDataStore->store([

@@ -25,8 +25,8 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
         file_put_contents($this->temporaryDirectory . '/templates/generic-object.json', json_encode([
             'validTimeInterval' => ['end' => ['dateTime' => '{{giltigtTom_ISO8601}}']],
             'cardTitle' => ['defaultValue' => ['language' => 'sv-SE', 'value' => 'Kulturkortet']],
-            'header' => ['defaultValue' => ['language' => 'sv-SE', 'value' => '{{namn}}']],
-            'textModulesData' => [['id' => 'valid_until', 'header' => 'Giltigt till', 'body' => '{{giltigtTom_datum}}']],
+            'header' => ['defaultValue' => ['language' => 'sv-SE', 'value' => '{{fornamn}} {{efternamn}}']],
+            'textModulesData' => [['id' => 'valid_until', 'header' => 'Giltigt till', 'body' => '{{giltigtTom_AAAA-MM-DD}}']],
             'barcode' => ['type' => 'QR_CODE', 'value' => '{{kortnummer}}'],
         ], JSON_THROW_ON_ERROR));
 
@@ -90,18 +90,6 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
             $firstObject['validTimeInterval']['end']['dateTime'],
         );
         static::assertSame('2030-12-31', $firstObject['textModulesData'][0]['body']);
-    }
-
-    /** Verifies that the cardholder name falls back to the card title when the ticket has no name. */
-    public function testUsesCardTitleAsHeaderWithoutName(): void
-    {
-        $object = $this->getGenericObject($this->createGoogleWalletLinkFactory(true)->createLink([
-            'id' => 'ticket-1',
-            'barcode' => 'ticket-barcode',
-            'validUntil' => '2030-12-31',
-        ]));
-
-        static::assertSame('Kulturkortet', $object['header']['defaultValue']['value']);
     }
 
     /** Verifies that a disabled Google Wallet card does not create a link. */

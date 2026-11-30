@@ -20,20 +20,29 @@ class GoogleWalletPlaceholderFactory
     public function create(array $ticket, string $barcode): array
     {
         $expirationDateTime = WalletDateFormatter::formatDateTime($ticket['validUntil'] ?? null);
-        $expiryDate = WalletDateFormatter::formatDate($ticket['validUntil'] ?? null);
-        if ($expirationDateTime === null || $expiryDate === null) {
+        $expirationDate = WalletDateFormatter::formatDate($ticket['validUntil'] ?? null);
+        if ($expirationDateTime === null || $expirationDate === null) {
             throw new RuntimeException('The ticket does not contain a valid expiration date.');
         }
 
-        $firstName = is_string($ticket['firstname'] ?? null) ? trim($ticket['firstname']) : '';
-        $lastName = is_string($ticket['lastname'] ?? null) ? trim($ticket['lastname']) : '';
-        $fullName = trim($firstName . ' ' . $lastName);
-
         return [
             '{{kortnummer}}' => $barcode,
-            '{{namn}}' => $fullName !== '' ? $fullName : 'Kulturkortet',
+            '{{fornamn}}' => $this->getTicketString($ticket, 'firstname'),
+            '{{efternamn}}' => $this->getTicketString($ticket, 'lastname'),
             '{{giltigtTom_ISO8601}}' => $expirationDateTime,
-            '{{giltigtTom_datum}}' => $expiryDate,
+            '{{giltigtTom_AAAA-MM-DD}}' => $expirationDate,
         ];
+    }
+
+    /**
+     * Returns a trimmed string ticket value, or an empty string when it is missing.
+     *
+     * @param array $ticket Active Vitec ticket data.
+     * @param string $key Ticket key.
+     * @return string The trimmed value.
+     */
+    private function getTicketString(array $ticket, string $key): string
+    {
+        return is_string($ticket[$key] ?? null) ? trim($ticket[$key]) : '';
     }
 }
