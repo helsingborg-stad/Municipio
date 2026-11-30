@@ -117,7 +117,10 @@
             'data-js-new-chat' => true
         ],
         'icon' => 'edit_square',
-        'text' => $lang['newChat']
+        'text' => $lang['newChat'],
+        'classList' => [
+            'u-margin__top--1'
+        ]
     ])
     @endbutton
 @endelement
