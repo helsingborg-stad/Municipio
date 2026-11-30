@@ -28,6 +28,7 @@ use Municipio\ImageFocus\Resolvers\ManualInputFocusPointResolver;
 use Municipio\ImageFocus\Resolvers\MostBusyAreaFocusPointResolver;
 use Municipio\ImageFocus\Storage\FocusPointStorage;
 use Municipio\Integrations\Litespeed\Cache\PressidiumConsentVary;
+use Municipio\Integrations\Litespeed\Cache\PurgePrivateCacheOnUserMetaUpdate;
 use Municipio\Integrations\Litespeed\Cache\UserGroupVary;
 use Municipio\Integrations\Litespeed\RemoveDummyStyleWhenCssOptimizationDisabled;
 use Municipio\PostObject\Factory\CreatePostObjectFromWpPost;
@@ -110,6 +111,9 @@ class App
 
         $pressidiumConsentVaryHeader = new PressidiumConsentVary($this->wpService);
         $pressidiumConsentVaryHeader->addHooks();
+
+        $purgePrivateCacheOnUserMetaUpdate = new PurgePrivateCacheOnUserMetaUpdate($this->wpService);
+        $purgePrivateCacheOnUserMetaUpdate->addHooks();
 
         $removeLitespeedDummyStyle = new RemoveDummyStyleWhenCssOptimizationDisabled($this->wpService);
         $removeLitespeedDummyStyle->addHooks();
@@ -305,6 +309,11 @@ class App
          * Customizer
          */
         new \Municipio\Customizer($this->wpService, $this->wpdb);
+        $this->wpService->addAction(
+            'wp_loaded',
+            fn() => \Municipio\Customizer\Sections\SingularTemplateLabels::register($this->schemaDataConfig),
+            9,
+        );
 
         /**
          * Block customizations
