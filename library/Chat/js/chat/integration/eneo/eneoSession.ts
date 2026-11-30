@@ -3,6 +3,7 @@ import { readJsonObject, writeJsonObject } from "../../helper/jsonStorage";
 
 const SSE_CONTENT_TYPE = "text/event-stream";
 const CHAT_API_ENDPOINT = "municipio/v1/chat";
+const INVALID_NONCE_ERROR_CODE = "rest_cookie_invalid_nonce";
 
 interface AssistantSession {
 	sessionId: string;
@@ -13,6 +14,7 @@ export class EneoSession {
 
 	private readonly fetchFn: typeof fetch;
 	private sessions: Record<string, AssistantSession> = {};
+	private rejectedNonce: string | null = null;
 
 	constructor(private readonly config: ChatSessionConfig) {
 		this.fetchFn = config.fetchImpl ?? fetch.bind(globalThis);
@@ -39,22 +41,98 @@ export class EneoSession {
 	}
 
 	private async postMessage(message: string): Promise<Response> {
-		const { apiRoot, assistantName } = this.config;
-		const headers: Record<string, string> = { "Content-Type": "application/json" };
-		if (typeof wpApiSettings !== "undefined" && wpApiSettings.nonce) {
-			headers["X-WP-Nonce"] = wpApiSettings.nonce;
+		const { assistantName } = this.config;
+		const body = JSON.stringify({
+			message,
+			session_id: this.sessions[assistantName ?? ""]?.sessionId ?? null,
+			assistant_name: assistantName,
+		});
+
+		let response = await this.sendChatRequest(body, this.getUsableNonce());
+
+		if (await this.isInvalidNonceResponse(response)) {
+			response = await this.sendChatRequest(body, await this.recoverNonce());
 		}
 
-		return this.fetchFn(`${apiRoot}${CHAT_API_ENDPOINT}`, {
+		this.storeRefreshedNonce(response);
+		return response;
+	}
+
+	private sendChatRequest(body: string, nonce: string | null): Promise<Response> {
+		const headers: Record<string, string> = { "Content-Type": "application/json" };
+		if (nonce) {
+			headers["X-WP-Nonce"] = nonce;
+		}
+
+		return this.fetchFn(`${this.config.apiRoot}${CHAT_API_ENDPOINT}`, {
 			method: "POST",
 			credentials: "same-origin",
 			headers,
-			body: JSON.stringify({
-				message,
-				session_id: this.sessions[assistantName ?? ""]?.sessionId ?? null,
-				assistant_name: assistantName,
-			}),
+			body,
 		});
+	}
+
+	/**
+	 * Returns the current REST nonce, unless WordPress has already rejected it
+	 * for this login state.
+	 */
+	private getUsableNonce(): string | null {
+		if (typeof wpApiSettings === "undefined" || !wpApiSettings.nonce) return null;
+		return wpApiSettings.nonce === this.rejectedNonce ? null : wpApiSettings.nonce;
+	}
+
+	/**
+	 * WordPress answers 403 "rest_cookie_invalid_nonce" when the nonce no longer
+	 * matches the login cookie (expired/logged out session, or a stale page).
+	 */
+	private async isInvalidNonceResponse(response: Response): Promise<boolean> {
+		if (response?.status !== 403) return false;
+
+		try {
+			const parsed = (await response.clone().json()) as { code?: unknown };
+			return parsed?.code === INVALID_NONCE_ERROR_CODE;
+		} catch {
+			return false;
+		}
+	}
+
+	/**
+	 * Tries to fetch a fresh nonce. If none can be obtained, the login cookie is
+	 * no longer valid, so the stale nonce is dropped and the request is made as a guest.
+	 */
+	private async recoverNonce(): Promise<string | null> {
+		const staleNonce = typeof wpApiSettings !== "undefined" ? wpApiSettings.nonce ?? null : null;
+		this.rejectedNonce = staleNonce;
+
+		let refreshedNonce: string | null = null;
+		try {
+			refreshedNonce = (await wpApiSettings?.refreshNonce?.()) ?? null;
+		} catch {
+			refreshedNonce = null;
+		}
+
+		if (refreshedNonce && refreshedNonce !== staleNonce) {
+			this.rejectedNonce = null;
+			return refreshedNonce;
+		}
+
+		return null;
+	}
+
+	/**
+	 * WordPress sends a refreshed nonce in the X-WP-Nonce header on every
+	 * request authenticated with a valid cookie + nonce.
+	 */
+	private storeRefreshedNonce(response: Response): void {
+		const refreshedNonce = response?.headers?.get?.("X-WP-Nonce");
+		if (!refreshedNonce || typeof wpApiSettings === "undefined") return;
+
+		if (typeof wpApiSettings.refreshNonce === "function") {
+			void wpApiSettings.refreshNonce(refreshedNonce);
+		} else {
+			wpApiSettings.nonce = refreshedNonce;
+		}
+		this.rejectedNonce = null;
 	}
 
 	private async assertSseResponse(response: Response): Promise<void> {
