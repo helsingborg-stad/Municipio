@@ -66,6 +66,15 @@ class ChatHandler implements ChatHandlerInterface {
 		this.chat.clearMessages();
 	}
 
+	/** Hides the popover the chat is shown in (the chat bubble). Chats outside a popover are left as is. */
+	public close(): void {
+		const popover = this.chat.getElement().closest("[popover]");
+
+		if (popover instanceof HTMLElement && typeof popover.hidePopover === "function") {
+			popover.hidePopover();
+		}
+	}
+
 	/**
 	 * Delegated so it also works for elements added later, e.g. buttons cloned into the banner.
 	 */

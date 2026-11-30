@@ -120,6 +120,31 @@ describe("ChatHandler", () => {
 		expect(chat.clearMessages).toHaveBeenCalledTimes(1);
 	});
 
+	it("hides the popover the chat is shown in when closed", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const popover = document.createElement("div");
+		popover.setAttribute("popover", "manual");
+		popover.hidePopover = jest.fn();
+		popover.appendChild(chat.element);
+
+		// Act
+		handler.close();
+
+		// Assert
+		expect(popover.hidePopover).toHaveBeenCalledTimes(1);
+	});
+
+	it("does nothing when closed outside a popover", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+
+		// Act / Assert
+		expect(() => handler.close()).not.toThrow();
+	});
+
 	it("calls the click listener only for clicks inside elements matching the selector", () => {
 		// Arrange
 		const chat = createChat();

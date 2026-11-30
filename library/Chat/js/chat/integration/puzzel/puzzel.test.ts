@@ -16,7 +16,7 @@ const createPuzzel = ({
 	let storage: Stored = stored;
 
 	const deps = {
-		puzzelAuthenticator: { authenticate, getAccessToken: jest.fn() },
+		puzzelAuthenticator: { authenticate, getAccessToken: jest.fn(), clearAuthentication: jest.fn() },
 		puzzelAvailabilityManager: { isAvailable },
 		puzzelConversationManager: {
 			stopListening: jest.fn(),
@@ -41,6 +41,7 @@ const createPuzzel = ({
 				storage = null;
 			}),
 			updateLastActivity: jest.fn(),
+			clearChatBubbleOpenState: jest.fn(),
 		},
 		typingIndicatorHandler: { clearTypingState: jest.fn(), handleMetaDataEvent: jest.fn() },
 		incomingMessageHandler: { handleConversationEvent: jest.fn() },
@@ -63,6 +64,7 @@ const createPuzzel = ({
 			disable: jest.fn(),
 			enable: jest.fn(),
 			clearMessages: jest.fn(),
+			close: jest.fn(),
 			onElementClick: jest.fn(),
 		},
 		uiManager: {
@@ -285,8 +287,8 @@ describe("Puzzel", () => {
 	});
 
 	describe("clear chat", () => {
-		it("clears the stored conversation and the messages when the clear chat button is clicked", async () => {
-			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, getStorage } = createPuzzel({
+		it("clears the stored conversation, the visitor token and the messages, then closes the chat, when the clear chat button is clicked", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, puzzelAuthenticator, getStorage } = createPuzzel({
 				stored: storedConversation,
 			});
 
@@ -305,8 +307,24 @@ describe("Puzzel", () => {
 			expect(typingIndicatorHandler.clearTypingState).toHaveBeenCalledTimes(1);
 			expect(conversationStorageManager.clearLocalStorage).toHaveBeenCalledTimes(1);
 			expect(puzzelConversationManager.resetConversationId).toHaveBeenCalledTimes(1);
+			expect(conversationStorageManager.clearChatBubbleOpenState).toHaveBeenCalledTimes(1);
+			expect(puzzelAuthenticator.clearAuthentication).toHaveBeenCalledTimes(1);
 			expect(chatHandler.clearMessages).toHaveBeenCalledTimes(1);
+			expect(chatHandler.close).toHaveBeenCalledTimes(1);
 			expect(getStorage()).toBeNull();
+		});
+
+		it("stops listening before resetting the conversation id, so the old listeners are the ones stopped", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+
+			await puzzel.init();
+			puzzelConversationManager.stopListening.mockClear();
+			puzzelConversationManager.resetConversationId.mockClear();
+
+			chatHandler.onElementClick.mock.calls[0][1](new Event("click"));
+
+			expect(puzzelConversationManager.stopListening.mock.invocationCallOrder[0])
+				.toBeLessThan(puzzelConversationManager.resetConversationId.mock.invocationCallOrder[0]);
 		});
 
 		it("does not register the clear chat listener when the chat could not connect", async () => {

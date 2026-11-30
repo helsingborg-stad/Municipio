@@ -60,6 +60,7 @@ type CreatePuzzelFunction = (
 interface PuzzelAuthenticatorInterface {
     getAccessToken(): Promise<string>;
     authenticate(): Promise<AuthenticationData>;
+    clearAuthentication(): void;
 }
 
 type AuthenticationResponse = {
