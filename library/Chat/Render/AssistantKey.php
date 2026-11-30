@@ -9,14 +9,16 @@ namespace Municipio\Chat\Render;
  * (data-js-chat-{key}-*) and as the key in the data-js-chat-assistants JSON.
  *
  * Attribute names are not escaped when rendered, so the key must only ever
- * contain letters, digits and dashes.
+ * contain ASCII letters, digits and dashes. Non-ASCII attribute names (e.g.
+ * "data-js-chat-väg-name") are dropped from the rendered markup, so anything
+ * outside a-z0-9 is replaced with a dash.
  */
 class AssistantKey
 {
     public static function fromName(string $name): string
     {
-        $key = mb_strtolower($name, 'UTF-8');
-        $key = preg_replace('/[^\p{L}\p{N}]+/u', '-', $key) ?? '';
+        $key = strtolower($name);
+        $key = preg_replace('/[^a-z0-9]+/', '-', $key) ?? '';
         $key = trim($key, '-');
 
         if ($key === '') {
