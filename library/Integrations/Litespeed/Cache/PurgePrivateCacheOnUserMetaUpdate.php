@@ -46,18 +46,18 @@ class PurgePrivateCacheOnUserMetaUpdate implements Hookable
      * user is therefore skipped, since their private cache would not be affected.
      * If LiteSpeed is not active there is no listener and this does nothing.
      *
-     * @param mixed ...$hookArgs Hook arguments: meta ID, user ID, meta key.
+     * @param int $metaId Unused, but passed by the hook before the user ID and meta key.
+     * @param int $userId
+     * @param string $metaKey
      * @return void
      */
-    public function purgePrivateCacheOnMetaUpdate(mixed ...$hookArgs): void
+    public function purgePrivateCacheOnMetaUpdate(int $metaId, int $userId, string $metaKey): void
     {
-        [, $userId, $metaKey] = $hookArgs + [null, null, null];
-
         if (!in_array($metaKey, self::META_KEYS, true)) {
             return;
         }
 
-        if ((int) $userId !== $this->wpService->getCurrentUserId()) {
+        if ($userId !== $this->wpService->getCurrentUserId()) {
             return;
         }
 
