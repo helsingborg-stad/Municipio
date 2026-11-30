@@ -10,6 +10,7 @@ use Municipio\AppleWallet\ApplePassDataStore;
 use Municipio\AppleWallet\ApplePassGenerator;
 use Municipio\AppleWallet\ApplePassTemplateLoader;
 use Municipio\GoogleWallet\GoogleWalletLinkFactory;
+use Municipio\GoogleWallet\GoogleWalletObjectFactory;
 use Municipio\Kulturkortet\MunicipioAuth\controller\secure\SecureMunicipioAuthConfig;
 use Municipio\Kulturkortet\MunicipioAuth\controller\secure\SecureMunicipioAuthController;
 use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthNavigation;
@@ -19,6 +20,7 @@ use Municipio\Kulturkortet\Vitec\VitecConfig;
 use Municipio\Kulturkortet\Vitec\VitecService;
 use Municipio\Kulturkortet\Wallet\ApplePassDownloadController;
 use Municipio\Kulturkortet\Wallet\ApplePassPlaceholderFactory;
+use Municipio\Kulturkortet\Wallet\GoogleWalletPlaceholderFactory;
 use Municipio\Kulturkortet\Wallet\TicketApplePassGenerator;
 use Municipio\Kulturkortet\Wallet\TicketGoogleWalletLinkFactory;
 use Municipio\Kulturkortet\Wallet\WalletService;
@@ -117,7 +119,14 @@ class KulturkortetQRCodeViewerFeature implements Hookable
 
         $walletSettings = new WalletSettings($this->acfService);
         $walletService = new WalletService($walletSettings->getApplePassCardConfig(), $this->createApplePassDataStore());
-        $googleWalletLinkFactory = new TicketGoogleWalletLinkFactory(new GoogleWalletLinkFactory($walletSettings->getGoogleWalletCardConfig()));
+        $googleWalletCardConfig = $walletSettings->getGoogleWalletCardConfig();
+        $googleWalletLinkFactory = new TicketGoogleWalletLinkFactory(
+            new GoogleWalletLinkFactory(
+                $googleWalletCardConfig,
+                new GoogleWalletObjectFactory($googleWalletCardConfig->getTemplateDirectory()),
+            ),
+            new GoogleWalletPlaceholderFactory(),
+        );
         $viewFactory = new KulturkortetQRCodeViewerAuthViewFactory(
             $this->wpService,
             new VitecService($this->wpService, new VitecConfig($this->acfService)),
@@ -138,14 +147,15 @@ class KulturkortetQRCodeViewerFeature implements Hookable
      */
     public function handleApplePassDownload(): void
     {
+        $appleWalletCardConfig = (new WalletSettings($this->acfService))->getApplePassCardConfig();
         (new ApplePassDownloadController(
             $this->wpService,
             $this->createApplePassDataStore(),
             new TicketApplePassGenerator(
                 new ApplePassPlaceholderFactory(),
                 new ApplePassGenerator(
-                    (new WalletSettings($this->acfService))->getApplePassCardConfig(),
-                    new ApplePassTemplateLoader(__DIR__ . '/../Wallet/PassTemplates'),
+                    $appleWalletCardConfig,
+                    new ApplePassTemplateLoader($appleWalletCardConfig->getTemplateDirectory()),
                 ),
             ),
         ))->handle(new MunicipioAuthNavigation($this->wpService));

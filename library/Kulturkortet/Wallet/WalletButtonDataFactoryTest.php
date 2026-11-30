@@ -8,6 +8,7 @@ use Municipio\AppleWallet\ApplePassDataStore;
 use Municipio\AppleWallet\ApplePassCardConfig;
 use Municipio\GoogleWallet\GoogleWalletCardConfig;
 use Municipio\GoogleWallet\GoogleWalletLinkFactory;
+use Municipio\GoogleWallet\GoogleWalletObjectFactory;
 use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthNavigationInterface;
 use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
@@ -42,7 +43,10 @@ class WalletButtonDataFactoryTest extends TestCase
         $googleConfig = $this->createMock(GoogleWalletCardConfig::class);
         $googleConfig->method('hasConfiguration')->willReturn(false);
         $appleWalletService = new WalletService($appleConfig, new ApplePassDataStore(new FakeWpService(), WalletService::APPLE_PASS_TRANSIENT_PREFIX));
-        $googleWalletLinkFactory = new TicketGoogleWalletLinkFactory(new GoogleWalletLinkFactory($googleConfig));
+        $googleWalletLinkFactory = new TicketGoogleWalletLinkFactory(
+            new GoogleWalletLinkFactory($googleConfig, new GoogleWalletObjectFactory('/missing/templates')),
+            new GoogleWalletPlaceholderFactory(),
+        );
 
         $wallet = (new WalletButtonDataFactory($appleWalletService, $googleWalletLinkFactory))->create(
             ['id' => 'ticket-1', 'barcode' => 'ticket-barcode', 'validUntil' => '2030-12-31'],

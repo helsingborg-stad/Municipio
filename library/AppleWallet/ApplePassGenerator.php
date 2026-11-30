@@ -6,12 +6,12 @@ namespace Municipio\AppleWallet;
 
 use RuntimeException;
 
-/** Builds signed Apple Wallet .pkpass archives from a category template and caller-provided placeholders. */
+/** Builds signed Apple Wallet .pkpass archives from the pass template and caller-provided placeholders. */
 class ApplePassGenerator
 {
     /**
      * @param ApplePassCardConfig $config Apple Wallet signing settings.
-     * @param ApplePassTemplateLoader $templateLoader Loads category pass templates.
+     * @param ApplePassTemplateLoader $templateLoader Loads the pass template.
      * @param ApplePassArchiveBuilder|null $archiveBuilder Pass archive builder.
      * @param ApplePassDataFactory|null $passDataFactory Creates pass payloads.
      */
@@ -25,12 +25,11 @@ class ApplePassGenerator
     /**
      * Generates a signed Apple Wallet pass.
      *
-     * @param string $category Category slug selecting the pass template.
      * @param array<string, string> $placeholders Placeholder replacements keyed by placeholder.
      * @return string The complete .pkpass archive.
      * @throws RuntimeException When configuration or pass generation fails.
      */
-    public function generate(string $category, array $placeholders): string
+    public function generate(array $placeholders): string
     {
         if (!$this->config->hasConfiguration()) {
             throw new RuntimeException('Apple Wallet is not fully configured.');
@@ -42,11 +41,11 @@ class ApplePassGenerator
         }
 
         try {
-            $images = $this->templateLoader->loadImages($category);
+            $images = $this->templateLoader->loadImages();
 
             $archiveBuilder = $this->archiveBuilder ?? new ApplePassArchiveBuilder($this->config);
-            $passDataFactory = $this->passDataFactory ?? new ApplePassDataFactory($this->config, $this->templateLoader);
-            $passData = $passDataFactory->create($category, $placeholders);
+            $passDataFactory = $this->passDataFactory ?? new ApplePassDataFactory($this->templateLoader);
+            $passData = $passDataFactory->create($placeholders);
             return $archiveBuilder->build($passData, $images, $workingDirectory);
         } finally {
             $generatedFiles = glob($workingDirectory . '/*');

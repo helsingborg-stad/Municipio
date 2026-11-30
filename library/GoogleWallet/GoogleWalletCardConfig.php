@@ -4,19 +4,27 @@ declare(strict_types=1);
 
 namespace Municipio\GoogleWallet;
 
-/** Google Wallet settings of one card: its class within the shared issuer. */
+/** Google Wallet settings of one card: its templates and its class within the shared issuer. */
 readonly class GoogleWalletCardConfig
 {
     /**
      * @param GoogleWalletConfig $googleWalletConfig Settings shared by all cards.
      * @param bool $enabled Whether this card is enabled.
+     * @param string $templateDirectory Directory containing the generic object template, relative to the certificate directory.
      * @param string $classSuffix Suffix of the card's existing Google Wallet class.
      */
     public function __construct(
         private GoogleWalletConfig $googleWalletConfig,
         private bool $enabled,
+        private string $templateDirectory,
         private string $classSuffix,
     ) {}
+
+    /** @return string The absolute path of the directory containing the card's object templates. */
+    public function getTemplateDirectory(): string
+    {
+        return $this->googleWalletConfig->resolvePath($this->templateDirectory);
+    }
 
     /** @return string The Google Wallet issuer ID, from the shared settings. */
     public function getIssuerId(): string
@@ -47,6 +55,7 @@ readonly class GoogleWalletCardConfig
     {
         return $this->enabled
             && $this->googleWalletConfig->hasConfiguration()
+            && is_dir($this->getTemplateDirectory())
             && preg_match('/^[A-Za-z0-9_-]+$/', $this->classSuffix) === 1;
     }
 }

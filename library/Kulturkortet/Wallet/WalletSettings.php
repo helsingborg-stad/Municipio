@@ -13,8 +13,8 @@ use Municipio\GoogleWallet\GoogleWalletConfig;
 /**
  * Reads Kulturkortet Wallet settings.
  *
- * Settings shared by the site's wallet accounts come from constants in wp-config.php, and settings specific
- * to a card come from the Kulturkortet Wallet options page.
+ * The certificate directory and the Apple WWDR certificate come from constants in wp-config.php. Google Wallet
+ * account settings and settings specific to a card come from the Kulturkortet Wallet options page.
  */
 class WalletSettings
 {
@@ -27,9 +27,8 @@ class WalletSettings
     public function getAppleWalletConfig(): AppleWalletConfig
     {
         return new AppleWalletConfig(
-            teamIdentifier: $this->getConstant('MUNICIPIO_WALLET_APPLE_TEAM_IDENTIFIER'),
-            certificateDirectory: $this->getConstant('MUNICIPIO_WALLET_APPLE_CERTIFICATE_DIRECTORY'),
-            wwdrCertificatePath: $this->getConstant('MUNICIPIO_WALLET_APPLE_WWDR_CERTIFICATE'),
+            certificateDirectory: $this->getConstant('MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY'),
+            wwdrCertificateFile: $this->getConstant('MUNICIPIO_WALLET_APPLE_WWDR_CERTIFICATE'),
         );
     }
 
@@ -39,7 +38,7 @@ class WalletSettings
         return new ApplePassCardConfig(
             appleWalletConfig: $this->getAppleWalletConfig(),
             enabled: (bool) $this->acfService->getField('kulturkortet_wallet_apple_enabled', 'option'),
-            passTypeIdentifier: $this->getString('kulturkortet_wallet_apple_pass_type_identifier'),
+            templateDirectory: $this->getString('kulturkortet_wallet_apple_template_directory'),
             certificateFile: $this->getString('kulturkortet_wallet_apple_certificate'),
             certificatePassword: $this->getRawString('kulturkortet_wallet_apple_certificate_password'),
         );
@@ -49,9 +48,9 @@ class WalletSettings
     public function getGoogleWalletConfig(): GoogleWalletConfig
     {
         return new GoogleWalletConfig(
-            issuerId: $this->getConstant('MUNICIPIO_WALLET_GOOGLE_ISSUER_ID'),
-            serviceAccountEmail: $this->getConstant('MUNICIPIO_WALLET_GOOGLE_SERVICE_ACCOUNT_EMAIL'),
-            serviceAccountPrivateKeyPath: $this->getConstant('MUNICIPIO_WALLET_GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_PATH'),
+            certificateDirectory: $this->getConstant('MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY'),
+            issuerId: $this->getString('kulturkortet_wallet_google_issuer_id'),
+            serviceAccountKeyFile: $this->getString('kulturkortet_wallet_google_service_account_file'),
         );
     }
 
@@ -61,6 +60,7 @@ class WalletSettings
         return new GoogleWalletCardConfig(
             googleWalletConfig: $this->getGoogleWalletConfig(),
             enabled: (bool) $this->acfService->getField('kulturkortet_wallet_google_enabled', 'option'),
+            templateDirectory: $this->getString('kulturkortet_wallet_google_template_directory'),
             classSuffix: $this->getString('kulturkortet_wallet_google_class_suffix'),
         );
     }

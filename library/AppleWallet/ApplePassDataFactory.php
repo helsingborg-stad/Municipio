@@ -4,33 +4,24 @@ declare(strict_types=1);
 
 namespace Municipio\AppleWallet;
 
-/** Builds Apple Wallet pass data from a category template and caller-provided placeholders. */
+/** Builds Apple Wallet pass data from the pass template and caller-provided placeholders. */
 class ApplePassDataFactory
 {
     /**
-     * @param ApplePassCardConfig $config Apple pass identifiers.
-     * @param ApplePassTemplateLoader $templateLoader Loads category pass templates.
+     * @param ApplePassTemplateLoader $templateLoader Loads the pass template.
      */
-    public function __construct(
-        private ApplePassCardConfig $config,
-        private ApplePassTemplateLoader $templateLoader,
-    ) {}
+    public function __construct(private ApplePassTemplateLoader $templateLoader) {}
 
     /**
-     * Creates pass data by filling the category template placeholders.
+     * Creates pass data by filling the template placeholders.
      *
-     * @param string $category Category slug selecting the pass template.
      * @param array<string, string> $placeholders Placeholder replacements keyed by placeholder, e.g. "{{name}}".
      * @return array Pass data.
-     * @throws \RuntimeException When the category template cannot be loaded.
+     * @throws \RuntimeException When the pass template cannot be loaded.
      */
-    public function create(string $category, array $placeholders): array
+    public function create(array $placeholders): array
     {
-        return $this->replacePlaceholders($this->templateLoader->loadPassDefinition($category), [
-            '{{APPLE_PASS_TYPE_IDENTIFIER}}' => $this->config->getPassTypeIdentifier(),
-            '{{APPLE_TEAM_ID}}' => $this->config->getTeamIdentifier(),
-            ...$placeholders,
-        ]);
+        return $this->replacePlaceholders($this->templateLoader->loadPassDefinition(), $placeholders);
     }
 
     /**

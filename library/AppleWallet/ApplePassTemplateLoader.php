@@ -6,14 +6,14 @@ namespace Municipio\AppleWallet;
 
 use RuntimeException;
 
-/** Loads Apple Wallet pass templates (pass.json and images) for a category. */
+/** Loads Apple Wallet pass templates (pass.json and images). */
 class ApplePassTemplateLoader
 {
-    /** @var string Directory containing one sub-directory per category. */
+    /** @var string Directory containing the pass.json and the images. */
     private string $templateDirectory;
 
     /**
-     * @param string $templateDirectory Directory containing category templates.
+     * @param string $templateDirectory Directory containing the pass template.
      */
     public function __construct(string $templateDirectory)
     {
@@ -21,15 +21,14 @@ class ApplePassTemplateLoader
     }
 
     /**
-     * Reads and decodes the pass.json definition for a category.
+     * Reads and decodes the pass.json definition.
      *
-     * @param string $category Category slug, e.g. "ordinarie".
      * @return array The decoded pass definition, including placeholders.
-     * @throws RuntimeException When the category or its pass.json is missing or invalid.
+     * @throws RuntimeException When pass.json is missing or invalid.
      */
-    public function loadPassDefinition(string $category): array
+    public function loadPassDefinition(): array
     {
-        $contents = $this->readFile($this->getCategoryDirectory($category) . '/pass.json');
+        $contents = $this->readFile($this->templateDirectory . '/pass.json');
         $definition = json_decode($contents, true);
         if (!is_array($definition)) {
             throw new RuntimeException('The Apple Wallet pass template is not valid JSON.');
@@ -39,15 +38,14 @@ class ApplePassTemplateLoader
     }
 
     /**
-     * Reads every PNG image in a category's template directory.
+     * Reads every PNG image in the template directory.
      *
-     * @param string $category Category slug, e.g. "ordinarie".
      * @return array<string, string> Image file contents keyed by file name.
-     * @throws RuntimeException When the category directory cannot be read.
+     * @throws RuntimeException When the template directory has no images.
      */
-    public function loadImages(string $category): array
+    public function loadImages(): array
     {
-        $paths = glob($this->getCategoryDirectory($category) . '/*.png');
+        $paths = glob($this->templateDirectory . '/*.png');
         if (!is_array($paths) || $paths === []) {
             throw new RuntimeException('The Apple Wallet pass template has no images.');
         }
@@ -58,27 +56,6 @@ class ApplePassTemplateLoader
         }
 
         return $images;
-    }
-
-    /**
-     * Resolves the directory for a category after validating its slug.
-     *
-     * @param string $category Category slug.
-     * @return string Absolute path to the category directory.
-     * @throws RuntimeException When the slug is invalid or the directory does not exist.
-     */
-    private function getCategoryDirectory(string $category): string
-    {
-        if (preg_match('/^[a-z0-9-]+$/', $category) !== 1) {
-            throw new RuntimeException('Invalid Apple Wallet pass category.');
-        }
-
-        $directory = $this->templateDirectory . '/' . $category;
-        if (!is_dir($directory)) {
-            throw new RuntimeException('No Apple Wallet pass template exists for this category.');
-        }
-
-        return $directory;
     }
 
     /**

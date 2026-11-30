@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Municipio\Kulturkortet\Wallet;
 
+use FilesystemIterator;
 use Municipio\AppleWallet\ApplePassCardConfig;
 use Municipio\AppleWallet\ApplePassGenerator;
 use Municipio\AppleWallet\ApplePassTemplateLoader;
 use Municipio\AppleWallet\AppleWalletConfig;
 use PHPUnit\Framework\TestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use RuntimeException;
 use ZipArchive;
 
@@ -17,23 +20,24 @@ class TicketApplePassGeneratorTest extends TestCase
 {
     private string $temporaryDirectory;
 
-    /** Creates isolated files for generated pass artifacts. */
+    /** Creates isolated files for generated pass artifacts and a pass template. */
     protected function setUp(): void
     {
         parent::setUp();
         $this->temporaryDirectory = sys_get_temp_dir() . '/kulturkortet-test-' . bin2hex(random_bytes(8));
         mkdir($this->temporaryDirectory, 0o700);
+        $this->createTemplateFixture();
     }
 
-    /** Removes test certificate and archive files. */
+    /** Removes test certificate, template and archive files. */
     protected function tearDown(): void
     {
-        $files = glob($this->temporaryDirectory . '/*');
-        foreach (is_array($files) ? $files : [] as $path) {
-            if (!is_file($path)) {
-                continue;
-            }
-            unlink($path);
+        $iterator = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($this->temporaryDirectory, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST,
+        );
+        foreach ($iterator as $path) {
+            $path->isDir() ? rmdir($path->getPathname()) : unlink($path->getPathname());
         }
         rmdir($this->temporaryDirectory);
         parent::tearDown();
@@ -89,25 +93,44 @@ class TicketApplePassGeneratorTest extends TestCase
 
     /**
      * @param array<string, string> $paths Temporary signing fixture paths.
-     * @return ApplePassCardConfig Card settings using the temporary certificates.
+     * @return ApplePassCardConfig Card settings using the temporary certificates and template.
      */
     private function createCardConfig(array $paths): ApplePassCardConfig
     {
-        $shared = new AppleWalletConfig('TEAM12345', $this->temporaryDirectory, $paths['wwdr']);
+        $shared = new AppleWalletConfig($this->temporaryDirectory, basename($paths['wwdr']));
 
-        return new ApplePassCardConfig($shared, true, 'pass.example.kulturkortet', basename($paths['certificate']), 'passphrase');
+        return new ApplePassCardConfig($shared, true, 'templates', basename($paths['certificate']), 'passphrase');
     }
 
     /**
      * @param ApplePassCardConfig $config Apple Wallet settings of the card.
-     * @return TicketApplePassGenerator A generator using the bundled Kulturkortet templates.
+     * @return TicketApplePassGenerator A generator using the card's template directory.
      */
     private function createGenerator(ApplePassCardConfig $config): TicketApplePassGenerator
     {
         return new TicketApplePassGenerator(
             new ApplePassPlaceholderFactory(),
-            new ApplePassGenerator($config, new ApplePassTemplateLoader(__DIR__ . '/PassTemplates')),
+            new ApplePassGenerator($config, new ApplePassTemplateLoader($config->getTemplateDirectory())),
         );
+    }
+
+    /** Creates a minimal pass template with the placeholders that the ticket mapping fills. */
+    private function createTemplateFixture(): void
+    {
+        $template = $this->temporaryDirectory . '/templates';
+        mkdir($template, 0o700, true);
+        file_put_contents($template . '/pass.json', json_encode([
+            'formatVersion' => 1,
+            'passTypeIdentifier' => 'pass.example.kulturkortet',
+            'teamIdentifier' => 'TEAM12345',
+            'serialNumber' => '{{kortnummer}}',
+            'expirationDate' => '{{giltigtTom_ISO8601}}',
+            'barcodes' => [['message' => '{{kortnummer}}', 'format' => 'PKBarcodeFormatQR']],
+            'storeCard' => ['auxiliaryFields' => [['key' => 'namn', 'label' => 'NAMN', 'value' => '{{fornamn}} {{efternamn}}']]],
+        ], JSON_THROW_ON_ERROR));
+        foreach (['icon.png', 'logo@3x.png', 'strip@2x.png'] as $image) {
+            file_put_contents($template . '/' . $image, 'image');
+        }
     }
 
     /** @return array<string, string> Temporary signing fixture paths. */

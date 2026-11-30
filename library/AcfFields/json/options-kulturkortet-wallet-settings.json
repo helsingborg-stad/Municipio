@@ -12,18 +12,18 @@
         "ui": 1
       },
       {
-        "key": "field_6a2301c000003",
-        "label": "Apple Pass Type Identifier",
-        "name": "kulturkortet_wallet_apple_pass_type_identifier",
+        "key": "field_6a2301c00000e",
+        "label": "Apple pass template directory",
+        "name": "kulturkortet_wallet_apple_template_directory",
         "type": "text",
-        "instructions": "The Pass Type ID registered with Apple Developer."
+        "instructions": "Folder containing the Apple pass template (pass.json and images), relative to MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY."
       },
       {
         "key": "field_6a2301c000005",
         "label": "Apple signing certificate file name",
         "name": "kulturkortet_wallet_apple_certificate",
         "type": "text",
-        "instructions": "File name of the Pass Type ID .p12 file, located in the directory set by MUNICIPIO_WALLET_APPLE_CERTIFICATE_DIRECTORY."
+        "instructions": "Path of the Pass Type ID .p12 file, relative to MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY."
       },
       {
         "key": "field_6a2301c000006",
@@ -38,6 +38,27 @@
         "type": "true_false",
         "default_value": 1,
         "ui": 1
+      },
+      {
+        "key": "field_6a2301c000010",
+        "label": "Google Wallet issuer ID",
+        "name": "kulturkortet_wallet_google_issuer_id",
+        "type": "text",
+        "instructions": "The Google Wallet issuer ID, digits only."
+      },
+      {
+        "key": "field_6a2301c000011",
+        "label": "Google service account key file",
+        "name": "kulturkortet_wallet_google_service_account_file",
+        "type": "text",
+        "instructions": "Path of the service account JSON key file, relative to MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY. The service account email and private key are read from the file."
+      },
+      {
+        "key": "field_6a2301c00000f",
+        "label": "Google Wallet template directory",
+        "name": "kulturkortet_wallet_google_template_directory",
+        "type": "text",
+        "instructions": "Folder containing the Google Wallet generic object template (generic-object.json), relative to MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY."
       },
       {
         "key": "field_6a2301c00000b",

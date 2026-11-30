@@ -7,19 +7,42 @@ namespace Municipio\Kulturkortet\Wallet;
 use Municipio\GoogleWallet\GoogleWalletCardConfig;
 use Municipio\GoogleWallet\GoogleWalletConfig;
 use Municipio\GoogleWallet\GoogleWalletLinkFactory;
+use Municipio\GoogleWallet\GoogleWalletObjectFactory;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 
 /** Tests Google Wallet save-link creation for Kulturkortet tickets. */
 class TicketGoogleWalletLinkFactoryTest extends TestCase
 {
-    private ?string $keyPath = null;
+    private string $temporaryDirectory;
 
-    /** Removes the temporary private key file. */
+    /** Creates a temporary object template and a temporary RSA private key file. */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->temporaryDirectory = sys_get_temp_dir() . '/kulturkortet-google-test-' . bin2hex(random_bytes(8));
+        mkdir($this->temporaryDirectory . '/templates', 0o700, true);
+        file_put_contents($this->temporaryDirectory . '/templates/generic-object.json', json_encode([
+            'validTimeInterval' => ['end' => ['dateTime' => '{{giltigtTom_ISO8601}}']],
+            'cardTitle' => ['defaultValue' => ['language' => 'sv-SE', 'value' => 'Kulturkortet']],
+            'header' => ['defaultValue' => ['language' => 'sv-SE', 'value' => '{{namn}}']],
+            'textModulesData' => [['id' => 'valid_until', 'header' => 'Giltigt till', 'body' => '{{giltigtTom_datum}}']],
+            'barcode' => ['type' => 'QR_CODE', 'value' => '{{kortnummer}}'],
+        ], JSON_THROW_ON_ERROR));
+
+        $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
+        static::assertNotFalse($key);
+        static::assertTrue(openssl_pkey_export($key, $privateKey));
+        file_put_contents($this->temporaryDirectory . '/service-account.json', json_encode(['client_email' => 'wallet@example.com', 'private_key' => $privateKey]));
+    }
+
+    /** Removes the temporary template and private key file. */
     protected function tearDown(): void
     {
-        if ($this->keyPath !== null) {
-            unlink($this->keyPath);
-        }
+        unlink($this->temporaryDirectory . '/templates/generic-object.json');
+        rmdir($this->temporaryDirectory . '/templates');
+        unlink($this->temporaryDirectory . '/service-account.json');
+        rmdir($this->temporaryDirectory);
         parent::tearDown();
     }
 
@@ -47,6 +70,7 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
         static::assertSame('google', $claims['aud']);
         static::assertSame('savetowallet', $claims['typ']);
         static::assertSame('ticket-barcode', $claims['payload']['genericObjects'][0]['barcode']['value']);
+        static::assertSame('Ada Lovelace', $claims['payload']['genericObjects'][0]['header']['defaultValue']['value']);
         static::assertSame('123456789.kulturkortet', $claims['payload']['genericObjects'][0]['classId']);
     }
 
@@ -65,18 +89,43 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
             '2030-12-31T23:59:58+02:00',
             $firstObject['validTimeInterval']['end']['dateTime'],
         );
+        static::assertSame('2030-12-31', $firstObject['textModulesData'][0]['body']);
+    }
+
+    /** Verifies that the cardholder name falls back to the card title when the ticket has no name. */
+    public function testUsesCardTitleAsHeaderWithoutName(): void
+    {
+        $object = $this->getGenericObject($this->createGoogleWalletLinkFactory(true)->createLink([
+            'id' => 'ticket-1',
+            'barcode' => 'ticket-barcode',
+            'validUntil' => '2030-12-31',
+        ]));
+
+        static::assertSame('Kulturkortet', $object['header']['defaultValue']['value']);
     }
 
     /** Verifies that a disabled Google Wallet card does not create a link. */
     public function testDoesNotCreateLinkWhenGoogleWalletIsDisabled(): void
     {
-        static::assertNull($this->createGoogleWalletLinkFactory(false)->createLink(['barcode' => 'code']));
+        static::assertNull($this->createGoogleWalletLinkFactory(false)->createLink([
+            'barcode' => 'code',
+            'validUntil' => '2030-12-31',
+        ]));
     }
 
     /** Verifies that a ticket without a barcode cannot be added to Google Wallet. */
     public function testDoesNotCreateLinkWithoutBarcode(): void
     {
-        static::assertNull($this->createGoogleWalletLinkFactory(true)->createLink([]));
+        static::assertNull($this->createGoogleWalletLinkFactory(true)->createLink(['validUntil' => '2030-12-31']));
+    }
+
+    /** Verifies that a ticket without an expiration date is rejected, as for Apple Wallet. */
+    public function testRejectsTicketsWithoutExpirationDate(): void
+    {
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('The ticket does not contain a valid expiration date.');
+
+        $this->createGoogleWalletLinkFactory(true)->createLink(['barcode' => 'ticket-barcode']);
     }
 
     /**
@@ -98,23 +147,19 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
     }
 
     /**
-     * Creates the Kulturkortet Google Wallet factory with a temporary RSA signing key.
+     * Creates the Kulturkortet Google Wallet factory using the temporary template and key.
      *
      * @param bool $enabled Whether the Kulturkortet card is enabled.
      * @return TicketGoogleWalletLinkFactory A factory for the "kulturkortet" class.
      */
     private function createGoogleWalletLinkFactory(bool $enabled): TicketGoogleWalletLinkFactory
     {
-        $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
-        static::assertNotFalse($key);
-        static::assertTrue(openssl_pkey_export($key, $privateKey));
+        $shared = new GoogleWalletConfig($this->temporaryDirectory, '123456789', 'service-account.json');
+        $card = new GoogleWalletCardConfig($shared, $enabled, 'templates', 'kulturkortet');
 
-        $this->keyPath = tempnam(sys_get_temp_dir(), 'google-wallet-key-');
-        file_put_contents($this->keyPath, $privateKey);
-
-        $shared = new GoogleWalletConfig('123456789', 'wallet@example.com', $this->keyPath);
-        $card = new GoogleWalletCardConfig($shared, $enabled, 'kulturkortet');
-
-        return new TicketGoogleWalletLinkFactory(new GoogleWalletLinkFactory($card));
+        return new TicketGoogleWalletLinkFactory(
+            new GoogleWalletLinkFactory($card, new GoogleWalletObjectFactory($card->getTemplateDirectory())),
+            new GoogleWalletPlaceholderFactory(),
+        );
     }
 }

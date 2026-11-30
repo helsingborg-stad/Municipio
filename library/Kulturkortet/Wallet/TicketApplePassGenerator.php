@@ -10,9 +10,6 @@ use RuntimeException;
 /** Builds Kulturkortet Apple Wallet passes from active Vitec tickets. */
 class TicketApplePassGenerator
 {
-    /** @var string Category whose template is used for Kulturkortet cards. */
-    private const CATEGORY = 'ordinarie';
-
     /**
      * @param ApplePassPlaceholderFactory $placeholderFactory Maps tickets to template placeholders.
      * @param ApplePassGenerator $applePassGenerator Generates signed Apple passes.
@@ -36,9 +33,6 @@ class TicketApplePassGenerator
             throw new RuntimeException('The ticket does not contain a barcode.');
         }
 
-        return $this->applePassGenerator->generate(
-            self::CATEGORY,
-            $this->placeholderFactory->create($ticket, $barcode),
-        );
+        return $this->applePassGenerator->generate($this->placeholderFactory->create($ticket, $barcode));
     }
 }

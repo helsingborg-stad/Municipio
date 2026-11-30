@@ -37,19 +37,19 @@ The QR Code Viewer can show Apple Wallet and Google Wallet buttons. A button is 
 Settings shared by the site's wallet accounts are defined as constants in `wp-config.php`:
 
 ```php
-define('MUNICIPIO_WALLET_APPLE_TEAM_IDENTIFIER', '...');
-define('MUNICIPIO_WALLET_APPLE_CERTIFICATE_DIRECTORY', '/absolute/path/outside/web/root');
-define('MUNICIPIO_WALLET_APPLE_WWDR_CERTIFICATE', '/absolute/path/to/AppleWWDRCAG4.pem');
-define('MUNICIPIO_WALLET_GOOGLE_ISSUER_ID', '123456789');
-define('MUNICIPIO_WALLET_GOOGLE_SERVICE_ACCOUNT_EMAIL', 'wallet@project.iam.gserviceaccount.com');
-define('MUNICIPIO_WALLET_GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY_PATH', '/absolute/path/outside/web/root/private-key.pem');
+define('MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY', '/absolute/path/outside/web/root');
+define('MUNICIPIO_WALLET_APPLE_WWDR_CERTIFICATE', 'AppleWWDRCAG4.pem');
 ```
+
+`MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY` is the parent directory for every path entered for Apple Wallet and Google Wallet, so all paths are relative to it: `MUNICIPIO_WALLET_APPLE_WWDR_CERTIFICATE`, the Google service account key file, the template folders and the card certificates set on the options page.
+
+The Apple Pass Type ID and Team ID are fixed in the pass template, since they are part of the pass itself. The Google Wallet card layout is fixed in a generic object template. Both templates are not part of the source code. Each is a folder, and its path is set on the options page, relative to `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY`. The Apple folder holds `pass.json` and the images. The Google folder holds `generic-object.json`. Set the Team ID in the Apple `pass.json` before using Apple Wallet.
 
 Settings specific to a card are entered on `Settings → Kulturkortet Wallet`:
 
-- Apple Wallet: enable flag, Pass Type ID, the file name of the Pass Type ID `.p12` certificate (located in `MUNICIPIO_WALLET_APPLE_CERTIFICATE_DIRECTORY`), and the certificate password. The password is optional when the `.p12` file has no password.
-- Google Wallet: enable flag and class suffix. The Google Wallet class must already exist and be accessible to the service account.
-- Keep the certificate directory, WWDR certificate, Google service-account private key, and icon files outside the public web root. The private key file should be readable only by the web server user (for example `chmod 600`). Apple pass links are single-use and expire after five minutes.
+- Apple Wallet: enable flag, the folder containing the pass templates, the path of the card's `.p12` signing certificate (relative to `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY`), and the certificate password. The password is optional when the `.p12` file has no password.
+- Google Wallet: enable flag, the issuer ID, the path of the service account JSON key file (relative to `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY`), the folder containing the object templates, and the class suffix. The service account email and private key are read from the key file. The Google Wallet class must already exist and be accessible to the service account.
+- Keep `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY` and the files and folders inside it outside the public web root. The private key file should be readable only by the web server user (for example `chmod 600`). Apple pass links are single-use and expire after five minutes.
 - The Apple Wallet button links directly to the pass so Safari can open it in Wallet. Expired or used links return to the ticket page with a Swedish notice, even if the site uses a different language or the user needs to sign in again. The notice clears on reload or when retrying, and is not carried through sign-out or sign-in. An active ticket gets a fresh pass link.
 - The integrations cannot produce real passes or links until valid Apple/Google credentials and a Google Wallet class are supplied.
 
