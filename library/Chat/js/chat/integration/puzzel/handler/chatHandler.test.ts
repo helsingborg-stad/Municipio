@@ -15,6 +15,7 @@ describe("ChatHandler", () => {
 			enable: jest.fn(),
 			addPendingMessage: jest.fn().mockReturnValue({ id: "pending" }),
 			deleteMessage: jest.fn(),
+			clearMessages: jest.fn(),
 			getElement: jest.fn().mockReturnValue(element),
 		};
 	};
@@ -102,6 +103,59 @@ describe("ChatHandler", () => {
 
 		// Act
 		chat.element.dispatchEvent(new Event("chat:typing"));
+
+		// Assert
+		expect(listener).toHaveBeenCalledTimes(1);
+	});
+
+	it("forwards clearMessages to the chat", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+
+		// Act
+		handler.clearMessages();
+
+		// Assert
+		expect(chat.clearMessages).toHaveBeenCalledTimes(1);
+	});
+
+	it("hides the popover the chat is shown in when closed", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const popover = document.createElement("div");
+		popover.setAttribute("popover", "manual");
+		popover.hidePopover = jest.fn();
+		popover.appendChild(chat.element);
+
+		// Act
+		handler.close();
+
+		// Assert
+		expect(popover.hidePopover).toHaveBeenCalledTimes(1);
+	});
+
+	it("does nothing when closed outside a popover", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+
+		// Act / Assert
+		expect(() => handler.close()).not.toThrow();
+	});
+
+	it("calls the click listener only for clicks inside elements matching the selector", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const listener = jest.fn();
+		chat.element.innerHTML = `<button data-js-clear-chat><span>Clear</span></button><button data-js-other>Other</button>`;
+		handler.onElementClick("[data-js-clear-chat]", listener);
+
+		// Act
+		chat.element.querySelector("[data-js-other]")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+		chat.element.querySelector("[data-js-clear-chat] span")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
 		// Assert
 		expect(listener).toHaveBeenCalledTimes(1);

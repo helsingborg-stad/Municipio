@@ -56,7 +56,7 @@ class PuzzelChatStatusHandler implements PuzzelChatStatusHandlerInterface {
         if (!status) {
             return;
         }
-
+        console.log(status)
         switch (status.status) {
             case PUZZEL_CHAT_STATUS.FAILURE:
             case PUZZEL_CHAT_STATUS.DISCONNECTED:

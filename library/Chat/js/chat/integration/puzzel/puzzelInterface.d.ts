@@ -15,6 +15,7 @@ interface BannerDataManagerInterface {
     getAgentLeftContent(): Node;
     getErrorBannerContent(): Node;
     getNewChatButton(): Node;
+    getClearChatButton(): Node;
 }
 
 interface InfoDataManagerInterface {
@@ -59,6 +60,7 @@ type CreatePuzzelFunction = (
 interface PuzzelAuthenticatorInterface {
     getAccessToken(): Promise<string>;
     authenticate(): Promise<AuthenticationData>;
+    clearAuthentication(): void;
 }
 
 type AuthenticationResponse = {

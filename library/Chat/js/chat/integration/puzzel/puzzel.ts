@@ -1,4 +1,4 @@
-import { PUZZEL_CHAT_STATUS } from "./enums";
+import { PUZZEL_BANNER_BUTTON_SELECTOR, PUZZEL_CHAT_STATUS } from "./enums";
 
 class Puzzel implements ChatIntegrationInterface {
     private authenticated: AuthenticationData | undefined;
@@ -118,6 +118,26 @@ class Puzzel implements ChatIntegrationInterface {
         await this.startMetaDataListener();
         await this.startConversationListener();
         this.setupUi();
+        this.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.CLEAR_CHAT, () => this.clearChat());
+    }
+
+    /**
+     * Forgets the conversation completely: stored and in-memory state, the visitor token and the
+     * messages, so nothing is resumed on the next page load and a new chat starts as a new visitor.
+     * Then closes the chat bubble.
+     */
+    private clearChat(): void {
+        // Must run before the conversation id is reset, since it stops the listeners by that id.
+        this.puzzelConversationManager.stopListening();
+        this.typingIndicatorHandler.clearTypingState();
+        this.resetStoredConversation();
+        this.conversationStorageManager.clearChatBubbleOpenState();
+        this.puzzelAuthenticator.clearAuthentication();
+        this.authenticated = undefined;
+        this.conversation = undefined;
+        this.chatStatus = null;
+        this.chatHandler.clearMessages();
+        this.chatHandler.close();
     }
 
     private showConnectionError(): void {
