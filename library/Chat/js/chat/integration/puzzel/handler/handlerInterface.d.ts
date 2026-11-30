@@ -31,6 +31,7 @@ interface ChatHandlerInterface {
 	setBannerContent(content: string|Node): void;
 	enable(): void;
 	endSession(): void;
+	isSessionEnded(): boolean;
 	startNewSession(): void;
 	addPendingMessage(): any;
 	deleteMessage(message: any): void;

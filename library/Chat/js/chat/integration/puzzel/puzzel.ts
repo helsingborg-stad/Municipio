@@ -194,6 +194,8 @@ class Puzzel implements ChatIntegrationInterface {
         this.uiManager.clearActions();
         this.uiManager.addMinimizeAction();
         this.uiManager.addCloseAction().addListener(() => {
+            this.chatHandler.setBannerContent(this.bannerDataManager.getUserLeftContent());
+            this.chatHandler.displayBanner(true);
             this.chatHandler.endSession();
             this.puzzelConversationManager.sendUserLeaveEvent();
             this.chatHandler.addInfo(this.infoDataManager.getUserLeftInfoContent());

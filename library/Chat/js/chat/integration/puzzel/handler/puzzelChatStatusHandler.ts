@@ -52,8 +52,12 @@ class PuzzelChatStatusHandler implements PuzzelChatStatusHandlerInterface {
         this.chatHandler.enable();
     }
 
+    /**
+     * Ignored once the conversation has ended, e.g. after the user left: Puzzel still reports
+     * "Connected" then, which would otherwise hide the banner saying the chat is inactive.
+     */
     public handleStatusEvent(status: PuzzelConversationStatusResponse): void {
-        if (!status) {
+        if (!status || this.chatHandler.isSessionEnded()) {
             return;
         }
 

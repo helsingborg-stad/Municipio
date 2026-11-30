@@ -2,6 +2,7 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
     public constructor(
         private chatHandler: ChatHandlerInterface,
         private infoDataManager: InfoDataManagerInterface,
+        private bannerDataManager: BannerDataManagerInterface,
     ) {}
 
     public load(conversationEvents: PuzzelConversationEvent[], metaDataEvents: PuzzelMetaDataEvent[]): void {
@@ -9,6 +10,11 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
 
         if (filteredMetaDataEvents.some(event => event.type === 'participantLeaveEvent')) {
             this.chatHandler.endSession();
+        }
+
+        if (filteredMetaDataEvents.some(event => event.type === 'participantLeaveEvent' && event.senderRole === 'visitor')) {
+            this.chatHandler.setBannerContent(this.bannerDataManager.getUserLeftContent());
+            this.chatHandler.displayBanner(true);
         }
 
         const allEventsSorted = [...conversationEvents, ...filteredMetaDataEvents].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());

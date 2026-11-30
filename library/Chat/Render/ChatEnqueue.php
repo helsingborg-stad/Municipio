@@ -39,6 +39,10 @@ class ChatEnqueue implements Hookable
                     'The agent has left and the chat is now inactive',
                     'municipio',
                 ),
+                'userLeftChatInactive' => $this->wpService->__(
+                    'You have left and the chat is now inactive',
+                    'municipio',
+                ),
                 'agentJoinedChat' => $this->wpService->__(
                     'Agent has joined the chat',
                     'municipio',

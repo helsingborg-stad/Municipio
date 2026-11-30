@@ -5,6 +5,7 @@ declare global {
 		errorMessage: string;
 		queuePosition: string;
 		agentLeftChatInactive: string;
+		userLeftChatInactive: string;
 		agentJoinedChat: string;
 		agentLeftChat: string;
 		userLeftChat: string;

@@ -83,6 +83,7 @@ const createPuzzel = ({
 			getQueueBannerContent: jest.fn(),
 			getChatInactiveBannerContent: jest.fn(),
 			getErrorBannerContent: jest.fn().mockReturnValue("Error"),
+			getUserLeftContent: jest.fn().mockReturnValue("User left banner"),
 		},
 		infoDataManager: {
 			getAgentJoinedInfoContent: jest.fn(),
@@ -159,7 +160,7 @@ describe("Puzzel", () => {
 			expect(chatHandler.setBannerContent).not.toHaveBeenCalled();
 		});
 
-		it("locks the session when close is confirmed", async () => {
+		it("locks the session and shows the user left banner when close is confirmed", async () => {
 			// Arrange
 			const { puzzel, chatHandler, uiManager, puzzelConversationManager } = createPuzzel();
 			await puzzel.init();
@@ -170,6 +171,8 @@ describe("Puzzel", () => {
 			confirm();
 
 			// Assert
+			expect(chatHandler.setBannerContent).toHaveBeenCalledWith("User left banner");
+			expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
 			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
 			expect(puzzelConversationManager.sendUserLeaveEvent).toHaveBeenCalledTimes(1);
 			expect(chatHandler.addInfo).toHaveBeenCalledWith("User left");

@@ -62,7 +62,7 @@ export function createPuzzel(
         new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
         new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
         new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
-        new PuzzelChatHistoryHandler(chatHandler, infoDataManager),
+        new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
         new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
         chatHandler,
         uiManager,
