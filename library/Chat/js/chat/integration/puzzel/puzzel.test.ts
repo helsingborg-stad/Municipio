@@ -330,6 +330,16 @@ describe("Puzzel", () => {
 				.toBeLessThan(puzzelConversationManager.resetConversationId.mock.invocationCallOrder[0]);
 		});
 
+		it("keeps the bubble's open state and does not close it when starting a new chat instead", async () => {
+			const { puzzel, chatHandler, conversationStorageManager } = createPuzzel({ stored: storedConversation });
+
+			await puzzel.init();
+			await getClickListener(chatHandler, "[data-js-new-chat]")(new Event("click"));
+
+			expect(conversationStorageManager.clearChatBubbleOpenState).not.toHaveBeenCalled();
+			expect(chatHandler.close).not.toHaveBeenCalled();
+		});
+
 		it("does not register the clear chat listener when the chat could not connect", async () => {
 			const { puzzel, chatHandler } = createPuzzel({ isAvailable: jest.fn().mockResolvedValue(false) });
 
@@ -338,4 +348,104 @@ describe("Puzzel", () => {
 			expect(chatHandler.onElementClick).not.toHaveBeenCalled();
 		});
 	});
+
+	describe("new chat", () => {
+		it("forgets the ended conversation and starts a new one in the open chat", async () => {
+			const {
+				puzzel, chatHandler, puzzelConversationManager, puzzelAuthenticator, uiManager, chatStatusHandler, getStorage,
+			} = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			puzzelConversationManager.listenForConversation.mockClear();
+			puzzelConversationManager.listenForMetaData.mockClear();
+			puzzelConversationManager.listenForConversationStatus.mockClear();
+			chatStatusHandler.handleStatusEvent.mockClear();
+
+			await getClickListener(chatHandler, "[data-js-new-chat]")(new Event("click"));
+
+			expect(puzzelAuthenticator.clearAuthentication).toHaveBeenCalledTimes(1);
+			expect(chatHandler.clearMessages).toHaveBeenCalledTimes(1);
+			expect(chatHandler.displayBanner).toHaveBeenCalledWith(false);
+			expect(puzzelConversationManager.startConversation).toHaveBeenCalledTimes(1);
+			expect(chatHandler.startNewSession).toHaveBeenCalledTimes(1);
+			expect(getStorage()).toEqual({
+				conversationData: { conversationId: "new-conversation" },
+				authenticationData: { access_token: "new-token" },
+			});
+			expect(chatStatusHandler.handleStatusEvent).toHaveBeenCalledWith({ status: "IN_QUEUE" });
+			expect(puzzelConversationManager.listenForConversationStatus).toHaveBeenCalledTimes(1);
+			expect(puzzelConversationManager.listenForMetaData).toHaveBeenCalledTimes(1);
+			expect(puzzelConversationManager.listenForConversation).toHaveBeenCalledTimes(1);
+			// One-time setup is not repeated.
+			expect(uiManager.setTitle).toHaveBeenCalledTimes(1);
+			expect(chatHandler.onElementClick).toHaveBeenCalledTimes(2);
+		});
+
+		it("stops the ended conversation's listeners before resetting its id", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			puzzelConversationManager.stopListening.mockClear();
+			puzzelConversationManager.resetConversationId.mockClear();
+
+			await getClickListener(chatHandler, "[data-js-new-chat]")(new Event("click"));
+
+			expect(puzzelConversationManager.stopListening.mock.invocationCallOrder[0])
+				.toBeLessThan(puzzelConversationManager.resetConversationId.mock.invocationCallOrder[0]);
+		});
+
+		it("shows an error and keeps the chat ended when a new conversation cannot be started", async () => {
+			const isAvailable = jest.fn().mockResolvedValue(true);
+			const { puzzel, chatHandler, puzzelConversationManager, getStorage } = createPuzzel({ stored: storedConversation, isAvailable });
+			await puzzel.init();
+			isAvailable.mockResolvedValue(false);
+			chatHandler.endSession.mockClear();
+
+			await getClickListener(chatHandler, "[data-js-new-chat]")(new Event("click"));
+
+			expect(puzzelConversationManager.startConversation).not.toHaveBeenCalled();
+			expect(chatHandler.setBannerContent).toHaveBeenLastCalledWith("Error");
+			expect(chatHandler.displayBanner).toHaveBeenLastCalledWith(true);
+			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
+			expect(getStorage()).toBeNull();
+		});
+
+		it("shows an error when the new conversation's listeners fail to start, and clears it again", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager, getStorage } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			puzzelConversationManager.listenForConversation.mockRejectedValueOnce(new Error("Polling failed"));
+
+			await getClickListener(chatHandler, "[data-js-new-chat]")(new Event("click"));
+
+			expect(chatHandler.setBannerContent).toHaveBeenLastCalledWith("Error");
+			expect(chatHandler.endSession).toHaveBeenCalled();
+			expect(getStorage()).toBeNull();
+		});
+
+		it("ignores further clicks while a new conversation is being started", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			const onNewChat = getClickListener(chatHandler, "[data-js-new-chat]");
+
+			await Promise.all([onNewChat(new Event("click")), onNewChat(new Event("click"))]);
+
+			expect(puzzelConversationManager.startConversation).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not register the new chat listener when the chat could not connect", async () => {
+			const { puzzel, chatHandler } = createPuzzel({ isAvailable: jest.fn().mockResolvedValue(false) });
+
+			await puzzel.init();
+
+			expect(chatHandler.onElementClick).not.toHaveBeenCalled();
+		});
+	});
 });
+
+function getClickListener(chatHandler: { onElementClick: jest.Mock }, selector: string): (event: Event) => Promise<void> | void {
+	const call = chatHandler.onElementClick.mock.calls.find(([registeredSelector]) => registeredSelector === selector);
+
+	if (!call) {
+		throw new Error(`No click listener registered for ${selector}`);
+	}
+
+	return call[1];
+}

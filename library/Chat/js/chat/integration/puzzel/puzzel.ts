@@ -4,6 +4,7 @@ class Puzzel implements ChatIntegrationInterface {
     private authenticated: AuthenticationData | undefined;
     private conversation: RouteConversationResponse | undefined;
     private chatStatus: PuzzelConversationStatusResponse | null = null;
+    private isStartingNewChat = false;
 
     public constructor(
         private puzzelAuthenticator: PuzzelAuthenticatorInterface,
@@ -43,6 +44,8 @@ class Puzzel implements ChatIntegrationInterface {
 
         if (result === "connected") {
             await this.startSession();
+            this.setupUi();
+            this.registerBannerButtons();
             return this;
         }
 
@@ -117,27 +120,65 @@ class Puzzel implements ChatIntegrationInterface {
 
         await this.startMetaDataListener();
         await this.startConversationListener();
-        this.setupUi();
+    }
+
+    /** The listeners are delegated, so they also catch buttons added to the banner later on. */
+    private registerBannerButtons(): void {
         this.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.CLEAR_CHAT, () => this.clearChat());
+        this.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.NEW_CHAT, () => this.startNewChat());
+    }
+
+    private clearChat(): void {
+        this.forgetConversation();
+        this.conversationStorageManager.clearChatBubbleOpenState();
+        this.chatHandler.close();
     }
 
     /**
-     * Forgets the conversation completely: stored and in-memory state, the visitor token and the
-     * messages, so nothing is resumed on the next page load and a new chat starts as a new visitor.
-     * Then closes the chat bubble.
+     * Replaces the ended conversation with a new one, as a new visitor, in the open chat.
      */
-    private clearChat(): void {
+    private async startNewChat(): Promise<void> {
+        if (this.isStartingNewChat) {
+            return;
+        }
+
+        this.isStartingNewChat = true;
+        this.forgetConversation();
+        // Hides the ended conversation's banner and its buttons while connecting.
+        this.chatHandler.displayBanner(false);
+
+        try {
+            if (await this.connect() !== "connected") {
+                throw new Error("Puzzel could not start a new conversation.");
+            }
+
+            await this.startSession();
+        } catch (error) {
+            console.error("Failed to start a new Puzzel conversation.", error);
+            this.puzzelConversationManager.stopListening();
+            this.resetStoredConversation();
+            this.chatHandler.setBannerContent(this.bannerDataManager.getErrorBannerContent());
+            this.chatHandler.displayBanner(true);
+            this.chatHandler.endSession();
+        } finally {
+            this.isStartingNewChat = false;
+        }
+    }
+
+    /**
+     * Removes the conversation's stored and in-memory state, its visitor token and its messages,
+     * so nothing is resumed on the next page load and the next conversation starts as a new visitor.
+     */
+    private forgetConversation(): void {
         // Must run before the conversation id is reset, since it stops the listeners by that id.
         this.puzzelConversationManager.stopListening();
         this.typingIndicatorHandler.clearTypingState();
         this.resetStoredConversation();
-        this.conversationStorageManager.clearChatBubbleOpenState();
         this.puzzelAuthenticator.clearAuthentication();
         this.authenticated = undefined;
         this.conversation = undefined;
         this.chatStatus = null;
         this.chatHandler.clearMessages();
-        this.chatHandler.close();
     }
 
     private showConnectionError(): void {
