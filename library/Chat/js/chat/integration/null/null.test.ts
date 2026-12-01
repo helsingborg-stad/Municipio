@@ -15,7 +15,6 @@ describe("Null", () => {
 	});
 
 	describe("when assistants are configured, so they all failed to start", () => {
-		const renderGlobalChat = (assistants: string) => {
 		const renderGlobalChat = (assistants: string, attributes = "") => {
 			document.body.innerHTML = `
 				<button data-js-municipio-chat-bubble-trigger popovertarget="chat-global-root" id="global-trigger"></button>
