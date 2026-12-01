@@ -28,7 +28,7 @@ class SponsorPresentation
             'supportDate' => $this->date($data[$isDemand ? 'sponsor:supportNeededBy' : 'sponsor:sponsorshipDate'] ?? ''),
             'location' => $data['sponsor:supportLocation'] ?? '',
             'resources' => $this->terms($data['keywords'] ?? [], 'resource'),
-            'activities' => $isDemand ? $this->terms($organization['keywords'] ?? [], 'activity') : '',
+            'activities' => $this->terms($isDemand ? ($organization['keywords'] ?? []) : ($data['keywords'] ?? []), 'activity'),
             'preferences' => $data['sponsor:sponsorPreferences'] ?? '',
             'practicalInformation' => $data['sponsor:practicalInformation'] ?? '',
             'counterPerformance' => $data[$isDemand ? 'sponsor:counterPerformance' : 'sponsor:requestedCounterPerformance'] ?? '',
@@ -43,8 +43,19 @@ class SponsorPresentation
                 'email' => filter_var($contact['email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '',
                 'telephone' => $telephone,
                 'telephoneHref' => preg_replace('/[^+0-9]/', '', $telephone),
+                'preferredContactMethod' => $this->contactMethods((array) ($contact['sponsor:preferredContactMethod'] ?? [])),
             ]] : [],
         ];
+    }
+
+    private function contactMethods(array $methods): string
+    {
+        $labels = [
+            'email' => $this->wpService->__('E-mail', 'municipio'),
+            'telephone' => $this->wpService->__('Phone', 'municipio'),
+        ];
+
+        return implode(', ', array_values(array_intersect_key($labels, array_flip(array_filter($methods, 'is_string')))));
     }
 
     private function terms(array $terms, string $group): string
