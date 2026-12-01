@@ -15,6 +15,8 @@ const createPuzzel = ({
 	isAvailableCached = jest.fn().mockResolvedValue(true),
 } = {}) => {
 	let storage: Stored = stored;
+	let sessionEnded = false;
+	const sessionEndedListeners: Array<() => void> = [];
 
 	const deps = {
 		puzzelAuthenticator: { authenticate, getAccessToken: jest.fn(), clearAuthentication: jest.fn() },
@@ -57,8 +59,16 @@ const createPuzzel = ({
 		},
 		chatHandler: {
 			setDefaultPersistedState: jest.fn(),
-			startNewSession: jest.fn(),
-			endSession: jest.fn(),
+			// Remembers whether the session ended, like the real ChatHandler, and notifies when it does.
+			startNewSession: jest.fn(() => { sessionEnded = false; }),
+			endSession: jest.fn(() => {
+				if (!sessionEnded) {
+					sessionEnded = true;
+					sessionEndedListeners.forEach((listener) => listener());
+				}
+			}),
+			isSessionEnded: jest.fn(() => sessionEnded),
+			onSessionEnded: jest.fn((listener: () => void) => { sessionEndedListeners.push(listener); }),
 			addInfo: jest.fn(),
 			setBannerContent: jest.fn(),
 			displayBanner: jest.fn(),
@@ -96,25 +106,7 @@ const createPuzzel = ({
 		},
 	};
 
-	const puzzel = new Puzzel(
-		deps.puzzelAuthenticator as any,
-		deps.puzzelAvailabilityManager as any,
-		deps.puzzelConversationManager as any,
-		deps.conversationStorageManager as any,
-		deps.typingIndicatorHandler as any,
-		deps.incomingMessageHandler as any,
-		deps.outgoingChatHandler as any,
-		deps.agentLeftHandler as any,
-		deps.agentJoinedHandler as any,
-		deps.chatHistoryHandler as any,
-		deps.chatStatusHandler as any,
-		deps.chatHandler as any,
-		deps.uiManager as any,
-		deps.puzzelConfig as any,
-		deps.bannerDataManager as any,
-		deps.infoDataManager as any,
-		deps.cachedAvailability as any,
-	);
+	const puzzel = new Puzzel(deps as any);
 
 	return { puzzel, ...deps, getStorage: () => storage };
 };
@@ -394,6 +386,72 @@ describe("Puzzel", () => {
 			onMetadata({ type: "participantLeaveEvent", senderRole });
 
 			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("polling", () => {
+		it.each([
+			["the agent leaves", "agent"],
+			["the user leaves in another tab", "visitor"],
+		])("stops when %s", async (_label, senderRole) => {
+			const { puzzel, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			const onMetadata = puzzelConversationManager.listenForMetaData.mock.calls[0][0];
+			puzzelConversationManager.stopListening.mockClear();
+
+			onMetadata({ type: "participantLeaveEvent", senderRole });
+
+			expect(puzzelConversationManager.stopListening).toHaveBeenCalledTimes(1);
+		});
+
+		it("stops when the user leaves with the close button, before the leave event is sent", async () => {
+			const { puzzel, uiManager, outgoingChatHandler, puzzelConversationManager } = createPuzzel();
+			await puzzel.init();
+			await getConversationStarter(outgoingChatHandler).ensureConversation();
+			const confirm = uiManager.addCloseAction.mock.results[0].value.addListener.mock.calls[0][0];
+			puzzelConversationManager.stopListening.mockClear();
+
+			confirm();
+
+			expect(puzzelConversationManager.stopListening).toHaveBeenCalledTimes(1);
+			expect(puzzelConversationManager.stopListening.mock.invocationCallOrder[0])
+				.toBeLessThan(puzzelConversationManager.sendUserLeaveEvent.mock.invocationCallOrder[0]);
+		});
+
+		it("stops whenever the session ends, e.g. when the conversation is disconnected", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			puzzelConversationManager.stopListening.mockClear();
+
+			chatHandler.endSession();
+
+			expect(puzzelConversationManager.stopListening).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not start for a conversation that had already ended, e.g. reloaded after the agent left", async () => {
+			const { puzzel, chatHandler, chatHistoryHandler, puzzelConversationManager, getStorage } =
+				createPuzzel({ stored: storedConversation });
+			chatHistoryHandler.load.mockImplementation(() => chatHandler.endSession());
+
+			const initialized = await puzzel.init();
+
+			expect(initialized).toBe(puzzel);
+			expect(puzzelConversationManager.listenForConversationStatus).not.toHaveBeenCalled();
+			expect(puzzelConversationManager.listenForMetaData).not.toHaveBeenCalled();
+			expect(puzzelConversationManager.listenForConversation).not.toHaveBeenCalled();
+			expect(getStorage()).toEqual(storedConversation);
+		});
+
+		it("starts again for the next conversation after New chat", async () => {
+			const { puzzel, chatHandler, outgoingChatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			chatHandler.endSession();
+			getClickListener(chatHandler, "[data-js-new-chat]")(new Event("click"));
+			puzzelConversationManager.listenForConversation.mockClear();
+
+			await getConversationStarter(outgoingChatHandler).ensureConversation();
+
+			expect(puzzelConversationManager.listenForConversation).toHaveBeenCalledTimes(1);
 		});
 	});
 

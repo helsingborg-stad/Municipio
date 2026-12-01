@@ -14,7 +14,7 @@ describe("Close", () => {
 		popoverElement.hidePopover = jest.fn();
 		document.body.appendChild(popoverElement);
 
-		let confirmCallback: (() => void) | null = null;
+		let confirmCallback = null as (() => void) | null;
 		const confirmationController = {
 			initialize: jest.fn(),
 			requestConfirmation: jest.fn((onConfirm: () => void) => {

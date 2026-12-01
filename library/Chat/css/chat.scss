@@ -22,6 +22,13 @@ $_: "municipio-chat";
     border: 1px solid var(--color--surface-border);
 }
 
+.#{$_}__message-error {
+    justify-self: end;
+    margin-top: calc(var(--base) * 0.5);
+    font-size: 0.875em;
+    color: var(--color--danger);
+}
+
 .#{$_} .c-chat__banner {
     border-bottom: 1px solid var(--color--surface-border);
 }

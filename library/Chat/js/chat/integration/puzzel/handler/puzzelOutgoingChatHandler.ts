@@ -10,6 +10,8 @@ class PuzzelOutgoingChatHandler implements PuzzelOutgoingChatHandlerInterface {
 	/**
 	 * The conversation is started by the user's first message, so every message first makes sure
 	 * there is one. Typing before that is not sent, since there is no conversation to send it to.
+	 * A message that is not sent, because sending failed or no conversation could be started,
+	 * is marked with an error.
 	 */
 	public register(conversationStarter: PuzzelConversationStarterInterface): void {
 		if (this.isRegistered) {
@@ -28,11 +30,15 @@ class PuzzelOutgoingChatHandler implements PuzzelOutgoingChatHandlerInterface {
 			}
 
 			try {
-				if (await conversationStarter.ensureConversation()) {
-					await this.puzzelConversationManager.sendUserMessage(content);
+				if (!await conversationStarter.ensureConversation()) {
+					this.chatHandler.markMessageFailed(message);
+					return;
 				}
+
+				await this.puzzelConversationManager.sendUserMessage(content);
 			} catch (error) {
 				console.error("Failed to send the message to Puzzel.", error);
+				this.chatHandler.markMessageFailed(message);
 			}
 		});
 

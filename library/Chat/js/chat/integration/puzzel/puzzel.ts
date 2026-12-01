@@ -6,25 +6,7 @@ class Puzzel implements ChatIntegrationInterface {
     private chatStatus: PuzzelConversationStatusResponse | null = null;
     private startingConversation: Promise<boolean> | null = null;
 
-    public constructor(
-        private puzzelAuthenticator: PuzzelAuthenticatorInterface,
-        private puzzelAvailabilityManager: PuzzelAvailabilityManagerInterface,
-        private puzzelConversationManager: PuzzelConversationManagerInterface,
-        private conversationStorageManager: ConversationStorageManagerInterface,
-        private typingIndicatorHandler: PuzzelTypingIndicatorHandlerInterface,
-        private incomingMessageHandler: PuzzelIncomingMessageHandlerInterface,
-        private outgoingChatHandler: PuzzelOutgoingChatHandlerInterface,
-        private agentLeftHandler: MetaDataHandler,
-        private agentJoinedHandler: MetaDataHandler,
-        private chatHistoryHandler: PuzzelChatHistoryHandlerInterface,
-        private chatStatusHandler: PuzzelChatStatusHandlerInterface,
-        private chatHandler: ChatHandlerInterface,
-        private uiManager: ChatUiManagerInterface,
-        private puzzelConfig: PuzzelConfigInterface,
-        private bannerDataManager: BannerDataManagerInterface,
-        private infoDataManager: InfoDataManagerInterface,
-        private cachedAvailability: PuzzelAvailabilityManagerInterface,
-    ) {
+    public constructor(private readonly deps: PuzzelDependencies) {
     }
 
     /**
@@ -37,7 +19,7 @@ class Puzzel implements ChatIntegrationInterface {
         }
 
         try {
-            return await this.cachedAvailability.isAvailable();
+            return await this.deps.cachedAvailability.isAvailable();
         } catch (error) {
             console.error("Failed to verify chat availability.", error);
             return false;
@@ -50,7 +32,8 @@ class Puzzel implements ChatIntegrationInterface {
      * false so the next assistant is tried, and the null chat shows an error when all of them fail.
      */
     public async init(): Promise<this|false> {
-        this.chatHandler.setDefaultPersistedState(false);
+        this.deps.chatHandler.setDefaultPersistedState(false);
+        this.deps.chatHandler.onSessionEnded(() => this.stopPolling());
 
         if (this.hasConversation()) {
             if (await this.connect() === "connected") {
@@ -72,7 +55,7 @@ class Puzzel implements ChatIntegrationInterface {
     }
 
     private hasConversation(): boolean {
-        return this.conversationStorageManager.getLocalStorage() !== null;
+        return this.deps.conversationStorageManager.getLocalStorage() !== null;
     }
 
     /**
@@ -101,7 +84,7 @@ class Puzzel implements ChatIntegrationInterface {
      */
     private async enterQueue(): Promise<boolean> {
         // The status handler enables the chat again once the conversation has a status.
-        this.chatHandler.disable();
+        this.deps.chatHandler.disable();
 
         let result = await this.connect();
 
@@ -115,7 +98,7 @@ class Puzzel implements ChatIntegrationInterface {
             }
         }
 
-        this.puzzelConversationManager.stopListening();
+        this.deps.puzzelConversationManager.stopListening();
         this.resetStoredConversation();
         this.showUnavailable(result);
         return false;
@@ -124,19 +107,19 @@ class Puzzel implements ChatIntegrationInterface {
     private setupChat(): void {
         this.setupUi();
         this.registerBannerButtons();
-        this.outgoingChatHandler.register({
+        this.deps.outgoingChatHandler.register({
             hasConversation: () => this.hasConversation(),
             ensureConversation: () => this.ensureConversation(),
         });
     }
 
     private async connect(): Promise<PuzzelConnectResult> {
-        this.puzzelConversationManager.stopListening();
-        this.typingIndicatorHandler.clearTypingState();
-        this.chatHandler.setDefaultPersistedState(false);
+        this.deps.puzzelConversationManager.stopListening();
+        this.deps.typingIndicatorHandler.clearTypingState();
+        this.deps.chatHandler.setDefaultPersistedState(false);
         this.chatStatus = null;
 
-        const storedAuthentication = this.conversationStorageManager.getLocalStorage()?.authenticationData;
+        const storedAuthentication = this.deps.conversationStorageManager.getLocalStorage()?.authenticationData;
 
         try {
             return storedAuthentication
@@ -159,9 +142,9 @@ class Puzzel implements ChatIntegrationInterface {
             return "failed";
         }
 
-        const currentConversation = await this.puzzelConversationManager.getCurrentConversation();
-        const currentMetaData = await this.puzzelConversationManager.getCurrentMetaData();
-        this.chatHistoryHandler.load(currentConversation, currentMetaData);
+        const currentConversation = await this.deps.puzzelConversationManager.getCurrentConversation();
+        const currentMetaData = await this.deps.puzzelConversationManager.getCurrentMetaData();
+        this.deps.chatHistoryHandler.load(currentConversation, currentMetaData);
 
         return "connected";
     }
@@ -180,16 +163,33 @@ class Puzzel implements ChatIntegrationInterface {
         }
 
         this.authenticated = authenticated;
-        this.conversation = await this.puzzelConversationManager.startConversation();
-        this.chatHandler.startNewSession();
-        this.conversationStorageManager.setLocalStorage(this.conversation, authenticated);
-        await this.puzzelConversationManager.sendUserJoinEventToConversation();
+        this.conversation = await this.deps.puzzelConversationManager.startConversation();
+        this.deps.chatHandler.startNewSession();
+        this.deps.conversationStorageManager.setLocalStorage(this.conversation, authenticated);
+        await this.deps.puzzelConversationManager.sendUserJoinEventToConversation();
 
         return await this.getChatStatus() ? "connected" : "failed";
     }
 
+    /**
+     * Polling stops whenever the session ends (the agent or user left, the conversation was disconnected
+     * or failed), since nothing more comes in. The conversation is kept, so it can still be shown.
+     * Without a stored conversation, e.g. after it was cleared, there is nothing left to stop.
+     */
+    private stopPolling(): void {
+        if (this.hasConversation()) {
+            this.deps.puzzelConversationManager.stopListening();
+        }
+    }
+
     private async startSession(): Promise<void> {
-        this.chatStatusHandler.handleStatusEvent(this.chatStatus!);
+        this.deps.chatStatusHandler.handleStatusEvent(this.chatStatus!);
+
+        // A conversation that had already ended, e.g. reloaded after the agent left, is not polled.
+        if (this.deps.chatHandler.isSessionEnded()) {
+            return;
+        }
+
         await this.startConversationStatusListener();
         await this.startMetaDataListener();
         await this.startConversationListener();
@@ -197,14 +197,14 @@ class Puzzel implements ChatIntegrationInterface {
 
     /** The listeners are delegated, so they also catch buttons added to the banner later on. */
     private registerBannerButtons(): void {
-        this.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.CLEAR_CHAT, () => this.clearChat());
-        this.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.NEW_CHAT, () => this.startNewChat());
+        this.deps.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.CLEAR_CHAT, () => this.clearChat());
+        this.deps.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.NEW_CHAT, () => this.startNewChat());
     }
 
     private clearChat(): void {
         this.forgetConversation();
-        this.conversationStorageManager.clearChatBubbleOpenState();
-        this.chatHandler.close();
+        this.deps.conversationStorageManager.clearChatBubbleOpenState();
+        this.deps.chatHandler.close();
     }
 
     /**
@@ -212,9 +212,9 @@ class Puzzel implements ChatIntegrationInterface {
      */
     private startNewChat(): void {
         this.forgetConversation();
-        this.chatHandler.displayBanner(false);
-        this.chatHandler.startNewSession();
-        this.chatHandler.enable();
+        this.deps.chatHandler.displayBanner(false);
+        this.deps.chatHandler.startNewSession();
+        this.deps.chatHandler.enable();
     }
 
     /**
@@ -223,89 +223,89 @@ class Puzzel implements ChatIntegrationInterface {
      */
     private forgetConversation(): void {
         // Must run before the conversation id is reset, since it stops the listeners by that id.
-        this.puzzelConversationManager.stopListening();
-        this.typingIndicatorHandler.clearTypingState();
+        this.deps.puzzelConversationManager.stopListening();
+        this.deps.typingIndicatorHandler.clearTypingState();
         this.resetStoredConversation();
-        this.puzzelAuthenticator.clearAuthentication();
+        this.deps.puzzelAuthenticator.clearAuthentication();
         this.authenticated = undefined;
         this.conversation = undefined;
         this.chatStatus = null;
-        this.chatHandler.clearMessages();
+        this.deps.chatHandler.clearMessages();
     }
 
     /** Locks the chat with a banner saying whether it is closed or something went wrong. */
     private showUnavailable(reason: PuzzelUnavailableReason): void {
-        this.chatHandler.setBannerContent(
+        this.deps.chatHandler.setBannerContent(
             reason === "unavailable"
-                ? this.bannerDataManager.getChatClosedBannerContent()
-                : this.bannerDataManager.getErrorBannerContent(),
+                ? this.deps.bannerDataManager.getChatClosedBannerContent()
+                : this.deps.bannerDataManager.getErrorBannerContent(),
         );
-        this.chatHandler.displayBanner(true);
-        this.chatHandler.endSession();
+        this.deps.chatHandler.displayBanner(true);
+        this.deps.chatHandler.endSession();
     }
 
     private setupUi(): void {
-        this.uiManager.setTitle(this.puzzelConfig.getName());
-        this.uiManager.setAvatar(this.puzzelConfig.getAvatar());
-        this.uiManager.clearActions();
-        this.uiManager.addMinimizeAction();
-        this.uiManager.addCloseAction().addListener(() => {
+        this.deps.uiManager.setTitle(this.deps.puzzelConfig.getName());
+        this.deps.uiManager.setAvatar(this.deps.puzzelConfig.getAvatar());
+        this.deps.uiManager.clearActions();
+        this.deps.uiManager.addMinimizeAction();
+        this.deps.uiManager.addCloseAction().addListener(() => {
             // Before the first message there is no conversation to leave; the chat just closes.
             if (!this.hasConversation()) {
                 return;
             }
 
-            this.chatHandler.setBannerContent(this.bannerDataManager.getUserLeftContent());
-            this.chatHandler.displayBanner(true);
-            this.chatHandler.endSession();
-            this.puzzelConversationManager.sendUserLeaveEvent();
-            this.chatHandler.addInfo(this.infoDataManager.getUserLeftInfoContent());
+            this.deps.chatHandler.setBannerContent(this.deps.bannerDataManager.getUserLeftContent());
+            this.deps.chatHandler.displayBanner(true);
+            this.deps.chatHandler.endSession();
+            this.deps.puzzelConversationManager.sendUserLeaveEvent();
+            this.deps.chatHandler.addInfo(this.deps.infoDataManager.getUserLeftInfoContent());
         });
     }
 
     private resetStoredConversation(): void {
-        this.conversationStorageManager.clearLocalStorage();
-        this.puzzelConversationManager.resetConversationId();
+        this.deps.conversationStorageManager.clearLocalStorage();
+        this.deps.puzzelConversationManager.resetConversationId();
     }
 
     private async startMetaDataListener(): Promise<void> {
-        await this.puzzelConversationManager.listenForMetaData((data) => {
+        await this.deps.puzzelConversationManager.listenForMetaData((data) => {
             if (data?.type === "participantLeaveEvent") {
-                this.chatHandler.endSession();
+                this.deps.chatHandler.endSession();
             }
-            this.typingIndicatorHandler.handleMetaDataEvent(data);
-            this.agentLeftHandler.handleMetaDataEvent(data);
-            this.agentJoinedHandler.handleMetaDataEvent(data);
+            this.deps.typingIndicatorHandler.handleMetaDataEvent(data);
+            this.deps.agentLeftHandler.handleMetaDataEvent(data);
+            this.deps.agentJoinedHandler.handleMetaDataEvent(data);
         });
     }
 
 
     private async startConversationListener(): Promise<void> {
-        await this.puzzelConversationManager.listenForConversation((data) => {
+        await this.deps.puzzelConversationManager.listenForConversation((data) => {
             if (data?.type === "chat") {
-                this.conversationStorageManager.updateLastActivity();
+                this.deps.conversationStorageManager.updateLastActivity();
             }
 
-            this.incomingMessageHandler.handleConversationEvent(data);
+            this.deps.incomingMessageHandler.handleConversationEvent(data);
         });
     }
 
     private async startConversationStatusListener(): Promise<void> {
-         await this.puzzelConversationManager.listenForConversationStatus((updatedStatus) => {
+         await this.deps.puzzelConversationManager.listenForConversationStatus((updatedStatus) => {
              if (
                  updatedStatus.status !== PUZZEL_CHAT_STATUS.IN_QUEUE &&
                  updatedStatus.status !== PUZZEL_CHAT_STATUS.ALLOCATED
                 ) {
-                this.puzzelConversationManager.stopListeningForConversationStatus();
+                this.deps.puzzelConversationManager.stopListeningForConversationStatus();
             }
 
-            this.chatStatusHandler.handleStatusEvent(updatedStatus);
+            this.deps.chatStatusHandler.handleStatusEvent(updatedStatus);
         });
     }
 
     private async authenticate(): Promise<AuthenticationData | null> {
         try {
-            return await this.puzzelAuthenticator.authenticate() ?? null;
+            return await this.deps.puzzelAuthenticator.authenticate() ?? null;
         } catch (error) {
             console.error("Failed to authenticate with Puzzel.", error);
             return null;
@@ -314,7 +314,7 @@ class Puzzel implements ChatIntegrationInterface {
 
     private async checkAvailability(): Promise<"available" | PuzzelUnavailableReason> {
         try {
-            return await this.puzzelAvailabilityManager.isAvailable() ? "available" : "unavailable";
+            return await this.deps.puzzelAvailabilityManager.isAvailable() ? "available" : "unavailable";
         } catch (error) {
             console.error("Failed to verify chat availability.", error);
             return "failed";
@@ -322,7 +322,7 @@ class Puzzel implements ChatIntegrationInterface {
     }
 
     private async getChatStatus(): Promise<PuzzelConversationStatusResponse|null> {
-        this.chatStatus = this.chatStatus ?? this.chatStatusHandler.getStatus(await this.puzzelConversationManager.getConversationStatus());
+        this.chatStatus = this.chatStatus ?? this.deps.chatStatusHandler.getStatus(await this.deps.puzzelConversationManager.getConversationStatus());
 
         return this.chatStatus;
     }

@@ -7,6 +7,7 @@ describe("PuzzelOutgoingChatHandler", () => {
 		const chatHandler = {
 			onMessageAdded: jest.fn((listener) => { messageListener = listener; }),
 			onTyping: jest.fn((listener) => { typingListener = listener; }),
+			markMessageFailed: jest.fn(),
 		};
 		const conversationManager = {
 			sendUserMessage: jest.fn().mockResolvedValue(undefined),
@@ -48,31 +49,50 @@ describe("PuzzelOutgoingChatHandler", () => {
 			.toBeLessThan(conversationManager.sendUserMessage.mock.invocationCallOrder[0]);
 	});
 
-	it("does not send the message when no conversation could be started", async () => {
+	it("does not send the message, and marks it as not sent, when no conversation could be started", async () => {
 		// Arrange
-		const { conversationManager, register, emitMessage } = createDependencies({
+		const { chatHandler, conversationManager, register, emitMessage } = createDependencies({
 			ensureConversation: jest.fn().mockResolvedValue(false),
 		});
+		register();
+		const message = createMessage("Hello");
+
+		// Act
+		await emitMessage(message);
+
+		// Assert
+		expect(conversationManager.sendUserMessage).not.toHaveBeenCalled();
+		expect(chatHandler.markMessageFailed).toHaveBeenCalledWith(message);
+	});
+
+	it.each([
+		["sending fails", (deps: ReturnType<typeof createDependencies>) => deps.conversationManager.sendUserMessage.mockRejectedValueOnce(new Error("Network error"))],
+		["starting the conversation throws", (deps: ReturnType<typeof createDependencies>) => deps.conversationStarter.ensureConversation.mockRejectedValueOnce(new Error("Network error"))],
+	])("marks the message as not sent, and logs instead of throwing, when %s", async (_label, arrange) => {
+		// Arrange
+		const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+		const deps = createDependencies();
+		arrange(deps);
+		deps.register();
+		const message = createMessage("Hello");
+
+		// Act / Assert
+		await expect(deps.emitMessage(message)).resolves.toBeUndefined();
+		expect(deps.chatHandler.markMessageFailed).toHaveBeenCalledWith(message);
+		expect(consoleError).toHaveBeenCalled();
+		consoleError.mockRestore();
+	});
+
+	it("does not mark a message that was sent", async () => {
+		// Arrange
+		const { chatHandler, register, emitMessage } = createDependencies();
 		register();
 
 		// Act
 		await emitMessage(createMessage("Hello"));
 
 		// Assert
-		expect(conversationManager.sendUserMessage).not.toHaveBeenCalled();
-	});
-
-	it("logs instead of throwing when sending fails", async () => {
-		// Arrange
-		const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
-		const { conversationManager, register, emitMessage } = createDependencies();
-		conversationManager.sendUserMessage.mockRejectedValueOnce(new Error("Network error"));
-		register();
-
-		// Act / Assert
-		await expect(emitMessage(createMessage("Hello"))).resolves.toBeUndefined();
-		expect(consoleError).toHaveBeenCalled();
-		consoleError.mockRestore();
+		expect(chatHandler.markMessageFailed).not.toHaveBeenCalled();
 	});
 
 	it.each([

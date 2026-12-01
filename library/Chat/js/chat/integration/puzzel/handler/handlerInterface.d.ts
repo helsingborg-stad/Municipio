@@ -39,11 +39,13 @@ interface ChatHandlerInterface {
 	enable(): void;
 	endSession(): void;
 	isSessionEnded(): boolean;
+	onSessionEnded(listener: () => void): void;
 	startNewSession(): void;
 	addPendingMessage(): any;
 	deleteMessage(message: any): void;
 	onMessageAdded(listener: (message: any) => void): void;
 	onTyping(listener: () => void): void;
+	markMessageFailed(message: any): void;
 	displayBanner(show: boolean): void;
 	clearMessages(): void;
 	close(): void;

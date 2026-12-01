@@ -59,23 +59,23 @@ export function createPuzzel(
     const chatHandler = new ChatHandler(chat);
     const puzzelTypingIndicatorHandler = new PuzzelTypingIndicatorHandler(chatHandler);
 
-    return new Puzzel(
+    return new Puzzel({
         puzzelAuthenticator,
         puzzelAvailabilityManager,
+        cachedAvailability,
         puzzelConversationManager,
         conversationStorageManager,
-        puzzelTypingIndicatorHandler,
-        new PuzzelIncomingMessageHandler(chatHandler, puzzelTypingIndicatorHandler),
-        new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
-        new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
-        new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
-        new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
-        new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
+        typingIndicatorHandler: puzzelTypingIndicatorHandler,
+        incomingMessageHandler: new PuzzelIncomingMessageHandler(chatHandler, puzzelTypingIndicatorHandler),
+        outgoingChatHandler: new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
+        agentLeftHandler: new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
+        agentJoinedHandler: new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
+        chatHistoryHandler: new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
+        chatStatusHandler: new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
         chatHandler,
         uiManager,
         puzzelConfig,
         bannerDataManager,
         infoDataManager,
-        cachedAvailability,
-    );
+    });
 }

@@ -4,6 +4,7 @@ declare global {
 	interface MunicipioChatLocale {
 		errorMessage: string;
 		chatClosed: string;
+		messageNotSent: string;
 		queuePosition: string;
 		agentLeftChatInactive: string;
 		userLeftChatInactive: string;
