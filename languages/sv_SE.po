@@ -11160,6 +11160,10 @@ msgstr "Logga ut"
 msgid "You do not have a valid Kulturkort."
 msgstr "Du verkar inte ha något aktivt Kulturkort."
 
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
+msgid "The link to the Apple Wallet card has expired or has already been used."
+msgstr "Länken till Apple Wallet-kortet har gått ut eller har redan använts."
+
 #: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php:60
 msgid "Days"
 msgstr "Dagar"
