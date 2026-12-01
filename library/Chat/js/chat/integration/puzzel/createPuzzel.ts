@@ -18,6 +18,8 @@ import PuzzelOutgoingChatHandler from "./handler/puzzelOutgoingChatHandler";
 import PuzzelTypingIndicatorHandler from "./handler/puzzelTypingIndicatorHandler";
 import Puzzel from "./puzzel";
 import PuzzelAvailabilityManager from "./puzzelAvailabilityManager";
+import CachedPuzzelAvailability from "./cachedPuzzelAvailability";
+import { SESSION_ID_KEY } from "../../enums";
 import PuzzelConversationManager from "./puzzelConversationManager";
 import BannerDataManager from "./bannerDataManager";
 import InfoDataManager from "./infoDataManager";
@@ -35,6 +37,11 @@ export function createPuzzel(
     const puzzelAvailabilityManager = new PuzzelAvailabilityManager(
         new GetChatOpen(puzzelConfig, puzzelAuthenticator),
         new GetQueueInfo(puzzelConfig, puzzelAuthenticator),
+    );
+
+    const cachedAvailability = new CachedPuzzelAvailability(
+        puzzelAvailabilityManager,
+        `${SESSION_ID_KEY.PUZZEL_AVAILABILITY}:${puzzelConfig.getCustomerId()}:${puzzelConfig.getVisualQueueId()}`,
     );
 
     const puzzelConversationManager = new PuzzelConversationManager(
@@ -69,5 +76,6 @@ export function createPuzzel(
         puzzelConfig,
         bannerDataManager,
         infoDataManager,
+        cachedAvailability,
     );
 }

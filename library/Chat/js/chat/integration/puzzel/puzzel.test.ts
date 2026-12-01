@@ -12,6 +12,7 @@ const createPuzzel = ({
 	isAvailable = jest.fn().mockResolvedValue(true),
 	authenticate = jest.fn().mockResolvedValue({ access_token: "new-token" }),
 	getConversationStatus = jest.fn().mockResolvedValue([{ status: "IN_QUEUE" }]),
+	isAvailableCached = jest.fn().mockResolvedValue(true),
 } = {}) => {
 	let storage: Stored = stored;
 
@@ -86,6 +87,7 @@ const createPuzzel = ({
 			getChatClosedBannerContent: jest.fn().mockReturnValue("Closed"),
 			getUserLeftContent: jest.fn().mockReturnValue("User left banner"),
 		},
+		cachedAvailability: { isAvailable: isAvailableCached },
 		infoDataManager: {
 			getAgentJoinedInfoContent: jest.fn(),
 			getAgentLeftInfoContent: jest.fn(),
@@ -111,6 +113,7 @@ const createPuzzel = ({
 		deps.puzzelConfig as any,
 		deps.bannerDataManager as any,
 		deps.infoDataManager as any,
+		deps.cachedAvailability as any,
 	);
 
 	return { puzzel, ...deps, getStorage: () => storage };
@@ -123,6 +126,48 @@ describe("Puzzel", () => {
 
 	afterEach(() => {
 		jest.restoreAllMocks();
+	});
+
+	describe("check on page load", () => {
+		it.each([true, false])("uses the cached availability (%p) and starts nothing", async (available) => {
+			const { puzzel, cachedAvailability, puzzelAvailabilityManager, puzzelAuthenticator, uiManager, outgoingChatHandler } =
+				createPuzzel({ isAvailableCached: jest.fn().mockResolvedValue(available) });
+
+			const canStart = await puzzel.canStart();
+
+			expect(canStart).toBe(available);
+			expect(cachedAvailability.isAvailable).toHaveBeenCalledTimes(1);
+			expect(puzzelAvailabilityManager.isAvailable).not.toHaveBeenCalled();
+			expect(puzzelAuthenticator.authenticate).not.toHaveBeenCalled();
+			expect(uiManager.setTitle).not.toHaveBeenCalled();
+			expect(outgoingChatHandler.register).not.toHaveBeenCalled();
+		});
+
+		it("cannot start when the availability check throws", async () => {
+			const { puzzel } = createPuzzel({ isAvailableCached: jest.fn().mockRejectedValue(new Error("Network error")) });
+
+			expect(await puzzel.canStart()).toBe(false);
+		});
+
+		it("can always start with an ongoing conversation, even outside opening hours", async () => {
+			const { puzzel, cachedAvailability } = createPuzzel({
+				stored: storedConversation,
+				isAvailableCached: jest.fn().mockResolvedValue(false),
+			});
+
+			expect(await puzzel.canStart()).toBe(true);
+			expect(cachedAvailability.isAvailable).not.toHaveBeenCalled();
+		});
+
+		it("asks Puzzel again, without the cache, when the chat is opened", async () => {
+			const { puzzel, cachedAvailability, puzzelAvailabilityManager } = createPuzzel();
+			await puzzel.canStart();
+
+			await puzzel.init();
+
+			expect(cachedAvailability.isAvailable).toHaveBeenCalledTimes(1);
+			expect(puzzelAvailabilityManager.isAvailable).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	describe("without an ongoing conversation", () => {

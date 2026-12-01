@@ -23,7 +23,25 @@ class Puzzel implements ChatIntegrationInterface {
         private puzzelConfig: PuzzelConfigInterface,
         private bannerDataManager: BannerDataManagerInterface,
         private infoDataManager: InfoDataManagerInterface,
+        private cachedAvailability: PuzzelAvailabilityManagerInterface,
     ) {
+    }
+
+    /**
+     * The cheap check run on page load, deciding whether the chat bubble is shown. An ongoing
+     * conversation is always shown, even outside opening hours, since the agent may still be in it.
+     */
+    public async canStart(): Promise<boolean> {
+        if (this.hasConversation()) {
+            return true;
+        }
+
+        try {
+            return await this.cachedAvailability.isAvailable();
+        } catch (error) {
+            console.error("Failed to verify chat availability.", error);
+            return false;
+        }
     }
 
     /**

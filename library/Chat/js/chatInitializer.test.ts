@@ -14,6 +14,21 @@ jest.mock("./chat/feature/actions/actionFactory", () => {
 	}));
 });
 
+const mockPuzzel = { canStart: jest.fn(), init: jest.fn() };
+const mockEneo = { init: jest.fn() };
+const mockPuzzelCreate = jest.fn();
+const mockEneoCreate = jest.fn();
+
+jest.mock("./chat/integration/puzzel/puzzelFactory", () => ({
+	__esModule: true,
+	default: jest.fn().mockImplementation(() => ({ create: (...args: any[]) => mockPuzzelCreate(...args) })),
+}));
+
+jest.mock("./chat/integration/eneo/eneoFactory", () => ({
+	__esModule: true,
+	default: jest.fn().mockImplementation(() => ({ create: (...args: any[]) => mockEneoCreate(...args) })),
+}));
+
 describe("ChatInitializer", () => {
 	beforeEach(() => {
 		document.body.innerHTML = "";
@@ -86,6 +101,90 @@ describe("ChatInitializer", () => {
 		expect(firstInitialization).toBe(true);
 		expect(secondInitialization).toBe(true);
 		expect(mockClearActions).toHaveBeenCalledTimes(0);
+	});
+
+	describe("check on page load", () => {
+		beforeEach(() => {
+			mockPuzzel.canStart.mockResolvedValue(true);
+			mockPuzzel.init.mockImplementation(() => Promise.resolve(mockPuzzel));
+			mockEneo.init.mockImplementation(() => Promise.resolve(mockEneo));
+			mockPuzzelCreate.mockResolvedValue(mockPuzzel);
+			mockEneoCreate.mockResolvedValue(mockEneo);
+		});
+
+		it("finds an assistant without setting any of them up", async () => {
+			// Arrange
+			const initializer = new ChatInitializer(createChat({ noah: "puzzel", ava: "eneo" }) as any);
+
+			// Act
+			const available = await initializer.hasAvailableAssistant();
+
+			// Assert
+			expect(available).toBe(true);
+			expect(mockPuzzel.canStart).toHaveBeenCalledTimes(1);
+			expect(mockPuzzel.init).not.toHaveBeenCalled();
+			expect(mockEneoCreate).not.toHaveBeenCalled();
+		});
+
+		it("falls back to the next assistant, and counts one without a check as able to start", async () => {
+			// Arrange
+			mockPuzzel.canStart.mockResolvedValue(false);
+			const initializer = new ChatInitializer(createChat({ noah: "puzzel", ava: "eneo" }) as any);
+
+			// Act
+			const available = await initializer.hasAvailableAssistant();
+
+			// Assert
+			expect(available).toBe(true);
+			expect(mockEneoCreate).toHaveBeenCalledTimes(1);
+			expect(mockEneo.init).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			["cannot start", () => mockPuzzel.canStart.mockResolvedValue(false)],
+			["throws in its check", () => mockPuzzel.canStart.mockRejectedValue(new Error("Network error"))],
+			["cannot be created", () => mockPuzzelCreate.mockResolvedValue(false)],
+		])("does not count the null chat when the only assistant %s", async (_label, arrange) => {
+			// Arrange
+			jest.spyOn(console, "warn").mockImplementation(() => {});
+			arrange();
+			const initializer = new ChatInitializer(createChat({ noah: "puzzel" }) as any);
+
+			// Act
+			const available = await initializer.hasAvailableAssistant();
+
+			// Assert
+			expect(available).toBe(false);
+		});
+
+		it("reuses the checked integration when the chat is opened", async () => {
+			// Arrange
+			const initializer = new ChatInitializer(createChat({ noah: "puzzel" }) as any);
+			await initializer.hasAvailableAssistant();
+
+			// Act
+			const initialized = await initializer.init();
+
+			// Assert
+			expect(initialized).toBe(true);
+			expect(mockPuzzelCreate).toHaveBeenCalledTimes(1);
+			expect(mockPuzzel.init).toHaveBeenCalledTimes(1);
+			expect(ActionFactory).toHaveBeenCalledTimes(1);
+		});
+
+		it("falls back on open when the checked assistant can no longer start", async () => {
+			// Arrange
+			mockPuzzel.init.mockResolvedValue(false);
+			const initializer = new ChatInitializer(createChat({ noah: "puzzel", ava: "eneo" }) as any);
+			await initializer.hasAvailableAssistant();
+
+			// Act
+			const initialized = await initializer.init();
+
+			// Assert
+			expect(initialized).toBe(true);
+			expect(mockEneo.init).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	describe("chat without header (e.g. the chat block)", () => {

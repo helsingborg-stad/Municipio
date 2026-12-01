@@ -141,8 +141,8 @@ interface PuzzelQueueInfoResponse {
 
 /**
  * connected:   the conversation is ready to use.
- * unavailable: Puzzel cannot start a conversation right now (closed, no agents, sign-in failed).
- * failed:      a conversation exists but has no usable status, e.g. a stale stored conversation.
+ * unavailable: Puzzel cannot start a conversation right now (closed, no agents).
+ * failed:      something went wrong, e.g. a failed request or a stale stored conversation.
  */
 type PuzzelConnectResult = "connected" | PuzzelUnavailableReason;
 

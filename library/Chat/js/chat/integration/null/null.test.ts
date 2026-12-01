@@ -5,7 +5,7 @@ describe("Null", () => {
 		document.body.innerHTML = "";
 	});
 
-	const createUiManager = () => ({ clearActions: jest.fn(), addMinimizeAction: jest.fn() });
+	const createUiManager = () => ({ clearActions: jest.fn(), addMinimizeAction: jest.fn(), setTitle: jest.fn(), setAvatar: jest.fn() });
 
 	const createChat = (chatElement: HTMLElement | null) => ({
 		getElement: () => chatElement,
@@ -16,10 +16,11 @@ describe("Null", () => {
 
 	describe("when assistants are configured, so they all failed to start", () => {
 		const renderGlobalChat = (assistants: string) => {
+		const renderGlobalChat = (assistants: string, attributes = "") => {
 			document.body.innerHTML = `
 				<button data-js-municipio-chat-bubble-trigger popovertarget="chat-global-root" id="global-trigger"></button>
 				<div id="chat-global-root" popover>
-					<div id="chat" data-js-chat-assistants='${assistants}'></div>
+					<div id="chat" data-js-chat-assistants='${assistants}' ${attributes}></div>
 				</div>
 			`;
 			return document.getElementById("chat");
@@ -43,6 +44,35 @@ describe("Null", () => {
 			expect(chat.setBannerContent.mock.calls[0][0].textContent).toBe("Something went wrong, please try again later");
 			expect(chat.showBanner).toHaveBeenCalledTimes(1);
 			expect(chat.disable).toHaveBeenCalledTimes(1);
+		});
+
+		it("shows the first assistant's name and avatar as the heading", async () => {
+			// Arrange
+			const chat = createChat(renderGlobalChat(
+				'{"noah":"puzzel","ava":"eneo"}',
+				'data-js-chat-noah-name="Noah" data-js-chat-noah-avatar="https://example.com/noah.png" data-js-chat-ava-name="Ava"',
+			));
+			const uiManager = createUiManager();
+
+			// Act
+			await new Null(chat as any, uiManager as any).init();
+
+			// Assert
+			expect(uiManager.setTitle).toHaveBeenCalledWith("Noah");
+			expect(uiManager.setAvatar).toHaveBeenCalledWith("https://example.com/noah.png");
+		});
+
+		it("uses the default avatar and keeps the title when the assistant has no avatar or name", async () => {
+			// Arrange
+			const chat = createChat(renderGlobalChat('{"noah":"puzzel"}'));
+			const uiManager = createUiManager();
+
+			// Act
+			await new Null(chat as any, uiManager as any).init();
+
+			// Assert
+			expect(uiManager.setTitle).not.toHaveBeenCalled();
+			expect(uiManager.setAvatar).toHaveBeenCalledWith(null);
 		});
 
 		it("uses the localized error message", async () => {
