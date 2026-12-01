@@ -3,6 +3,7 @@ export {};
 declare global {
 	interface MunicipioChatLocale {
 		errorMessage: string;
+		chatClosed: string;
 		queuePosition: string;
 		agentLeftChatInactive: string;
 		userLeftChatInactive: string;

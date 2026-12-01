@@ -4,7 +4,7 @@ class Puzzel implements ChatIntegrationInterface {
     private authenticated: AuthenticationData | undefined;
     private conversation: RouteConversationResponse | undefined;
     private chatStatus: PuzzelConversationStatusResponse | null = null;
-    private isStartingNewChat = false;
+    private startingConversation: Promise<boolean> | null = null;
 
     public constructor(
         private puzzelAuthenticator: PuzzelAuthenticatorInterface,
@@ -27,37 +27,91 @@ class Puzzel implements ChatIntegrationInterface {
     }
 
     /**
-     * Without an ongoing conversation, a failure returns false so the chat can be removed.
-     * With one, the visitor expects their chat to still be there, so it stays and shows an
-     * error instead. Storage is cleared either way, so the next page load starts clean.
+     * Resumes a stored conversation. Otherwise no conversation is started until the user's first
+     * message; opening the chat only checks that Puzzel can take one. The chat is always kept, so
+     * when Puzzel can't take one it tells the user whether the chat is closed or something went wrong.
      */
-    public async init(): Promise<this|false> {
-        const hadOngoingConversation = this.conversationStorageManager.getLocalStorage() !== null;
+    public async init(): Promise<this> {
+        this.chatHandler.setDefaultPersistedState(false);
+
+        if (this.hasConversation()) {
+            if (await this.connect() === "connected") {
+                await this.startSession();
+                this.setupChat();
+                return this;
+            }
+
+            // Stale stored conversation: start over as if there was none.
+            this.resetStoredConversation();
+        }
+
+        const availability = await this.checkAvailability();
+        this.setupChat();
+
+        if (availability !== "available") {
+            this.showUnavailable(availability);
+        }
+
+        return this;
+    }
+
+    private hasConversation(): boolean {
+        return this.conversationStorageManager.getLocalStorage() !== null;
+    }
+
+    /**
+     * Messages sent while the conversation is starting wait for that same start, so they are
+     * sent in order. A conversation already started, e.g. a resumed one, is used as it is.
+     */
+    private ensureConversation(): Promise<boolean> {
+        if (this.startingConversation) {
+            return this.startingConversation;
+        }
+
+        if (this.hasConversation()) {
+            return Promise.resolve(true);
+        }
+
+        this.startingConversation = this.enterQueue().finally(() => {
+            this.startingConversation = null;
+        });
+
+        return this.startingConversation;
+    }
+
+    /**
+     * Starts a conversation, which puts the user in the queue. Puzzel's availability is checked
+     * again, since agents may have logged out since the chat was opened.
+     */
+    private async enterQueue(): Promise<boolean> {
+        // The status handler enables the chat again once the conversation has a status.
+        this.chatHandler.disable();
 
         let result = await this.connect();
 
-        if (result === "failed") {
-            // Stale stored conversation (or a new one without a status): start over once.
-            this.resetStoredConversation();
-            result = await this.connect();
-        }
-
         if (result === "connected") {
-            await this.startSession();
-            this.setupUi();
-            this.registerBannerButtons();
-            return this;
+            try {
+                await this.startSession();
+                return true;
+            } catch (error) {
+                console.error("Failed to start the Puzzel conversation.", error);
+                result = "failed";
+            }
         }
 
+        this.puzzelConversationManager.stopListening();
         this.resetStoredConversation();
+        this.showUnavailable(result);
+        return false;
+    }
 
-        if (!hadOngoingConversation) {
-            return false;
-        }
-
-        console.error("Failed to resume or restart the Puzzel conversation.");
-        this.showConnectionError();
-        return this;
+    private setupChat(): void {
+        this.setupUi();
+        this.registerBannerButtons();
+        this.outgoingChatHandler.register({
+            hasConversation: () => this.hasConversation(),
+            ensureConversation: () => this.ensureConversation(),
+        });
     }
 
     private async connect(): Promise<PuzzelConnectResult> {
@@ -99,8 +153,14 @@ class Puzzel implements ChatIntegrationInterface {
     private async startNewConversation(): Promise<PuzzelConnectResult> {
         const authenticated = await this.authenticate();
 
-        if (!authenticated || !await this.isAvailable()) {
-            return "unavailable";
+        if (!authenticated) {
+            return "failed";
+        }
+
+        const availability = await this.checkAvailability();
+
+        if (availability !== "available") {
+            return availability;
         }
 
         this.authenticated = authenticated;
@@ -115,9 +175,6 @@ class Puzzel implements ChatIntegrationInterface {
     private async startSession(): Promise<void> {
         this.chatStatusHandler.handleStatusEvent(this.chatStatus!);
         await this.startConversationStatusListener();
-
-        this.outgoingChatHandler.register();
-
         await this.startMetaDataListener();
         await this.startConversationListener();
     }
@@ -135,34 +192,13 @@ class Puzzel implements ChatIntegrationInterface {
     }
 
     /**
-     * Replaces the ended conversation with a new one, as a new visitor, in the open chat.
+     * Empties the open chat for a new conversation, which starts with the user's next message.
      */
-    private async startNewChat(): Promise<void> {
-        if (this.isStartingNewChat) {
-            return;
-        }
-
-        this.isStartingNewChat = true;
+    private startNewChat(): void {
         this.forgetConversation();
-        // Hides the ended conversation's banner and its buttons while connecting.
         this.chatHandler.displayBanner(false);
-
-        try {
-            if (await this.connect() !== "connected") {
-                throw new Error("Puzzel could not start a new conversation.");
-            }
-
-            await this.startSession();
-        } catch (error) {
-            console.error("Failed to start a new Puzzel conversation.", error);
-            this.puzzelConversationManager.stopListening();
-            this.resetStoredConversation();
-            this.chatHandler.setBannerContent(this.bannerDataManager.getErrorBannerContent());
-            this.chatHandler.displayBanner(true);
-            this.chatHandler.endSession();
-        } finally {
-            this.isStartingNewChat = false;
-        }
+        this.chatHandler.startNewSession();
+        this.chatHandler.enable();
     }
 
     /**
@@ -181,9 +217,13 @@ class Puzzel implements ChatIntegrationInterface {
         this.chatHandler.clearMessages();
     }
 
-    private showConnectionError(): void {
-        this.setupUi();
-        this.chatHandler.setBannerContent(this.bannerDataManager.getErrorBannerContent());
+    /** Locks the chat with a banner saying whether it is closed or something went wrong. */
+    private showUnavailable(reason: PuzzelUnavailableReason): void {
+        this.chatHandler.setBannerContent(
+            reason === "unavailable"
+                ? this.bannerDataManager.getChatClosedBannerContent()
+                : this.bannerDataManager.getErrorBannerContent(),
+        );
         this.chatHandler.displayBanner(true);
         this.chatHandler.endSession();
     }
@@ -194,6 +234,11 @@ class Puzzel implements ChatIntegrationInterface {
         this.uiManager.clearActions();
         this.uiManager.addMinimizeAction();
         this.uiManager.addCloseAction().addListener(() => {
+            // Before the first message there is no conversation to leave; the chat just closes.
+            if (!this.hasConversation()) {
+                return;
+            }
+
             this.chatHandler.setBannerContent(this.bannerDataManager.getUserLeftContent());
             this.chatHandler.displayBanner(true);
             this.chatHandler.endSession();
@@ -251,12 +296,12 @@ class Puzzel implements ChatIntegrationInterface {
         }
     }
 
-    private async isAvailable(): Promise<boolean> {
+    private async checkAvailability(): Promise<"available" | PuzzelUnavailableReason> {
         try {
-            return await this.puzzelAvailabilityManager.isAvailable();
+            return await this.puzzelAvailabilityManager.isAvailable() ? "available" : "unavailable";
         } catch (error) {
             console.error("Failed to verify chat availability.", error);
-            return false;
+            return "failed";
         }
     }
 

@@ -24,11 +24,12 @@ describe("BannerDataManager", () => {
 		expect(manager.getAgentLeftContent().textContent).toBe("The agent has left and the chat is now inactive");
 		expect(manager.getUserLeftContent().textContent).toBe("You have left and the chat is now inactive");
 		expect(manager.getErrorBannerContent().textContent).toBe("Something went wrong, please try again later");
+		expect(manager.getChatClosedBannerContent().textContent).toBe("The chat is closed right now, please try again later");
 	});
 
 	it("uses localized strings when available", () => {
 		// Arrange
-		setLocale({ queuePosition: "Köplats", agentLeftChatInactive: "Inaktiv", userLeftChatInactive: "Du har lämnat", errorMessage: "Något gick fel" });
+		setLocale({ queuePosition: "Köplats", agentLeftChatInactive: "Inaktiv", userLeftChatInactive: "Du har lämnat", errorMessage: "Något gick fel", chatClosed: "Chatten är stängd" });
 		const manager = new BannerDataManager();
 
 		// Act / Assert
@@ -36,6 +37,7 @@ describe("BannerDataManager", () => {
 		expect(manager.getAgentLeftContent().textContent).toBe("Inaktiv");
 		expect(manager.getUserLeftContent().textContent).toBe("Du har lämnat");
 		expect(manager.getErrorBannerContent().textContent).toBe("Något gick fel");
+		expect(manager.getChatClosedBannerContent().textContent).toBe("Chatten är stängd");
 	});
 
 	it("falls back when a localized string is empty", () => {

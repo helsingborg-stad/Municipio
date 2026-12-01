@@ -31,6 +31,10 @@ class ChatEnqueue implements Hookable
                     'Something went wrong, please try again later',
                     'municipio',
                 ),
+                'chatClosed' => $this->wpService->__(
+                    'The chat is closed right now, please try again later',
+                    'municipio',
+                ),
                 'queuePosition' => $this->wpService->__(
                     'Queue position',
                     'municipio',

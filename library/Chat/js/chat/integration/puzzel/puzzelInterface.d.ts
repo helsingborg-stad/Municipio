@@ -15,6 +15,7 @@ interface BannerDataManagerInterface {
     getAgentLeftContent(): Node;
     getUserLeftContent(): Node;
     getErrorBannerContent(): Node;
+    getChatClosedBannerContent(): Node;
     getNewChatButton(): Node;
     getClearChatButton(): Node;
 }
@@ -143,4 +144,7 @@ interface PuzzelQueueInfoResponse {
  * unavailable: Puzzel cannot start a conversation right now (closed, no agents, sign-in failed).
  * failed:      a conversation exists but has no usable status, e.g. a stale stored conversation.
  */
-type PuzzelConnectResult = "connected" | "unavailable" | "failed";
+type PuzzelConnectResult = "connected" | PuzzelUnavailableReason;
+
+/** "unavailable": closed or no agents logged in. "failed": something went wrong, e.g. a request failed. */
+type PuzzelUnavailableReason = "unavailable" | "failed";

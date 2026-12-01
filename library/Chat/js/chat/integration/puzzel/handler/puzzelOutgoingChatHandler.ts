@@ -7,24 +7,39 @@ class PuzzelOutgoingChatHandler implements PuzzelOutgoingChatHandlerInterface {
 	) {
 	}
 
-	public register(): void {
+	/**
+	 * The conversation is started by the user's first message, so every message first makes sure
+	 * there is one. Typing before that is not sent, since there is no conversation to send it to.
+	 */
+	public register(conversationStarter: PuzzelConversationStarterInterface): void {
 		if (this.isRegistered) {
 			return;
 		}
 
-		this.chatHandler.onMessageAdded((message: any) => {
-
+		this.chatHandler.onMessageAdded(async (message: any) => {
 			if (message.getIsReply()) {
 				return;
 			}
 
-			if (message.getContent() && message.getContent().trim() !== "") {
-				void this.puzzelConversationManager.sendUserMessage(message.getContent());
+			const content = message.getContent();
+
+			if (!content || content.trim() === "") {
+				return;
+			}
+
+			try {
+				if (await conversationStarter.ensureConversation()) {
+					await this.puzzelConversationManager.sendUserMessage(content);
+				}
+			} catch (error) {
+				console.error("Failed to send the message to Puzzel.", error);
 			}
 		});
 
 		this.chatHandler.onTyping(() => {
-			void this.puzzelConversationManager.sendUserTypingEvent();
+			if (conversationStarter.hasConversation()) {
+				void this.puzzelConversationManager.sendUserTypingEvent();
+			}
 		});
 
 		this.isRegistered = true;
