@@ -16,6 +16,7 @@ declare global {
 	interface WpApiSettings {
 		root: string;
 		nonce?: string;
+		refreshNonce?: (nonce?: string) => Promise<string | null>;
 	}
 
 	const wpApiSettings: WpApiSettings;
