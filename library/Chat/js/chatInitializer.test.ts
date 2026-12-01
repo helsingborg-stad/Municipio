@@ -20,6 +20,9 @@ describe("ChatInitializer", () => {
 		jest.clearAllMocks();
 	});
 
+	// The null chat shows an error banner when configured assistants all fail.
+	const chatBannerMethods = () => ({ setBannerContent: jest.fn(), showBanner: jest.fn(), disable: jest.fn() });
+
 	const createChat = (assistants: Record<string, string>) => {
 		const chatElement = document.createElement("div");
 		chatElement.dataset.jsChatAssistants = JSON.stringify(assistants);
@@ -36,6 +39,7 @@ describe("ChatInitializer", () => {
 
 		return {
 			getElement: jest.fn().mockReturnValue(chatElement),
+			...chatBannerMethods(),
 		};
 	};
 
@@ -90,7 +94,7 @@ describe("ChatInitializer", () => {
 			chatElement.dataset.jsChatAssistants = JSON.stringify(assistants);
 			document.body.appendChild(chatElement);
 
-			return { getElement: jest.fn().mockReturnValue(chatElement) };
+			return { getElement: jest.fn().mockReturnValue(chatElement), ...chatBannerMethods() };
 		};
 
 		it("still initializes an integration instead of giving up", async () => {

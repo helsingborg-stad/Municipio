@@ -144,31 +144,21 @@ describe("Puzzel", () => {
 			expect(uiManager.addCloseAction).toHaveBeenCalledTimes(1);
 		});
 
-		it("keeps the chat and shows that it is closed when Puzzel is unavailable", async () => {
-			const { puzzel, uiManager, puzzelConversationManager, chatHandler } =
-				createPuzzel({ isAvailable: jest.fn().mockResolvedValue(false) });
-
-			const initialized = await puzzel.init();
-
-			expect(initialized).toBe(puzzel);
-			expect(puzzelConversationManager.startConversation).not.toHaveBeenCalled();
-			expect(uiManager.setTitle).toHaveBeenCalledWith("Puzzel Assistant");
-			expect(uiManager.addCloseAction).toHaveBeenCalledTimes(1);
-			expect(chatHandler.setBannerContent).toHaveBeenCalledWith("Closed");
-			expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
-			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
-		});
-
-		it("keeps the chat and shows an error when the availability check throws", async () => {
+		it.each([
+			["Puzzel is unavailable", jest.fn().mockResolvedValue(false)],
+			["the availability check throws", jest.fn().mockRejectedValue(new Error("Network error"))],
+		])("returns false without setting up the chat when %s, so the next assistant is tried", async (_label, isAvailable) => {
 			jest.spyOn(console, "error").mockImplementation(() => {});
-			const { puzzel, chatHandler } = createPuzzel({ isAvailable: jest.fn().mockRejectedValue(new Error("Network error")) });
+			const { puzzel, uiManager, puzzelConversationManager, outgoingChatHandler, chatHandler } = createPuzzel({ isAvailable });
 
 			const initialized = await puzzel.init();
 
-			expect(initialized).toBe(puzzel);
-			expect(chatHandler.setBannerContent).toHaveBeenCalledWith("Error");
-			expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
-			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
+			expect(initialized).toBe(false);
+			expect(puzzelConversationManager.startConversation).not.toHaveBeenCalled();
+			expect(outgoingChatHandler.register).not.toHaveBeenCalled();
+			expect(chatHandler.onElementClick).not.toHaveBeenCalled();
+			expect(uiManager.addCloseAction).not.toHaveBeenCalled();
+			expect(chatHandler.setBannerContent).not.toHaveBeenCalled();
 		});
 
 		it("starts the conversation on the first message, which puts the user in the queue", async () => {
@@ -335,7 +325,7 @@ describe("Puzzel", () => {
 			expect(getStorage()).toBeNull();
 		});
 
-		it("forgets it and shows that the chat is closed when it cannot be resumed and Puzzel is unavailable", async () => {
+		it("forgets it and returns false when it cannot be resumed and Puzzel is unavailable", async () => {
 			const { puzzel, chatHandler, uiManager, puzzelConversationManager, getStorage } = createPuzzel({
 				stored: storedConversation,
 				isAvailable: jest.fn().mockResolvedValue(false),
@@ -344,12 +334,9 @@ describe("Puzzel", () => {
 
 			const initialized = await puzzel.init();
 
-			expect(initialized).toBe(puzzel);
-			expect(chatHandler.setBannerContent).toHaveBeenCalledWith("Closed");
-			expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
-			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
-			expect(uiManager.setTitle).toHaveBeenCalledWith("Puzzel Assistant");
-			expect(uiManager.addCloseAction).toHaveBeenCalledTimes(1);
+			expect(initialized).toBe(false);
+			expect(chatHandler.setBannerContent).not.toHaveBeenCalled();
+			expect(uiManager.addCloseAction).not.toHaveBeenCalled();
 			expect(puzzelConversationManager.listenForConversation).not.toHaveBeenCalled();
 			expect(getStorage()).toBeNull();
 		});

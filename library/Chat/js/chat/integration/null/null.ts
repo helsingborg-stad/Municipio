@@ -1,3 +1,9 @@
+import { getLocalizedString } from "../../helper/translations";
+
+/**
+ * Used when no assistant could be started. If assistants are configured, they all failed (e.g. closed
+ * or unreachable), so the chat stays and tells the user. With no assistants configured, the chat is removed.
+ */
 class Null implements ChatIntegrationInterface {
     public constructor(
         private chat: any,
@@ -6,8 +12,32 @@ class Null implements ChatIntegrationInterface {
 
     public init(): Promise<this|false> {
         this.uiManager.clearActions();
-        this.removeChatAndPopover();
+
+        if (this.hasConfiguredAssistants()) {
+            this.showError();
+        } else {
+            this.removeChatAndPopover();
+        }
+
         return Promise.resolve(this);
+    }
+
+    private hasConfiguredAssistants(): boolean {
+        try {
+            const assistants = JSON.parse(this.chat?.getElement()?.dataset.jsChatAssistants || "[]");
+            return Object.keys(assistants ?? {}).length > 0;
+        } catch {
+            return false;
+        }
+    }
+
+    private showError(): void {
+        this.uiManager.addMinimizeAction();
+        this.chat.setBannerContent(
+            document.createTextNode(getLocalizedString("errorMessage", "Something went wrong, please try again later")),
+        );
+        this.chat.showBanner();
+        this.chat.disable();
     }
 
     private removeChatAndPopover(): void {

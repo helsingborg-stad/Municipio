@@ -28,10 +28,10 @@ class Puzzel implements ChatIntegrationInterface {
 
     /**
      * Resumes a stored conversation. Otherwise no conversation is started until the user's first
-     * message; opening the chat only checks that Puzzel can take one. The chat is always kept, so
-     * when Puzzel can't take one it tells the user whether the chat is closed or something went wrong.
+     * message; opening the chat only checks that Puzzel can take one. If it can't, this returns
+     * false so the next assistant is tried, and the null chat shows an error when all of them fail.
      */
-    public async init(): Promise<this> {
+    public async init(): Promise<this|false> {
         this.chatHandler.setDefaultPersistedState(false);
 
         if (this.hasConversation()) {
@@ -45,13 +45,11 @@ class Puzzel implements ChatIntegrationInterface {
             this.resetStoredConversation();
         }
 
-        const availability = await this.checkAvailability();
-        this.setupChat();
-
-        if (availability !== "available") {
-            this.showUnavailable(availability);
+        if (await this.checkAvailability() !== "available") {
+            return false;
         }
 
+        this.setupChat();
         return this;
     }
 
