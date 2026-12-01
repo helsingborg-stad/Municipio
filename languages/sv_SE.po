@@ -11548,26 +11548,20 @@ msgstr ""
 "webbsidan endast gäller regionalt eller lokalt. Ex. 'SE224'"
 
 #: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:77
-#, fuzzy
-#| msgid "Source"
 msgid "Resources"
-msgstr "Källa"
+msgstr "Resurser"
 
 #: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:78
-#, fuzzy
-#| msgid "Source"
 msgid "Resource"
-msgstr "Källa"
+msgstr "Resurs"
 
 #: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:91
 msgid "Activities"
 msgstr "Aktiviteter"
 
 #: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:92
-#, fuzzy
-#| msgid "Activities"
 msgid "Activity"
-msgstr "Aktiviteter"
+msgstr "Aktivitet"
 
 #: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:116
 msgctxt "ExhibitionEvent taxonomy name (plural)"
