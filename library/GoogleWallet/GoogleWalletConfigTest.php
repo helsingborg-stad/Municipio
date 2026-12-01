@@ -88,6 +88,12 @@ class GoogleWalletConfigTest extends TestCase
         static::assertSame('', (new GoogleWalletConfig('', '123456789', 'service-account.json'))->resolvePath('service-account.json'));
     }
 
+    /** Verifies that a path cannot leave the certificate directory with parent directory segments. */
+    public function testResolvesNothingOutsideCertificateDirectory(): void
+    {
+        static::assertSame('', (new GoogleWalletConfig(__DIR__, '123456789', 'service-account.json'))->resolvePath('../service-account.json'));
+    }
+
     /**
      * @param string $serviceAccountKeyFile Key file path relative to the certificate directory.
      * @return GoogleWalletConfig Shared settings using the temporary certificate directory.

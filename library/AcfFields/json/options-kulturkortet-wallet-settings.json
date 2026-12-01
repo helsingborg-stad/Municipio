@@ -26,12 +26,6 @@
         "instructions": "Path of the Pass Type ID .p12 file, relative to MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY."
       },
       {
-        "key": "field_6a2301c000006",
-        "label": "Apple certificate password",
-        "name": "kulturkortet_wallet_apple_certificate_password",
-        "type": "password"
-      },
-      {
         "key": "field_6a2301c000009",
         "label": "Enable Google Wallet",
         "name": "kulturkortet_wallet_google_enabled",

@@ -5,24 +5,20 @@ declare(strict_types=1);
 namespace Municipio\Kulturkortet\Wallet;
 
 use AcfService\Contracts\GetField;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 /** Tests mapping of Kulturkortet Wallet settings to wallet configuration. */
 class WalletSettingsTest extends TestCase
 {
     /**
-     * Verifies that card options are mapped with trimmed identifiers and an untrimmed password.
-     *
-     * @mago-expect lint:no-literal-password The array key is an ACF field name, and the value is a test fixture.
+     * Verifies that the Apple certificate password is read untrimmed from the wp-config.php constant.
      */
-    public function testMapsApplePassCardOptions(): void
+    #[RunInSeparateProcess]
+    public function testMapsApplePassCardPasswordFromConstant(): void
     {
-        $settings = new WalletSettings($this->createAcfService([
-            'kulturkortet_wallet_apple_enabled' => true,
-            'kulturkortet_wallet_apple_template_directory' => 'apple',
-            'kulturkortet_wallet_apple_certificate' => 'signing.p12',
-            'kulturkortet_wallet_apple_certificate_password' => ' secret ',
-        ]));
+        define('MUNICIPIO_WALLET_APPLE_CERTIFICATE_PASSWORD', ' secret ');
+        $settings = new WalletSettings($this->createAcfService([]));
 
         static::assertSame(' secret ', $settings->getApplePassCardConfig()->getCertificatePassword());
     }

@@ -22,11 +22,11 @@ readonly class GoogleWalletConfig
      * Resolves a path that is relative to the certificate directory.
      *
      * @param string $relativePath Path relative to the certificate directory.
-     * @return string The absolute path, or an empty string when the relative path or the directory is empty.
+     * @return string The absolute path, or an empty string when the relative path or the directory is empty, or when the relative path leaves the directory.
      */
     public function resolvePath(string $relativePath): string
     {
-        if ($this->certificateDirectory === '' || $relativePath === '') {
+        if ($this->certificateDirectory === '' || $relativePath === '' || in_array('..', explode('/', $relativePath), true)) {
             return '';
         }
 

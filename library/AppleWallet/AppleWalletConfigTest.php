@@ -22,6 +22,13 @@ class AppleWalletConfigTest extends TestCase
         static::assertSame(__DIR__ . '/wwdr.pem', (new AppleWalletConfig(__DIR__, 'wwdr.pem'))->getWwdrCertificatePath());
     }
 
+    /** Verifies that a path cannot leave the certificate directory with parent directory segments. */
+    public function testDoesNotResolveWwdrCertificateOutsideCertificateDirectory(): void
+    {
+        static::assertSame('', (new AppleWalletConfig(__DIR__, '../wwdr.pem'))->getWwdrCertificatePath());
+        static::assertSame('', (new AppleWalletConfig(__DIR__, 'certificates/../../wwdr.pem'))->getWwdrCertificatePath());
+    }
+
     /** Verifies that a missing certificate directory prevents signing. */
     public function testIsNotConfiguredWithoutCertificateDirectory(): void
     {

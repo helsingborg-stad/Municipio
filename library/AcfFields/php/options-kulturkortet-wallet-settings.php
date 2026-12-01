@@ -28,12 +28,6 @@ if (function_exists('acf_add_local_field_group')) {
                 'instructions' => __('Path of the Pass Type ID .p12 file, relative to MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY.', 'municipio'),
             ],
             [
-                'key' => 'field_6a2301c000006',
-                'label' => __('Apple certificate password', 'municipio'),
-                'name' => 'kulturkortet_wallet_apple_certificate_password',
-                'type' => 'password',
-            ],
-            [
                 'key' => 'field_6a2301c000009',
                 'label' => __('Enable Google Wallet', 'municipio'),
                 'name' => 'kulturkortet_wallet_google_enabled',

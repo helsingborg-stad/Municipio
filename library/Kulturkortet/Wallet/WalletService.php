@@ -13,6 +13,7 @@ use RuntimeException;
 class WalletService
 {
     public const APPLE_PASS_QUERY_VAR = 'kulturkortet_apple_pass';
+    public const APPLE_PASS_CREATE_QUERY_VAR = 'kulturkortet_apple_pass_create';
     public const APPLE_PASS_EXPIRED_QUERY_VAR = 'kulturkortet_apple_pass_expired';
     public const APPLE_PASS_TRANSIENT_PREFIX = 'kulturkortet_apple_pass_';
     private const TOKEN_EXPIRATION = 300;
@@ -27,36 +28,56 @@ class WalletService
     ) {}
 
     /**
-     * Creates a one-time URL for an Apple pass.
+     * Checks whether an Apple pass can be created for a ticket.
+     *
+     * @param array $ticket Active Vitec ticket data.
+     * @return bool Whether Apple Wallet is configured and the ticket has a barcode and a valid expiration date.
+     */
+    public function isApplePassAvailable(array $ticket): bool
+    {
+        return $this->config->hasConfiguration()
+            && $this->getBarcode($ticket) !== null
+            && WalletDateFormatter::formatDateTime($ticket['validUntil'] ?? null) !== null;
+    }
+
+    /**
+     * Creates a one-time URL for an Apple pass. It is called when the user asks for the pass, so page views store no token.
      *
      * @param array $ticket Active Vitec ticket data.
      * @param MunicipioAuthNavigationInterface $navigation Builds the current-page URL.
-     * @return string|null The pass URL, or null when Apple Wallet is unavailable.
-     * @throws RuntimeException When the ticket has no usable expiration date or the temporary pass data cannot be stored.
+     * @return string|null The pass URL, or null when Apple Wallet is unavailable for the ticket.
+     * @throws RuntimeException When the temporary pass data cannot be stored.
      */
     public function createApplePassUrl(array $ticket, MunicipioAuthNavigationInterface $navigation): ?string
     {
-        $barcode = $ticket['barcode'] ?? null;
-        if (!$this->config->hasConfiguration() || !is_string($barcode) || $barcode === '') {
+        $barcode = $this->getBarcode($ticket);
+        if ($barcode === null || !$this->isApplePassAvailable($ticket)) {
             return null;
         }
 
-        if (WalletDateFormatter::formatDateTime($ticket['validUntil'] ?? null) === null) {
-            throw new RuntimeException('The ticket does not contain a valid expiration date.');
-        }
-
         $token = $this->applePassDataStore->store([
-            'id' => $ticket['id'] ?? $barcode,
             'firstname' => is_string($ticket['firstname'] ?? null) ? $ticket['firstname'] : '',
             'lastname' => is_string($ticket['lastname'] ?? null) ? $ticket['lastname'] : '',
-            'validFrom' => is_string($ticket['validFrom'] ?? null) ? $ticket['validFrom'] : '',
             'validUntil' => is_string($ticket['validUntil'] ?? null) ? $ticket['validUntil'] : '',
             'barcode' => $barcode,
         ], self::TOKEN_EXPIRATION);
 
         return $navigation->getModifiedHomeUrl(
-            removeQueryArgs: [self::APPLE_PASS_EXPIRED_QUERY_VAR],
+            removeQueryArgs: [self::APPLE_PASS_CREATE_QUERY_VAR, self::APPLE_PASS_EXPIRED_QUERY_VAR],
             addQueryArgs: [self::APPLE_PASS_QUERY_VAR => $token],
         );
+    }
+
+    /**
+     * Returns the ticket barcode.
+     *
+     * @param array $ticket Active Vitec ticket data.
+     * @return string|null The barcode, or null when the ticket has none.
+     */
+    private function getBarcode(array $ticket): ?string
+    {
+        $barcode = $ticket['barcode'] ?? null;
+
+        return is_string($barcode) && $barcode !== '' ? $barcode : null;
     }
 }

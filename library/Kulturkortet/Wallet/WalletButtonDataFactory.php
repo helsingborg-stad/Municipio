@@ -21,20 +21,20 @@ class WalletButtonDataFactory
     /**
      * Builds Wallet button data for an active ticket.
      *
+     * The Apple link points back to the ticket page. The pass is only created when the user clicks it.
+     *
      * @param array $ticket Active Vitec ticket data.
-     * @param MunicipioAuthNavigationInterface $navigation Builds the Apple pass URL.
+     * @param MunicipioAuthNavigationInterface $navigation Builds the Apple pass request URL.
      * @return array<string, string> Available Wallet URLs keyed by provider.
      */
     public function create(array $ticket, MunicipioAuthNavigationInterface $navigation): array
     {
         $wallet = [];
-        try {
-            $applePassUrl = $this->appleWalletService->createApplePassUrl($ticket, $navigation);
-            if ($applePassUrl !== null) {
-                $wallet['apple'] = $applePassUrl;
-            }
-        } catch (\Exception $exception) {
-            error_log('Unable to create Apple Wallet link: ' . $exception->getMessage());
+        if ($this->appleWalletService->isApplePassAvailable($ticket)) {
+            $wallet['apple'] = $navigation->getModifiedHomeUrl(
+                removeQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR],
+                addQueryArgs: [WalletService::APPLE_PASS_CREATE_QUERY_VAR => '1'],
+            );
         }
 
         try {

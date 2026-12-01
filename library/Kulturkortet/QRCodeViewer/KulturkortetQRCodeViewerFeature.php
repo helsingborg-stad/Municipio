@@ -18,6 +18,7 @@ use Municipio\Kulturkortet\MunicipioAuth\Visma\VismaAuthConfig;
 use Municipio\Kulturkortet\MunicipioAuth\Visma\VismaAuthController;
 use Municipio\Kulturkortet\Vitec\VitecConfig;
 use Municipio\Kulturkortet\Vitec\VitecService;
+use Municipio\Kulturkortet\Wallet\ApplePassCreateViewFactory;
 use Municipio\Kulturkortet\Wallet\ApplePassDownloadController;
 use Municipio\Kulturkortet\Wallet\ApplePassPlaceholderFactory;
 use Municipio\Kulturkortet\Wallet\GoogleWalletPlaceholderFactory;
@@ -60,9 +61,11 @@ class KulturkortetQRCodeViewerFeature implements Hookable
             static fn(array $queryVars): array => array_values(array_unique([
                 ...$queryVars,
                 WalletService::APPLE_PASS_QUERY_VAR,
+                WalletService::APPLE_PASS_CREATE_QUERY_VAR,
                 WalletService::APPLE_PASS_EXPIRED_QUERY_VAR,
             ])),
         );
+        $this->wpService->addAction('template_redirect', [$this, 'handleApplePassCreate']);
         $this->wpService->addAction('template_redirect', [$this, 'handleApplePassDownload']);
     }
 
@@ -110,12 +113,6 @@ class KulturkortetQRCodeViewerFeature implements Hookable
             $this->wpService,
             requestOnlyQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR],
         );
-        $vismaAuthController = VismaAuthController::createDefault($this->wpService, new VismaAuthConfig($this->acfService));
-
-        $secureController = SecureMunicipioAuthController::createDefault(
-            $vismaAuthController,
-            new SecureMunicipioAuthConfig(),
-        );
 
         $walletSettings = new WalletSettings($this->acfService);
         $walletService = new WalletService($walletSettings->getApplePassCardConfig(), $this->createApplePassDataStore());
@@ -134,10 +131,36 @@ class KulturkortetQRCodeViewerFeature implements Hookable
             new WalletButtonDataFactory($walletService, $googleWalletLinkFactory),
         );
 
-        return $secureController->render(
+        return $this->createSecureController()->render(
             $viewFactory,
             $navigation,
         );
+    }
+
+    /**
+     * Handles a click on the Apple Wallet button. The user must be logged in, so the pass is created only for the
+     * active ticket of the logged-in user, and the browser is sent on to the download.
+     *
+     * @return void
+     */
+    public function handleApplePassCreate(): void
+    {
+        if ($this->wpService->getQueryVar(WalletService::APPLE_PASS_CREATE_QUERY_VAR) !== '1') {
+            return;
+        }
+
+        $navigation = new MunicipioAuthNavigation($this->wpService);
+        $viewFactory = new ApplePassCreateViewFactory(
+            new VitecService($this->wpService, new VitecConfig($this->acfService)),
+            new WalletService((new WalletSettings($this->acfService))->getApplePassCardConfig(), $this->createApplePassDataStore()),
+        );
+        $this->createSecureController()->render($viewFactory, $navigation);
+
+        $redirectUrl = $viewFactory->getApplePassUrl()
+            ?? $navigation->getModifiedHomeUrl(removeQueryArgs: [WalletService::APPLE_PASS_CREATE_QUERY_VAR]);
+        if ($this->wpService->wpSafeRedirect($redirectUrl)) {
+            exit;
+        }
     }
 
     /**
@@ -147,6 +170,10 @@ class KulturkortetQRCodeViewerFeature implements Hookable
      */
     public function handleApplePassDownload(): void
     {
+        if ($this->wpService->getQueryVar(WalletService::APPLE_PASS_QUERY_VAR) === '') {
+            return;
+        }
+
         $appleWalletCardConfig = (new WalletSettings($this->acfService))->getApplePassCardConfig();
         (new ApplePassDownloadController(
             $this->wpService,
@@ -165,5 +192,16 @@ class KulturkortetQRCodeViewerFeature implements Hookable
     private function createApplePassDataStore(): ApplePassDataStore
     {
         return new ApplePassDataStore($this->wpService, WalletService::APPLE_PASS_TRANSIENT_PREFIX);
+    }
+
+    /** @return SecureMunicipioAuthController The Visma login, wrapped in the cookie and JWT checks of the ticket page. */
+    private function createSecureController(): SecureMunicipioAuthController
+    {
+        $vismaAuthController = VismaAuthController::createDefault($this->wpService, new VismaAuthConfig($this->acfService));
+
+        return SecureMunicipioAuthController::createDefault(
+            $vismaAuthController,
+            new SecureMunicipioAuthConfig(),
+        );
     }
 }

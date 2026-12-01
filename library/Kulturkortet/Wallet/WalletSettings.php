@@ -40,7 +40,7 @@ class WalletSettings
             enabled: (bool) $this->acfService->getField('kulturkortet_wallet_apple_enabled', 'option'),
             templateDirectory: $this->getString('kulturkortet_wallet_apple_template_directory'),
             certificateFile: $this->getString('kulturkortet_wallet_apple_certificate'),
-            certificatePassword: $this->getRawString('kulturkortet_wallet_apple_certificate_password'),
+            certificatePassword: $this->getRawConstant('MUNICIPIO_WALLET_APPLE_CERTIFICATE_PASSWORD'),
         );
     }
 
@@ -73,8 +73,19 @@ class WalletSettings
      */
     private function getConstant(string $name): string
     {
+        return trim($this->getRawConstant($name));
+    }
+
+    /**
+     * Reads a wp-config.php constant without trimming it.
+     *
+     * @param string $name Constant name.
+     * @return string The constant value, or an empty string when it is not defined.
+     */
+    private function getRawConstant(string $name): string
+    {
         $value = defined($name) ? constant($name) : null;
-        return is_string($value) ? trim($value) : '';
+        return is_string($value) ? $value : '';
     }
 
     /**

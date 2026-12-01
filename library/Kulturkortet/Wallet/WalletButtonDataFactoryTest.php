@@ -16,21 +16,26 @@ use WpService\Implementations\FakeWpService;
 /** Tests Wallet-button model creation. */
 class WalletButtonDataFactoryTest extends TestCase
 {
-    /** Verifies that each configured provider URL is included under its provider key. */
-    public function testReturnsAvailableAppleAndGoogleWalletLinks(): void
+    /** Verifies that the Apple link asks for a pass on click and that no pass is created while the page is built. */
+    public function testReturnsAppleLinkThatRequestsPassOnClick(): void
     {
         $appleWalletService = $this->createMock(WalletService::class);
-        $appleWalletService->method('createApplePassUrl')->willReturn('https://example.test/apple-pass');
+        $appleWalletService->method('isApplePassAvailable')->willReturn(true);
+        $appleWalletService->expects(static::never())->method('createApplePassUrl');
         $googleWalletLinkFactory = $this->createMock(TicketGoogleWalletLinkFactory::class);
         $googleWalletLinkFactory->method('createLink')->willReturn('https://pay.google.com/gp/v/save/token');
+        $navigation = $this->createMock(MunicipioAuthNavigationInterface::class);
+        $navigation->expects(static::once())->method('getModifiedHomeUrl')
+            ->with([WalletService::APPLE_PASS_EXPIRED_QUERY_VAR], [WalletService::APPLE_PASS_CREATE_QUERY_VAR => '1'])
+            ->willReturn('https://example.test/ticket/?kulturkortet_apple_pass_create=1');
 
         $wallet = (new WalletButtonDataFactory($appleWalletService, $googleWalletLinkFactory))->create(
             ['barcode' => 'ticket-barcode'],
-            $this->createMock(MunicipioAuthNavigationInterface::class),
+            $navigation,
         );
 
         static::assertSame([
-            'apple' => 'https://example.test/apple-pass',
+            'apple' => 'https://example.test/ticket/?kulturkortet_apple_pass_create=1',
             'google' => 'https://pay.google.com/gp/v/save/token',
         ], $wallet);
     }

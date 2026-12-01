@@ -11,6 +11,7 @@ use Municipio\Kulturkortet\Vitec\VitecServiceInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use WpService\Contracts\GetLocale;
 use WpService\Contracts\__;
 use WpService\Contracts\WpCacheGet;
 use WpService\Contracts\WpCacheSet;
@@ -95,7 +96,7 @@ class KulturkortetQRCodeViewerAuthViewFactoryTest extends TestCase
         return [
             'expired' => [
                 '?kulturkortet_apple_pass_expired=1',
-                'Länken till Apple Wallet-kortet har gått ut eller har redan använts.',
+                'The link to the Apple Wallet card has expired or has already been used.',
             ],
             'ordinary' => ['', null],
             'malformed' => ['?kulturkortet_apple_pass_expired%5B%5D=1', null],
@@ -123,7 +124,7 @@ class KulturkortetQRCodeViewerAuthViewFactoryTest extends TestCase
 
     private function createFactory(?RendererInterface $renderer = null): KulturkortetQRCodeViewerAuthViewFactory
     {
-        $wpService = new class implements WpCacheGet, WpCacheSet, __ {
+        $wpService = new class implements WpCacheGet, WpCacheSet, __, GetLocale {
             public function wpCacheGet(int|string $key, string $group = '', bool $force = false, bool &$found = null): mixed
             {
                 $found = false;
@@ -138,6 +139,11 @@ class KulturkortetQRCodeViewerAuthViewFactoryTest extends TestCase
             public function __(string $text, string $domain = 'default'): string
             {
                 return $text;
+            }
+
+            public function getLocale(): string
+            {
+                return 'sv_SE';
             }
         };
 

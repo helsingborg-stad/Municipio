@@ -15,6 +15,7 @@ use Municipio\Kulturkortet\MunicipioAuth\views\MunicipioAuthViewFactoryInterface
 use Municipio\Kulturkortet\Vitec\VitecServiceInterface;
 use Municipio\Kulturkortet\Wallet\WalletButtonDataFactory;
 use Municipio\Kulturkortet\Wallet\WalletService;
+use WpService\Contracts\GetLocale;
 use WpService\Contracts\__;
 use WpService\Contracts\WpCacheGet;
 use WpService\Contracts\WpCacheSet;
@@ -22,7 +23,7 @@ use WpService\Contracts\WpCacheSet;
 class KulturkortetQRCodeViewerAuthViewFactory implements MunicipioAuthViewFactoryInterface
 {
     public function __construct(
-        private WpCacheGet&WpCacheSet&__ $wpService,
+        private WpCacheGet&WpCacheSet&__&GetLocale $wpService,
         private VitecServiceInterface $vitecService,
         private array $attributes = [],
         private ?WalletButtonDataFactory $walletButtonDataFactory = null,
@@ -141,9 +142,10 @@ class KulturkortetQRCodeViewerAuthViewFactory implements MunicipioAuthViewFactor
 
         return $renderer->render($template, [
             'attributes' => $this->attributes,
+            'walletLang' => str_replace('_', '-', $this->wpService->getLocale()),
             'walletError' => $navigation->getQueryParameter('action') !== 'logout'
                 && $navigation->getQueryParameter(WalletService::APPLE_PASS_EXPIRED_QUERY_VAR) === '1'
-                ? 'Länken till Apple Wallet-kortet har gått ut eller har redan använts.'
+                ? $this->wpService->__('The link to the Apple Wallet card has expired or has already been used.', 'municipio')
                 : null,
             ...$model,
         ]);
