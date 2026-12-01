@@ -34452,20 +34452,20 @@ msgid "http://www.helsingborg.se"
 msgstr ""
 
 #, fuzzy
-#~ msgid "Custom background color"
-#~ msgstr "Bakgrundsfärg för ikon"
+msgid "Custom background color"
+msgstr "Bakgrundsfärg för ikon"
 
-#~ msgid "Wrap around"
-#~ msgstr "Återgå till början"
+msgid "Wrap around"
+msgstr "Återgå till början"
 
-#~ msgid "Go to first slide when last item is reached"
-#~ msgstr "Återgå till den första vyn när det inte finns fler vyer att visa"
+msgid "Go to first slide when last item is reached"
+msgstr "Återgå till den första vyn när det inte finns fler vyer att visa"
 
-#~ msgid "wrapAround"
-#~ msgstr "wrapAround"
+msgid "wrapAround"
+msgstr "wrapAround"
 
-#~ msgid "Amount of preview"
-#~ msgstr "Andel visning av föregående/nästa"
+msgid "Amount of preview"
+msgstr "Andel visning av föregående/nästa"
 
 #~ msgid ""
 #~ "If set to 0, no preview will be show. If preview of previous and next "
@@ -34475,107 +34475,107 @@ msgstr ""
 #~ "objekt i bildspelet. Värdet borde alltid vara högre än \"Luft mellan "
 #~ "slides\" om förhandsvisning önskas."
 
-#~ msgid "Only enable this assistant for logged-in users."
-#~ msgstr "Tillåt endast denna assistent för inloggade användare."
+msgid "Only enable this assistant for logged-in users."
+msgstr "Tillåt endast denna assistent för inloggade användare."
 
-#~ msgid "Offering sponsorship"
-#~ msgstr "Erbjuder sponsring"
+msgid "Offering sponsorship"
+msgstr "Erbjuder sponsring"
 
-#~ msgid "About the offer"
-#~ msgstr "Om erbjudandet"
+msgid "About the offer"
+msgstr "Om erbjudandet"
 
-#~ msgid "Sponsorship conditions"
-#~ msgstr "Villkor för sponsringen"
+msgid "Sponsorship conditions"
+msgstr "Villkor för sponsringen"
 
-#~ msgid "About the company"
-#~ msgstr "Om företaget"
+msgid "About the company"
+msgstr "Om företaget"
 
-#~ msgid "Company"
-#~ msgstr "Företag"
+msgid "Company"
+msgstr "Företag"
 
-#~ msgid "Seeking sponsorship"
-#~ msgstr "Söker sponsring"
+msgid "Seeking sponsorship"
+msgstr "Söker sponsring"
 
-#~ msgid "About the sponsorship request"
-#~ msgstr "Om sponsoruppdraget"
+msgid "About the sponsorship request"
+msgstr "Om sponsoruppdraget"
 
-#~ msgid "What we need"
-#~ msgstr "Det här behöver vi"
+msgid "What we need"
+msgstr "Det här behöver vi"
 
-#~ msgid "About the association"
-#~ msgstr "Om föreningen"
+msgid "About the association"
+msgstr "Om föreningen"
 
-#~ msgid "Association"
-#~ msgstr "Förening"
+msgid "Association"
+msgstr "Förening"
 
-#~ msgid "Practical information"
-#~ msgstr "Praktisk information"
+msgid "Practical information"
+msgstr "Praktisk information"
 
-#~ msgid "Start date"
-#~ msgstr "Startdatum"
+msgid "Start date"
+msgstr "Startdatum"
 
-#~ msgid "End date"
-#~ msgstr "Slutdatum"
+msgid "End date"
+msgstr "Slutdatum"
 
-#~ msgid "What is offered"
-#~ msgstr "Det här erbjuds"
+msgid "What is offered"
+msgstr "Det här erbjuds"
 
-#~ msgid "Organization number"
-#~ msgstr "Organisationsnummer"
+msgid "Organization number"
+msgstr "Organisationsnummer"
 
-#~ msgid "Deadline"
-#~ msgstr "Sista svarsdag"
+msgid "Deadline"
+msgstr "Sista svarsdag"
 
-#~ msgid "Counter-performance"
-#~ msgstr "Motprestation"
+msgid "Counter-performance"
+msgstr "Motprestation"
 
-#~ msgid "Sponsorship request"
-#~ msgstr "Sponsoruppdrag"
+msgid "Sponsorship request"
+msgstr "Sponsoruppdrag"
 
-#~ msgid "Sponsorship offer"
-#~ msgstr "Sponsorerbjudande"
+msgid "Sponsorship offer"
+msgstr "Sponsorerbjudande"
 
-#~ msgid "Support needed by"
-#~ msgstr "Backningen behövs senast"
+msgid "Support needed by"
+msgstr "Backningen behövs senast"
 
-#~ msgid "Sponsorship date"
-#~ msgstr "Datum för backningen"
+msgid "Sponsorship date"
+msgstr "Datum för backningen"
 
-#~ msgid "Sponsorship location"
-#~ msgstr "Plats för backningen"
+msgid "Sponsorship location"
+msgstr "Plats för backningen"
 
-#~ msgid "What the association needs"
-#~ msgstr "Det här behöver föreningen"
+msgid "What the association needs"
+msgstr "Det här behöver föreningen"
 
-#~ msgid "What the company wants to contribute"
-#~ msgstr "Det här vill företaget bidra med"
+msgid "What the company wants to contribute"
+msgstr "Det här vill företaget bidra med"
 
-#~ msgid "Main activity of the association"
-#~ msgstr "Föreningens huvudsakliga verksamhet"
+msgid "Main activity of the association"
+msgstr "Föreningens huvudsakliga verksamhet"
 
-#~ msgid "What the association looks for in a sponsor"
-#~ msgstr "Det här söker föreningen hos en backare"
+msgid "What the association looks for in a sponsor"
+msgstr "Det här söker föreningen hos en backare"
 
-#~ msgid "Things to keep in mind"
-#~ msgstr "Särskilt att tänka på"
+msgid "Things to keep in mind"
+msgstr "Särskilt att tänka på"
 
-#~ msgid "What the association can offer in return"
-#~ msgstr "Det här kan föreningen erbjuda som tack"
+msgid "What the association can offer in return"
+msgstr "Det här kan föreningen erbjuda som tack"
 
-#~ msgid "What the company would like in return"
-#~ msgstr "Det här önskar företaget i gengäld"
+msgid "What the company would like in return"
+msgstr "Det här önskar företaget i gengäld"
 
-#~ msgid "Go to contact details"
-#~ msgstr "Till kontaktuppgifter"
+msgid "Go to contact details"
+msgstr "Till kontaktuppgifter"
 
-#~ msgid "About the activity"
-#~ msgstr "Om aktiviteten"
+msgid "About the activity"
+msgstr "Om aktiviteten"
 
-#~ msgid "Sponsorship at a glance"
-#~ msgstr "Backningen i korthet"
+msgid "Sponsorship at a glance"
+msgstr "Backningen i korthet"
 
-#~ msgid "Visit the association’s website"
-#~ msgstr "Besök Föreningens webbplats"
+msgid "Visit the association’s website"
+msgstr "Besök Föreningens webbplats"
 
-#~ msgid "Visit the company’s website"
-#~ msgstr "Besök Företagets webbplats"
+msgid "Visit the company’s website"
+msgstr "Besök Företagets webbplats"
