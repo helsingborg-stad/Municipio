@@ -83,20 +83,21 @@ class TaxonomiesFromSchemaType implements TaxonomiesFromSchemaTypeInterface
             'sponsor_resource',
         )];
 
-        if ($schemaType === 'SponsorDemand') {
-            $taxonomies[] = new TaxonomyFilteredBySubProperty(
-                $this->createTaxonomy(
-                    $schemaType,
-                    '@reverse.seeks.keywords.name',
-                    $this->wpService->__('Activities', 'municipio'),
-                    $this->wpService->__('Activity', 'municipio'),
-                ),
-                '@reverse.seeks.keywords',
-                'inDefinedTermSet.name',
-                'activity',
-                'sponsor_activity',
-            );
-        }
+        // Demands carry activities on the seeking organization, offers on the offer itself.
+        $activitiesPath = $schemaType === 'SponsorDemand' ? '@reverse.seeks.keywords' : 'keywords';
+        $taxonomies[] = new TaxonomyFilteredBySubProperty(
+            $this->taxonomyFactory->create(
+                $schemaType,
+                $activitiesPath . '.name',
+                array_values($postTypes),
+                $this->wpService->__('Activities', 'municipio'),
+                $this->wpService->__('Activity', 'municipio'),
+            ),
+            $activitiesPath,
+            'inDefinedTermSet.name',
+            'activity',
+            'sponsor_activity',
+        );
 
         return $taxonomies;
     }
