@@ -5769,6 +5769,14 @@ msgstr ""
 msgid "Contact details"
 msgstr "Kontaktuppgifter"
 
+#: library/Controller/Sponsor/SponsorTemplateLabels.php
+msgid "Preferred contact method"
+msgstr "Föredragen kontaktväg"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php
+msgid "Activities the company wants to support"
+msgstr "Verksamheter som företaget vill stötta"
+
 #: library/A11yStatement/A11yStatement.php:245
 msgid ""
 "Please provide your contact details if you would like us to contact you with "

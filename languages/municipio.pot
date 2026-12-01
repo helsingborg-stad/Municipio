@@ -96,6 +96,14 @@ msgstr ""
 msgid "Contact details"
 msgstr ""
 
+#: library/Controller/Sponsor/SponsorTemplateLabels.php
+msgid "Preferred contact method"
+msgstr ""
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php
+msgid "Activities the company wants to support"
+msgstr ""
+
 #: library/A11yStatement/A11yStatement.php:245
 msgid "Please provide your contact details if you would like us to contact you with questions about the reported issue."
 msgstr ""
