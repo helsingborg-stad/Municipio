@@ -212,4 +212,35 @@ describe("ConversationStorageManager", () => {
 		expect(window.localStorage.getItem(SESSION_ID_KEY.GLOBAL_CHAT_SESSIONS)).toBeNull();
 		expect(window.localStorage.getItem(SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_INITIALIZE_STATES)).toBeNull();
 	});
+
+	it("removes only the chat bubble's open state when clearing it", () => {
+		// Arrange
+		window.localStorage.setItem(
+			SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_OPEN_STATES,
+			JSON.stringify({
+				"global-chat-bubble": { isOpen: true, updatedAt: 1 },
+				"other-bubble": { isOpen: true, updatedAt: 1 },
+			}),
+		);
+		const manager = new ConversationStorageManager();
+
+		// Act
+		manager.clearChatBubbleOpenState();
+
+		// Assert
+		expect(readJson(SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_OPEN_STATES)).toEqual({
+			"other-bubble": { isOpen: true, updatedAt: 1 },
+		});
+	});
+
+	it("does not write anything when the chat bubble has no stored open state", () => {
+		// Arrange
+		const manager = new ConversationStorageManager();
+
+		// Act
+		manager.clearChatBubbleOpenState();
+
+		// Assert
+		expect(window.localStorage.getItem(SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_OPEN_STATES)).toBeNull();
+	});
 });

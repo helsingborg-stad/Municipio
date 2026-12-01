@@ -5,6 +5,7 @@ declare global {
 		errorMessage: string;
 		queuePosition: string;
 		agentLeftChatInactive: string;
+		userLeftChatInactive: string;
 		agentJoinedChat: string;
 		agentLeftChat: string;
 		userLeftChat: string;
@@ -44,7 +45,7 @@ declare global {
 	}
 
 	interface ChatIntegrationFactory {
-		async create(chat: any, uiManager: ChatUiManagerInterface, name: string): Promise<ChatIntegrationInterface|false>;
+		async create(chat: any, uiManager: ChatUiManagerInterface, name: string, chatTemplate: HTMLTemplateElement | null): Promise<ChatIntegrationInterface|false>;
 	}
 
 	interface ChatInitializerInterface {
