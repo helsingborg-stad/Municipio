@@ -17,7 +17,6 @@ class SponsorTemplateLabels
             'practical_information' => __('Things to keep in mind', 'municipio'),
             'counter_performance' => $isDemand ? __('What the association can offer in return', 'municipio') : __('What the company would like in return', 'municipio'),
             'contacts' => __('Contact details', 'municipio'),
-            'preferred_contact' => __('Preferred contact method', 'municipio'),
             'organization' => $isDemand ? __('About the association', 'municipio') : __('About the company', 'municipio'),
             'organization_link' => $isDemand ? __('Visit the association’s website', 'municipio') : __('Visit the company’s website', 'municipio'),
             'preferences' => __('What the association looks for in a sponsor', 'municipio'),

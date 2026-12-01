@@ -20,7 +20,7 @@ class SponsorPresentation
         $data = $schema->toArray();
         $organization = ($isDemand ? $data['@reverse']['seeks'] : $data['offeredBy']) ?? [];
         $contact = $organization['contactPoint'] ?? [];
-        $telephone = $contact['telephone'] ?? '';
+        ['email' => $email, 'telephone' => $telephone] = $this->contactChannels($contact);
         $url = $organization['url'] ?? '';
 
         return [
@@ -40,22 +40,37 @@ class SponsorPresentation
             'contacts' => $contact ? [[
                 'name' => $contact['name'] ?? '',
                 'role' => $contact['description'] ?? '',
-                'email' => filter_var($contact['email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '',
+                'email' => $email,
                 'telephone' => $telephone,
                 'telephoneHref' => preg_replace('/[^+0-9]/', '', $telephone),
-                'preferredContactMethod' => $this->contactMethods((array) ($contact['sponsor:preferredContactMethod'] ?? [])),
             ]] : [],
         ];
     }
 
-    private function contactMethods(array $methods): string
+    /**
+     * Email and telephone to show, limited to the contact point's preferred contact methods.
+     * Falls back to every available channel when no preference is set or none of the
+     * preferred channels has a value.
+     *
+     * @return array{email: string, telephone: string}
+     */
+    private function contactChannels(array $contact): array
     {
-        $labels = [
-            'email' => $this->wpService->__('E-mail', 'municipio'),
-            'telephone' => $this->wpService->__('Phone', 'municipio'),
+        $channels = [
+            'email' => filter_var($contact['email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '',
+            'telephone' => (string) ($contact['telephone'] ?? ''),
         ];
 
-        return implode(', ', array_values(array_intersect_key($labels, array_flip(array_filter($methods, 'is_string')))));
+        $preferred = array_intersect_key(
+            $channels,
+            array_flip(array_filter((array) ($contact['sponsor:preferredContactMethod'] ?? []), 'is_string')),
+        );
+
+        if (array_filter($preferred) === []) {
+            return $channels;
+        }
+
+        return array_merge(array_fill_keys(array_keys($channels), ''), $preferred);
     }
 
     private function terms(array $terms, string $group): string

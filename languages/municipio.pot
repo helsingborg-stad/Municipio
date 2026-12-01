@@ -97,10 +97,6 @@ msgid "Contact details"
 msgstr ""
 
 #: library/Controller/Sponsor/SponsorTemplateLabels.php
-msgid "Preferred contact method"
-msgstr ""
-
-#: library/Controller/Sponsor/SponsorTemplateLabels.php
 msgid "Activities the company wants to support"
 msgstr ""
 

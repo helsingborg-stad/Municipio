@@ -20,13 +20,5 @@
                 @typography(){{ $contact['telephone'] }}@endtypography
             @endcollection__item
         @endif
-        @if(!empty($contact['preferredContactMethod']))
-            @collection__item(['icon' => 'contact_support', 'classList' => ['u-align-items--center']])
-                @typography(['element' => 'p', 'variant' => 'meta'])@include('partials.schema.sponsor.label', ['labelKey' => 'preferred_contact'])@endtypography
-                @typography(['element' => 'p', 'classList' => ['u-margin__top--0']])
-                    <strong>{{ $contact['preferredContactMethod'] }}</strong>
-                @endtypography
-            @endcollection__item
-        @endif
     @endcollection
 @endforeach
