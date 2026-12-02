@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Municipio\GoogleWallet;
 
 /** Google Wallet settings shared by every card of a site: the certificate directory, the issuer and the service account. */
-readonly class GoogleWalletConfig
+class GoogleWalletConfig
 {
+    /** @var array|null The decoded service-account key file, read once per instance. */
+    private ?array $serviceAccountKey = null;
+
     /**
      * @param string $certificateDirectory Base directory that all Google Wallet paths are relative to.
      * @param string $issuerId Google Wallet issuer ID, digits only.
@@ -67,14 +70,28 @@ readonly class GoogleWalletConfig
      */
     private function getServiceAccountValue(string $key): string
     {
-        $path = $this->resolvePath($this->serviceAccountKeyFile);
-        if (!is_file($path) || !is_readable($path)) {
-            return '';
-        }
-
-        $keyFile = json_decode((string) file_get_contents($path), true);
-        $value = is_array($keyFile) ? ($keyFile[$key] ?? null) : null;
+        $value = $this->getServiceAccountKey()[$key] ?? null;
 
         return is_string($value) ? $value : '';
+    }
+
+    /**
+     * Reads and decodes the service-account JSON key file once per instance.
+     *
+     * @return array The decoded key file, or an empty array when the file cannot be read or decoded.
+     */
+    private function getServiceAccountKey(): array
+    {
+        if ($this->serviceAccountKey !== null) {
+            return $this->serviceAccountKey;
+        }
+
+        $path = $this->resolvePath($this->serviceAccountKeyFile);
+        $keyFile = is_file($path) && is_readable($path)
+            ? json_decode((string) file_get_contents($path), true)
+            : null;
+        $this->serviceAccountKey = is_array($keyFile) ? $keyFile : [];
+
+        return $this->serviceAccountKey;
     }
 }

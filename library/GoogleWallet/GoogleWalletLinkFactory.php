@@ -41,10 +41,10 @@ class GoogleWalletLinkFactory
             'iat' => time(),
             'payload' => [
                 'genericObjects' => [[
+                    ...$this->objectFactory->create($placeholders),
                     'id' => $issuerId . '.' . $objectSuffix,
                     'classId' => $issuerId . '.' . $this->config->getClassSuffix(),
                     'state' => 'ACTIVE',
-                    ...$this->objectFactory->create($placeholders),
                 ]],
             ],
         ];
