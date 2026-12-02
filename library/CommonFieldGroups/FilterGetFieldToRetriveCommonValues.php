@@ -25,6 +25,7 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
 {
     private array $fieldsToFilter      = [];
     private array $fieldsKeyValueStore = [];
+    private array $acfValueStore       = [];
 
     /**
      * Constructor.
@@ -90,12 +91,20 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
      */
     private function populateFieldValues(): void
     {
+        // Group fields by source site so each site is only switched to once.
+        $fieldsBySourceSite = [];
         foreach ($this->fieldsToFilter as $field) {
             $sourceSiteId = $field['_common_field_group_source_site_id'];
             unset($field['_common_field_group_source_site_id']);
 
-            $this->siteSwitcher->runInSite($sourceSiteId, function () use ($field) {
-                $this->fetchFieldValue($field);
+            $fieldsBySourceSite[$sourceSiteId][] = $field;
+        }
+
+        foreach ($fieldsBySourceSite as $sourceSiteId => $fields) {
+            $this->siteSwitcher->runInSite($sourceSiteId, function () use ($fields) {
+                foreach ($fields as $field) {
+                    $this->fetchFieldValue($field);
+                }
             });
         }
     }
@@ -184,16 +193,34 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
                 fn() => $fieldValue
             );
 
-            // Apply ACF-specific filters for unprefixed keys
+            // Collect ACF values for unprefixed keys
             if (!str_starts_with($fieldKey, '_')) {
-                $this->wpService->addFilter(
-                    'acf/pre_load_value',
-                    fn($localValue, $postId, $field) => ('options_' . $field['name'] === $fieldKey ? $fieldValue : $localValue),
-                    10,
-                    3
-                );
+                $this->acfValueStore[$fieldKey] = $fieldValue;
             }
         }
+
+        // A single lookup instead of one callback per field, as this filter
+        // runs every time ACF loads a value.
+        if (!empty($this->acfValueStore)) {
+            $this->wpService->addFilter('acf/pre_load_value', [$this, 'preLoadValue'], 10, 3);
+        }
+    }
+
+    /**
+     * Short-circuit ACF value loading for fields managed by a common field group.
+     *
+     * @param mixed $localValue
+     * @param mixed $postId
+     * @param mixed $field
+     * @return mixed
+     */
+    public function preLoadValue($localValue, $postId, $field)
+    {
+        $fieldKey = 'options_' . ($field['name'] ?? '');
+
+        return array_key_exists($fieldKey, $this->acfValueStore)
+            ? $this->acfValueStore[$fieldKey]
+            : $localValue;
     }
 
     /**
