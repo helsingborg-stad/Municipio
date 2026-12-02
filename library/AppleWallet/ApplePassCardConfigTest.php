@@ -4,85 +4,113 @@ declare(strict_types=1);
 
 namespace Municipio\AppleWallet;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
 /** Tests Apple Wallet pass card configuration checks and path resolution. */
 class ApplePassCardConfigTest extends TestCase
 {
-    /** Verifies that the certificate path is resolved against the certificate directory. */
+    private const TEMPLATE_DIRECTORY = 'AppleWallet';
+    private const PASS_JSON_FILE = 'AppleWallet/pass.json';
+    private const CERTIFICATE_FILE = 'AppleWallet/signing.p12';
+    private const WWDR_CERTIFICATE_FILE = 'wwdr.pem';
+
+    private string $certificateDirectory;
+
+    protected function setUp(): void
+    {
+        $this->certificateDirectory = sys_get_temp_dir() . '/municipio-apple-pass-card-config-' . uniqid();
+
+        mkdir($this->certificateDirectory . '/' . self::TEMPLATE_DIRECTORY, 0o777, true);
+        touch($this->certificateDirectory . '/' . self::PASS_JSON_FILE);
+        touch($this->certificateDirectory . '/' . self::CERTIFICATE_FILE);
+        touch($this->certificateDirectory . '/' . self::WWDR_CERTIFICATE_FILE);
+    }
+
+    protected function tearDown(): void
+    {
+        foreach ([self::PASS_JSON_FILE, self::CERTIFICATE_FILE, self::WWDR_CERTIFICATE_FILE] as $file) {
+            if (!is_file($this->certificateDirectory . '/' . $file)) {
+                continue;
+            }
+
+            unlink($this->certificateDirectory . '/' . $file);
+        }
+
+        rmdir($this->certificateDirectory . '/' . self::TEMPLATE_DIRECTORY);
+        rmdir($this->certificateDirectory);
+    }
+
+    #[TestDox('resolves the certificate path relative to the certificate directory')]
     public function testResolvesCertificateRelativeToCertificateDirectory(): void
     {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), true, 'AppleWallet', 'AppleWallet/signing.p12', 'secret');
-
-        static::assertSame(__DIR__ . '/signing.p12', $card->getCertificatePath());
+        static::assertSame($this->certificateDirectory . '/' . self::CERTIFICATE_FILE, $this->createCard()->getCertificatePath());
     }
 
-    /** Verifies that the template directory and the WWDR certificate are resolved against the certificate directory. */
+    #[TestDox('resolves the template directory and the shared WWDR certificate relative to the certificate directory')]
     public function testResolvesTemplateDirectoryAndSharedWwdrCertificate(): void
     {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), true, 'AppleWallet', 'AppleWallet/signing.p12', '');
+        $card = $this->createCard();
 
-        static::assertSame(__DIR__, $card->getTemplateDirectory());
-        static::assertSame(__FILE__, $card->getWwdrCertificatePath());
+        static::assertSame($this->certificateDirectory . '/' . self::TEMPLATE_DIRECTORY, $card->getTemplateDirectory());
+        static::assertSame($this->certificateDirectory . '/' . self::WWDR_CERTIFICATE_FILE, $card->getWwdrCertificatePath());
     }
 
-    /** Verifies that an enabled card with a template directory and a readable certificate is configured. */
+    #[TestDox('is configured when enabled with a pass.json template and a readable certificate')]
     public function testIsConfiguredWhenEnabledWithReadableCertificate(): void
     {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), true, 'AppleWallet', 'AppleWallet/' . basename(__FILE__), '');
-
-        static::assertTrue($card->hasConfiguration());
+        static::assertTrue($this->createCard()->hasConfiguration());
     }
 
-    /** Verifies that a disabled card is not configured even when all settings are present. */
-    public function testIsNotConfiguredWhenDisabled(): void
+    #[TestDox('is not configured when $_dataName')]
+    #[DataProvider('incompleteCardProvider')]
+    public function testIsNotConfiguredWhenCardSettingsAreIncomplete(
+        bool $enabled,
+        string $templateDirectory,
+        string $certificateFile,
+        bool $hasPassJson,
+    ): void {
+        if (!$hasPassJson) {
+            unlink($this->certificateDirectory . '/' . self::PASS_JSON_FILE);
+        }
+
+        static::assertFalse($this->createCard($enabled, $templateDirectory, $certificateFile)->hasConfiguration());
+    }
+
+    /** @return array<string, array{bool, string, string, bool}> */
+    public static function incompleteCardProvider(): array
     {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), false, 'AppleWallet', 'AppleWallet/' . basename(__FILE__), '');
-
-        static::assertFalse($card->hasConfiguration());
+        return [
+            'disabled, even when all settings are present' => [false, self::TEMPLATE_DIRECTORY, self::CERTIFICATE_FILE, true],
+            'the template directory is missing' => [true, 'Missing', self::CERTIFICATE_FILE, true],
+            'the template directory is empty' => [true, '', self::CERTIFICATE_FILE, true],
+            'the template directory has no pass.json' => [true, self::TEMPLATE_DIRECTORY, self::CERTIFICATE_FILE, false],
+            'the certificate file is missing' => [true, self::TEMPLATE_DIRECTORY, 'AppleWallet/missing.p12', true],
+        ];
     }
 
-    /** Verifies that a missing template directory prevents the card from being offered. */
-    public function testIsNotConfiguredWithoutTemplateDirectory(): void
-    {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), true, 'Missing', 'AppleWallet/' . basename(__FILE__), '');
-
-        static::assertFalse($card->hasConfiguration());
-    }
-
-    /** Verifies that an empty template path prevents the card from being offered. */
-    public function testIsNotConfiguredWithEmptyTemplateDirectory(): void
-    {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), true, '', 'AppleWallet/' . basename(__FILE__), '');
-
-        static::assertFalse($card->hasConfiguration());
-    }
-
-    /** Verifies that a missing certificate file prevents signing. */
-    public function testIsNotConfiguredWithoutCertificateFile(): void
-    {
-        $card = new ApplePassCardConfig($this->createSharedConfig(), true, 'AppleWallet', 'AppleWallet/missing.p12', '');
-
-        static::assertFalse($card->hasConfiguration());
-    }
-
-    /** Verifies that a card is not configured when the shared settings are missing. */
+    #[TestDox('is not configured when the shared settings are missing')]
     public function testIsNotConfiguredWithoutSharedSettings(): void
     {
-        $shared = new AppleWalletConfig('/missing/directory', 'AppleWallet/' . basename(__FILE__));
-        $card = new ApplePassCardConfig($shared, true, 'AppleWallet', 'AppleWallet/' . basename(__FILE__), '');
+        $shared = new AppleWalletConfig('/missing/directory', self::WWDR_CERTIFICATE_FILE);
+        $card = new ApplePassCardConfig($shared, true, self::TEMPLATE_DIRECTORY, self::CERTIFICATE_FILE, '');
 
         static::assertFalse($card->hasConfiguration());
     }
 
-    /**
-     * Creates shared settings whose certificate directory is the "library" folder, so that the paths used by these
-     * tests are relative to it.
-     *
-     * @return AppleWalletConfig Shared settings whose WWDR certificate exists.
-     */
-    private function createSharedConfig(): AppleWalletConfig
-    {
-        return new AppleWalletConfig(dirname(__DIR__), 'AppleWallet/' . basename(__FILE__));
+    /** Creates a pass card whose paths point into the temporary certificate directory by default. */
+    private function createCard(
+        bool $enabled = true,
+        string $templateDirectory = self::TEMPLATE_DIRECTORY,
+        string $certificateFile = self::CERTIFICATE_FILE,
+    ): ApplePassCardConfig {
+        return new ApplePassCardConfig(
+            new AppleWalletConfig($this->certificateDirectory, self::WWDR_CERTIFICATE_FILE),
+            $enabled,
+            $templateDirectory,
+            $certificateFile,
+            '',
+        );
     }
 }
