@@ -145,7 +145,7 @@ class KulturkortetQRCodeViewerFeature implements Hookable
      */
     public function handleApplePassCreate(): void
     {
-        if ($this->wpService->getQueryVar(WalletService::APPLE_PASS_CREATE_QUERY_VAR) !== '1') {
+        if ((string) $this->wpService->getQueryVar(WalletService::APPLE_PASS_CREATE_QUERY_VAR) !== '1') {
             return;
         }
 
