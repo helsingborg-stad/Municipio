@@ -5,7 +5,7 @@
     "scripts": {
         "test": "jest ",
         "test:watch": "jest --watch",
-        "test:css-validator": "jest --watchman=false --runInBand source/validators/CssBuiltOutputValidation.test.ts",
+        "test:css-validator": "jest --config jest.css-validator.config.js --watchman=false --runInBand",
         "dev": "vite",
         "build": "npm run build:municipio && (npm run build:modularity)",
         "build:municipio": "vite build && mkdir -p ./assets/dist/data/ && npm run build:blocks",
