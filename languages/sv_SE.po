@@ -31504,3 +31504,11 @@ msgstr "Länken till Apple Wallet-kortet har gått ut eller har redan använts."
 #: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
 msgid "The Apple Wallet card could not be created. Please try again."
 msgstr "Apple Wallet-kortet kunde inte skapas. Försök igen."
+
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
+msgid "Add to Apple Wallet"
+msgstr "Lägg till i Apple Wallet"
+
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
+msgid "Add to Google Wallet"
+msgstr "Lägg till i Google Wallet"
