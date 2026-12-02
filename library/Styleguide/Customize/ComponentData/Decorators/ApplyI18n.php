@@ -74,6 +74,7 @@ class ApplyI18n
             'Icon' => $this->wpService->_x('Icon', 'design-builder-component-data', 'municipio'),
             'Icon Section' => $this->wpService->_x('Icon Section', 'design-builder-component-data', 'municipio'),
             'Image' => $this->wpService->_x('Image', 'design-builder-component-data', 'municipio'),
+            'Inherit Boundary' => $this->wpService->_x('Inherit Boundary', 'design-builder-component-data', 'municipio'),
             'Inline CSS Wrapper' => $this->wpService->_x('Inline CSS Wrapper', 'design-builder-component-data', 'municipio'),
             'Link' => $this->wpService->_x('Link', 'design-builder-component-data', 'municipio'),
             'Listing' => $this->wpService->_x('Listing', 'design-builder-component-data', 'municipio'),
@@ -466,6 +467,7 @@ class ApplyI18n
             'Overlay Opacity' => $this->wpService->_x('Overlay Opacity', 'design-builder-component-data', 'municipio'),
             'Controls the opacity of the slide content overlay.' => $this->wpService->_x('Controls the opacity of the slide content overlay.', 'design-builder-component-data', 'municipio'),
             'A dependency-free, container-aware scroll-snap slider with native touch scrolling, keyboard navigation, autoplay, accessible controls, and component-local Design Center controls.' => $this->wpService->_x('A dependency-free, container-aware scroll-snap slider with native touch scrolling, keyboard navigation, autoplay, accessible controls, and component-local Design Center controls.', 'design-builder-component-data', 'municipio'),
+            'Stops inherited styleguide context at the top-level elements of its content.' => $this->wpService->_x('Stops inherited styleguide context at the top-level elements of its content.', 'design-builder-component-data', 'municipio'),
             default => $string,
         };
     }
