@@ -17,17 +17,19 @@ describe("InfoDataManager", () => {
 		expect(manager.getAgentJoinedInfoContent()).toBe("Agent has joined the chat");
 		expect(manager.getAgentLeftInfoContent()).toBe("Agent has left the chat");
 		expect(manager.getUserLeftInfoContent()).toBe("User has left the chat");
+		expect(manager.getWaitingForAgentInfoContent()).toBe("Waiting for an agent");
 	});
 
 	it("uses localized strings when available", () => {
 		// Arrange
-		setLocale({ agentJoinedChat: "Anslöt", agentLeftChat: "Lämnade", userLeftChat: "Användaren lämnade chatten" });
+		setLocale({ agentJoinedChat: "Anslöt", agentLeftChat: "Lämnade", userLeftChat: "Användaren lämnade chatten", waitingForAgent: "Väntar på en handläggare" });
 		const manager = new InfoDataManager();
 
 		// Act / Assert
 		expect(manager.getAgentJoinedInfoContent()).toBe("Anslöt");
 		expect(manager.getAgentLeftInfoContent()).toBe("Lämnade");
 		expect(manager.getUserLeftInfoContent()).toBe("Användaren lämnade chatten");
+		expect(manager.getWaitingForAgentInfoContent()).toBe("Väntar på en handläggare");
 	});
 
 	it("falls back when a localized string is not a string", () => {

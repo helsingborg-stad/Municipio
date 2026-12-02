@@ -5,7 +5,7 @@ describe("PuzzelOutgoingChatHandler", () => {
 		let messageListener: (message: any) => Promise<void> | void = () => {};
 		let typingListener: () => void = () => {};
 		const chatHandler = {
-			onMessageAdded: jest.fn((listener) => { messageListener = listener; }),
+			onBeforeMessageAdded: jest.fn((listener) => { messageListener = listener; }),
 			onTyping: jest.fn((listener) => { typingListener = listener; }),
 			markMessageFailed: jest.fn(),
 		};
@@ -146,7 +146,7 @@ describe("PuzzelOutgoingChatHandler", () => {
 		register();
 
 		// Assert
-		expect(chatHandler.onMessageAdded).toHaveBeenCalledTimes(1);
+		expect(chatHandler.onBeforeMessageAdded).toHaveBeenCalledTimes(1);
 		expect(chatHandler.onTyping).toHaveBeenCalledTimes(1);
 	});
 });

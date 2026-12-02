@@ -61,6 +61,9 @@ class Puzzel implements ChatIntegrationInterface {
     /**
      * Messages sent while the conversation is starting wait for that same start, so they are
      * sent in order. A conversation already started, e.g. a resumed one, is used as it is.
+     *
+     * A new conversation is marked in the chat, setting it apart from earlier messages, e.g. from
+     * an AI assistant. If it could not be started, the mark is removed again.
      */
     private ensureConversation(): Promise<boolean> {
         if (this.startingConversation) {
@@ -71,7 +74,15 @@ class Puzzel implements ChatIntegrationInterface {
             return Promise.resolve(true);
         }
 
-        this.startingConversation = this.enterQueue().finally(() => {
+        const waitingInfo = this.deps.chatHandler.addInfo(this.deps.infoDataManager.getWaitingForAgentInfoContent());
+
+        this.startingConversation = this.enterQueue().then((started) => {
+            if (!started) {
+                waitingInfo?.delete?.();
+            }
+
+            return started;
+        }).finally(() => {
             this.startingConversation = null;
         });
 
@@ -144,6 +155,7 @@ class Puzzel implements ChatIntegrationInterface {
 
         const currentConversation = await this.deps.puzzelConversationManager.getCurrentConversation();
         const currentMetaData = await this.deps.puzzelConversationManager.getCurrentMetaData();
+        this.deps.chatHandler.addInfo(this.deps.infoDataManager.getWaitingForAgentInfoContent());
         this.deps.chatHistoryHandler.load(currentConversation, currentMetaData);
 
         return "connected";
