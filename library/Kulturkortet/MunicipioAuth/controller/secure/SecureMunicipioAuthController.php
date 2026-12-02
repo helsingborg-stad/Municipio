@@ -36,6 +36,12 @@ class SecureMunicipioAuthController implements MunicipioAuthControllerInterface
         return $this->inner->validateUser($user);
     }
 
+    /** @return MunicipioAuthenticatedUserInterface|null The valid user from the login cookie, or null when there is none. */
+    public function getAuthenticatedUser(): ?MunicipioAuthenticatedUserInterface
+    {
+        return $this->validateUser($this->tryGetUserFromCookieJWT());
+    }
+
     public function tryLogoutUser(?MunicipioAuthenticatedUserInterface $user): void
     {
         $this->trySetUserCookie(null);
@@ -65,7 +71,7 @@ class SecureMunicipioAuthController implements MunicipioAuthControllerInterface
             $secureViewFactory = $this->decorateViewFactory($viewFactory);
 
             // from here on we rely on the decorated view factory to have set the cookie for us, so we can just try to get the user from the cookie JWT and validate it
-            $user = $this->validateUser($this->tryGetUserFromCookieJWT());
+            $user = $this->getAuthenticatedUser();
 
             if ($navigation->getQueryParameter('action') === 'logout') {
                 if ($user) {
