@@ -15,6 +15,7 @@ const createPuzzel = ({
 	isAvailableCached = jest.fn().mockResolvedValue(true),
 } = {}) => {
 	let storage: Stored = stored;
+	const waitingInfo = { delete: jest.fn() };
 	let sessionEnded = false;
 	const sessionEndedListeners: Array<() => void> = [];
 
@@ -69,7 +70,7 @@ const createPuzzel = ({
 			}),
 			isSessionEnded: jest.fn(() => sessionEnded),
 			onSessionEnded: jest.fn((listener: () => void) => { sessionEndedListeners.push(listener); }),
-			addInfo: jest.fn(),
+			addInfo: jest.fn().mockReturnValue(waitingInfo),
 			setBannerContent: jest.fn(),
 			displayBanner: jest.fn(),
 			disable: jest.fn(),
@@ -99,6 +100,7 @@ const createPuzzel = ({
 		},
 		cachedAvailability: { isAvailable: isAvailableCached },
 		infoDataManager: {
+			getWaitingForAgentInfoContent: jest.fn().mockReturnValue("Waiting for an agent"),
 			getAgentJoinedInfoContent: jest.fn(),
 			getAgentLeftInfoContent: jest.fn(),
 			getUserLeftInfoContent: jest.fn().mockReturnValue("User left"),
@@ -108,7 +110,7 @@ const createPuzzel = ({
 
 	const puzzel = new Puzzel(deps as any);
 
-	return { puzzel, ...deps, getStorage: () => storage };
+	return { puzzel, ...deps, waitingInfo, getStorage: () => storage };
 };
 
 describe("Puzzel", () => {
@@ -386,6 +388,65 @@ describe("Puzzel", () => {
 			onMetadata({ type: "participantLeaveEvent", senderRole });
 
 			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
+		});
+	});
+
+	describe("waiting for an agent", () => {
+		it("is shown once, when the conversation starts", async () => {
+			const { puzzel, outgoingChatHandler, chatHandler, puzzelConversationManager, waitingInfo } = createPuzzel();
+			await puzzel.init();
+			const starter = getConversationStarter(outgoingChatHandler);
+
+			const starting = Promise.all([starter.ensureConversation(), starter.ensureConversation()]);
+
+			// Added right away, before the start is awaited, so it ends up above the message being sent.
+			expect(chatHandler.addInfo).toHaveBeenCalledWith("Waiting for an agent");
+			await starting;
+			await starter.ensureConversation();
+
+			expect(chatHandler.addInfo).toHaveBeenCalledTimes(1);
+			expect(puzzelConversationManager.startConversation).toHaveBeenCalledTimes(1);
+			expect(waitingInfo.delete).not.toHaveBeenCalled();
+		});
+
+		it("is not shown before the first message", async () => {
+			const { puzzel, chatHandler } = createPuzzel();
+
+			await puzzel.init();
+
+			expect(chatHandler.addInfo).not.toHaveBeenCalled();
+		});
+
+		it("is removed again when the conversation could not be started", async () => {
+			const isAvailable = jest.fn().mockResolvedValueOnce(true).mockResolvedValue(false);
+			const { puzzel, outgoingChatHandler, waitingInfo } = createPuzzel({ isAvailable });
+			await puzzel.init();
+
+			expect(await getConversationStarter(outgoingChatHandler).ensureConversation()).toBe(false);
+			expect(waitingInfo.delete).toHaveBeenCalledTimes(1);
+		});
+
+		it("is shown above the history of a resumed conversation", async () => {
+			const { puzzel, chatHandler, chatHistoryHandler, outgoingChatHandler } = createPuzzel({ stored: storedConversation });
+
+			await puzzel.init();
+			await getConversationStarter(outgoingChatHandler).ensureConversation();
+
+			expect(chatHandler.addInfo).toHaveBeenCalledTimes(1);
+			expect(chatHandler.addInfo).toHaveBeenCalledWith("Waiting for an agent");
+			expect(chatHandler.addInfo.mock.invocationCallOrder[0])
+				.toBeLessThan(chatHistoryHandler.load.mock.invocationCallOrder[0]);
+		});
+
+		it("is not shown for a stored conversation that can no longer be resumed", async () => {
+			const { puzzel, chatHandler } = createPuzzel({
+				stored: storedConversation,
+				getConversationStatus: jest.fn().mockResolvedValue([]),
+			});
+
+			await puzzel.init();
+
+			expect(chatHandler.addInfo).not.toHaveBeenCalled();
 		});
 	});
 

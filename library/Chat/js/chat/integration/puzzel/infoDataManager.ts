@@ -2,6 +2,10 @@ import { getLocalizedString } from "../../helper/translations";
 
 /** Builds the localized info text added to the chat when participants join or leave. */
 class InfoDataManager implements InfoDataManagerInterface {
+    public getWaitingForAgentInfoContent(): string {
+        return getLocalizedString("waitingForAgent", "Waiting for an agent");
+    }
+
     public getAgentJoinedInfoContent(): string {
         return getLocalizedString("agentJoinedChat", "Agent has joined the chat");
     }

@@ -17,8 +17,8 @@ class ChatHandler implements ChatHandlerInterface {
 		this.chat.addMessage(message, isAgent);
 	}
 
-	public addInfo(content: string): void {
-		this.chat.addInfo(content);
+	public addInfo(content: string): any {
+		return this.chat.addInfo(content);
 	}
 
 	public displayBanner(show: boolean): void {
@@ -72,8 +72,8 @@ class ChatHandler implements ChatHandlerInterface {
 		this.chat.deleteMessage(message);
 	}
 
-	public onMessageAdded(listener: (message: any) => void): void {
-		this.chat.getElement().addEventListener("chat:message-added", (event: any) => {
+	public onBeforeMessageAdded(listener: (message: any) => void): void {
+		this.chat.getElement().addEventListener("chat:before-message-added", (event: any) => {
 			listener(event.detail);
 		});
 	}

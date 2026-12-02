@@ -8,6 +8,7 @@ declare global {
 		queuePosition: string;
 		agentLeftChatInactive: string;
 		userLeftChatInactive: string;
+		waitingForAgent: string;
 		agentJoinedChat: string;
 		agentLeftChat: string;
 		userLeftChat: string;

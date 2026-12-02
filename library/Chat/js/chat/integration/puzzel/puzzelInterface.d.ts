@@ -21,6 +21,7 @@ interface BannerDataManagerInterface {
 }
 
 interface InfoDataManagerInterface {
+    getWaitingForAgentInfoContent(): string;
     getAgentJoinedInfoContent(): string;
     getAgentLeftInfoContent(): string;
     getUserLeftInfoContent(): string;

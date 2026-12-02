@@ -109,6 +109,20 @@ describe("ChatHandler", () => {
 		expect(listener).toHaveBeenCalledTimes(2);
 	});
 
+	it("passes a message to the listener before it is added", () => {
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const listener = jest.fn();
+		const message = { getContent: () => "Hello" };
+		handler.onBeforeMessageAdded(listener);
+
+		chat.element.dispatchEvent(new CustomEvent("chat:before-message-added", { detail: message }));
+		chat.element.dispatchEvent(new CustomEvent("chat:message-added", { detail: message }));
+
+		expect(listener).toHaveBeenCalledTimes(1);
+		expect(listener).toHaveBeenCalledWith(message);
+	});
+
 	describe("markMessageFailed", () => {
 		afterEach(() => {
 			delete (globalThis as any).municipioChatLocale;
@@ -153,21 +167,6 @@ describe("ChatHandler", () => {
 		it("does nothing for a message without a container", () => {
 			expect(() => new ChatHandler(createChat()).markMessageFailed({})).not.toThrow();
 		});
-	});
-
-	it("forwards the detail of chat:message-added events to the listener", () => {
-		// Arrange
-		const chat = createChat();
-		const handler = new ChatHandler(chat);
-		const listener = jest.fn();
-		const detail = { content: "hi" };
-		handler.onMessageAdded(listener);
-
-		// Act
-		chat.element.dispatchEvent(new CustomEvent("chat:message-added", { detail }));
-
-		// Assert
-		expect(listener).toHaveBeenCalledWith(detail);
 	});
 
 	it("calls the typing listener on chat:typing events", () => {

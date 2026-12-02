@@ -33,7 +33,7 @@ interface PuzzelChatStatusHandlerInterface {
 interface ChatHandlerInterface {
 	setDefaultPersistedState(state: boolean): void;
 	addMessage(message: string, isAgent: boolean): void;
-	addInfo(content: string): void;
+	addInfo(content: string): any;
 	disable(): void;
 	setBannerContent(content: string|Node): void;
 	enable(): void;
@@ -43,7 +43,7 @@ interface ChatHandlerInterface {
 	startNewSession(): void;
 	addPendingMessage(): any;
 	deleteMessage(message: any): void;
-	onMessageAdded(listener: (message: any) => void): void;
+	onBeforeMessageAdded(listener: (message: any) => void): void;
 	onTyping(listener: () => void): void;
 	markMessageFailed(message: any): void;
 	displayBanner(show: boolean): void;

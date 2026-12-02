@@ -11,6 +11,7 @@ describe("PuzzelAgentJoinedHandler", () => {
 		getAgentJoinedInfoContent: () => "Joined",
 		getAgentLeftInfoContent: jest.fn(),
 		getUserLeftInfoContent: jest.fn(),
+		getWaitingForAgentInfoContent: jest.fn(),
 		getInfoContentFromType: jest.fn(),
 	};
 
