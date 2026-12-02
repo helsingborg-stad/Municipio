@@ -23,8 +23,8 @@ class DateFormat
         $defaultTime = 'H:i';
         $defaultDate = 'Y-m-d';
 
-        $dateFormat = !empty(get_option('date_format')) ? get_option('date_format') : $defaultDate;
-        $timeFormat = !empty(get_option('time_format')) ? get_option('time_format') : $defaultTime;
+        $dateFormat = get_option('date_format') ?: $defaultDate;
+        $timeFormat = get_option('time_format') ?: $defaultTime;
 
         switch ($format) {
             case 'date':

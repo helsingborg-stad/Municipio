@@ -15,6 +15,14 @@ class IconCustomizer implements Hookable
     private const VARIANTS = ['outlined', 'rounded', 'sharp'];
     private const WEIGHTS = [200, 400, 600];
 
+    /**
+     * Resolved settings per blog id. Icons are rendered many times per
+     * request, so the theme mods are only read once per blog.
+     *
+     * @var array<int, array{variant: string, weight: int}>
+     */
+    private array $settingsCache = [];
+
     public function __construct(private WpService $wpService)
     {
     }
@@ -33,16 +41,31 @@ class IconCustomizer implements Hookable
      */
     public function applyIconSettings(array $data): array
     {
+        $settings = $this->getSettings();
+
+        $data['variant'] = $settings['variant'];
+        $data['weight'] = $settings['weight'];
+
+        return $data;
+    }
+
+    /**
+     * @return array{variant: string, weight: int}
+     */
+    private function getSettings(): array
+    {
+        $blogId = $this->wpService->getCurrentBlogId();
+
+        if (isset($this->settingsCache[$blogId])) {
+            return $this->settingsCache[$blogId];
+        }
+
         $variant = $this->wpService->getThemeMod('icon_style');
         $weight = $this->wpService->getThemeMod('icon_weight');
 
-        $data['variant'] = is_string($variant) && in_array($variant, self::VARIANTS, true)
-            ? $variant
-            : 'outlined';
-        $data['weight'] = in_array((int) $weight, self::WEIGHTS, true)
-            ? (int) $weight
-            : 400;
-
-        return $data;
+        return $this->settingsCache[$blogId] = [
+            'variant' => is_string($variant) && in_array($variant, self::VARIANTS, true) ? $variant : 'outlined',
+            'weight'  => in_array((int) $weight, self::WEIGHTS, true) ? (int) $weight : 400,
+        ];
     }
 }
