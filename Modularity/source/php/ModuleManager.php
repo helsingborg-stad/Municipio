@@ -337,14 +337,40 @@ class ModuleManager
      */
     public static function getIcon($class): string
     {
+        static $icons = [];
+
+        if (!$class->assetDir) {
+            return '';
+        }
+
+        $path = $class->assetDir . 'icon.svg';
+
+        if (array_key_exists($path, $icons)) {
+            return $icons[$path];
+        }
+
         //Look for icon (including cleaning)
-        if ($class->assetDir && file_exists($class->assetDir . 'icon.svg')) {
+        if (!file_exists($path)) {
+            return $icons[$path] = '';
+        }
+
+        // Sanitizing parses the SVG, which is costly to do for every module on
+        // every request, so the result is cached until the file changes.
+        $cacheKey = 'module-icon-' . md5($path . '|' . filemtime($path));
+        $icon     = function_exists('wp_cache_get') ? wp_cache_get($cacheKey, 'modularity') : false;
+
+        if (!is_string($icon)) {
             $sanitizer = new SVGSanitize();
             $sanitizer->minify(true);
             $sanitizer->removeXMLTag(true);
-            return $sanitizer->sanitize(file_get_contents($class->assetDir . 'icon.svg'));
+            $icon = (string) $sanitizer->sanitize(file_get_contents($path));
+
+            if (function_exists('wp_cache_set')) {
+                wp_cache_set($cacheKey, $icon, 'modularity', DAY_IN_SECONDS);
+            }
         }
-        return '';
+
+        return $icons[$path] = $icon;
     }
 
     /**
