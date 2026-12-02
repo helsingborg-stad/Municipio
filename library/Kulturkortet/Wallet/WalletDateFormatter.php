@@ -44,12 +44,18 @@ class WalletDateFormatter
      */
     private static function parseDate(mixed $date): ?DateTimeImmutable
     {
-        if (!is_string($date) || $date === '') {
+        if (!is_string($date) || trim($date) === '') {
             return null;
         }
 
         try {
-            return new DateTimeImmutable($date);
+            $parsedDate = new DateTimeImmutable($date);
+            $errors = DateTimeImmutable::getLastErrors();
+            if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
+                return null;
+            }
+
+            return $parsedDate;
         } catch (Exception) {
             return null;
         }
