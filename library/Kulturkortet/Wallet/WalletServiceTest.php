@@ -21,7 +21,7 @@ class WalletServiceTest extends TestCase
         $config->method('hasConfiguration')->willReturn(true);
         $navigation = $this->createMock(MunicipioAuthNavigationInterface::class);
         $navigation->expects(static::once())->method('getModifiedHomeUrl')
-            ->with([WalletService::APPLE_PASS_CREATE_QUERY_VAR, WalletService::APPLE_PASS_EXPIRED_QUERY_VAR], static::arrayHasKey(WalletService::APPLE_PASS_QUERY_VAR))
+            ->with([WalletService::APPLE_PASS_CREATE_QUERY_VAR, WalletService::APPLE_PASS_EXPIRED_QUERY_VAR, WalletService::APPLE_PASS_FAILED_QUERY_VAR], static::arrayHasKey(WalletService::APPLE_PASS_QUERY_VAR))
             ->willReturnCallback(
                 static fn(array $removeQueryArgs, array $addQueryArgs): string => 'https://example.test/?' . http_build_query($addQueryArgs),
             );

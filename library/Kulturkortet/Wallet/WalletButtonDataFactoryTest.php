@@ -26,7 +26,7 @@ class WalletButtonDataFactoryTest extends TestCase
         $googleWalletLinkFactory->method('createLink')->willReturn('https://pay.google.com/gp/v/save/token');
         $navigation = $this->createMock(MunicipioAuthNavigationInterface::class);
         $navigation->expects(static::once())->method('getModifiedHomeUrl')
-            ->with([WalletService::APPLE_PASS_EXPIRED_QUERY_VAR], [WalletService::APPLE_PASS_CREATE_QUERY_VAR => '1'])
+            ->with([WalletService::APPLE_PASS_EXPIRED_QUERY_VAR, WalletService::APPLE_PASS_FAILED_QUERY_VAR], [WalletService::APPLE_PASS_CREATE_QUERY_VAR => '1'])
             ->willReturn('https://example.test/ticket/?kulturkortet_apple_pass_create=1');
 
         $wallet = (new WalletButtonDataFactory($appleWalletService, $googleWalletLinkFactory))->create(

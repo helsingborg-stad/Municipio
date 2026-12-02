@@ -124,7 +124,7 @@ class KulturkortetQRCodeViewerAuthViewFactory implements MunicipioAuthViewFactor
     }
 
     /**
-     * Renders the viewer and any expired-pass notice from the current URL, regardless of login state.
+     * Renders the viewer and any Apple Wallet notice from the current URL, regardless of login state.
      *
      * @param MunicipioAuthNavigationInterface $navigation The viewer's current URL.
      * @param string $template The viewer template to render.
@@ -140,15 +140,44 @@ class KulturkortetQRCodeViewerAuthViewFactory implements MunicipioAuthViewFactor
             ComponentBladeService::create([self::getTemplateDir()], $this->wpService)
         );
 
+        $walletNotice = $this->getWalletNotice($navigation);
+
         return $renderer->render($template, [
             'attributes' => $this->attributes,
             'walletLang' => str_replace('_', '-', $this->wpService->getLocale()),
-            'walletError' => $navigation->getQueryParameter('action') !== 'logout'
-                && $navigation->getQueryParameter(WalletService::APPLE_PASS_EXPIRED_QUERY_VAR) === '1'
-                ? $this->wpService->__('The link to the Apple Wallet card has expired or has already been used.', 'municipio')
-                : null,
+            'walletError' => $walletNotice['text'] ?? null,
+            'walletNoticeQueryVar' => $walletNotice['queryVar'] ?? null,
             ...$model,
         ]);
+    }
+
+    /**
+     * Returns the Apple Wallet notice for the current URL. A sign-out confirmation never shows a notice.
+     *
+     * @param MunicipioAuthNavigationInterface $navigation The viewer's current URL.
+     * @return array{queryVar: string, text: string}|null The query parameter the notice belongs to and its text, or null.
+     */
+    private function getWalletNotice(MunicipioAuthNavigationInterface $navigation): ?array
+    {
+        if ($navigation->getQueryParameter('action') === 'logout') {
+            return null;
+        }
+
+        if ($navigation->getQueryParameter(WalletService::APPLE_PASS_EXPIRED_QUERY_VAR) === '1') {
+            return [
+                'queryVar' => WalletService::APPLE_PASS_EXPIRED_QUERY_VAR,
+                'text' => $this->wpService->__('The link to the Apple Wallet card has expired or has already been used.', 'municipio'),
+            ];
+        }
+
+        if ($navigation->getQueryParameter(WalletService::APPLE_PASS_FAILED_QUERY_VAR) === '1') {
+            return [
+                'queryVar' => WalletService::APPLE_PASS_FAILED_QUERY_VAR,
+                'text' => $this->wpService->__('The Apple Wallet card could not be created. Please try again.', 'municipio'),
+            ];
+        }
+
+        return null;
     }
 
     private function formatDate(mixed $date): ?string

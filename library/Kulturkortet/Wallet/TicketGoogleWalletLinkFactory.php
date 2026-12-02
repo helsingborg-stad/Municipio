@@ -33,7 +33,14 @@ class TicketGoogleWalletLinkFactory
         }
 
         $ticketId = $ticket['id'] ?? null;
-        $objectSuffix = substr(hash('sha256', (is_scalar($ticketId) ? (string) $ticketId : '') . "\0" . $barcode), 0, 40);
+        $validUntil = $ticket['validUntil'] ?? null;
+        // A renewed card keeps its id and barcode but gets a new expiry date, so the expiry date is part of the object id.
+        // Google does not update an existing object from a save link, so a renewal needs a new object.
+        $objectSuffix = substr(hash('sha256', implode("\0", [
+            is_scalar($ticketId) ? (string) $ticketId : '',
+            $barcode,
+            is_scalar($validUntil) ? (string) $validUntil : '',
+        ])), 0, 40);
 
         return $this->googleWalletLinkFactory->createLink(
             $objectSuffix,

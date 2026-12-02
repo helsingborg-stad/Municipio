@@ -32,7 +32,7 @@ class WalletButtonDataFactory
         $wallet = [];
         if ($this->appleWalletService->isApplePassAvailable($ticket)) {
             $wallet['apple'] = $navigation->getModifiedHomeUrl(
-                removeQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR],
+                removeQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR, WalletService::APPLE_PASS_FAILED_QUERY_VAR],
                 addQueryArgs: [WalletService::APPLE_PASS_CREATE_QUERY_VAR => '1'],
             );
         }

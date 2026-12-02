@@ -90,6 +90,26 @@ class KulturkortetQRCodeViewerAuthViewFactoryTest extends TestCase
         $factory->whenAnonymous('/login', $navigation);
     }
 
+    /** Checks that a failed Apple Wallet attempt shows its own notice and names the parameter that clears it. */
+    public function testLoginViewReceivesNoticeForFailedPassCreation(): void
+    {
+        $navigation = new MunicipioAuthNavigation(
+            new FakeWpService([]),
+            'https://example.test/ticket/?kulturkortet_apple_pass_failed=1',
+        );
+        $renderer = $this->createMock(RendererInterface::class);
+        $renderer->expects(static::once())->method('render')->with(
+            'kulturkortet-qr-simple',
+            static::callback(static fn(array $model): bool =>
+                ($model['walletError'] ?? null) === 'The Apple Wallet card could not be created. Please try again.'
+                && ($model['walletNoticeQueryVar'] ?? null) === 'kulturkortet_apple_pass_failed'
+            ),
+        );
+        $factory = $this->createFactory($renderer);
+
+        $factory->whenAnonymous('/login', $navigation);
+    }
+
     /** Provides ordinary, expired, and malformed ticket page URLs. */
     public static function loginNoticeCases(): array
     {

@@ -31496,3 +31496,11 @@ msgstr ""
 msgctxt "block description"
 msgid "A block to display a list of posts."
 msgstr ""
+
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
+msgid "The link to the Apple Wallet card has expired or has already been used."
+msgstr "Länken till Apple Wallet-kortet har gått ut eller har redan använts."
+
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
+msgid "The Apple Wallet card could not be created. Please try again."
+msgstr "Apple Wallet-kortet kunde inte skapas. Försök igen."

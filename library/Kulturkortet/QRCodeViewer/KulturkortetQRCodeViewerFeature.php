@@ -63,6 +63,7 @@ class KulturkortetQRCodeViewerFeature implements Hookable
                 WalletService::APPLE_PASS_QUERY_VAR,
                 WalletService::APPLE_PASS_CREATE_QUERY_VAR,
                 WalletService::APPLE_PASS_EXPIRED_QUERY_VAR,
+                WalletService::APPLE_PASS_FAILED_QUERY_VAR,
             ])),
         );
         $this->wpService->addAction('template_redirect', [$this, 'handleApplePassCreate']);
@@ -111,7 +112,7 @@ class KulturkortetQRCodeViewerFeature implements Hookable
     {
         $navigation = new MunicipioAuthNavigation(
             $this->wpService,
-            requestOnlyQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR],
+            requestOnlyQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR, WalletService::APPLE_PASS_FAILED_QUERY_VAR],
         );
 
         $walletSettings = new WalletSettings($this->acfService);
@@ -139,7 +140,8 @@ class KulturkortetQRCodeViewerFeature implements Hookable
 
     /**
      * Handles a click on the Apple Wallet button. The user must be logged in, so the pass is created only for the
-     * active ticket of the logged-in user, and the browser is sent on to the download.
+     * active ticket of the logged-in user, and the browser is sent on to the download. A failed attempt returns to the
+     * ticket page with a notice.
      *
      * @return void
      */
@@ -154,10 +156,22 @@ class KulturkortetQRCodeViewerFeature implements Hookable
             new VitecService($this->wpService, new VitecConfig($this->acfService)),
             new WalletService((new WalletSettings($this->acfService))->getApplePassCardConfig(), $this->createApplePassDataStore()),
         );
-        $this->createSecureController()->render($viewFactory, $navigation);
+
+        // Checks the login cookie only, so anonymous clicks never reach the Visma login.
+        $user = $this->createSecureController()->getAuthenticatedUser();
+        if ($user !== null) {
+            try {
+                $viewFactory->whenAuthenticated($user, $navigation);
+            } catch (\Exception $exception) {
+                error_log('Unable to create Apple Wallet link: ' . $exception->getMessage());
+            }
+        }
 
         $redirectUrl = $viewFactory->getApplePassUrl()
-            ?? $navigation->getModifiedHomeUrl(removeQueryArgs: [WalletService::APPLE_PASS_CREATE_QUERY_VAR]);
+            ?? $navigation->getModifiedHomeUrl(
+                removeQueryArgs: [WalletService::APPLE_PASS_CREATE_QUERY_VAR],
+                addQueryArgs: [WalletService::APPLE_PASS_FAILED_QUERY_VAR => '1'],
+            );
         if ($this->wpService->wpSafeRedirect($redirectUrl)) {
             exit;
         }

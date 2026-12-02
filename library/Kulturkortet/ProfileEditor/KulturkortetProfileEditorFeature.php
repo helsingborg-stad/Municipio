@@ -86,7 +86,7 @@ class KulturkortetProfileEditorFeature implements Hookable
 
         $navigation = new MunicipioAuthNavigation(
             $this->wpService,
-            requestOnlyQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR],
+            requestOnlyQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR, WalletService::APPLE_PASS_FAILED_QUERY_VAR],
         );
         $vismaAuthController = VismaAuthController::createDefault($this->wpService, new VismaAuthConfig($this->acfService));
 

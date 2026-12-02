@@ -75,7 +75,7 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
     }
 
     /** Verifies that renewed tickets receive distinct objects with their original expiration time. */
-    public function testUsesBarcodeForObjectIdentityAndPreservesExpirationDateTime(): void
+    public function testUsesTicketAndExpirationDateForObjectIdentityAndPreservesExpirationDateTime(): void
     {
         $factory = $this->createGoogleWalletLinkFactory(true);
 
@@ -90,6 +90,20 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
             $firstObject['validTimeInterval']['end']['dateTime'],
         );
         static::assertSame('2030-12-31', $firstObject['textModulesData'][0]['body']);
+    }
+
+    /** Verifies that a renewal with the same barcode gets a new object, so Google Wallet shows the new expiry date. */
+    public function testRenewalWithSameBarcodeGetsNewObjectId(): void
+    {
+        $factory = $this->createGoogleWalletLinkFactory(true);
+
+        $ticket = ['id' => 'customer-1', 'barcode' => 'ticket-1', 'validUntil' => '2030-12-31'];
+        $renewedTicket = [...$ticket, 'validUntil' => '2031-12-31'];
+        $object = $this->getGenericObject($factory->createLink($ticket));
+        $renewedObject = $this->getGenericObject($factory->createLink($renewedTicket));
+
+        static::assertNotSame($object['id'], $renewedObject['id']);
+        static::assertSame('2031-12-31', $renewedObject['textModulesData'][0]['body']);
     }
 
     /** Verifies that a disabled Google Wallet card does not create a link. */
