@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Municipio\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/municipio\n"
-"POT-Creation-Date: 2026-11-24 11:57+0100\n"
-"PO-Revision-Date: 2026-11-24 12:03+0100\n"
+"POT-Creation-Date: 2026-12-02 10:37+0100\n"
+"PO-Revision-Date: 2026-12-02 10:38+0100\n"
 "Last-Translator: \n"
 "Language-Team: Svenska\n"
 "Language: sv_SE\n"
@@ -1836,7 +1836,7 @@ msgstr "Ögonbryn"
 #: Modularity/source/php/AcfFields/php/mod-map.php:350
 #: Modularity/source/php/AcfFields/php/mod-slider.php:293
 #: Modularity/source/php/AcfFields/php/mod-slider.php:607
-#: Modularity/source/php/BlockManager.php:576
+#: Modularity/source/php/BlockManager.php:597
 #: Modularity/source/php/Module/ManualInput/ManualInput.php:325
 #: Modularity/source/php/Module/Posts/TemplateController/ExpandableListTemplate.php:67
 #: Modularity/source/php/ModuleManager.php:627
@@ -2911,7 +2911,7 @@ msgid "Placeholder"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-search.php:52
-#: Modularity/source/php/App.php:355 library/Theme/Icon.php:4280
+#: Modularity/source/php/App.php:361 library/Theme/Icon.php:4280
 #: vendor/ooksanen/acf-focuspoint/fields/class-acffp-acf-field-focuspoint-v5.php:140
 #: vendor/ooksanen/acf-focuspoint/fields/class-acffp-acf-field-focuspoint-v5.php:169
 msgid "Width"
@@ -4398,30 +4398,30 @@ msgstr "Kategori"
 msgid "Unique identifier for the module."
 msgstr ""
 
-#: Modularity/source/php/App.php:176 Modularity/source/php/App.php:348
+#: Modularity/source/php/App.php:177 Modularity/source/php/App.php:354
 #: library/Theme/Icon.php:1318
 msgid "Edit"
 msgstr "Redigera"
 
-#: Modularity/source/php/App.php:176 Modularity/source/php/BlockManager.php:207
+#: Modularity/source/php/App.php:177 Modularity/source/php/BlockManager.php:212
 #: Modularity/source/php/Editor.php:137
 #: Modularity/source/php/Options/General.php:98
 msgid "Modules"
 msgstr "Moduler"
 
-#: Modularity/source/php/App.php:251
+#: Modularity/source/php/App.php:257
 msgid "Edit Modules"
 msgstr "Redigera moduler"
 
-#: Modularity/source/php/App.php:347
+#: Modularity/source/php/App.php:353
 msgid "Toggle visibility"
 msgstr "Synlighet"
 
-#: Modularity/source/php/App.php:349
+#: Modularity/source/php/App.php:355
 msgid "Import"
 msgstr "Importera"
 
-#: Modularity/source/php/App.php:350
+#: Modularity/source/php/App.php:356
 #: library/Customizer/Controls/MultiSelect/MultiSelectControl.php:67
 #: library/Customizer/Controls/Repeater/RepeaterControl.php:77
 #: library/Customizer/Controls/Sortable/SortableControl.php:72
@@ -4429,47 +4429,47 @@ msgstr "Importera"
 msgid "Remove"
 msgstr "Ta bort"
 
-#: Modularity/source/php/App.php:351
+#: Modularity/source/php/App.php:357
 msgid "Hide module"
 msgstr "Dölj modulen"
 
-#: Modularity/source/php/App.php:352
+#: Modularity/source/php/App.php:358
 msgid "Are you sure you want to remove this module?"
 msgstr "Är du säker på att du vill ta bort modulen?"
 
-#: Modularity/source/php/App.php:353
+#: Modularity/source/php/App.php:359
 msgid "Saving…"
 msgstr "Sparar…"
 
-#: Modularity/source/php/App.php:354
+#: Modularity/source/php/App.php:360
 #: library/Chat/Render/ChatRenderConfig.php:71
 #: library/Controller/BaseController.php:431
 #: library/Helper/TranslatedLabels.php:56 library/Theme/Icon.php:901
 msgid "Close"
 msgstr "Stäng"
 
-#: Modularity/source/php/App.php:357
+#: Modularity/source/php/App.php:363
 #: Modularity/templates/options/partials/modularity-modules.php:27
 msgid "Deprecated"
 msgstr "Utgående"
 
-#: Modularity/source/php/BlockManager.php:485
+#: Modularity/source/php/BlockManager.php:506
 msgid "Your settings rendered an empty result. Try other settings."
 msgstr ""
 
-#: Modularity/source/php/BlockManager.php:491
+#: Modularity/source/php/BlockManager.php:512
 #: library/Admin/Gutenberg/Blocks/BlockManager.php:140
 #: library/Admin/Gutenberg/Blocks/BlockManager.php:235
 msgid "Please fill in all required fields."
 msgstr "Vänligen fyll i alla obligatoriska fält."
 
-#: Modularity/source/php/BlockManager.php:571
+#: Modularity/source/php/BlockManager.php:592
 #, fuzzy
 #| msgid "Below Settings"
 msgid "Block settings"
 msgstr "Under inställningar"
 
-#: Modularity/source/php/Display.php:759
+#: Modularity/source/php/Display.php:750
 #: Modularity/templates/widget/form.php:30
 msgid "Edit module"
 msgstr "Redigera modul"
@@ -4886,7 +4886,7 @@ msgstr ""
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:57
 #: Modularity/source/php/Module/Posts/Posts.php:257
 msgid "Change the lists content"
-msgstr ""
+msgstr "Ändra listans innehåll"
 
 #: Modularity/source/php/Module/Map/Map.php:27
 #: library/Customizer/PanelsRegistry.php:342
@@ -5076,13 +5076,13 @@ msgstr "Visar valda inlägg i en vald layout"
 msgid "Show more"
 msgstr "Visa mer"
 
-#: Modularity/source/php/Module/Posts/Posts.php:298
+#: Modularity/source/php/Module/Posts/Posts.php:312
 #, fuzzy
 #| msgid "First Page"
 msgid "First page"
 msgstr "Första sidan"
 
-#: Modularity/source/php/Module/Posts/Posts.php:305
+#: Modularity/source/php/Module/Posts/Posts.php:318
 #, fuzzy, php-format
 #| msgid "Page"
 msgid "Page %d"
@@ -5310,10 +5310,6 @@ msgstr "Visar ett galleri med bilder"
 msgid "Archives"
 msgstr "Arkiv"
 
-#: library/Customizer/Sections/SingularTemplateLabels.php
-msgid "Detail views"
-msgstr "Detaljvyer"
-
 #: Modularity/source/php/Module/WpWidget/WpWidget.php:166
 #: library/Theme/Icon.php:4353 library/Theme/Icon.php:4434
 #: library/Theme/Icon.php:4447
@@ -5322,7 +5318,7 @@ msgstr "Kalender"
 
 #: Modularity/source/php/Module/WpWidget/WpWidget.php:167
 #: library/Controller/SingularProject.php:77
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:161
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:162
 msgid "Categories"
 msgstr "Kategorier"
 
@@ -5766,12 +5762,9 @@ msgstr ""
 "försöker åtgärda bristen så snart som möjligt."
 
 #: library/A11yStatement/A11yStatement.php:244
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:19
 msgid "Contact details"
 msgstr "Kontaktuppgifter"
-
-#: library/Controller/Sponsor/SponsorTemplateLabels.php
-msgid "Activities the company wants to support"
-msgstr "Verksamheter som företaget vill stötta"
 
 #: library/A11yStatement/A11yStatement.php:245
 msgid ""
@@ -8746,22 +8739,42 @@ msgid "Something went wrong, please try again later"
 msgstr "Något gick fel, vänligen försök igen senare"
 
 #: library/Chat/Render/ChatEnqueue.php:35
+#, fuzzy
+#| msgid "Something went wrong, please try again later"
+msgid "The chat is closed right now, please try again later"
+msgstr "Något gick fel, vänligen försök igen senare"
+
+#: library/Chat/Render/ChatEnqueue.php:39
+#, fuzzy
+#| msgid "This message can be dismissed"
+msgid "The message could not be sent"
+msgstr "Det här meddelandet kan stängas / klickas bort"
+
+#: library/Chat/Render/ChatEnqueue.php:43
 msgid "Queue position"
 msgstr "Kö position"
 
-#: library/Chat/Render/ChatEnqueue.php:39
+#: library/Chat/Render/ChatEnqueue.php:47
 msgid "The agent has left and the chat is now inactive"
 msgstr ""
 
-#: library/Chat/Render/ChatEnqueue.php:43
+#: library/Chat/Render/ChatEnqueue.php:51
+msgid "You have left and the chat is now inactive"
+msgstr ""
+
+#: library/Chat/Render/ChatEnqueue.php:55
+msgid "Waiting for an agent"
+msgstr ""
+
+#: library/Chat/Render/ChatEnqueue.php:59
 msgid "Agent has joined the chat"
 msgstr ""
 
-#: library/Chat/Render/ChatEnqueue.php:47
+#: library/Chat/Render/ChatEnqueue.php:63
 msgid "You have left the chat"
 msgstr ""
 
-#: library/Chat/Render/ChatEnqueue.php:51
+#: library/Chat/Render/ChatEnqueue.php:67
 msgid "Agent has left the chat"
 msgstr ""
 
@@ -8777,9 +8790,9 @@ msgstr "Skicka"
 msgid "Write your question here"
 msgstr "Ställ din fråga här"
 
-#: library/Chat/Render/ChatRenderConfig.php:76
-msgid "New conversation"
-msgstr "Ny konversation"
+#: library/Chat/Render/ChatRenderConfig.php:76 library/Theme/Icon.php:887
+msgid "Clear"
+msgstr "Rensa"
 
 #: library/Chat/Render/ChatRenderConfig.php:77
 msgid "Like"
@@ -8792,6 +8805,18 @@ msgstr "Ogilla"
 #: library/Chat/Render/ChatRenderConfig.php:79 library/Theme/Icon.php:2414
 msgid "Minimize"
 msgstr "Minimera"
+
+#: library/Chat/Render/ChatRenderConfig.php:80
+#, fuzzy
+#| msgid "End chat"
+msgid "New chat"
+msgstr "Avsluta chatt"
+
+#: library/Chat/Render/ChatRenderConfig.php:81
+#, fuzzy
+#| msgid "Clear Night"
+msgid "Clear chat"
+msgstr "Klar natt"
 
 #: library/Comment/Form.php:37 library/Theme/Icon.php:942
 #: library/Theme/Icon.php:4373
@@ -9142,7 +9167,7 @@ msgstr "Hitta hit"
 #: library/Controller/SingularEvent.php:132
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/EventFormFactory.php:84
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/ExhibitionEventFormFactory.php:102
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:168
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:169
 msgid "Price"
 msgstr "Pris"
 
@@ -9347,6 +9372,90 @@ msgstr "Omställning"
 #: library/Controller/SingularProject.php:79
 msgid "Estimated budget"
 msgstr "Estimerad budget"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:10
+msgid "Sponsorship request"
+msgstr "Sponsoruppdrag"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:10
+msgid "Sponsorship offer"
+msgstr "Sponsorerbjudande"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:11
+msgid "Go to contact details"
+msgstr "Till kontaktuppgifter"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:12
+msgid "About the activity"
+msgstr "Om aktiviteten"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:12
+msgid "About the offer"
+msgstr "Om erbjudandet"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:13
+msgid "Sponsorship at a glance"
+msgstr "Backningen i korthet"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:14
+msgid "Support needed by"
+msgstr "Backningen behövs senast"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:14
+msgid "Sponsorship date"
+msgstr "Datum för backningen"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:15
+msgid "Sponsorship location"
+msgstr "Plats för backningen"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:16
+msgid "What the association needs"
+msgstr "Det här behöver föreningen"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:16
+msgid "What the company wants to contribute"
+msgstr "Det här vill företaget bidra med"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:17
+msgid "Things to keep in mind"
+msgstr "Särskilt att tänka på"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:18
+msgid "What the association can offer in return"
+msgstr "Det här kan föreningen erbjuda som tack"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:18
+msgid "What the company would like in return"
+msgstr "Det här önskar företaget i gengäld"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:20
+msgid "About the association"
+msgstr "Om föreningen"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:20
+msgid "About the company"
+msgstr "Om företaget"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:21
+msgid "Visit the association’s website"
+msgstr "Besök Föreningens webbplats"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:21
+msgid "Visit the company’s website"
+msgstr "Besök Företagets webbplats"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:22
+msgid "What the association looks for in a sponsor"
+msgstr "Det här söker föreningen hos en backare"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:26
+msgid "Main activity of the association"
+msgstr "Föreningens huvudsakliga verksamhet"
+
+#: library/Controller/Sponsor/SponsorTemplateLabels.php:27
+msgid "Activities the company wants to support"
+msgstr "Verksamheter som företaget vill stötta"
 
 #: library/Customizer/ButtonSettings.php:60
 msgid "Button "
@@ -10686,6 +10795,10 @@ msgstr "Inställning i huvudmeny"
 msgid "Option in mobile menu"
 msgstr "Inställning i mobilmeny"
 
+#: library/Customizer/Sections/SingularTemplateLabels.php:47
+msgid "Detail views"
+msgstr "Detaljvyer"
+
 #: library/Customizer/Sections/Width.php:16
 msgid "Width of page columns"
 msgstr "Bredd på sidans kolumner"
@@ -11409,7 +11522,7 @@ msgid "Special Opening Hours"
 msgstr "Öppettider: %s"
 
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/ExhibitionEventFormFactory.php:88
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:150
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:151
 msgid "Physical Accessibility Features"
 msgstr "Tillgänglighet"
 
@@ -11442,7 +11555,7 @@ msgid "Employer Overview"
 msgstr "Arbetsgivaröversikt"
 
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/JobPostingFormFactory.php:48
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:137
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:138
 msgid "Employment Type"
 msgstr "Typ av anställning"
 
@@ -11551,140 +11664,140 @@ msgstr "Resurser"
 msgid "Resource"
 msgstr "Resurs"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:91
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:93
 msgid "Activities"
 msgstr "Aktiviteter"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:92
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:94
 msgid "Activity"
 msgstr "Aktivitet"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:116
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:117
 msgctxt "ExhibitionEvent taxonomy name (plural)"
 msgid "Status"
 msgstr "Status"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:117
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:118
 msgctxt "ExhibitionEvent taxonomy name"
 msgid "Status"
 msgstr "Status"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:135
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:136
 msgid "Job Categories"
 msgstr "Kategorier"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:135
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:136
 msgid "Job Category"
 msgstr "Kategori"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:136
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:137
 msgid "Latest Application Dates"
 msgstr "Ansök senast"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:136
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:137
 msgid "Latest Application Date"
 msgstr "Ansök senast"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:137
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:138
 msgid "Employment Types"
 msgstr ""
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:149
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:150
 msgid "Event Tags"
 msgstr "Eventtaggar"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:149
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:150
 msgid "Event Tag"
 msgstr "Eventtagg"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:150
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:151
 msgid "Physical Accessibility Feature"
 msgstr "Tillgänglighet"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:154
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:155
 msgid "Audiences"
 msgstr "Målgrupper"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:154
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:155
 msgid "Audience"
 msgstr "Målgrupp"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:161
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:162
 #: library/Theme/Icon.php:800
 msgid "Category"
 msgstr "Kategori"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:168
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:169
 msgid "Prices"
 msgstr "Priser"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:169
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:170
 msgctxt "Event price term"
 msgid "Free"
 msgstr "Gratis"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:183
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:184
 msgid "Project Departments"
 msgstr "Organisationer"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:183
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:184
 msgid "Project Department"
 msgstr "Organisation"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:184
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:185
 msgid "Project Categories"
 msgstr "Kategorier"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:184
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:185
 msgid "Project Category"
 msgstr "Kategori"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:185
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:186
 msgid "Project Technologies"
 msgstr "Omställningar"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:185
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:186
 msgid "Project Technology"
 msgstr "Omställning"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:186
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:187
 msgid "Project Statuses"
 msgstr "Statusar"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:186
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:187
 msgid "Project Status"
 msgstr "Status"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:198
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:212
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:199
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:213
 msgid "Unique selling points"
 msgstr "Särskilda erbjudanden"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:198
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:212
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:199
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:213
 msgid "Unique selling point"
 msgstr "Särskilt erbjudande"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:199
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:213
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:200
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:214
 msgid "Areas served"
 msgstr "Områden"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:199
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:213
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:200
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:214
 msgid "Area served"
 msgstr "Område"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:200
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:201
 msgid "Grades"
 msgstr "Årskurser"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:200
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:201
 #: library/Theme/Icon.php:1809
 msgid "Grade"
 msgstr "Årskurs"
 
-#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:214
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:215
 msgctxt "Preschool"
 msgid "Number of groups"
 msgstr "Antal avdelningar"
@@ -12590,16 +12703,23 @@ msgstr "Kontrollerar hur stark skuggan på drawer ser ut när den är öppen."
 
 #: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:187
 msgctxt "design-builder-component-data"
+msgid ""
+"A drawer includes its own popover. Connect an external trigger to its "
+"generated ID using popovertarget."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:188
+msgctxt "design-builder-component-data"
 msgid "Link Color Mix Amount"
 msgstr "Länkfärgsblandningsmängd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:188
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:189
 #, fuzzy
 msgctxt "design-builder-component-data"
 msgid "Link Color Mix Amount [State]"
 msgstr "Länkfärgsblandningsmängd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:189
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:190
 msgctxt "design-builder-component-data"
 msgid ""
 "Adjusts the mix amount of the link color in hover, active, and visited "
@@ -12608,22 +12728,22 @@ msgstr ""
 "Justerar blandningsmängden av länkfärgen i hover-, aktiv- och besökta "
 "tillstånd."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:190
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:191
 msgctxt "design-builder-component-data"
 msgid "Button Color (Primary)"
 msgstr "Knappfärg (Primär)"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:191
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:192
 msgctxt "design-builder-component-data"
 msgid "Button Color (Secondary)"
 msgstr "Knappfärg (Sekundär)"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:192
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:193
 msgctxt "design-builder-component-data"
 msgid "Button Color (Default)"
 msgstr "Knappfärg (Standard)"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:193
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:194
 msgctxt "design-builder-component-data"
 msgid ""
 "The Button component is used to trigger actions, submit forms, or navigate "
@@ -12632,780 +12752,816 @@ msgstr ""
 "Knapp används för att utlösa åtgärder, skicka formulär eller navigera "
 "användare genom primära, sekundära och standardknappar."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:194
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:195
 msgctxt "design-builder-component-data"
 msgid "Type Foundations"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:195
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:196
 msgctxt "design-builder-component-data"
 msgid "Shared typography controls for families, weights, rhythm, and spacing."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:196
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:197
 msgctxt "design-builder-component-data"
 msgid "Body Font Family"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:197
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:198
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the base typeface used by body, paragraph, lead, small text, and "
 "non-heading variants that inherit the base family."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:198
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:199
 msgctxt "design-builder-component-data"
 msgid "Heading Font Family"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:199
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:200
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the typeface used by variants that explicitly switch to the heading "
 "family."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:200
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:201
 msgctxt "design-builder-component-data"
 msgid "Body Font Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:201
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:202
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the default font weight for variants that keep the base weight."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:202
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:203
 msgctxt "design-builder-component-data"
 msgid "Medium Font Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:203
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:204
 msgctxt "design-builder-component-data"
 msgid "Controls the shared medium emphasis used by title and lead variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:204
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:205
 msgctxt "design-builder-component-data"
 msgid "Bold Font Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:205
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:206
 msgctxt "design-builder-component-data"
 msgid "Controls the heavier emphasis used by bold and marketing variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:206
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:207
 msgctxt "design-builder-component-data"
 msgid "Heading Font Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:207
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:208
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the default weight used by heading level variants h1 through h6."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:208
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:209
 msgctxt "design-builder-component-data"
 msgid "Body Line Height"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:209
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:210
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the reading line height for variants that keep the base line height."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:210
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:211
 msgctxt "design-builder-component-data"
 msgid "Heading Line Height"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:211
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:212
 msgctxt "design-builder-component-data"
 msgid "Controls the shared line height for heading-style variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:212
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:213
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the default tracking for variants that inherit the base letter "
 "spacing."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:213
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:214
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the tracking for heading-style variants that use the heading "
 "spacing scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:214
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:215
 msgctxt "design-builder-component-data"
 msgid "Heading Spacing"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:215
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:216
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the vertical spacing inserted between adjacent heading-style "
 "variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:216
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:217
 msgctxt "design-builder-component-data"
 msgid "Type Scale"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:217
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:218
 msgctxt "design-builder-component-data"
 msgid "Shared token-based font sizes used by typography variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:218
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:219
 msgctxt "design-builder-component-data"
 msgid "Small Text Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:219
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:220
 msgctxt "design-builder-component-data"
 msgid "Controls caption, byline, and meta text sizes."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:220
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:221
+#, fuzzy
+#| msgid "Inbox Text Share"
+msgctxt "design-builder-component-data"
+msgid "Eyebrow Text Size"
+msgstr "Inkorgen textdelning"
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:222
+#, fuzzy
+#| msgctxt "design-builder-component-data"
+#| msgid "Controls the opacity of the subfooter background layer."
+msgctxt "design-builder-component-data"
+msgid "Controls the size of the eyebrow variant."
+msgstr "Kontrollerar opaciteten för subfooter bakgrundslagret."
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:223
 msgctxt "design-builder-component-data"
 msgid "Lead and Small Heading Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:221
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:224
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the shared size used by lead text and the smaller heading level h6."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:222
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:225
 msgctxt "design-builder-component-data"
 msgid "H5 Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:223
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:226
 msgctxt "design-builder-component-data"
 msgid "Controls the default size used by h5 headings."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:224
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:227
 msgctxt "design-builder-component-data"
 msgid "Subtitle and H4 Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:225
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:228
 msgctxt "design-builder-component-data"
 msgid "Controls the shared size used by subtitle and h4 variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:226
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:229
 msgctxt "design-builder-component-data"
 msgid "Title and H3 Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:227
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:230
 msgctxt "design-builder-component-data"
 msgid "Controls the shared size used by title and h3 variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:228
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:231
 msgctxt "design-builder-component-data"
 msgid "Headline and H2 Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:229
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:232
 msgctxt "design-builder-component-data"
 msgid "Controls the shared size used by headline and h2 variants."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:230
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:233
 msgctxt "design-builder-component-data"
 msgid "H1 Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:231
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:234
 msgctxt "design-builder-component-data"
 msgid "Controls the default size used by h1 headings."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:232
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:235
 msgctxt "design-builder-component-data"
 msgid "Marketing Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:233
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:236
 msgctxt "design-builder-component-data"
 msgid "Controls the default size used by the marketing variant."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:234
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:237
 msgctxt "design-builder-component-data"
 msgid "Modifier Overrides"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:235
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:238
 msgctxt "design-builder-component-data"
 msgid ""
 "Local multiplier controls that let specific typography modifiers scale "
 "independently in a single placement."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:236
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:239
 msgctxt "design-builder-component-data"
 msgid "Body Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:237
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:240
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales regular body and paragraph text locally without changing the shared "
 "type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:238
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:241
 msgctxt "design-builder-component-data"
 msgid "Bold Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:239
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:242
 msgctxt "design-builder-component-data"
 msgid "Scales the bold variant locally without changing other text styles."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:240
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:243
 msgctxt "design-builder-component-data"
 msgid "Lead Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:241
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:244
 msgctxt "design-builder-component-data"
 msgid "Scales lead text locally without changing the shared lead token."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:242
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:245
 msgctxt "design-builder-component-data"
 msgid "Caption Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:243
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:246
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales caption text locally without changing the shared small-text token."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:244
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:247
 msgctxt "design-builder-component-data"
 msgid "Byline Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:245
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:248
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales byline text locally without changing the shared small-text token."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:246
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:249
 msgctxt "design-builder-component-data"
 msgid "Meta Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:247
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:250
 msgctxt "design-builder-component-data"
 msgid "Scales meta text locally without changing the shared small-text token."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:248
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:251
+#, fuzzy
+#| msgctxt "design-builder-component-data"
+#| msgid "Width Multiplier"
+msgctxt "design-builder-component-data"
+msgid "Eyebrow Size Multiplier"
+msgstr "Breddmultiplikator"
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:252
+#, fuzzy
+#| msgctxt "design-builder-component-data"
+#| msgid ""
+#| "Scales the brand text size locally without changing the global typography "
+#| "scale."
+msgctxt "design-builder-component-data"
+msgid ""
+"Scales eyebrow text locally without changing the shared small-text token."
+msgstr ""
+"Skalar lokalt storleken på varumärkestexten utan att ändra den globala "
+"typografiska skalan."
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:253
 msgctxt "design-builder-component-data"
 msgid "Email Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:249
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:254
 msgctxt "design-builder-component-data"
 msgid "Scales email text locally without changing the shared body size."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:250
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:255
 msgctxt "design-builder-component-data"
 msgid "H1 Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:251
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:256
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales h1 locally for one placement without changing the global h1 scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:252
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:257
 msgctxt "design-builder-component-data"
 msgid "H2 Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:253
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:258
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales h2 locally for one placement without changing the global h2 scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:254
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:259
 msgctxt "design-builder-component-data"
 msgid "H3 Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:255
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:260
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales h3 locally for one placement without changing the global h3 scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:256
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:261
 msgctxt "design-builder-component-data"
 msgid "H4 Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:257
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:262
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales h4 locally for one placement without changing the global h4 scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:258
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:263
 msgctxt "design-builder-component-data"
 msgid "H5 Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:259
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:264
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales h5 locally for one placement without changing the global h5 scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:260
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:265
 msgctxt "design-builder-component-data"
 msgid "H6 Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:261
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:266
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales h6 locally for one placement without changing the global h6 scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:262
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:267
 msgctxt "design-builder-component-data"
 msgid "Headline Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:263
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:268
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the headline variant locally without changing the shared display "
 "scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:264
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:269
 msgctxt "design-builder-component-data"
 msgid "Title Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:265
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:270
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the title variant locally without changing the shared display scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:266
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:271
 msgctxt "design-builder-component-data"
 msgid "Subtitle Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:267
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:272
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the subtitle variant locally without changing the shared display "
 "scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:268
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:273
 msgctxt "design-builder-component-data"
 msgid "Marketing Size Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:269
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:274
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the marketing variant locally without changing the shared display "
 "scale."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:270
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:275
 msgctxt "design-builder-component-data"
 msgid "Body Letter Spacing"
 msgstr "Teckens avstånd i brödtext"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:271
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:276
 msgctxt "design-builder-component-data"
 msgid "Heading Letter Spacing"
 msgstr "Teckens avstånd i rubriker"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:272
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:277
 #, fuzzy
 msgctxt "design-builder-component-data"
 msgid "Padding Multiplier"
 msgstr "Breddmultiplikator"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:273
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:278
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales drawer padding locally while keeping vertical nav padding slightly "
 "tighter on the y-axis."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:274
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:279
 msgctxt "design-builder-component-data"
 msgid "Line Height"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:275
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:280
 msgctxt "design-builder-component-data"
 msgid "Adjusts the line height of the brand text locally."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:276
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:281
 msgctxt "design-builder-component-data"
 msgid "Collapsible Search"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:277
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:282
 msgctxt "design-builder-component-data"
 msgid ""
 "A button that expands into a pill-shaped search form. Accepts all standard "
 "button parameters to configure the trigger appearance."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:278
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:283
 msgctxt "design-builder-component-data"
 msgid "Component-local colors for the search field, panel, and border."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:279
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:284
 msgctxt "design-builder-component-data"
 msgid "Field Color"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:280
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:285
 msgctxt "design-builder-component-data"
 msgid "Controls the search field background and its readable text contrast."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:281
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:286
 msgctxt "design-builder-component-data"
 msgid "Panel Color"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:282
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:287
 msgctxt "design-builder-component-data"
 msgid "Controls the surrounding panel and close-button color scheme."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:283
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:288
 msgctxt "design-builder-component-data"
 msgid "Border Color"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:284
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:289
 msgctxt "design-builder-component-data"
 msgid "Controls the field outline that separates it from the panel."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:285
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:290
 msgctxt "design-builder-component-data"
 msgid ""
 "Component-local sizing and spacing. On small screens the expanded field "
 "still fills its container."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:286
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:291
 msgctxt "design-builder-component-data"
 msgid "Minimum Field Width"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:287
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:292
 msgctxt "design-builder-component-data"
 msgid "Minimum desktop field width, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:288
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:293
 msgctxt "design-builder-component-data"
 msgid "Maximum Field Width"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:289
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:294
 msgctxt "design-builder-component-data"
 msgid "Maximum desktop field width, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:290
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:295
 msgctxt "design-builder-component-data"
 msgid "Control Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:291
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:296
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the field and its action buttons together, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:292
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:297
 msgctxt "design-builder-component-data"
 msgid "Field Insets"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:293
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:298
 msgctxt "design-builder-component-data"
 msgid "Adjusts the field's horizontal inset, measured in space units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:294
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:299
 msgctxt "design-builder-component-data"
 msgid "Border Width"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:295
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:300
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the field border thickness locally while keeping the search action "
 "aligned to its edge."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:296
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:301
 msgctxt "design-builder-component-data"
 msgid "Motion"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:297
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:302
 msgctxt "design-builder-component-data"
 msgid "Controls the duration of the expand and collapse sequence together."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:298
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:303
 msgctxt "design-builder-component-data"
 msgid "Motion Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:299
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:304
 msgctxt "design-builder-component-data"
 msgid ""
 "A lower value makes the sequence faster; a higher value makes it more "
 "deliberate."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:300
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:305
 msgctxt "design-builder-component-data"
 msgid "Footer color scheme."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:301
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:306
 msgctxt "design-builder-component-data"
 msgid "Color Scheme"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:302
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:307
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the footer background, text contrast, border color, and alternate "
 "subfooter background."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:303
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:308
 msgctxt "design-builder-component-data"
 msgid "Branding adjustments."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:304
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:309
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the main footer logotype height locally without changing the global "
 "base size."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:305
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:310
 msgctxt "design-builder-component-data"
 msgid "Subfooter Logotype Height Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:306
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:311
 msgctxt "design-builder-component-data"
 msgid ""
 "Scales the subfooter logotype height locally without changing the global "
 "base size."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:307
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:312
 msgctxt "design-builder-component-data"
 msgid "Footer spacing, columns, and alignment."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:308
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:313
 msgctxt "design-builder-component-data"
 msgid "Scales footer outer padding."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:309
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:314
 msgctxt "design-builder-component-data"
 msgid "Gap Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:310
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:315
 msgctxt "design-builder-component-data"
 msgid "Scales footer gaps."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:311
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:316
 msgctxt "design-builder-component-data"
 msgid "Subfooter Top Border"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:312
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:317
 msgctxt "design-builder-component-data"
 msgid ""
 "Toggles the subfooter top border between no border and the component border "
 "width token."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:313
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:318
 msgctxt "design-builder-component-data"
 msgid "Off"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:314
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:319
 msgctxt "design-builder-component-data"
 msgid "On"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:315
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:320
 msgctxt "design-builder-component-data"
 msgid "Subfooter Backdrop Blur"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:316
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:321
 msgctxt "design-builder-component-data"
 msgid "Toggles backdrop blur behind the subfooter."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:317
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:322
 msgctxt "design-builder-component-data"
 msgid "Number of Columns"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:318
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:323
 msgctxt "design-builder-component-data"
 msgid "How many columns to display in the footer."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:319
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:324
 msgctxt "design-builder-component-data"
 msgid "1"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:320
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:325
 msgctxt "design-builder-component-data"
 msgid "2"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:321
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:326
 msgctxt "design-builder-component-data"
 msgid "3"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:322
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:327
 msgctxt "design-builder-component-data"
 msgid "4"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:323
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:328
 msgctxt "design-builder-component-data"
 msgid "Logotype Alignment"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:324
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:329
 msgctxt "design-builder-component-data"
 msgid "How to align the footer logotype."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:325
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:330
 msgctxt "design-builder-component-data"
 msgid "Left"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:326
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:331
 msgctxt "design-builder-component-data"
 msgid "Center"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:327
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:332
 msgctxt "design-builder-component-data"
 msgid "Right"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:328
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:333
 msgctxt "design-builder-component-data"
 msgid "Text Alignment"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:329
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:334
 msgctxt "design-builder-component-data"
 msgid "How to align text in the footer columns."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:330
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:335
 msgctxt "design-builder-component-data"
 msgid "Text Alignment [Prefooter/Below Logotype]"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:331
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:336
 msgctxt "design-builder-component-data"
 msgid "How to align text in the prefooter."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:332
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:337
 msgctxt "design-builder-component-data"
 msgid "Subfooter Alignment"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:333
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:338
 msgctxt "design-builder-component-data"
 msgid "How to distribute the subfooter logo and links group."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:334
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:339
 msgctxt "design-builder-component-data"
 msgid "Space Between"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:335
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:340
 msgctxt "design-builder-component-data"
 msgid "Space Around"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:336
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:341
 msgctxt "design-builder-component-data"
 msgid "Space Evenly"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:337
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:342
 msgctxt "design-builder-component-data"
 msgid "Subfooter Direction"
 msgstr "Subfooter riktning"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:338
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:343
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls whether the subfooter wrapper displays the logo before or after the "
@@ -13413,187 +13569,187 @@ msgid ""
 msgstr ""
 "Kontrollerar om subfooter-omslaget visar logotypen före eller efter länkarna."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:339
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:344
 msgctxt "design-builder-component-data"
 msgid "Default"
 msgstr "Standard"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:340
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:345
 msgctxt "design-builder-component-data"
 msgid "Reversed"
 msgstr "Omvänd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:341
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:346
 msgctxt "design-builder-component-data"
 msgid "Background Image"
 msgstr "Bakgrundsbild"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:342
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:347
 msgctxt "design-builder-component-data"
 msgid "Background image controls."
 msgstr "Bakgrundsbildkontroller."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:343
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:348
 msgctxt "design-builder-component-data"
 msgid "Background Opacity"
 msgstr "Bakgrundsopacitet"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:344
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:349
 msgctxt "design-builder-component-data"
 msgid "Controls the opacity of the footer background image layer."
 msgstr "Kontrollerar opaciteten för bakgrundsbildslagret i sidfoten."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:345
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:350
 msgctxt "design-builder-component-data"
 msgid "Subfooter Background Opacity"
 msgstr "Subfooter bakgrundsopacitet"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:346
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:351
 msgctxt "design-builder-component-data"
 msgid "Controls the opacity of the subfooter background layer."
 msgstr "Kontrollerar opaciteten för subfooter bakgrundslagret."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:347
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:352
 msgctxt "design-builder-component-data"
 msgid "Background Rotation"
 msgstr "Bakgrundsrotation"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:348
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:353
 msgctxt "design-builder-component-data"
 msgid "Rotates the footer background image."
 msgstr "Roterar bakgrundsbilden i sidfoten."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:349
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:354
 msgctxt "design-builder-component-data"
 msgid "Background Position"
 msgstr "Bakgrundsposition"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:350
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:355
 msgctxt "design-builder-component-data"
 msgid "Controls the CSS background-position value."
 msgstr "Kontrollerar CSS background-position värde."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:351
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:356
 msgctxt "design-builder-component-data"
 msgid "Left Top"
 msgstr "Vänster överst"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:352
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:357
 msgctxt "design-builder-component-data"
 msgid "Center Top"
 msgstr "Mitten överst"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:353
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:358
 msgctxt "design-builder-component-data"
 msgid "Right Top"
 msgstr "Höger överst"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:354
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:359
 msgctxt "design-builder-component-data"
 msgid "Right Bottom"
 msgstr "Höger nederst"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:355
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:360
 msgctxt "design-builder-component-data"
 msgid "Center Bottom"
 msgstr "Mitten nederst"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:356
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:361
 msgctxt "design-builder-component-data"
 msgid "Left Bottom"
 msgstr "Vänster nederst"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:357
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:362
 msgctxt "design-builder-component-data"
 msgid "Background Repeat"
 msgstr "Upprepa bakgrund"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:358
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:363
 msgctxt "design-builder-component-data"
 msgid "Controls the CSS background-repeat value."
 msgstr "Kontrollerar CSS background-repeat värde."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:359
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:364
 msgctxt "design-builder-component-data"
 msgid "No Repeat"
 msgstr "Ingen upprepning"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:360
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:365
 msgctxt "design-builder-component-data"
 msgid "Repeat"
 msgstr "Upprepa"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:361
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:366
 msgctxt "design-builder-component-data"
 msgid "Repeat X"
 msgstr "Repetera X"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:362
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:367
 msgctxt "design-builder-component-data"
 msgid "Repeat Y"
 msgstr "Repetera Y"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:363
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:368
 msgctxt "design-builder-component-data"
 msgid "Background Size"
 msgstr "Bakgrundsstorlek"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:364
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:369
 msgctxt "design-builder-component-data"
 msgid "Controls the CSS background-size value."
 msgstr "Kontrollerar CSS background-size värde."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:365
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:370
 msgctxt "design-builder-component-data"
 msgid "Cover"
 msgstr "Cover"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:366
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:371
 msgctxt "design-builder-component-data"
 msgid "Contain"
 msgstr "Contain"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:367
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:372
 msgctxt "design-builder-component-data"
 msgid "Auto"
 msgstr "Auto"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:368
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:373
 msgctxt "design-builder-component-data"
 msgid "Background Blend Mode"
 msgstr "Bakgrundsblandningsläge"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:369
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:374
 msgctxt "design-builder-component-data"
 msgid "Controls the CSS background-blend-mode."
 msgstr "Kontrollerar CSS background-blend-mode."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:370
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:375
 msgctxt "design-builder-component-data"
 msgid "Normal"
 msgstr "Normal"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:371
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:376
 msgctxt "design-builder-component-data"
 msgid "Overlay (mixes background image with background color)"
 msgstr "Overlay (blandar bakgrundsbild med bakgrundsfärg)"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:372
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:377
 msgctxt "design-builder-component-data"
 msgid "Header color scheme."
 msgstr "Sidhuvudets färgschema."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:373
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:378
 msgctxt "design-builder-component-data"
 msgid "Controls the header background, text contrast, and border color."
 msgstr "Kontrollerar sidhuvudets bakgrund, textkontrast och kantfärg."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:374
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:379
 msgctxt "design-builder-component-data"
 msgid "Min Height"
 msgstr "Minimal höjd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:375
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:380
 msgctxt "design-builder-component-data"
 msgid ""
 "Minimum height multiplier (times base 8px) used for both logotype and brand."
@@ -13601,12 +13757,12 @@ msgstr ""
 "Minimal höjd-multiplikator (gånger bas 8px) som används för både logotyp och "
 "varumärke."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:376
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:381
 msgctxt "design-builder-component-data"
 msgid "Max Height"
 msgstr "Maximal höjd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:377
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:382
 msgctxt "design-builder-component-data"
 msgid ""
 "Maximum height multiplier (times base 8px) used for both logotype and brand."
@@ -13614,12 +13770,12 @@ msgstr ""
 "Maximal höjd-multiplikator (gånger bas 8px) som används för både logotyp och "
 "varumärke."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:378
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:383
 msgctxt "design-builder-component-data"
 msgid "Auto Scale Curve"
 msgstr "Automatisk skalningskurva"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:379
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:384
 msgctxt "design-builder-component-data"
 msgid ""
 "Selects how quickly the logotype and brand scale with viewport width when "
@@ -13628,27 +13784,27 @@ msgstr ""
 "Väljer hur snabbt logotypen och varumärket skalas med visningsfönstrets "
 "bredd när automatisk skalning är aktiverad."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:380
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:385
 msgctxt "design-builder-component-data"
 msgid "Gentle"
 msgstr "Mild"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:381
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:386
 msgctxt "design-builder-component-data"
 msgid "Balanced"
 msgstr "Balanserad"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:382
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:387
 msgctxt "design-builder-component-data"
 msgid "Strong"
 msgstr "Fetstil"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:383
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:388
 msgctxt "design-builder-component-data"
 msgid "Logotype Auto Scale"
 msgstr "Logotypens automatiska skalning"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:384
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:389
 msgctxt "design-builder-component-data"
 msgid ""
 "Enables fluid scaling of the logotype or brand component based on available "
@@ -13659,168 +13815,168 @@ msgstr ""
 "på tillgängligt utrymme eller skärmstorlek. Använder en min/max/scale clamp-"
 "beräkning för smidig mobilanpassning."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:385
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:390
 msgctxt "design-builder-component-data"
 msgid "Controls header spacing and margin presence."
 msgstr "Kontrollerar sidhuvudets avstånd och marginal."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:386
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:391
 msgctxt "design-builder-component-data"
 msgid "Container Width"
 msgstr "Containerbredd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:387
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:392
 msgctxt "design-builder-component-data"
 msgid "Controls the rendered width of header containers."
 msgstr "Kontrollerar den renderade bredden på sidhuvudets behållare."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:388
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:393
 msgctxt "design-builder-component-data"
 msgid "Wide"
 msgstr "Bred"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:389
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:394
 msgctxt "design-builder-component-data"
 msgid "Full Width"
 msgstr "Fullbredd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:390
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:395
 msgctxt "design-builder-component-data"
 msgid "Inset Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:391
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:396
 msgctxt "design-builder-component-data"
 msgid "Scales the inner padding and gap of the header proportionally."
 msgstr "Skalar inre paddingen och gap i sidhuvudet proportionellt."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:392
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:397
 msgctxt "design-builder-component-data"
 msgid "Horizontal Margin"
 msgstr "Horisontell marginal"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:393
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:398
 msgctxt "design-builder-component-data"
 msgid "Enables or disables horizontal (left and right) margin on the header."
 msgstr ""
 "Aktiverar eller inaktiverar horisontell (vänster och höger) marginal på "
 "sidhuvudet."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:394
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:399
 msgctxt "design-builder-component-data"
 msgid "Disabled"
 msgstr "Inaktiverad"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:395
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:400
 msgctxt "design-builder-component-data"
 msgid "Enabled"
 msgstr "Aktiverad"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:396
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:401
 msgctxt "design-builder-component-data"
 msgid "Vertical Margin"
 msgstr "Vertikal marginal"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:397
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:402
 msgctxt "design-builder-component-data"
 msgid "Enables or disables vertical (top and bottom) margin on the header."
 msgstr ""
 "Aktiverar eller inaktiverar vertikal (över och under) marginal på sidhuvudet."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:398
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:403
 msgctxt "design-builder-component-data"
 msgid "Appearance"
 msgstr "Utseende"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:399
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:404
 msgctxt "design-builder-component-data"
 msgid "Visual rendering options for logotype masking."
 msgstr "Visuella renderingsalternativ för logotypmaskering."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:400
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:405
 msgctxt "design-builder-component-data"
 msgid "Masking"
 msgstr "Maskering"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:401
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:406
 msgctxt "design-builder-component-data"
 msgid "Enables or disables logotype masking."
 msgstr ""
 "Aktiverar eller inaktiverar logotypmaskering.\n"
 "HEAD"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:402
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:407
 msgctxt "design-builder-component-data"
 msgid "Popover"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:403
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:408
 msgctxt "design-builder-component-data"
 msgid "Color settings for dropdown and extended navigation panels."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:404
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:409
 msgctxt "design-builder-component-data"
 msgid "Popover Color Scheme"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:405
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:410
 msgctxt "design-builder-component-data"
 msgid ""
 "Sets the dropdown panel background, contrast, hover, and border colors "
 "together."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:406
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:411
 msgctxt "design-builder-component-data"
 msgid "The Popover component provides a simple way to add popovers."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:407
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:412
 msgctxt "design-builder-component-data"
 msgid "Site selector"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:408
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:413
 msgctxt "design-builder-component-data"
 msgid "Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:409
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:414
 msgctxt "design-builder-component-data"
 msgid ""
 "Controls the height using the same small, medium, and large steps as filled "
 "buttons."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:410
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:415
 msgctxt "design-builder-component-data"
 msgid "Small"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:411
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:416
 msgctxt "design-builder-component-data"
 msgid "Medium"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:412
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:417
 msgctxt "design-builder-component-data"
 msgid "Large"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:413
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:418
 msgctxt "design-builder-component-data"
 msgid "Border radius"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:414
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:419
 msgctxt "design-builder-component-data"
 msgid ""
 "The Site selector component provides a compact way to switch between sites "
 "or audiences."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:415
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:420
 #, fuzzy
 #| msgctxt "design-builder-component-data"
 #| msgid ""
@@ -13834,35 +13990,35 @@ msgstr ""
 "Komponentlokala storleks- och avståndsinställningar för drawer-panelen och "
 "dess navigationsobjekt."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:416
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:421
 #, fuzzy
 #| msgid "Slider"
 msgctxt "design-builder-component-data"
 msgid "Slide Gap"
 msgstr "Bildspel"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:417
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:422
 msgctxt "design-builder-component-data"
 msgid ""
 "Space between slides, measured in base units. A slider instance can override "
 "this through its gap parameter."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:418
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:423
 #, fuzzy
 #| msgid "Track Changes"
 msgctxt "design-builder-component-data"
 msgid "Track Insets"
 msgstr "Spåra ändringar"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:419
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:424
 msgctxt "design-builder-component-data"
 msgid ""
 "Horizontal inset inside the scroll track, measured in base units. A slider "
 "instance can override this through its padding parameter."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:420
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:425
 #, fuzzy
 #| msgctxt "design-builder-component-data"
 #| msgid "Shadow Color"
@@ -13870,21 +14026,21 @@ msgctxt "design-builder-component-data"
 msgid "Card Shadow Clearance"
 msgstr "Kontrollerar färgen som används av drawer-skuggan."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:421
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:426
 msgctxt "design-builder-component-data"
 msgid ""
 "Vertical room reserved around cards so their shadows remain visible, "
 "measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:422
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:427
 #, fuzzy
 #| msgid "Next slide"
 msgctxt "design-builder-component-data"
 msgid "Next-slide Peek"
 msgstr "Gå till nästa bild"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:423
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:428
 #, fuzzy
 #| msgid "Shows part of the next slide in compact slider layouts."
 msgctxt "design-builder-component-data"
@@ -13892,145 +14048,145 @@ msgid ""
 "Visible width of the next card on compact sliders, measured in base units."
 msgstr "Visar en del av nästa bild i kompakta bildspelslayouter."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:424
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:429
 msgctxt "design-builder-component-data"
 msgid "Peek Edge Fade"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:425
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:430
 msgctxt "design-builder-component-data"
 msgid "Width of the soft fade at the viewport edge, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:426
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:431
 #, fuzzy
 #| msgid "Preamble"
 msgctxt "design-builder-component-data"
 msgid "Preamble Measure"
 msgstr "Ingress"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:427
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:432
 msgctxt "design-builder-component-data"
 msgid "Maximum readable line length for the slider preamble."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:428
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:433
 #, fuzzy
 #| msgid "Content width"
 msgctxt "design-builder-component-data"
 msgid "Slide Content Maximum Width"
 msgstr "Bredd på innehåll"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:429
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:434
 msgctxt "design-builder-component-data"
 msgid "Maximum width of centered slide content, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:430
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:435
 #, fuzzy
 #| msgid "Set a minumum height"
 msgctxt "design-builder-component-data"
 msgid "Segment Card Minimum Height"
 msgstr "Välj en minsta höjd"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:431
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:436
 msgctxt "design-builder-component-data"
 msgid ""
 "Minimum height for card-layout segments inside a slider, measured in base "
 "units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:432
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:437
 #, fuzzy
 #| msgid "Handheld Controller"
 msgctxt "design-builder-component-data"
 msgid "Header and Controls"
 msgstr "Handhållen Controller"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:433
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:438
 msgctxt "design-builder-component-data"
 msgid ""
 "Fine-tune the title row, touch target and autoplay control without changing "
 "global spacing tokens."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:434
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:439
 #, fuzzy
 #| msgid "Sheets Column Swap"
 msgctxt "design-builder-component-data"
 msgid "Header Column Gap"
 msgstr "Sheets Column Swap"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:435
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:440
 msgctxt "design-builder-component-data"
 msgid ""
 "Space between title content and its navigation controls, measured in base "
 "units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:436
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:441
 #, fuzzy
 #| msgid "Header logotype"
 msgctxt "design-builder-component-data"
 msgid "Header Row Gap"
 msgstr "Logotyp för sidhuvud"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:437
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:442
 msgctxt "design-builder-component-data"
 msgid "Space between title and preamble rows, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:438
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:443
 #, fuzzy
 #| msgid "Border Bottom"
 msgctxt "design-builder-component-data"
 msgid "Header Bottom Gap"
 msgstr "Border Botten"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:439
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:444
 msgctxt "design-builder-component-data"
 msgid ""
 "Space below the title area and above the slider track, measured in base "
 "units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:440
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:445
 #, fuzzy
 #| msgid "Noise Control Off"
 msgctxt "design-builder-component-data"
 msgid "Floating Control Offset"
 msgstr "Bullerkontroll av"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:441
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:446
 msgctxt "design-builder-component-data"
 msgid "Offset for floating navigation controls, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:442
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:447
 #, fuzzy
 #| msgid "Page Control"
 msgctxt "design-builder-component-data"
 msgid "Large Control Inset"
 msgstr "Sidkontroll"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:443
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:448
 msgctxt "design-builder-component-data"
 msgid ""
 "Inset for floating navigation controls in larger containers, measured in "
 "base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:444
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:449
 msgctxt "design-builder-component-data"
 msgid "Autoplay Control Size"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:445
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:450
 msgctxt "design-builder-component-data"
 msgid "Size of the play/pause control, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:446
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:451
 #, fuzzy
 #| msgctxt "design-builder-token-data"
 #| msgid "Alpha Contrast"
@@ -14038,49 +14194,49 @@ msgctxt "design-builder-component-data"
 msgid "Autoplay Control Inset"
 msgstr "Alfakontrast"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:447
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:452
 msgctxt "design-builder-component-data"
 msgid "Inset for the play/pause control, measured in base units."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:448
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:453
 msgctxt "design-builder-component-data"
 msgid "Controls local fade timing while preserving reduced-motion behavior."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:449
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:454
 #, fuzzy
 #| msgid "Slider ratio"
 msgctxt "design-builder-component-data"
 msgid "Slide Fade Duration"
 msgstr "Storleksförhållande"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:450
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:455
 msgctxt "design-builder-component-data"
 msgid "Duration of the visibility fade used by ordinary slides."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:451
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:456
 msgctxt "design-builder-component-data"
 msgid "Peek Edge Fade Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:452
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:457
 msgctxt "design-builder-component-data"
 msgid "Duration of the edge-fade handoff when the final slide is reached."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:453
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:458
 msgctxt "design-builder-component-data"
 msgid "Autoplay Control Fade Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:454
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:459
 msgctxt "design-builder-component-data"
 msgid "Duration of the play/pause control reveal."
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:455
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:460
 #, fuzzy
 #| msgctxt "design-builder-component-data"
 #| msgid ""
@@ -14089,26 +14245,26 @@ msgctxt "design-builder-component-data"
 msgid "Component-local colors for navigation and the autoplay control."
 msgstr "Komponentlokala färgval för drawer-paneler och navigationsområden."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:456
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:461
 #, fuzzy
 #| msgid "Navigation"
 msgctxt "design-builder-component-data"
 msgid "Navigation Color"
 msgstr "Navigering"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:457
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:462
 #, fuzzy
 #| msgid "Show navigation on hover"
 msgctxt "design-builder-component-data"
 msgid "Controls the navigation icon color."
 msgstr "Visa navigering vid hovring"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:458
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:463
 msgctxt "design-builder-component-data"
 msgid "Autoplay Control Background"
 msgstr ""
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:459
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:464
 #, fuzzy
 #| msgctxt "design-builder-component-data"
 #| msgid "Controls the color used by the drawer shadow."
@@ -14116,7 +14272,7 @@ msgctxt "design-builder-component-data"
 msgid "Controls the circular surface behind the play/pause icon."
 msgstr "Kontrollerar färgen som används av drawer-skuggan."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:460
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:465
 #, fuzzy
 #| msgctxt "design-builder-component-data"
 #| msgid "Controls the opacity of the footer background image layer."
@@ -14124,14 +14280,14 @@ msgctxt "design-builder-component-data"
 msgid "Controls the overlay tone for content slides."
 msgstr "Kontrollerar opaciteten för bakgrundsbildslagret i sidfoten."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:461
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:466
 #, fuzzy
 #| msgid "Opacity"
 msgctxt "design-builder-component-data"
 msgid "Overlay Opacity"
 msgstr "Opacitet"
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:462
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:467
 #, fuzzy
 #| msgctxt "design-builder-component-data"
 #| msgid "Controls the opacity of the subfooter background layer."
@@ -14139,7 +14295,7 @@ msgctxt "design-builder-component-data"
 msgid "Controls the opacity of the slide content overlay."
 msgstr "Kontrollerar opaciteten för subfooter bakgrundslagret."
 
-#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:463
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:468
 msgctxt "design-builder-component-data"
 msgid ""
 "A dependency-free, container-aware scroll-snap slider with native touch "
@@ -18935,10 +19091,6 @@ msgstr "Rengöringshink"
 #: library/Theme/Icon.php:886
 msgid "Cleaning Services"
 msgstr "Städtjänster"
-
-#: library/Theme/Icon.php:887
-msgid "Clear"
-msgstr "Rensa"
 
 #: library/Theme/Icon.php:888
 msgid "Clear All"
@@ -34449,21 +34601,69 @@ msgstr ""
 msgid "http://www.helsingborg.se"
 msgstr ""
 
+#~ msgid "New conversation"
+#~ msgstr "Ny konversation"
+
 #, fuzzy
-msgid "Custom background color"
-msgstr "Bakgrundsfärg för ikon"
+#~ msgid "Custom background color"
+#~ msgstr "Bakgrundsfärg för ikon"
 
-msgid "Wrap around"
-msgstr "Återgå till början"
+#~ msgid "Wrap around"
+#~ msgstr "Återgå till början"
 
-msgid "Go to first slide when last item is reached"
-msgstr "Återgå till den första vyn när det inte finns fler vyer att visa"
+#~ msgid "Go to first slide when last item is reached"
+#~ msgstr "Återgå till den första vyn när det inte finns fler vyer att visa"
 
-msgid "wrapAround"
-msgstr "wrapAround"
+#~ msgid "wrapAround"
+#~ msgstr "wrapAround"
 
-msgid "Amount of preview"
-msgstr "Andel visning av föregående/nästa"
+#~ msgid "Amount of preview"
+#~ msgstr "Andel visning av föregående/nästa"
+
+#~ msgid "Only enable this assistant for logged-in users."
+#~ msgstr "Tillåt endast denna assistent för inloggade användare."
+
+#~ msgid "Offering sponsorship"
+#~ msgstr "Erbjuder sponsring"
+
+#~ msgid "Sponsorship conditions"
+#~ msgstr "Villkor för sponsringen"
+
+#~ msgid "Company"
+#~ msgstr "Företag"
+
+#~ msgid "Seeking sponsorship"
+#~ msgstr "Söker sponsring"
+
+#~ msgid "About the sponsorship request"
+#~ msgstr "Om sponsoruppdraget"
+
+#~ msgid "What we need"
+#~ msgstr "Det här behöver vi"
+
+#~ msgid "Association"
+#~ msgstr "Förening"
+
+#~ msgid "Practical information"
+#~ msgstr "Praktisk information"
+
+#~ msgid "Start date"
+#~ msgstr "Startdatum"
+
+#~ msgid "End date"
+#~ msgstr "Slutdatum"
+
+#~ msgid "What is offered"
+#~ msgstr "Det här erbjuds"
+
+#~ msgid "Organization number"
+#~ msgstr "Organisationsnummer"
+
+#~ msgid "Deadline"
+#~ msgstr "Sista svarsdag"
+
+#~ msgid "Counter-performance"
+#~ msgstr "Motprestation"
 
 #~ msgid ""
 #~ "If set to 0, no preview will be show. If preview of previous and next "
@@ -34472,108 +34672,3 @@ msgstr "Andel visning av föregående/nästa"
 #~ "Om värdet sätts till 0 förhandsvisas ingenting av kommande/föregående "
 #~ "objekt i bildspelet. Värdet borde alltid vara högre än \"Luft mellan "
 #~ "slides\" om förhandsvisning önskas."
-
-msgid "Only enable this assistant for logged-in users."
-msgstr "Tillåt endast denna assistent för inloggade användare."
-
-msgid "Offering sponsorship"
-msgstr "Erbjuder sponsring"
-
-msgid "About the offer"
-msgstr "Om erbjudandet"
-
-msgid "Sponsorship conditions"
-msgstr "Villkor för sponsringen"
-
-msgid "About the company"
-msgstr "Om företaget"
-
-msgid "Company"
-msgstr "Företag"
-
-msgid "Seeking sponsorship"
-msgstr "Söker sponsring"
-
-msgid "About the sponsorship request"
-msgstr "Om sponsoruppdraget"
-
-msgid "What we need"
-msgstr "Det här behöver vi"
-
-msgid "About the association"
-msgstr "Om föreningen"
-
-msgid "Association"
-msgstr "Förening"
-
-msgid "Practical information"
-msgstr "Praktisk information"
-
-msgid "Start date"
-msgstr "Startdatum"
-
-msgid "End date"
-msgstr "Slutdatum"
-
-msgid "What is offered"
-msgstr "Det här erbjuds"
-
-msgid "Organization number"
-msgstr "Organisationsnummer"
-
-msgid "Deadline"
-msgstr "Sista svarsdag"
-
-msgid "Counter-performance"
-msgstr "Motprestation"
-
-msgid "Sponsorship request"
-msgstr "Sponsoruppdrag"
-
-msgid "Sponsorship offer"
-msgstr "Sponsorerbjudande"
-
-msgid "Support needed by"
-msgstr "Backningen behövs senast"
-
-msgid "Sponsorship date"
-msgstr "Datum för backningen"
-
-msgid "Sponsorship location"
-msgstr "Plats för backningen"
-
-msgid "What the association needs"
-msgstr "Det här behöver föreningen"
-
-msgid "What the company wants to contribute"
-msgstr "Det här vill företaget bidra med"
-
-msgid "Main activity of the association"
-msgstr "Föreningens huvudsakliga verksamhet"
-
-msgid "What the association looks for in a sponsor"
-msgstr "Det här söker föreningen hos en backare"
-
-msgid "Things to keep in mind"
-msgstr "Särskilt att tänka på"
-
-msgid "What the association can offer in return"
-msgstr "Det här kan föreningen erbjuda som tack"
-
-msgid "What the company would like in return"
-msgstr "Det här önskar företaget i gengäld"
-
-msgid "Go to contact details"
-msgstr "Till kontaktuppgifter"
-
-msgid "About the activity"
-msgstr "Om aktiviteten"
-
-msgid "Sponsorship at a glance"
-msgstr "Backningen i korthet"
-
-msgid "Visit the association’s website"
-msgstr "Besök Föreningens webbplats"
-
-msgid "Visit the company’s website"
-msgstr "Besök Företagets webbplats"
