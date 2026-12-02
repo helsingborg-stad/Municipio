@@ -54,6 +54,8 @@ readonly class ApplePassCardConfig
         return $this->enabled
             && $this->appleWalletConfig->hasConfiguration()
             && is_dir($this->getTemplateDirectory())
+            && is_file($this->getTemplateDirectory() . '/pass.json')
+            && is_readable($this->getTemplateDirectory() . '/pass.json')
             && is_readable($this->getCertificatePath());
     }
 }
