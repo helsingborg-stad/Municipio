@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Municipio\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/municipio\n"
 "POT-Creation-Date: 2026-12-02 10:37+0100\n"
-"PO-Revision-Date: 2026-12-02 10:38+0100\n"
+"PO-Revision-Date: 2026-12-02 10:48+0100\n"
 "Last-Translator: \n"
 "Language-Team: Svenska\n"
 "Language: sv_SE\n"
@@ -1319,7 +1319,6 @@ msgstr "normal"
 
 #: Modularity/source/php/AcfFields/php/mod-hero.php:366
 #: library/Customizer/Sections/ErrorPages.php:54
-#, fuzzy
 msgid "Buttons"
 msgstr "Knappar"
 
@@ -1406,7 +1405,6 @@ msgstr "Färg"
 #: library/Customizer/Sections/Menu/Siteselector.php:84
 #: library/Customizer/Sections/Menu/Tabmenu.php:22
 #: library/Customizer/Sections/Search.php:149
-#, fuzzy
 msgid "Primary"
 msgstr "Primär"
 
@@ -1758,9 +1756,8 @@ msgid "Enables filtering using a input field."
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:157
-#, fuzzy
 msgid "Spaced sections"
-msgstr "Spara inställningar"
+msgstr "Sektioner med mellanrum"
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:161
 msgid "Accordion items will have some space between them"
@@ -1779,7 +1776,6 @@ msgid "Column title"
 msgstr "Kolumntitel"
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:317
-#, fuzzy
 msgid "Highlight first input"
 msgstr "Betona första inlägget"
 
@@ -1788,9 +1784,8 @@ msgid "Makes the first input bigger"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:366
-#, fuzzy
 msgid "Show title above image"
-msgstr "Visa utvald bild"
+msgstr "Visa titel över bilden"
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:370
 msgid "Show title above the card image instead of grouped with text"
@@ -1810,9 +1805,8 @@ msgid "Image position"
 msgstr "Placera bild"
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:444
-#, fuzzy
 msgid "right"
-msgstr "Till höger om innehållet"
+msgstr "Höger"
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:485
 #: Modularity/source/php/AcfFields/php/mod-posts-displau.php:723
@@ -1876,9 +1870,8 @@ msgid "UniqueId"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:770
-#, fuzzy
 msgid "Link description"
-msgstr "Beskrivning"
+msgstr "Länkbeskrivning"
 
 #: Modularity/source/php/AcfFields/php/mod-manual-input.php:799
 #: Modularity/source/php/AcfFields/php/mod-map.php:391
@@ -2096,9 +2089,8 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:12
-#, fuzzy
 msgid "Markdown URL"
-msgstr "Kartans inbäddningsadress"
+msgstr "Markdown URL"
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:17
 msgid ""
@@ -2111,23 +2103,20 @@ msgid "https://raw.githubusercontent.com/readme.md"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:32
-#, fuzzy
 msgid "Show source"
-msgstr "Visa mer"
+msgstr "Visa källa"
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:44
-#, fuzzy
 msgid "Display the source url"
-msgstr "Datakälla"
+msgstr "Visa datakällan"
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:52
 msgid "Wrap in container"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:72
-#, fuzzy
 msgid "Supported providers"
-msgstr "Välj en leverantör"
+msgstr "Leverantörer som stöds"
 
 #: Modularity/source/php/AcfFields/php/mod-markdown.php:84
 msgid "ABC"
@@ -2294,14 +2283,12 @@ msgstr "Text"
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:69
 #: library/AcfFields/php/options-menu-mega.php:47
-#, fuzzy
 msgid "Icon position"
 msgstr "Position för ikon"
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:82
-#, fuzzy
 msgid "Left of text"
-msgstr "Alt text"
+msgstr "Vänster om text"
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:83
 msgid "Right of text"
@@ -2312,7 +2299,6 @@ msgstr ""
 #: library/AcfFields/php/options-menu-style.php:10
 #: library/Customizer/Sections/Archive.php:47
 #: library/Customizer/Sections/Icons.php:14 library/Theme/Icon.php:3721
-#, fuzzy
 msgid "Style"
 msgstr "Stil"
 
@@ -2348,9 +2334,8 @@ msgstr ""
 "Använd titeln på dialogrutans innehållspost som rubrik för denna dialogruta."
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:290
-#, fuzzy
 msgid "Show as panel"
-msgstr "Visa som dropdown"
+msgstr "Visa som panel"
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:294
 msgid "Enable a panel layout that cover the whole page when opened."
@@ -2365,9 +2350,8 @@ msgid "Empty as default is set to max width 800px."
 msgstr "Tom som standard är inställd på maxbredd 800px."
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:339
-#, fuzzy
 msgid "Select size"
-msgstr "Välj en leverantör"
+msgstr "Välj storlek"
 
 #: Modularity/source/php/AcfFields/php/mod-modal.php:349
 #: library/Theme/Icon.php:2794
@@ -2759,9 +2743,8 @@ msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-posts-source.php:267
 #: library/Customizer/Sections/Component/FooterSub.php:58
-#, fuzzy
 msgid "Link title"
-msgstr "Länkstil"
+msgstr "Länktitel"
 
 #: Modularity/source/php/AcfFields/php/mod-posts-source.php:287
 msgid "Visa mer"
@@ -4464,10 +4447,8 @@ msgid "Please fill in all required fields."
 msgstr "Vänligen fyll i alla obligatoriska fält."
 
 #: Modularity/source/php/BlockManager.php:592
-#, fuzzy
-#| msgid "Below Settings"
 msgid "Block settings"
-msgstr "Under inställningar"
+msgstr "Blockinställningar"
 
 #: Modularity/source/php/Display.php:750
 #: Modularity/templates/widget/form.php:30
@@ -4475,8 +4456,6 @@ msgid "Edit module"
 msgstr "Redigera modul"
 
 #: Modularity/source/php/Editor.php:74
-#, fuzzy
-#| msgid "View page"
 msgid "View Page"
 msgstr "Visa sida"
 
@@ -4485,10 +4464,8 @@ msgid "Modularity editor"
 msgstr ""
 
 #: Modularity/source/php/Editor.php:166
-#, fuzzy
-#| msgid "Edit"
 msgid "Editor"
-msgstr "Redigera"
+msgstr "Redigerare"
 
 #: Modularity/source/php/Editor.php:184
 msgid "Save modules"
@@ -4515,9 +4492,8 @@ msgid "Page not loaded before saving changes."
 msgstr ""
 
 #: Modularity/source/php/Editor.php:618
-#, fuzzy
 msgid "No post id found"
-msgstr "Placera bild"
+msgstr "Inget id för inlägget hittades"
 
 #: Modularity/source/php/Editor.php:630
 msgid "Modules saved"
@@ -4606,10 +4582,8 @@ msgid "Audio"
 msgstr "Ljud"
 
 #: Modularity/source/php/Module/Audio/Audio.php:17
-#, fuzzy
-#| msgid "Outputs an image"
 msgid "Outputs an audio module."
-msgstr "Visar en bild"
+msgstr "Visar en ljudmodul."
 
 #: Modularity/source/php/Module/Breadcrumbs/Breadcrumbs.php:17
 #: Modularity/source/php/Module/Breadcrumbs/Breadcrumbs.php:18
@@ -4651,7 +4625,6 @@ msgid "An invalid embed code was provided."
 msgstr ""
 
 #: Modularity/source/php/Module/Curator/Curator.php:134
-#, fuzzy
 msgid "Could not get the feed at this moment, please try again later."
 msgstr "Det gick inte att hämta flödet just nu, försök igen senare."
 
@@ -4660,22 +4633,17 @@ msgid "Dividers"
 msgstr "Avdelare"
 
 #: Modularity/source/php/Module/Divider/Divider.php:17
-#, fuzzy
-#| msgid "Add Modal Content"
 msgid "Add a content divider."
-msgstr "Lägg till dialogruteinnehåll"
+msgstr "Lägg till en avdelare"
 
 #: Modularity/source/php/Module/FilesList/FilesList.php:18
-#, fuzzy
-#| msgid "Outputs an interactive map"
 msgid "Outputs a file archive."
-msgstr "Visar en interaktiv karta"
+msgstr "Visar ett filarkiv"
 
 #: Modularity/source/php/Module/Gallery/Gallery.php:17
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/ExhibitionEventFormFactory.php:48
-#, fuzzy
 msgid "Gallery"
-msgstr "mod-gallery"
+msgstr "Galleri"
 
 #: Modularity/source/php/Module/Gallery/Gallery.php:18
 msgid "Galleries"
@@ -4714,10 +4682,8 @@ msgid "Iframe"
 msgstr "Iframe"
 
 #: Modularity/source/php/Module/Iframe/Iframe.php:16
-#, fuzzy
-#| msgid "Outputs an image"
 msgid "Outputs an embedded page."
-msgstr "Visar en bild"
+msgstr "Visar en inbäddad sida."
 
 #: Modularity/source/php/Module/Iframe/Iframe.php:44
 #: Modularity/source/php/Module/Map/Map.php:123
@@ -4767,22 +4733,16 @@ msgid "Index card to use as an entry point for a \"content section\"."
 msgstr "Index-rutor att använda som ingångar till undersidor."
 
 #: Modularity/source/php/Module/InlayList/InlayList.php:15
-#, fuzzy
-#| msgid "mod-inlaylist"
 msgid "Inlay List"
-msgstr "mod-inlaylist"
+msgstr "Inläggslista"
 
 #: Modularity/source/php/Module/InlayList/InlayList.php:16
-#, fuzzy
-#| msgid "Play Lesson"
 msgid "Inlay Lists"
-msgstr "Spela lektion"
+msgstr "Inläggslistor"
 
 #: Modularity/source/php/Module/InlayList/InlayList.php:17
-#, fuzzy
-#| msgid "Outputs one or more contacts"
 msgid "Outputs one or more posts from selected post-type."
-msgstr "Visar en eller flera kontakter"
+msgstr "Visar en eller fler inlägg från valda posttyper."
 
 #: Modularity/source/php/Module/InteractiveMap/InteractiveMap.php:24
 msgid "Interactive map"
