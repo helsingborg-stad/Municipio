@@ -4,6 +4,7 @@ namespace Municipio\SchemaData\SchemaObjectFromPost;
 
 use Municipio\SchemaData\Config\Contracts\TryGetSchemaTypeFromPostType;
 use Municipio\SchemaData\SchemaPropertyValueSanitizer\SchemaPropertyValueSanitizerInterface;
+use Municipio\SchemaData\Utils\CachedGetSchemaPropertiesWithParamTypes;
 use Municipio\SchemaData\Utils\GetSchemaPropertiesWithParamTypesInterface;
 use WpService\Contracts\GetPostMeta;
 use WpService\Contracts\GetThePostThumbnailUrl;
@@ -35,6 +36,11 @@ class SchemaObjectFromPostFactory implements FactoryInterface
         $instance = new SchemaObjectWithNameFromTitle($instance);
         $instance = new SchemaObjectWithImageFromFeaturedImage($instance, $this->wpService);
 
-        return new SchemaObjectFromPostMeta($this->wpService, $instance, $this->getSchemaPropertiesWithParamTypes, $this->schemaPropSanitizer);
+        return new SchemaObjectFromPostMeta(
+            $this->wpService,
+            $instance,
+            new CachedGetSchemaPropertiesWithParamTypes($this->getSchemaPropertiesWithParamTypes),
+            $this->schemaPropSanitizer
+        );
     }
 }
