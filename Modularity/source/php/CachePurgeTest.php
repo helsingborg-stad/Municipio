@@ -94,6 +94,53 @@ class CachePurgeTest extends TestCase
         static::assertNotNull($this->fragmentStore->get($this->fragmentStore->getKey(77, 'hash')));
     }
 
+    #[TestDox('purgePageCache() resolves database page IDs as integers before purging')]
+    public function testPurgePageCacheConvertsDatabasePageIdsToIntegers(): void
+    {
+        // Arrange
+        global $wpdb;
+        $previousWpdb = $wpdb ?? null;
+        $wpdb = $this->createMock(\wpdb::class);
+        $wpdb->posts = 'wp_posts';
+        $wpdb->postmeta = 'wp_postmeta';
+        $wpdb->method('get_results')->willReturnOnConsecutiveCalls(
+            [(object) ['post_id' => '5758'], (object) []],
+            [(object) ['post_id' => '5759'], (object) ['post_id' => 5760]],
+        );
+        $wpService = $this->createWpService(postType: 'mod-fileslist', postsModuleIds: []);
+        $cachePurge = new CachePurge($this->fragmentStore, $wpService);
+
+        try {
+            // Act
+            $result = $cachePurge->purgePageCache(5791);
+
+            // Assert
+            static::assertTrue($result);
+            static::assertSame([5758, 5759, 5760], $wpService->permalinkPostIds);
+            static::assertSame([
+                ['https://example.test/5758', ['method' => 'PURGE', 'timeout' => 2, 'redirection' => 0, 'blocking' => false]],
+                ['https://example.test/5759', ['method' => 'PURGE', 'timeout' => 2, 'redirection' => 0, 'blocking' => false]],
+                ['https://example.test/5760', ['method' => 'PURGE', 'timeout' => 2, 'redirection' => 0, 'blocking' => false]],
+            ], $wpService->requests);
+        } finally {
+            $wpdb = $previousWpdb;
+        }
+    }
+
+    #[TestDox('purgePageCache() skips revisions and non-module posts')]
+    public function testPurgePageCacheSkipsRevisionsAndNonModulePosts(): void
+    {
+        // Arrange
+        $revisionService = $this->createWpService(postType: 'mod-fileslist', postsModuleIds: [], isRevision: true);
+        $pageService = $this->createWpService(postType: 'page', postsModuleIds: []);
+
+        // Act / Assert
+        static::assertFalse((new CachePurge($this->fragmentStore, $revisionService))->purgePageCache(5791));
+        static::assertFalse((new CachePurge($this->fragmentStore, $pageService))->purgePageCache(5791));
+        static::assertSame([], $revisionService->requests);
+        static::assertSame([], $pageService->requests);
+    }
+
     // @mago-expect lint:no-boolean-flag-parameter
     /**
      * @param list<int> $postsModuleIds
@@ -115,6 +162,12 @@ class CachePurgeTest extends TestCase
 
             /** @var list<array{string, callable, int}> */
             public array $actions = [];
+
+            /** @var list<int|\WP_Post> */
+            public array $permalinkPostIds = [];
+
+            /** @var list<array{string, array}> */
+            public array $requests = [];
 
             public function addAction(string $hookName, callable $callback, int $priority = 10, int $acceptedArgs = 1): true
             {
@@ -146,11 +199,13 @@ class CachePurgeTest extends TestCase
             // @mago-expect lint:no-boolean-flag-parameter
             public function getThePermalink(int|\WP_Post $post = 0, bool $leavename = false): string|false
             {
-                return false;
+                $this->permalinkPostIds[] = $post;
+                return 'https://example.test/' . ($post instanceof \WP_Post ? $post->ID : $post);
             }
 
             public function wpRemoteRequest(string $url, array $args = []): array|\WP_Error
             {
+                $this->requests[] = [$url, $args];
                 return [];
             }
         };
