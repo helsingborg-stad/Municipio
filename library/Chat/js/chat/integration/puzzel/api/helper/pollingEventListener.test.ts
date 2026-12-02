@@ -1,4 +1,4 @@
-import PollingEventListener from "./pollingEventListener";
+import PollingEventListener, { HIDDEN_PAGE_POLL_INTERVAL_MS } from "./pollingEventListener";
 
 describe("PollingEventListener", () => {
 	beforeEach(() => {
@@ -186,5 +186,46 @@ describe("PollingEventListener", () => {
 		// Assert
 		expect(executeOne).toHaveBeenCalledTimes(1);
 		expect(executeTwo).toHaveBeenCalledTimes(2);
+	});
+
+	describe("in a background tab", () => {
+		const setVisibility = (state: DocumentVisibilityState) => {
+			jest.spyOn(document, "visibilityState", "get").mockReturnValue(state);
+		};
+
+		it("polls at most every HIDDEN_PAGE_POLL_INTERVAL_MS while the page is hidden", async () => {
+			// Arrange
+			const listener = new PollingEventListener<string>();
+			const execute = jest.fn().mockResolvedValue([]);
+			await listener.listen("conv-1", jest.fn(), execute, 1000, "poll failed");
+			setVisibility("hidden");
+
+			// Act
+			await jest.advanceTimersByTimeAsync(HIDDEN_PAGE_POLL_INTERVAL_MS - 1000);
+			const callsWhileWaiting = execute.mock.calls.length;
+			await jest.advanceTimersByTimeAsync(1000);
+
+			// Assert
+			expect(callsWhileWaiting).toBe(1);
+			expect(execute).toHaveBeenCalledTimes(2);
+		});
+
+		it("goes back to the normal pace once the page is shown again", async () => {
+			// Arrange
+			const listener = new PollingEventListener<string>();
+			const execute = jest.fn().mockResolvedValue([]);
+			await listener.listen("conv-1", jest.fn(), execute, 1000, "poll failed");
+			setVisibility("hidden");
+			await jest.advanceTimersByTimeAsync(3000);
+			const callsWhileHidden = execute.mock.calls.length;
+
+			// Act
+			setVisibility("visible");
+			await jest.advanceTimersByTimeAsync(3000);
+
+			// Assert
+			expect(callsWhileHidden).toBe(1);
+			expect(execute).toHaveBeenCalledTimes(4);
+		});
 	});
 });

@@ -3,6 +3,8 @@ export {};
 declare global {
 	interface MunicipioChatLocale {
 		errorMessage: string;
+		chatClosed: string;
+		messageNotSent: string;
 		queuePosition: string;
 		agentLeftChatInactive: string;
 		userLeftChatInactive: string;
@@ -49,10 +51,16 @@ declare global {
 	}
 
 	interface ChatInitializerInterface {
-		init(chat: any): Promise<boolean>;
+		init(name?: string|null): Promise<boolean>;
+		hasAvailableAssistant(): Promise<boolean>;
 	}
 
 	interface ChatIntegrationInterface {
 		init(): Promise<this|false>;
+		/**
+		 * A cheap check, run on page load, of whether the integration can start; init() runs when the
+		 * chat is opened. Integrations without it are counted as able to start.
+		 */
+		canStart?(): Promise<boolean>;
 	}
 }

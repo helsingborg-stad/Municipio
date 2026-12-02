@@ -91,6 +91,70 @@ describe("ChatHandler", () => {
 		expect(handler.isSessionEnded()).toBe(false);
 	});
 
+	it("notifies session ended listeners once when the session ends, and again after a new session ends", () => {
+		// Arrange
+		const handler = new ChatHandler(createChat());
+		const listener = jest.fn();
+		handler.onSessionEnded(listener);
+
+		// Act
+		handler.endSession();
+		handler.endSession();
+		const callsAfterFirstSession = listener.mock.calls.length;
+		handler.startNewSession();
+		handler.endSession();
+
+		// Assert
+		expect(callsAfterFirstSession).toBe(1);
+		expect(listener).toHaveBeenCalledTimes(2);
+	});
+
+	describe("markMessageFailed", () => {
+		afterEach(() => {
+			delete (globalThis as any).municipioChatLocale;
+		});
+
+		const createMessage = () => {
+			const container = document.createElement("div");
+			container.innerHTML = `<div data-js-chat-message>Hello</div>`;
+			return { container, getMessageContainer: () => container };
+		};
+
+		it("adds an error below the message, once", () => {
+			// Arrange
+			const handler = new ChatHandler(createChat());
+			const message = createMessage();
+
+			// Act
+			handler.markMessageFailed(message);
+			handler.markMessageFailed(message);
+
+			// Assert
+			const errors = message.container.querySelectorAll(".municipio-chat__message-error");
+			expect(errors).toHaveLength(1);
+			expect(errors[0].textContent).toBe("The message could not be sent");
+			expect(errors[0].getAttribute("role")).toBe("alert");
+			expect(message.container.classList.contains("municipio-chat__message--failed")).toBe(true);
+		});
+
+		it("uses the localized text", () => {
+			// Arrange
+			(globalThis as any).municipioChatLocale = { messageNotSent: "Meddelandet kunde inte skickas" };
+			const message = createMessage();
+
+			// Act
+			new ChatHandler(createChat()).markMessageFailed(message);
+
+			// Assert
+			expect(message.container.querySelector(".municipio-chat__message-error")?.textContent)
+				.toBe("Meddelandet kunde inte skickas");
+		});
+
+		it("does nothing for a message without a container", () => {
+			expect(() => new ChatHandler(createChat()).markMessageFailed({})).not.toThrow();
+		});
+	});
+
 	it("forwards the detail of chat:message-added events to the listener", () => {
 		// Arrange
 		const chat = createChat();

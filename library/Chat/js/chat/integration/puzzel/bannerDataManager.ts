@@ -39,6 +39,11 @@ class BannerDataManager implements BannerDataManagerInterface {
         return document.createTextNode(text);
     }
 
+    public getChatClosedBannerContent(): Node {
+        const text = getLocalizedString("chatClosed", "The chat is closed right now, please try again later");
+        return document.createTextNode(text);
+    }
+
     private buildNode(...nodes: Node[]): DocumentFragment {
         const fragment = document.createDocumentFragment();
 

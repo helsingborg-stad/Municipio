@@ -18,6 +18,8 @@ import PuzzelOutgoingChatHandler from "./handler/puzzelOutgoingChatHandler";
 import PuzzelTypingIndicatorHandler from "./handler/puzzelTypingIndicatorHandler";
 import Puzzel from "./puzzel";
 import PuzzelAvailabilityManager from "./puzzelAvailabilityManager";
+import CachedPuzzelAvailability from "./cachedPuzzelAvailability";
+import { SESSION_ID_KEY } from "../../enums";
 import PuzzelConversationManager from "./puzzelConversationManager";
 import BannerDataManager from "./bannerDataManager";
 import InfoDataManager from "./infoDataManager";
@@ -37,6 +39,11 @@ export function createPuzzel(
         new GetQueueInfo(puzzelConfig, puzzelAuthenticator),
     );
 
+    const cachedAvailability = new CachedPuzzelAvailability(
+        puzzelAvailabilityManager,
+        `${SESSION_ID_KEY.PUZZEL_AVAILABILITY}:${puzzelConfig.getCustomerId()}:${puzzelConfig.getVisualQueueId()}`,
+    );
+
     const puzzelConversationManager = new PuzzelConversationManager(
         new StartConversation(puzzelConfig, puzzelAuthenticator),
         new SendMetadata(puzzelConfig, puzzelAuthenticator),
@@ -52,22 +59,23 @@ export function createPuzzel(
     const chatHandler = new ChatHandler(chat);
     const puzzelTypingIndicatorHandler = new PuzzelTypingIndicatorHandler(chatHandler);
 
-    return new Puzzel(
+    return new Puzzel({
         puzzelAuthenticator,
         puzzelAvailabilityManager,
+        cachedAvailability,
         puzzelConversationManager,
         conversationStorageManager,
-        puzzelTypingIndicatorHandler,
-        new PuzzelIncomingMessageHandler(chatHandler, puzzelTypingIndicatorHandler),
-        new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
-        new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
-        new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
-        new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
-        new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
+        typingIndicatorHandler: puzzelTypingIndicatorHandler,
+        incomingMessageHandler: new PuzzelIncomingMessageHandler(chatHandler, puzzelTypingIndicatorHandler),
+        outgoingChatHandler: new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
+        agentLeftHandler: new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
+        agentJoinedHandler: new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
+        chatHistoryHandler: new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
+        chatStatusHandler: new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
         chatHandler,
         uiManager,
         puzzelConfig,
         bannerDataManager,
         infoDataManager,
-    );
+    });
 }

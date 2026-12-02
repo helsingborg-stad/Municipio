@@ -15,6 +15,7 @@ interface BannerDataManagerInterface {
     getAgentLeftContent(): Node;
     getUserLeftContent(): Node;
     getErrorBannerContent(): Node;
+    getChatClosedBannerContent(): Node;
     getNewChatButton(): Node;
     getClearChatButton(): Node;
 }
@@ -140,7 +141,31 @@ interface PuzzelQueueInfoResponse {
 
 /**
  * connected:   the conversation is ready to use.
- * unavailable: Puzzel cannot start a conversation right now (closed, no agents, sign-in failed).
- * failed:      a conversation exists but has no usable status, e.g. a stale stored conversation.
+ * unavailable: Puzzel cannot start a conversation right now (closed, no agents).
+ * failed:      something went wrong, e.g. a failed request or a stale stored conversation.
  */
-type PuzzelConnectResult = "connected" | "unavailable" | "failed";
+type PuzzelConnectResult = "connected" | PuzzelUnavailableReason;
+
+/** "unavailable": closed or no agents logged in. "failed": something went wrong, e.g. a request failed. */
+type PuzzelUnavailableReason = "unavailable" | "failed";
+/** Everything the Puzzel integration needs, wired up in createPuzzel.ts. */
+type PuzzelDependencies = {
+    puzzelAuthenticator: PuzzelAuthenticatorInterface;
+    puzzelAvailabilityManager: PuzzelAvailabilityManagerInterface;
+    /** Only for the check on page load; starting a conversation always asks Puzzel again. */
+    cachedAvailability: PuzzelAvailabilityManagerInterface;
+    puzzelConversationManager: PuzzelConversationManagerInterface;
+    conversationStorageManager: ConversationStorageManagerInterface;
+    typingIndicatorHandler: PuzzelTypingIndicatorHandlerInterface;
+    incomingMessageHandler: PuzzelIncomingMessageHandlerInterface;
+    outgoingChatHandler: PuzzelOutgoingChatHandlerInterface;
+    agentLeftHandler: MetaDataHandler;
+    agentJoinedHandler: MetaDataHandler;
+    chatHistoryHandler: PuzzelChatHistoryHandlerInterface;
+    chatStatusHandler: PuzzelChatStatusHandlerInterface;
+    chatHandler: ChatHandlerInterface;
+    uiManager: ChatUiManagerInterface;
+    puzzelConfig: PuzzelConfigInterface;
+    bannerDataManager: BannerDataManagerInterface;
+    infoDataManager: InfoDataManagerInterface;
+};

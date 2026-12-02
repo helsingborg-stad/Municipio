@@ -4,6 +4,7 @@
     'color' => 'primary',
     'reversePositions' => true,
     'classList' => [
+        'u-display--none',
         'u-position--fixed',
         'u-right--2',
         'u-bottom--2'

@@ -1,5 +1,11 @@
+import { getLocalizedString } from "../../../helper/translations";
+
+const FAILED_MESSAGE_CLASS = "municipio-chat__message--failed";
+const MESSAGE_ERROR_CLASS = "municipio-chat__message-error";
+
 class ChatHandler implements ChatHandlerInterface {
 	private sessionEnded = false;
+	private sessionEndedListeners: Array<() => void> = [];
 
 	public constructor(private chat: any) {}
 
@@ -29,8 +35,18 @@ class ChatHandler implements ChatHandlerInterface {
 
 	/** Permanently disables the current conversation until a new one starts. */
 	public endSession(): void {
+		const wasEnded = this.sessionEnded;
 		this.sessionEnded = true;
 		this.disable();
+
+		if (!wasEnded) {
+			this.sessionEndedListeners.forEach((listener) => listener());
+		}
+	}
+
+	/** Called once each time the session ends, not again for an already ended session. */
+	public onSessionEnded(listener: () => void): void {
+		this.sessionEndedListeners.push(listener);
 	}
 
 	public isSessionEnded(): boolean {
@@ -60,6 +76,23 @@ class ChatHandler implements ChatHandlerInterface {
 		this.chat.getElement().addEventListener("chat:message-added", (event: any) => {
 			listener(event.detail);
 		});
+	}
+
+	/** Adds a short error below a message of the user's that could not be sent. */
+	public markMessageFailed(message: any): void {
+		const container: HTMLElement | undefined = message?.getMessageContainer?.();
+
+		if (!container || container.classList.contains(FAILED_MESSAGE_CLASS)) {
+			return;
+		}
+
+		const error = document.createElement("span");
+		error.className = MESSAGE_ERROR_CLASS;
+		error.setAttribute("role", "alert");
+		error.textContent = getLocalizedString("messageNotSent", "The message could not be sent");
+
+		container.classList.add(FAILED_MESSAGE_CLASS);
+		container.appendChild(error);
 	}
 
 	public onTyping(listener: () => void): void {

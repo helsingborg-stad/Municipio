@@ -1,5 +1,12 @@
+/** Starts the Puzzel conversation, which puts the user in the queue, when it is first needed. */
+interface PuzzelConversationStarterInterface {
+	hasConversation(): boolean;
+	/** Resolves to false when no conversation could be started. */
+	ensureConversation(): Promise<boolean>;
+}
+
 interface PuzzelOutgoingChatHandlerInterface {
-	register(): void;
+	register(conversationStarter: PuzzelConversationStarterInterface): void;
 }
 
 interface MetaDataHandler {
@@ -32,11 +39,13 @@ interface ChatHandlerInterface {
 	enable(): void;
 	endSession(): void;
 	isSessionEnded(): boolean;
+	onSessionEnded(listener: () => void): void;
 	startNewSession(): void;
 	addPendingMessage(): any;
 	deleteMessage(message: any): void;
 	onMessageAdded(listener: (message: any) => void): void;
 	onTyping(listener: () => void): void;
+	markMessageFailed(message: any): void;
 	displayBanner(show: boolean): void;
 	clearMessages(): void;
 	close(): void;

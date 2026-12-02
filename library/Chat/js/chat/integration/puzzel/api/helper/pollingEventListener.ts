@@ -1,7 +1,10 @@
+export const HIDDEN_PAGE_POLL_INTERVAL_MS = 15_000;
+
 class PollingEventListener<TEvent> {
     private callbacks: { [conversationId: string]: Array<(data: TEvent) => void> } = {};
     private currentEventLength: { [conversationId: string]: number } = {};
     private activeIntervals = new Map<string, ReturnType<typeof setInterval>>();
+    private lastPolledAt = new Map<string, number>();
 
     private hasActiveCallbacks(conversationId: string): boolean {
         const callbacks = this.callbacks[conversationId];
@@ -24,6 +27,7 @@ class PollingEventListener<TEvent> {
         this.callbacks[conversationId].push(callback);
 
         const poll = async (): Promise<void> => {
+            this.lastPolledAt.set(conversationId, Date.now());
             const data = await execute(conversationId);
             this.notifyOnEvents(conversationId, data, alwaysNotify);
         };
@@ -39,12 +43,28 @@ class PollingEventListener<TEvent> {
         }
 
         const intervalId = setInterval(() => {
+            if (this.shouldWaitWhileHidden(conversationId)) {
+                return;
+            }
+
             void poll().catch((error: unknown) => {
                 console.error(pollErrorMessage, error);
             });
         }, pollIntervalMs);
 
         this.activeIntervals.set(conversationId, intervalId);
+    }
+
+    /**
+     * Messages can't be read in a background tab, so it is polled less often. Polling picks up its
+     * normal pace on the next tick once the tab is shown again.
+     */
+    private shouldWaitWhileHidden(conversationId: string): boolean {
+        if (typeof document === "undefined" || document.visibilityState !== "hidden") {
+            return false;
+        }
+
+        return Date.now() - (this.lastPolledAt.get(conversationId) ?? 0) < HIDDEN_PAGE_POLL_INTERVAL_MS;
     }
 
     public stopListening(conversationId: string): void {
@@ -57,6 +77,7 @@ class PollingEventListener<TEvent> {
 
         delete this.callbacks[conversationId];
         delete this.currentEventLength[conversationId];
+        this.lastPolledAt.delete(conversationId);
     }
 
     private notifyOnEvents(conversationId: string, data: TEvent[], alwaysNotify: boolean): void {
