@@ -20,6 +20,7 @@ use Municipio\PostObject\Date\TimestampResolver;
 use Municipio\PostObject\Date\TimestampResolverInterface;
 use Municipio\PostObject\Decorators\BackwardsCompatiblePostObject;
 use Municipio\PostObject\Decorators\IconResolvingPostObject;
+use Municipio\PostObject\Decorators\LateBoundPostObject;
 use Municipio\PostObject\Decorators\PostObjectArchiveDateFormat;
 use Municipio\PostObject\Decorators\PostObjectArchiveDateTimestamp;
 use Municipio\PostObject\Decorators\PostObjectFromWpPost;
@@ -68,7 +69,8 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
     {
         $camelCasedPost = \Municipio\Helper\FormatObject::camelCase($post);
 
-        $postObject = new PostObject($post->ID, $this->wpService);
+        $postObject         = new PostObject($post->ID, $this->wpService);
+        $finishedPostObject = new LateBoundPostObject($postObject);
         $postObject = new PostObjectFromWpPost($postObject, $post, $this->wpService);
         $postObject = new PostObjectWithPasswordProtection($postObject, $this->wpService);
         $postObject = new PostObjectUsingExcerptResolver($postObject, new ExcerptResolver($this->wpService));
@@ -76,13 +78,16 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
         $postObject = new PostObjectWithSeoRedirect($postObject, $this->wpService);
         $postObject = new PostObjectWithSchemaObject($postObject, $this->schemaObjectFromPost);
         $postObject = new PostObjectArchiveDateFormat($postObject, $this->getArchiveDateFormatResolver($postObject));
-        $postObject = new PostObjectArchiveDateTimestamp($postObject, $this->getTimestampResolver($postObject));
+        $postObject = new PostObjectArchiveDateTimestamp($postObject, $this->getTimestampResolver($finishedPostObject));
         $postObject = new IconResolvingPostObject($postObject, $this->getIconResolver($postObject));
         $postObject = new PostObjectWithCachedContent($postObject, $this->wpService);
         $postObject = new PostObjectWithFilters($postObject, $this->wpService);
         $postObject = new BackwardsCompatiblePostObject($postObject, $camelCasedPost, $this->getLegacyPropertyAccessReporter());
 
         $postObject = $this->wpService->applyFilters(self::DECORATE_FILTER_NAME, $postObject);
+
+        // The archive date is resolved from the finished post object, so it sees the published time of every decorator.
+        $finishedPostObject->bind($postObject);
 
         return $postObject;
     }
