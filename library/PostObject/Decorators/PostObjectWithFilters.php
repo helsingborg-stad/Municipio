@@ -269,17 +269,4 @@ class PostObjectWithFilters extends AbstractPostObjectDecorator implements PostO
             $height,
         );
     }
-
-    /**
-     * @inheritDoc
-     */
-    public function __get(string $key): mixed
-    {
-        return $this->wpService->applyFilters(
-            'Municipio/PostObject/__get',
-            $this->postObject->__get($key),
-            $this->postObject,
-            $key,
-        );
-    }
 }

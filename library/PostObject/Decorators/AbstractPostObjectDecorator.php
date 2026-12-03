@@ -27,24 +27,6 @@ abstract class AbstractPostObjectDecorator implements PostObjectInterface
     /**
      * @inheritDoc
      */
-    public function __get(string $name): mixed
-    {
-        return $this->postObject->__get($name);
-    }
-
-    /**
-     * Whether the decorated post object has a property, so that isset() and empty() work through decorators.
-     *
-     * @mago-expect lint:no-isset
-     */
-    public function __isset(string $name): bool
-    {
-        return isset($this->postObject->{$name});
-    }
-
-    /**
-     * @inheritDoc
-     */
     public function getId(): int
     {
         return $this->postObject->getId();

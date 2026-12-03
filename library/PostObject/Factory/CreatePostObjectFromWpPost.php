@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Municipio\PostObject\Factory;
 
 use AcfService\AcfService;
-use Municipio\PostObject\BackwardsCompatibility\LegacyPropertyAccessReporter;
-use Municipio\PostObject\BackwardsCompatibility\LegacyPropertyAccessReporterInterface;
 use Municipio\Helper\StringToTime;
 use Municipio\Helper\Term\Term;
 use Municipio\PostObject\Date\ArchiveDateFormatResolver;
@@ -18,7 +16,6 @@ use Municipio\PostObject\Date\CachedTimestampResolver;
 use Municipio\PostObject\Date\ExhibitionEventArchiveDateFormatResolver;
 use Municipio\PostObject\Date\TimestampResolver;
 use Municipio\PostObject\Date\TimestampResolverInterface;
-use Municipio\PostObject\Decorators\BackwardsCompatiblePostObject;
 use Municipio\PostObject\Decorators\IconResolvingPostObject;
 use Municipio\PostObject\Decorators\LateBoundPostObject;
 use Municipio\PostObject\Decorators\PostObjectArchiveDateFormat;
@@ -51,8 +48,6 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
 {
     public const DECORATE_FILTER_NAME = 'Municipio/DecoratePostObject';
 
-    private ?LegacyPropertyAccessReporterInterface $legacyPropertyAccessReporter = null;
-
     /**
      * Constructor.
      */
@@ -67,10 +62,30 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
      */
     public function create(\WP_Post $post): PostObjectInterface
     {
-        $camelCasedPost = \Municipio\Helper\FormatObject::camelCase($post);
-
         $postObject         = new PostObject($post->ID, $this->wpService);
         $finishedPostObject = new LateBoundPostObject($postObject);
+
+        $postObject = $this->wpService->applyFilters(
+            self::DECORATE_FILTER_NAME,
+            $this->decorate($postObject, $post, $finishedPostObject),
+        );
+
+        // The archive date is resolved from the finished post object, so it sees the published time of every decorator.
+        $finishedPostObject->bind($postObject);
+
+        return $postObject;
+    }
+
+    /**
+     * Wrap a post object in the built-in decorators.
+     *
+     * @param PostObjectInterface $finishedPostObject The post object once every decorator is applied.
+     */
+    private function decorate(
+        PostObjectInterface $postObject,
+        \WP_Post $post,
+        PostObjectInterface $finishedPostObject,
+    ): PostObjectInterface {
         $postObject = new PostObjectFromWpPost($postObject, $post, $this->wpService);
         $postObject = new PostObjectWithPasswordProtection($postObject, $this->wpService);
         $postObject = new PostObjectUsingExcerptResolver($postObject, new ExcerptResolver($this->wpService));
@@ -81,25 +96,8 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
         $postObject = new PostObjectArchiveDateTimestamp($postObject, $this->getTimestampResolver($finishedPostObject));
         $postObject = new IconResolvingPostObject($postObject, $this->getIconResolver($postObject));
         $postObject = new PostObjectWithCachedContent($postObject, $this->wpService);
-        $postObject = new PostObjectWithFilters($postObject, $this->wpService);
-        $postObject = new BackwardsCompatiblePostObject($postObject, $camelCasedPost, $this->getLegacyPropertyAccessReporter());
 
-        $postObject = $this->wpService->applyFilters(self::DECORATE_FILTER_NAME, $postObject);
-
-        // The archive date is resolved from the finished post object, so it sees the published time of every decorator.
-        $finishedPostObject->bind($postObject);
-
-        return $postObject;
-    }
-
-    /**
-     * Get the legacy property access reporter, shared by all post objects created by this factory.
-     *
-     * @return LegacyPropertyAccessReporterInterface
-     */
-    private function getLegacyPropertyAccessReporter(): LegacyPropertyAccessReporterInterface
-    {
-        return $this->legacyPropertyAccessReporter ??= new LegacyPropertyAccessReporter($this->wpService);
+        return new PostObjectWithFilters($postObject, $this->wpService);
     }
 
     /**

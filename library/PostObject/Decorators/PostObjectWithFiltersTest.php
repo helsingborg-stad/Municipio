@@ -336,22 +336,4 @@ class PostObjectWithFiltersTest extends TestCase
 
         $this->assertTrue($filterApplied);
     }
-
-    #[TestDox('__get passes key to filter and returns filtered value')]
-    public function testMagicGetPassesKeyToFilter(): void
-    {
-        $postObject = $this->getPostObject();
-        $postObject->method('__get')->with('customField')->willReturn('original value');
-
-        $sut = new PostObjectWithFilters($postObject, new FakeWpService([
-            'applyFilters' => function ($hook, $value, $passedPostObject, $key) {
-                if ($hook === 'Municipio/PostObject/__get' && $key === 'customField') {
-                    return 'filtered value';
-                }
-                return $value;
-            },
-        ]));
-
-        $this->assertSame('filtered value', $sut->__get('customField'));
-    }
 }
