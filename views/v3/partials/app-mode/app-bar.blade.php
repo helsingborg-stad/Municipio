@@ -10,8 +10,7 @@
             <button type="button" class="app-bar__button" data-js-app-favorites-toggle aria-pressed="false" aria-controls="app-favorites" aria-label="{{ __('Show favorites', 'municipio') }}">
                 @icon(['icon' => 'favorite', 'size' => 'md', 'filled' => false, 'classList' => ['app-bar__icon--off']])
                 @endicon
-                @icon(['icon' => 'favorite', 'size' => 'md', 'filled' => true, 'classList' => ['app-bar__icon--on']])
-                @endicon
+                @include('partials.app-mode.heart-filled')
             </button>
         @endif
     </div>
@@ -35,8 +34,7 @@
             >
                 @icon(['icon' => 'favorite', 'size' => 'md', 'filled' => false, 'classList' => ['app-bar__icon--off']])
                 @endicon
-                @icon(['icon' => 'favorite', 'size' => 'md', 'filled' => true, 'classList' => ['app-bar__icon--on']])
-                @endicon
+                @include('partials.app-mode.heart-filled')
             </button>
         @endif
     </div>
