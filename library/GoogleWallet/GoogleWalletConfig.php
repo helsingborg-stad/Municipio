@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Municipio\GoogleWallet;
 
+use Municipio\Wallet\WalletPath;
+
 /** Google Wallet settings shared by every card of a site: the certificate directory, the issuer and the service account. */
 class GoogleWalletConfig
 {
@@ -25,15 +27,11 @@ class GoogleWalletConfig
      * Resolves a path that is relative to the certificate directory.
      *
      * @param string $relativePath Path relative to the certificate directory.
-     * @return string The absolute path, or an empty string when the relative path or the directory is empty, or when the relative path leaves the directory.
+     * @return string The absolute path of an existing file inside the certificate directory, or an empty string otherwise.
      */
     public function resolvePath(string $relativePath): string
     {
-        if ($this->certificateDirectory === '' || $relativePath === '' || in_array('..', explode('/', $relativePath), true)) {
-            return '';
-        }
-
-        return rtrim($this->certificateDirectory, '/') . '/' . ltrim($relativePath, '/');
+        return WalletPath::resolveWithinDirectory($this->certificateDirectory, $relativePath);
     }
 
     /** @return string The Google Wallet issuer ID. */
@@ -54,12 +52,16 @@ class GoogleWalletConfig
         return $this->getServiceAccountValue('private_key');
     }
 
-    /** @return bool Whether the shared settings are complete and valid. */
+    /** @return bool Whether the shared settings are complete and valid: a numeric issuer ID, a service-account key file with a valid email and a usable private key. */
     public function hasConfiguration(): bool
     {
+        $privateKey = $this->getServiceAccountPrivateKey();
+
         return ctype_digit($this->issuerId)
+            && $this->getServiceAccountValue('type') === 'service_account'
             && filter_var($this->getServiceAccountEmail(), FILTER_VALIDATE_EMAIL) !== false
-            && str_contains($this->getServiceAccountPrivateKey(), 'PRIVATE KEY');
+            && $privateKey !== ''
+            && openssl_pkey_get_private($privateKey) !== false;
     }
 
     /**

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Municipio\AppleWallet;
 
+use Municipio\Wallet\WalletPath;
+
 /** Apple Wallet settings shared by every pass card of a site: the certificate directory and the WWDR certificate. */
 readonly class AppleWalletConfig
 {
@@ -20,15 +22,11 @@ readonly class AppleWalletConfig
      * Resolves a path that is relative to the certificate directory.
      *
      * @param string $relativePath Path relative to the certificate directory.
-     * @return string The absolute path, or an empty string when the relative path or the directory is empty, or when the relative path leaves the directory.
+     * @return string The absolute path of an existing file inside the certificate directory, or an empty string otherwise.
      */
     public function resolvePath(string $relativePath): string
     {
-        if ($this->certificateDirectory === '' || $relativePath === '' || in_array('..', explode('/', $relativePath), true)) {
-            return '';
-        }
-
-        return rtrim($this->certificateDirectory, '/') . '/' . ltrim($relativePath, '/');
+        return WalletPath::resolveWithinDirectory($this->certificateDirectory, $relativePath);
     }
 
     /** @return string The local path to the Apple WWDR certificate. */

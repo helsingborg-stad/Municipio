@@ -33,7 +33,7 @@ class TicketGoogleWalletLinkFactoryTest extends TestCase
         $key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]);
         static::assertNotFalse($key);
         static::assertTrue(openssl_pkey_export($key, $privateKey));
-        file_put_contents($this->temporaryDirectory . '/service-account.json', json_encode(['client_email' => 'wallet@example.com', 'private_key' => $privateKey]));
+        file_put_contents($this->temporaryDirectory . '/service-account.json', json_encode(['type' => 'service_account', 'client_email' => 'wallet@example.com', 'private_key' => $privateKey]));
     }
 
     /** Removes the temporary template and private key file. */

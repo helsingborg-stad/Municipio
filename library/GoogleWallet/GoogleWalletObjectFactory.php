@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\GoogleWallet;
 
+use Municipio\Wallet\WalletTemplate;
 use RuntimeException;
 
 /** Loads Google Wallet generic object templates and fills their placeholders. */
@@ -33,26 +34,6 @@ class GoogleWalletObjectFactory
             throw new RuntimeException('The Google Wallet object template is missing or not valid JSON.');
         }
 
-        return $this->replacePlaceholders($template, $placeholders);
-    }
-
-    /**
-     * Replaces placeholders in every string value of a decoded template, leaving keys untouched.
-     *
-     * @param array $data Decoded template data.
-     * @param array<string, string> $placeholders Placeholder replacements keyed by placeholder.
-     * @return array Data with placeholders replaced.
-     */
-    private function replacePlaceholders(array $data, array $placeholders): array
-    {
-        foreach ($data as $key => $value) {
-            if (is_array($value)) {
-                $data[$key] = $this->replacePlaceholders($value, $placeholders);
-            } elseif (is_string($value)) {
-                $data[$key] = strtr($value, $placeholders);
-            }
-        }
-
-        return $data;
+        return WalletTemplate::replacePlaceholders($template, $placeholders);
     }
 }

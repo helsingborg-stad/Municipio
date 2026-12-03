@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\GoogleWallet;
 
+use Municipio\TestUtils\WalletTestFiles;
 use PHPUnit\Framework\TestCase;
 
 /** Tests Google Wallet card configuration checks. */
@@ -11,21 +12,23 @@ class GoogleWalletCardConfigTest extends TestCase
 {
     private string $certificateDirectory;
 
-    /** Creates a temporary certificate directory with a template folder and a private key file. */
+    /** Creates a temporary certificate directory with a template folder and a service-account key file with a real private key. */
     protected function setUp(): void
     {
         parent::setUp();
-        $this->certificateDirectory = sys_get_temp_dir() . '/google-wallet-certificates-' . bin2hex(random_bytes(8));
-        mkdir($this->certificateDirectory . '/templates', 0o700, true);
-        file_put_contents($this->certificateDirectory . '/service-account.json', json_encode(['client_email' => 'wallet@example.com', 'private_key' => "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n"]));
+        $this->certificateDirectory = WalletTestFiles::createTemporaryDirectory('google-wallet-card-config');
+        mkdir($this->certificateDirectory . '/templates');
+        file_put_contents($this->certificateDirectory . '/service-account.json', json_encode([
+            'type' => 'service_account',
+            'client_email' => 'wallet@example.com',
+            'private_key' => WalletTestFiles::createSigningIdentity('')['privateKey'],
+        ]));
     }
 
     /** Removes the temporary certificate directory. */
     protected function tearDown(): void
     {
-        unlink($this->certificateDirectory . '/service-account.json');
-        rmdir($this->certificateDirectory . '/templates');
-        rmdir($this->certificateDirectory);
+        WalletTestFiles::removeDirectory($this->certificateDirectory);
         parent::tearDown();
     }
 
@@ -51,6 +54,12 @@ class GoogleWalletCardConfigTest extends TestCase
     public function testIsNotConfiguredWithInvalidClassSuffix(): void
     {
         static::assertFalse($this->createCard(true, 'templates', 'not valid!')->hasConfiguration());
+    }
+
+    /** Verifies that a class suffix with a trailing line break is rejected, because "$" in a regular expression also matches before a final line break. */
+    public function testIsNotConfiguredWithClassSuffixEndingInLineBreak(): void
+    {
+        static::assertFalse($this->createCard(true, 'templates', "kulturkortet\n")->hasConfiguration());
     }
 
     /** Verifies that the issuer ID and the template directory are exposed. */

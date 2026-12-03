@@ -56,6 +56,6 @@ readonly class GoogleWalletCardConfig
         return $this->enabled
             && $this->googleWalletConfig->hasConfiguration()
             && is_dir($this->getTemplateDirectory())
-            && preg_match('/^[A-Za-z0-9_-]+$/', $this->classSuffix) === 1;
+            && preg_match('/^[A-Za-z0-9_-]+$/D', $this->classSuffix) === 1;
     }
 }
