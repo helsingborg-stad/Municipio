@@ -7,24 +7,46 @@ namespace Municipio\Helper;
  */
 class WP
 {
+    private const MAP_POSTS_DEPRECATED_IN = '7.103.0';
+    private const MAP_POSTS_REPLACEMENT   = 'get_posts() and Municipio\\Helper\\Post::convertWpPostToPostObject()';
+
     /**
      * Get posts based on the provided WP query arguments.
+     *
+     * @deprecated 7.103.0 Use get_posts() and Municipio\Helper\Post::convertWpPostToPostObject() instead.
      *
      * @param array|null $wpQueryArgs The WP query arguments.
      * @return array The array of posts.
      */
     public static function getPosts(?array $wpQueryArgs = null): array
     {
-        return self::mapPosts(get_posts($wpQueryArgs));
+        _deprecated_function(__METHOD__, self::MAP_POSTS_DEPRECATED_IN, self::MAP_POSTS_REPLACEMENT);
+
+        return self::mapLegacyPosts(get_posts($wpQueryArgs));
     }
 
     /**
      * Map the posts array using a set of callbacks.
      *
+     * @deprecated 7.103.0 Use Municipio\Helper\Post::convertWpPostToPostObject() instead.
+     *
      * @param array $posts The array of posts to map.
      * @return array The mapped array of posts.
      */
     public static function mapPosts($posts): array
+    {
+        _deprecated_function(__METHOD__, self::MAP_POSTS_DEPRECATED_IN, self::MAP_POSTS_REPLACEMENT);
+
+        return self::mapLegacyPosts($posts);
+    }
+
+    /**
+     * Map posts to legacy camelCased objects with permalink and thumbnail.
+     *
+     * @param array $posts The array of posts to map.
+     * @return array The mapped array of posts.
+     */
+    private static function mapLegacyPosts($posts): array
     {
         $reduceToOneCallback = fn ($callbacks) => fn ($item) =>
         array_reduce($callbacks, function ($carry, $closure) {
@@ -44,8 +66,8 @@ class WP
                 fn ($p) => (object) $p,
                 fn ($p) => !isset($p->postType) ? FormatObject::camelCase((object) $p) : $p,
                 fn ($p) => $mapGeneralPostData($p),
-                fn ($p) => apply_filters('Municipio/Helper/WP/mapPost', $p, $p->postType),
-                fn ($p) => apply_filters("Municipio/Helper/WP/{$p->postType}/mapPost", $p),
+                fn ($p) => apply_filters_deprecated('Municipio/Helper/WP/mapPost', [$p, $p->postType], self::MAP_POSTS_DEPRECATED_IN, 'Municipio/PostObject/* filters'),
+                fn ($p) => apply_filters_deprecated("Municipio/Helper/WP/{$p->postType}/mapPost", [$p], self::MAP_POSTS_DEPRECATED_IN, 'Municipio/PostObject/* filters'),
             ]),
             $posts
         );
