@@ -20,7 +20,7 @@ define('MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY', '/absolute/path/outside/web/roo
 The rest is entered on the options page:
 
 - issuer ID – digits only, from the Google Pay & Wallet console
-- service account key file – the JSON key file, relative to `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY`. The service account email (`client_email`) and private key (`private_key`) are read from this file. Nothing else is needed from it.
+- service account key file – the JSON key file, relative to `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY`. The service account email (`client_email`) and private key (`private_key`) are read from this file. Nothing else is needed from it. The file must be a service account key (`"type": "service_account"`), and its private key must be a PEM key that OpenSSL can load.
 - enabled flag
 - template directory – contains `generic-object.json`, relative to `MUNICIPIO_WALLET_CERTIFICATE_DIRECTORY`
 - class suffix – the card's existing class is `<issuer ID>.<class suffix>`
@@ -61,3 +61,6 @@ The URL has the form `https://pay.google.com/gp/v/save/<jwt>`. The JWT is signed
 
 - The shared settings are read from the key file on each use, so replacing the key file takes effect without a restart.
 - Keep the key file outside the public web root and readable only by the web server user (for example `chmod 600`).
+- Paths are resolved through symbolic links. A path that leads outside the certificate directory, or to a file that does not exist, counts as missing.
+- The JWT has no `exp` claim. The Google Wallet JWT documentation does not mention `exp`, so none is set. Check the current Google documentation before adding one.
+- The JWT is signed, not encrypted. Its payload, such as the name and the barcode, can be read by anyone who has the save link.

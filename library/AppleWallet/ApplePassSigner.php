@@ -24,7 +24,8 @@ class ApplePassSigner
      */
     public function sign(string $manifestPath, string $workingDirectory): string
     {
-        $p12 = file_get_contents($this->config->getCertificatePath());
+        $certificatePath = $this->config->getCertificatePath();
+        $p12 = is_file($certificatePath) ? file_get_contents($certificatePath) : false;
         if (!is_string($p12) || !openssl_pkcs12_read($p12, $certificates, $this->config->getCertificatePassword())) {
             throw new RuntimeException('Unable to read the Apple Wallet signing certificate.');
         }
@@ -53,6 +54,8 @@ class ApplePassSigner
 
     /**
      * Reads the S/MIME result and returns the signature as DER bytes.
+     *
+     * The signature is the base64 body of the `application/x-pkcs7-signature` part.
      *
      * @param string $signedPath Path to the generated S/MIME message.
      * @return string DER-encoded signature bytes.

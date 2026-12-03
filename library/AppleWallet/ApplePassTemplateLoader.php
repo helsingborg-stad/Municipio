@@ -45,14 +45,19 @@ class ApplePassTemplateLoader
      */
     public function loadImages(): array
     {
-        $paths = glob($this->templateDirectory . '/*.png');
-        if (!is_array($paths) || $paths === []) {
-            throw new RuntimeException('The Apple Wallet pass template has no images.');
-        }
+        // scandir() instead of glob(): glob() treats brackets and wildcards in the directory path as pattern syntax.
+        $names = is_dir($this->templateDirectory) ? scandir($this->templateDirectory) : false;
 
         $images = [];
-        foreach ($paths as $path) {
-            $images[basename($path)] = $this->readFile($path);
+        foreach (is_array($names) ? $names : [] as $name) {
+            $path = $this->templateDirectory . '/' . $name;
+            if (str_ends_with($name, '.png') && is_file($path)) {
+                $images[$name] = $this->readFile($path);
+            }
+        }
+
+        if ($images === []) {
+            throw new RuntimeException('The Apple Wallet pass template has no images.');
         }
 
         return $images;

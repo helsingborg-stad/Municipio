@@ -4,32 +4,32 @@ declare(strict_types=1);
 
 namespace Municipio\GoogleWallet;
 
+use Municipio\TestUtils\WalletTestFiles;
 use PHPUnit\Framework\TestCase;
 
 /** Tests Google Wallet shared configuration checks. */
 class GoogleWalletConfigTest extends TestCase
 {
-    private const PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n";
-
     private string $certificateDirectory;
+    private string $privateKey;
 
-    /** Creates a temporary certificate directory containing a service-account key file. */
+    /** Creates a temporary certificate directory containing a service-account key file with a real private key. */
     protected function setUp(): void
     {
         parent::setUp();
-        $this->certificateDirectory = sys_get_temp_dir() . '/google-wallet-certificates-' . bin2hex(random_bytes(8));
-        mkdir($this->certificateDirectory, 0o700);
-        $this->writeServiceAccountKeyFile(['client_email' => 'wallet@example.com', 'private_key' => self::PRIVATE_KEY]);
+        $this->certificateDirectory = WalletTestFiles::createTemporaryDirectory('google-wallet-config');
+        $this->privateKey = WalletTestFiles::createSigningIdentity('')['privateKey'];
+        $this->writeServiceAccountKeyFile([
+            'type' => 'service_account',
+            'client_email' => 'wallet@example.com',
+            'private_key' => $this->privateKey,
+        ]);
     }
 
     /** Removes the temporary certificate directory. */
     protected function tearDown(): void
     {
-        $files = glob($this->certificateDirectory . '/*');
-        foreach (is_array($files) ? $files : [] as $path) {
-            unlink($path);
-        }
-        rmdir($this->certificateDirectory);
+        WalletTestFiles::removeDirectory($this->certificateDirectory);
         parent::tearDown();
     }
 
@@ -39,7 +39,7 @@ class GoogleWalletConfigTest extends TestCase
         $config = $this->createConfig('service-account.json');
 
         static::assertSame('wallet@example.com', $config->getServiceAccountEmail());
-        static::assertSame(self::PRIVATE_KEY, $config->getServiceAccountPrivateKey());
+        static::assertSame($this->privateKey, $config->getServiceAccountPrivateKey());
         static::assertTrue($config->hasConfiguration());
     }
 
@@ -54,12 +54,20 @@ class GoogleWalletConfigTest extends TestCase
     /** Verifies that a key file without a service-account email is rejected. */
     public function testIsNotConfiguredWithoutServiceAccountEmail(): void
     {
-        $this->writeServiceAccountKeyFile(['private_key' => self::PRIVATE_KEY]);
+        $this->writeServiceAccountKeyFile(['type' => 'service_account', 'private_key' => $this->privateKey]);
 
         $config = $this->createConfig('service-account.json');
 
         static::assertFalse($config->hasConfiguration());
         static::assertSame('', $config->getServiceAccountEmail());
+    }
+
+    /** Verifies that a key file that is not a service-account key is rejected, even when it has an email and a private key. */
+    public function testIsNotConfiguredWithoutServiceAccountType(): void
+    {
+        $this->writeServiceAccountKeyFile(['type' => 'authorized_user', 'client_email' => 'wallet@example.com', 'private_key' => $this->privateKey]);
+
+        static::assertFalse($this->createConfig('service-account.json')->hasConfiguration());
     }
 
     /** Verifies that a missing key file is rejected without an email or a key. */
@@ -72,13 +80,13 @@ class GoogleWalletConfigTest extends TestCase
         static::assertSame('', $config->getServiceAccountPrivateKey());
     }
 
-    /** Verifies that a key file that is not JSON, or that has no PEM private key, is rejected. */
+    /** Verifies that a key file that is not JSON, or that has a private key OpenSSL cannot load, is rejected. */
     public function testIsNotConfiguredWithInvalidKeyFile(): void
     {
         file_put_contents($this->certificateDirectory . '/service-account.json', 'not json');
         static::assertFalse($this->createConfig('service-account.json')->hasConfiguration());
 
-        $this->writeServiceAccountKeyFile(['client_email' => 'wallet@example.com', 'private_key' => 'not a key']);
+        $this->writeServiceAccountKeyFile(['type' => 'service_account', 'client_email' => 'wallet@example.com', 'private_key' => 'not a key']);
         static::assertFalse($this->createConfig('service-account.json')->hasConfiguration());
     }
 
@@ -91,7 +99,15 @@ class GoogleWalletConfigTest extends TestCase
     /** Verifies that a path cannot leave the certificate directory with parent directory segments. */
     public function testResolvesNothingOutsideCertificateDirectory(): void
     {
-        static::assertSame('', (new GoogleWalletConfig(__DIR__, '123456789', 'service-account.json'))->resolvePath('../service-account.json'));
+        $outsideDirectory = WalletTestFiles::createTemporaryDirectory('google-wallet-outside');
+        try {
+            file_put_contents($outsideDirectory . '/service-account.json', '{}');
+            $relativePath = '../' . basename($outsideDirectory) . '/service-account.json';
+
+            static::assertSame('', (new GoogleWalletConfig($this->certificateDirectory, '123456789', $relativePath))->resolvePath($relativePath));
+        } finally {
+            WalletTestFiles::removeDirectory($outsideDirectory);
+        }
     }
 
     /**

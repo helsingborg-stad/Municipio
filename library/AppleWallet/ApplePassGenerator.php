@@ -43,18 +43,32 @@ class ApplePassGenerator
         try {
             $images = $this->templateLoader->loadImages();
 
-            $archiveBuilder = $this->archiveBuilder ?? new ApplePassArchiveBuilder($this->config);
+            $archiveBuilder = $this->archiveBuilder ?? new ApplePassArchiveBuilder(new ApplePassSigner($this->config));
             $passDataFactory = $this->passDataFactory ?? new ApplePassDataFactory($this->templateLoader);
             $passData = $passDataFactory->create($placeholders);
             return $archiveBuilder->build($passData, $images, $workingDirectory);
         } finally {
-            $generatedFiles = glob($workingDirectory . '/*');
-            foreach (is_array($generatedFiles) ? $generatedFiles : [] as $path) {
-                if (is_file($path)) {
-                    unlink($path);
-                }
-            }
-            rmdir($workingDirectory);
+            $this->removeWorkingDirectory($workingDirectory);
         }
+    }
+
+    /**
+     * Removes the files of a temporary working directory, and then the directory itself.
+     *
+     * @param string $directory Private temporary directory.
+     * @return void
+     */
+    private function removeWorkingDirectory(string $directory): void
+    {
+        // scandir() instead of glob(): glob() treats brackets and wildcards in the directory path as pattern syntax.
+        $names = scandir($directory);
+        foreach (is_array($names) ? $names : [] as $name) {
+            $path = $directory . '/' . $name;
+            if (is_file($path)) {
+                unlink($path);
+            }
+        }
+
+        rmdir($directory);
     }
 }

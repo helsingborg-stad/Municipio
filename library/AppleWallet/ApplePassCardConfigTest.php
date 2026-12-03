@@ -20,7 +20,7 @@ class ApplePassCardConfigTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->certificateDirectory = sys_get_temp_dir() . '/municipio-apple-pass-card-config-' . uniqid();
+        $this->certificateDirectory = (string) realpath(sys_get_temp_dir()) . '/municipio-apple-pass-card-config-' . uniqid();
 
         mkdir($this->certificateDirectory . '/' . self::TEMPLATE_DIRECTORY, 0o777, true);
         touch($this->certificateDirectory . '/' . self::PASS_JSON_FILE);
