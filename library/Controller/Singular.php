@@ -3,6 +3,7 @@
 namespace Municipio\Controller;
 
 use Municipio\Helper\WP;
+use Municipio\PostObject\Language\PostLanguageResolver;
 use Municipio\PostObject\PostObjectInterface;
 use WP_Post;
 
@@ -42,6 +43,9 @@ class Singular extends \Municipio\Controller\BaseController
             $this->post->getId(),
             [1366, 910],
         ));
+        $this->data['postLanguage'] = $this->maybeRunInOtherSite(
+            fn() => (new PostLanguageResolver($this->wpService, $this->acfService))->resolve($this->post)
+        );
 
         //Signature options
         $this->data['signature'] = $this->getSignature($this->data['post']);
