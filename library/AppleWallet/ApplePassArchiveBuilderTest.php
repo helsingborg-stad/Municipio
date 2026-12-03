@@ -64,7 +64,11 @@ class ApplePassArchiveBuilderTest extends TestCase
         static::assertSame('signature-bytes', $files['signature']);
         static::assertSame(['serialNumber' => 'card-1'], json_decode($files['pass.json'], true));
         static::assertSame(
-            ['pass.json' => sha1($files['pass.json']), 'icon.png' => sha1('icon-bytes'), 'logo@2x.png' => sha1('logo-bytes')],
+            [
+                'pass.json' => '392a48bcea074bb3eca578a00458e0907d7464ac',
+                'icon.png' => '6d6e6f63f8d82bec73c3306e0e10a8fdbcb1ddbf',
+                'logo@2x.png' => '1d29c06d253d38e27e3831a27ff2640375d75d94',
+            ],
             json_decode($files['manifest.json'], true),
         );
         static::assertSame($files['manifest.json'], $signer->signedManifest, 'The signer must sign the same manifest that is archived.');

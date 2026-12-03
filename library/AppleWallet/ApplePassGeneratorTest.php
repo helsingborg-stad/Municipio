@@ -47,7 +47,10 @@ class ApplePassGeneratorTest extends TestCase
         static::assertSame(['icon.png', 'manifest.json', 'pass.json', 'signature'], array_keys($files));
         static::assertSame(['passTypeIdentifier' => 'pass.example.test', 'serialNumber' => 'card-1'], json_decode($files['pass.json'], true));
         static::assertSame(
-            ['pass.json' => sha1($files['pass.json']), 'icon.png' => sha1('icon-bytes')],
+            [
+                'pass.json' => '1125287edd7b56f2efcb857ba946106fdbad8407',
+                'icon.png' => '6d6e6f63f8d82bec73c3306e0e10a8fdbcb1ddbf',
+            ],
             json_decode($files['manifest.json'], true),
         );
         static::assertSame("\x30", $files['signature'][0], 'The signature is DER-encoded.');
