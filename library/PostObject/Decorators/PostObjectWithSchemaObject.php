@@ -53,17 +53,4 @@ class PostObjectWithSchemaObject extends AbstractPostObjectDecorator implements 
 
         return $this->schemaObject;
     }
-
-    /**
-     * @inheritDoc
-     */
-    public function __get(string $key): mixed
-    {
-        if ($key === 'schemaObject') {
-            trigger_error('Deprecated: Use getSchema() instead.', E_USER_DEPRECATED);
-            return $this->getSchema();
-        }
-
-        return $this->postObject->__get($key);
-    }
 }
