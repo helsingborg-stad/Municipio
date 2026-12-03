@@ -2,30 +2,29 @@
 
 namespace Municipio\PostObject\Decorators;
 
-use AllowDynamicProperties;
-use Municipio\PostObject\Icon\IconInterface;
+use JsonSerializable;
+use Municipio\PostObject\BackwardsCompatibility\LegacyPropertyAccessReporterInterface;
 use Municipio\PostObject\PostObjectInterface;
 
 /**
  * Backwards compatible PostObject.
  *
- * This class is used to make sure that the PostObjectInterface is backwards compatible with the old PostObject class.
+ * Serves the legacy (camelCased) post properties through magic access, so that
+ * every read can be reported and migrated to PostObjectInterface methods.
  */
-#[AllowDynamicProperties]
-class BackwardsCompatiblePostObject extends AbstractPostObjectDecorator implements PostObjectInterface
+class BackwardsCompatiblePostObject extends AbstractPostObjectDecorator implements PostObjectInterface, JsonSerializable
 {
+    private array $assigned = [];
+
     /**
      * Constructor.
      */
-    public function __construct(PostObjectInterface $postObject, private object $legacyPost)
-    {
+    public function __construct(
+        PostObjectInterface $postObject,
+        private object $legacyPost,
+        private LegacyPropertyAccessReporterInterface $legacyPropertyAccessReporter
+    ) {
         parent::__construct($postObject);
-
-        foreach ($legacyPost as $key => $value) {
-            if (!isset($this->{$key})) {
-                $this->{$key} = $value;
-            }
-        }
     }
 
     /**
@@ -33,17 +32,39 @@ class BackwardsCompatiblePostObject extends AbstractPostObjectDecorator implemen
      */
     public function __get(string $name): mixed
     {
-        return $this->legacyPost->{$name} ?? $this->postObject->__get($name);
+        if (array_key_exists($name, $this->assigned)) {
+            return $this->assigned[$name];
+        }
+
+        if (isset($this->legacyPost->{$name})) {
+            $this->legacyPropertyAccessReporter->report($name);
+            return $this->legacyPost->{$name};
+        }
+
+        return $this->postObject->__get($name);
+    }
+
+    /**
+     * Magic isset.
+     */
+    public function __isset(string $name): bool
+    {
+        return isset($this->assigned[$name]) || isset($this->legacyPost->{$name});
     }
 
     /**
      * Magic setter.
-     *
-     * @param string $name
-     * @param mixed $value
      */
-    public function __set($name, $value)
+    public function __set(string $name, mixed $value): void
     {
-        $this->{$name} = $value;
+        $this->assigned[$name] = $value;
+    }
+
+    /**
+     * Serialize to the legacy post shape, including values assigned at runtime.
+     */
+    public function jsonSerialize(): array
+    {
+        return array_merge(get_object_vars($this->legacyPost), $this->assigned);
     }
 }
