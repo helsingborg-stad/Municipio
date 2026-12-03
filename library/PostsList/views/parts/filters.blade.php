@@ -5,6 +5,58 @@
 </style>
 
 <div class="s-archive-filter">
+@dump($getTaxonomyFilterSelectComponentArguments())
+    @card()
+        @card__header([])
+            @foreach($getTaxonomyFilterSelectComponentArguments() as $filter)
+                @button([
+                    'text' => $filter['label'],
+                    'icon' => 'expand_all',
+                    'size' => 'sm',
+                    'attributeList' => [
+                        'data-js-posts-list-taxonomy-filter-button' => $filter['name'] ?? ''
+                    ]
+                ])
+                @endbutton
+            @endforeach
+            @if($filterConfig->isDateFilterEnabled())
+                @button([
+                    'text' => $lang->date,
+                    'icon' => 'calendar_month',
+                    'size' => 'sm'
+                ])
+                @endbutton
+            @endif
+        @endcard__header
+        @card__footer([])
+        @endcard__footer
+    @endcard
+
+    @popover([
+        'id' => 'archive-filter-popover',
+    ])
+        @form([
+            'validation' => false,
+            'method' => 'GET',
+            'action' => '?q=form_component' . ($filterConfig->getAnchor() ? '#' . $filterConfig->getAnchor() . '_id' : '')
+        ])
+            @accordion([])
+                    @foreach($getTaxonomyFilterSelectComponentArguments() as $filter)
+                        @accordion__item([
+                            'heading' => $filter['label'],
+                            'attributeList' => [
+                                'data-js-posts-list-taxonomy-filter-item' => $filter['name'] ?? ''
+                            ]
+                        ])
+                        @endaccordion__item
+                    @endforeach
+                    @if($filterConfig->isDateFilterEnabled())
+                        @accordion__item([])
+                        @endaccordion__item
+                    @endif
+            @endaccordion
+        @endform
+    @endpopover
     @form([
         'validation' => false,
         'method' => 'GET',
@@ -37,7 +89,13 @@
     <div class="o-grid u-align-content--end">
 
         {{-- Replaced after each async filtering, so that term counts follow the selected filters. --}}
-        <div class="s-archive-filter__taxonomies" data-js-posts-list-taxonomy-filters>
+        {{-- @popover([
+            'id' => 'archive-filter-popover'
+        ])
+            Some popover
+        @endpopover --}}
+        <div class="s-archive-filter__taxonomies" data-js-posts-list-taxonomy-filters @if(!empty($filterConfig->getTaxonomiesEnabledForFiltering())) data-js-posts-list-filter-assets @endif>
+        @dump($getTaxonomyFilterSelectComponentArguments())
         @foreach ($getTaxonomyFilterSelectComponentArguments() as $selectArguments)
             <div class="o-grid-12@xs o-grid-6@sm o-grid-auto@md u-level-4">
                 @if (isset($selectArguments['checkboxes']))
