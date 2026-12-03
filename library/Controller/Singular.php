@@ -3,6 +3,7 @@
 namespace Municipio\Controller;
 
 use Municipio\Helper\WP;
+use Municipio\PostObject\CallToActionItems\CallToActionItemsResolver;
 use Municipio\PostObject\PostObjectInterface;
 use WP_Post;
 
@@ -42,6 +43,9 @@ class Singular extends \Municipio\Controller\BaseController
             $this->post->getId(),
             [1366, 910],
         ));
+        $this->data['callToActionItems'] = $this->maybeRunInOtherSite(
+            fn() => (new CallToActionItemsResolver($this->wpService))->resolve($this->post)
+        );
 
         //Signature options
         $this->data['signature'] = $this->getSignature($this->data['post']);
