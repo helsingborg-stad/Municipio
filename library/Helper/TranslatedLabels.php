@@ -78,6 +78,7 @@ class TranslatedLabels
             'sortName' => __('Name (A-Z)', 'municipio'),
             'sortPublishDate' => __('Publish Date', 'municipio'),
             'published' => __('Published', 'municipio'),
+            'date' => __('Date', 'municipio'),
             'fromDate' => __('Choose a from date', 'municipio'),
             'toDate' => __('Choose a to date', 'municipio'),
             'dateInvalid' => __('Select a valid date', 'municipio'),
