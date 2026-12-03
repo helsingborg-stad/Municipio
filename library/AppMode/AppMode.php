@@ -73,6 +73,7 @@ class AppMode implements Hookable
         $this->wpService->addFilter('Municipio/AppMode/isActive', [$this, 'isActive']);
         $this->wpService->addFilter('Municipio/bodyClass', [$this, 'addBodyClass']);
         $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addFavoriteViewData']);
+        $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('litespeed_vary_curr_cookies', [$this, 'addVaryCookie']);
     }
 
@@ -196,6 +197,22 @@ class AppMode implements Hookable
         $data['appFiltersToggle'] = $this->wpService->isPostTypeArchive();
 
         return $data;
+    }
+
+    /**
+     * Remove the print button: printing is not something you do in an app.
+     *
+     * @param array $items Accessibility menu items.
+     */
+    public function removePrintItem($items): array
+    {
+        $items = is_array($items) ? $items : [];
+
+        if ($this->isActive()) {
+            unset($items['print']);
+        }
+
+        return $items;
     }
 
     /**

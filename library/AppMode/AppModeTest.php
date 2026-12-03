@@ -51,4 +51,13 @@ class AppModeTest extends TestCase
         $this->assertSame(['other', AppMode::COOKIE_NAME], $this->createSut()->addVaryCookie(['other']));
         $this->assertSame([], $this->createSut([], [], false)->addVaryCookie([]));
     }
+
+    #[TestDox('removes the print button in app mode only')]
+    public function testRemovePrintItem(): void
+    {
+        $items = ['print' => ['icon' => 'print'], 'listen' => ['icon' => 'volume_up']];
+
+        $this->assertSame(['listen' => ['icon' => 'volume_up']], $this->createSut(['app' => '1'])->removePrintItem($items));
+        $this->assertSame($items, $this->createSut()->removePrintItem($items));
+    }
 }
