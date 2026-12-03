@@ -27,6 +27,7 @@ use Municipio\PostObject\Decorators\PostObjectUsingExcerptResolver;
 use Municipio\PostObject\Decorators\PostObjectWithCachedContent;
 use Municipio\PostObject\Decorators\PostObjectWithFilteredContent;
 use Municipio\PostObject\Decorators\PostObjectWithFilters;
+use Municipio\PostObject\Decorators\PostObjectWithPasswordProtection;
 use Municipio\PostObject\Decorators\PostObjectWithSchemaObject;
 use Municipio\PostObject\Decorators\PostObjectWithSeoRedirect;
 use Municipio\PostObject\ExcerptResolver\ExcerptResolver;
@@ -69,6 +70,7 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
 
         $postObject = new PostObject($post->ID, $this->wpService);
         $postObject = new PostObjectFromWpPost($postObject, $post, $this->wpService);
+        $postObject = new PostObjectWithPasswordProtection($postObject, $this->wpService);
         $postObject = new PostObjectUsingExcerptResolver($postObject, new ExcerptResolver($this->wpService));
         $postObject = new PostObjectWithFilteredContent($postObject, $this->wpService);
         $postObject = new PostObjectWithSeoRedirect($postObject, $this->wpService);
