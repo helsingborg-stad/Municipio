@@ -167,6 +167,7 @@ class ArchiveAsyncAttributesIntegrationTest extends TestCase
         $expectedKeys = [
             'postType',
             'queryVarsPrefix',
+            'excludeExpiredEvents',
             'dateSource',
             'dateFormat',
             'design',

@@ -21,6 +21,7 @@ class MapPostArgsFromPostsListConfig
         private GetPostsConfigInterface $config,
         private FilterConfigInterface $filterConfig,
         private AppearanceConfigInterface $appearanceConfig,
+        private ?string $eventExpiration = null,
     ) {}
 
     /**
@@ -44,6 +45,11 @@ class MapPostArgsFromPostsListConfig
 
         foreach ($appliers as $applier) {
             $args = array_merge($args, $applier->apply($this->config, $args));
+        }
+
+        if ($this->eventExpiration !== null) {
+            $args['meta_query'] = (new \Municipio\Content\PostFilters\EventStartDateMetaQueryConstraint())
+                ->apply($args['meta_query'] ?? [], $this->eventExpiration);
         }
 
         return $args;

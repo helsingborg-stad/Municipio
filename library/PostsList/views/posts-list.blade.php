@@ -7,7 +7,7 @@
         'data-posts-list-attributes' => $getAsyncAttributes() ? json_encode($getAsyncAttributes()) : false,
     ]
  ])
-    @if($filterConfig->isTextSearchEnabled() || $filterConfig->isDateFilterEnabled() || !empty($getTaxonomyFilterSelectComponentArguments()))
+    @if($filterConfig->isTextSearchEnabled() || $filterConfig->isDateFilterEnabled() || !empty($filterConfig->getTaxonomiesEnabledForFiltering()))
         @element(['classList' => ['o-layout-grid--col-span-12']])
             @include('parts.filters')
         @endelement

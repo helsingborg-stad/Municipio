@@ -19,6 +19,7 @@ class PostsListFactory implements PostsListFactoryInterface
         private WpService $wpService,
         private \wpdb $wpdb,
         private SchemaToPostTypeResolverInterface $schemaToPostTypeResolver,
+        private bool $excludeExpiredEvents = false,
     ) {}
 
     public function create(PostsListConfigDTOInterface $postsListConfigDTO): PostsListInterface
@@ -34,6 +35,11 @@ class PostsListFactory implements PostsListFactoryInterface
         $getPostsConfig = new GetPostsConfigUsingGetParamsDecorator($getPostsConfig, $_GET, $queryVars, new GetTermsFromGetParams($_GET, $postsListConfigDTO->getFilterConfig(), $queryVars->getPrefix(), $this->wpService));
         $getPostsConfig = new \Municipio\PostsList\Config\GetPostsConfig\GetPostsConfigWithPassedSchemaEventsFilteredOut($getPostsConfig, $this->schemaToPostTypeResolver);
 
+        $postTypes = $getPostsConfig->getPostTypes();
+        $eventExpiration = $this->excludeExpiredEvents && count($postTypes) === 1 && in_array($postTypes[0], $this->schemaToPostTypeResolver->resolve('Event'), true)
+            ? (new \DateTime())->format('Y-m-d H:i:s')
+            : null;
+
         return new PostsList(
             $getPostsConfig,
             $postsListConfigDTO->getAppearanceConfig(),
@@ -42,6 +48,7 @@ class PostsListFactory implements PostsListFactoryInterface
             $queryVars,
             $this->wpService,
             $this->wpdb,
+            eventExpiration: $eventExpiration,
         );
     }
 }

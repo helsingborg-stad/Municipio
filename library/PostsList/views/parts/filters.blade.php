@@ -5,6 +5,12 @@
 </style>
 
 <div class="s-archive-filter">
+    @card()
+        @card__header([])
+        @endcard__header
+        @card__footer([])
+        @endcard__footer
+    @endcard
     @form([
         'validation' => false,
         'method' => 'GET',
@@ -22,7 +28,6 @@
             </div>
         </div>
     @endif
-
     @if ($filterConfig->isDateFilterEnabled())
         @element(['classList' => ['o-grid']])
             @element(['classList' => ['o-grid-12@xs', 'o-grid-auto@sm']])
@@ -37,7 +42,12 @@
     <div class="o-grid u-align-content--end">
 
         {{-- Replaced after each async filtering, so that term counts follow the selected filters. --}}
-        <div class="s-archive-filter__taxonomies" data-js-posts-list-taxonomy-filters>
+        {{-- @popover([
+            'id' => 'archive-filter-popover'
+        ])
+            Some popover
+        @endpopover --}}
+        <div class="s-archive-filter__taxonomies" data-js-posts-list-taxonomy-filters @if(!empty($filterConfig->getTaxonomiesEnabledForFiltering())) data-js-posts-list-filter-assets @endif>
         @foreach ($getTaxonomyFilterSelectComponentArguments() as $selectArguments)
             <div class="o-grid-12@xs o-grid-6@sm o-grid-auto@md u-level-4">
                 @if (isset($selectArguments['checkboxes']))

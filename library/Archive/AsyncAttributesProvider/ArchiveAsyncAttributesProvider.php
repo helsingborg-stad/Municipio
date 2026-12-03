@@ -78,6 +78,7 @@ class ArchiveAsyncAttributesProvider implements AsyncAttributesProviderInterface
         return [
             'postType' => $this->postType,
             'queryVarsPrefix' => ArchiveDefaults::QUERY_VARS_PREFIX,
+            'excludeExpiredEvents' => true,
             'dateSource' => $appearanceConfig->getDateSource(),
             'dateFormat' => $appearanceConfig->getDateFormat()->value,
             'design' => $appearanceConfig->getDesign()->value,

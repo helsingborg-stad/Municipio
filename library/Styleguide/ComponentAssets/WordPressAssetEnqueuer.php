@@ -147,6 +147,16 @@ class WordPressAssetEnqueuer implements AssetEnqueuerInterface, FragmentAssetCon
 
     public function renderStyles(string $bodyMarkup): string
     {
+        // Taxonomy controls can first appear in an asynchronous posts-list response.
+        if (str_contains($bodyMarkup, 'data-js-posts-list-filter-assets')) {
+            foreach (['option', 'select', 'field', 'icon', 'popover', 'button', 'typography'] as $component) {
+                $this->enqueueComponent($component);
+            }
+            foreach (['unlist', 'spacing', 'z-index'] as $utility) {
+                $this->enqueueUtility($utility);
+            }
+        }
+
         foreach ($this->markupDetectors as $detector) {
             if (!$detector->matches($bodyMarkup)) {
                 continue;

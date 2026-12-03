@@ -10,6 +10,53 @@ use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 class WordPressAssetEnqueuerTest extends TestCase
 {
+    public function testEmptyPostsListFilterContainerLoadsAssetsForFutureControls(): void
+    {
+        // Arrange
+        $directory = sys_get_temp_dir() . '/municipio-filter-assets-' . uniqid();
+        mkdir($directory);
+        file_put_contents($directory . '/manifest.json', json_encode(array_fill_keys([
+            'css/components/option.css', 'css/components/select.css', 'js/components/select.js',
+            'css/utilities/unlist.css', 'css/utilities/spacing.css', 'css/utilities/z-index.css',
+        ], 'built')));
+        $paths = [];
+        $enqueue = $this->createMock(EnqueueManagerInterface::class);
+        $enqueue->method('add')->willReturnCallback(static function (string $path) use (&$paths, $enqueue): EnqueueManagerInterface {
+            $paths[] = $path;
+            return $enqueue;
+        });
+        $wpService = new FakeWpService([
+            'wpPrintStyles' => static function (): array { echo '<link>'; return []; },
+            'wpPrintScripts' => static function (): array { echo '<script></script>'; return []; },
+        ]);
+
+        try {
+            $assets = new WordPressAssetEnqueuer($enqueue, $wpService, $directory);
+
+            // Act
+            $assets->renderStyles('<div data-js-posts-list-taxonomy-filters data-js-posts-list-filter-assets></div>');
+            $assets->renderScripts();
+
+            // Assert
+            static::assertContains('css/components/option.css', $paths);
+            static::assertContains('css/components/select.css', $paths);
+            static::assertContains('js/components/select.js', $paths);
+            static::assertContains('css/utilities/unlist.css', $paths);
+            static::assertContains('css/utilities/spacing.css', $paths);
+            static::assertContains('css/utilities/z-index.css', $paths);
+
+            // A plain filter container without configured taxonomies needs no extra assets.
+            $paths = [];
+            $assetsWithoutTaxonomies = new WordPressAssetEnqueuer($enqueue, $wpService, $directory);
+            $assetsWithoutTaxonomies->renderStyles('<div data-js-posts-list-taxonomy-filters></div>');
+            $assetsWithoutTaxonomies->renderScripts();
+            static::assertSame([], $paths);
+        } finally {
+            unlink($directory . '/manifest.json');
+            rmdir($directory);
+        }
+    }
+
     public function testFragmentContextCapturesAndRestoresComponentRegistrations(): void
     {
         $enqueue = $this->createMock(EnqueueManagerInterface::class);

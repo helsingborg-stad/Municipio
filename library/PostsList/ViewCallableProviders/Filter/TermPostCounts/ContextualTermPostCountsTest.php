@@ -104,6 +104,22 @@ class ContextualTermPostCountsTest extends TestCase
         static::assertCount(0, $factory::$createdWithArgs);
     }
 
+    #[TestDox('uses the same event cutoff when counting taxonomy terms')]
+    public function testUsesEventCutoffForTermCounts(): void
+    {
+        // Arrange
+        [$counts, $factory] = $this->createSut(
+            $this->createGetPostsConfig(dateSource: 'none'),
+            eventExpiration: '2026-12-02 12:00:00',
+        );
+
+        // Act
+        $counts->applyToTerms('category', [], []);
+
+        // Assert
+        static::assertSame('2026-12-02 12:00:00', $factory::$createdWithArgs[0]['meta_query']['municipio_event_not_expired']['value']);
+    }
+
     /**
      * @return array{0: ContextualTermPostCounts, 1: WpQueryFactoryInterface, 2: \wpdb}
      */
@@ -112,6 +128,7 @@ class ContextualTermPostCountsTest extends TestCase
         array $rows = [],
         array $postIds = [1, 2, 3],
         ?array $cached = null,
+        ?string $eventExpiration = null,
     ): array {
         $factory = new class implements WpQueryFactoryInterface {
             public static array $createdWithArgs = [];
@@ -194,6 +211,7 @@ class ContextualTermPostCountsTest extends TestCase
             $factory,
             $wpdb,
             $wpService,
+            $eventExpiration,
         );
 
         return [$counts, $factory, $wpdb];

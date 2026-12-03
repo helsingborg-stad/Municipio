@@ -51,6 +51,7 @@ class PostsList implements PostsListInterface
         private WpService $wpService,
         private \wpdb $wpdb,
         private GetField $acfService = new NativeAcfService(),
+        private ?string $eventExpiration = null,
     ) {
         (new QueryVarRegistrar($this->queryVars, $this->wpService))->register();
     }
@@ -94,7 +95,7 @@ class PostsList implements PostsListInterface
             // Schema Exhibition event view utilities
             'getSchemaExhibitionOccasionText' => (new ViewCallableProviders\Schema\ExhibitionEvent\GetOccasionText($this->wpService))->getCallable(),
             // Filter utilities
-            'getTaxonomyFilterSelectComponentArguments' => (new ViewCallableProviders\Filter\GetTaxonomyFiltersSelectComponentArguments($this->filterConfig, $this->getPostsConfig, $this->wpService, $this->queryVars->getPrefix(), new ViewCallableProviders\Filter\TermPostCounts\ContextualTermPostCounts($this->getPostsConfig, $this->filterConfig, $this->appearanceConfig, $this->wpQueryFactory, $this->wpdb, $this->wpService)))->getCallable(),
+            'getTaxonomyFilterSelectComponentArguments' => (new ViewCallableProviders\Filter\GetTaxonomyFiltersSelectComponentArguments($this->filterConfig, $this->getPostsConfig, $this->wpService, $this->queryVars->getPrefix(), new ViewCallableProviders\Filter\TermPostCounts\ContextualTermPostCounts($this->getPostsConfig, $this->filterConfig, $this->appearanceConfig, $this->wpQueryFactory, $this->wpdb, $this->wpService, $this->eventExpiration)))->getCallable(),
             'getFilterFormSubmitButtonArguments' => (new ViewCallableProviders\Filter\GetFilterSubmitButtonArguments($this->getPostsConfig, $this->wpService))->getCallable(),
             'getFilterFormResetButtonArguments' => (new ViewCallableProviders\Filter\GetFilterResetButtonArguments($this->getPostsConfig, $this->filterConfig, $this->wpService))->getCallable(),
             'getTextSearchFieldArguments' => (new ViewCallableProviders\Filter\GetTextSearchFieldArguments($this->getPostsConfig, $this->queryVars->getSearchParameterName(), $this->wpService))->getCallable(),
@@ -131,7 +132,7 @@ class PostsList implements PostsListInterface
      */
     private function getPostsArgs(): array
     {
-        return (new MapPostArgsFromPostsListConfig($this->getPostsConfig, $this->filterConfig, $this->appearanceConfig))->getPostsArgs();
+        return (new MapPostArgsFromPostsListConfig($this->getPostsConfig, $this->filterConfig, $this->appearanceConfig, $this->eventExpiration))->getPostsArgs();
     }
 
     /**

@@ -77,7 +77,12 @@ class PostsListRender extends RestApiEndpoint
             $wpdb       = $GLOBALS['wpdb'];
 
             $renderer = new PostsListBlockRenderer(
-                new PostsListFactory($wpService, $wpdb, new SchemaToPostTypeResolver($acfService, $wpService)),
+                new PostsListFactory(
+                    $wpService,
+                    $wpdb,
+                    new SchemaToPostTypeResolver($acfService, $wpService),
+                    excludeExpiredEvents: ($attributes['excludeExpiredEvents'] ?? false) === true,
+                ),
                 new ClosureSafeRenderer(ComponentBladeService::create([PostsListFeature::getTemplateDir()], $wpService)),
                 $wpService,
             );

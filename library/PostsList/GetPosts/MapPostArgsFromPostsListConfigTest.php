@@ -16,4 +16,41 @@ class MapPostArgsFromPostsListConfigTest extends \PHPUnit\Framework\TestCase
 
         $this->assertIsArray($getPosts->getPostsArgs());
     }
+
+    #[TestDox('applies the event expiration cutoff to a list without a date field')]
+    public function testAppliesEventExpirationWithoutDateField(): void
+    {
+        // Arrange
+        $config = new class extends DefaultGetPostsConfig {
+            public function getDateSource(): string
+            {
+                return 'none';
+            }
+        };
+        $mapper = new MapPostArgsFromPostsListConfig($config, new DefaultFilterConfig(), new DefaultAppearanceConfig(), '2026-12-02 12:00:00');
+
+        // Act
+        $args = $mapper->getPostsArgs();
+
+        // Assert
+        static::assertSame([
+            'key' => 'startDate',
+            'value' => '2026-12-02 12:00:00',
+            'compare' => '>=',
+            'type' => 'DATETIME',
+        ], $args['meta_query']['municipio_event_not_expired']);
+    }
+
+    #[TestDox('does not add an event expiration constraint without a cutoff')]
+    public function testDoesNotApplyEventExpirationWithoutCutoff(): void
+    {
+        // Arrange
+        $mapper = new MapPostArgsFromPostsListConfig(new DefaultGetPostsConfig(), new DefaultFilterConfig(), new DefaultAppearanceConfig());
+
+        // Act
+        $args = $mapper->getPostsArgs();
+
+        // Assert
+        static::assertArrayNotHasKey('municipio_event_not_expired', $args['meta_query'] ?? []);
+    }
 }

@@ -70,6 +70,7 @@ class Archive extends \Municipio\Controller\BaseController
             $this->wpService,
             $GLOBALS['wpdb'],
             new SchemaToPostTypeResolver($this->acfService, $this->wpService),
+            excludeExpiredEvents: true,
         );
         $postsList = $postsListFactory->create($postsListConfigDTO);
 

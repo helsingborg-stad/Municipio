@@ -44,6 +44,7 @@ class ArchiveAsyncAttributesProviderTest extends TestCase
         $this->assertIsArray($attributes);
         $this->assertSame('news', $attributes['postType']);
         $this->assertSame('archive_', $attributes['queryVarsPrefix']);
+        $this->assertTrue($attributes['excludeExpiredEvents']);
         $this->assertSame('post_date', $attributes['dateSource']);
         $this->assertSame('date-time', $attributes['dateFormat']); // Default changed to date-time
         $this->assertSame('card', $attributes['design']);

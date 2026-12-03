@@ -51,6 +51,7 @@ class ContextualTermPostCounts implements TermPostCountsInterface
         private WpQueryFactoryInterface $wpQueryFactory,
         private \wpdb $wpdb,
         private WpCacheGet&WpCacheSet&WpCacheGetLastChanged $wpService,
+        private ?string $eventExpiration = null,
     ) {}
 
     /**
@@ -166,7 +167,7 @@ class ContextualTermPostCounts implements TermPostCountsInterface
             $counts[$row->taxonomy][(int) $row->term_id] = (int) $row->post_count;
         }
 
-        $this->wpService->wpCacheSet($cacheKey, $counts, self::CACHE_GROUP, self::CACHE_EXPIRE);
+        $this->wpService->wpCacheSet($cacheKey, $counts, self::CACHE_GROUP, $this->eventExpiration === null ? self::CACHE_EXPIRE : 60);
 
         return $counts;
     }
@@ -179,7 +180,7 @@ class ContextualTermPostCounts implements TermPostCountsInterface
     private function getPostIdsQueryArgs(array $narrowingTerms): array
     {
         $config = new GetPostsConfigWithTerms($this->getPostsConfig, $narrowingTerms);
-        $args   = (new MapPostArgsFromPostsListConfig($config, $this->filterConfig, $this->appearanceConfig))->getPostsArgs();
+        $args   = (new MapPostArgsFromPostsListConfig($config, $this->filterConfig, $this->appearanceConfig, $this->eventExpiration))->getPostsArgs();
 
         unset($args['paged'], $args['order'], $args['meta_key']);
 
