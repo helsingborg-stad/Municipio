@@ -2,7 +2,7 @@
 
 Municipio 8 removes the legacy post properties (`$post->postTitle`, `$post->permalink`, `$post->images[...]` and so on). Read post data through the `PostObjectInterface` methods instead.
 
-These properties were deprecated in 7.x. With `WP_DEBUG` on, reading one logged `Reading the legacy property "…" on a post object is deprecated.` If your logs never showed that notice, the property removal does not affect your code. Check the removed methods and filters below as well.
+These properties were deprecated in 7.x. With `WP_DEBUG` on, legacy property reads could log `Reading the legacy property "…" on a post object is deprecated.` An empty deprecation log does not guarantee compatibility: `isset()` checks, runtime assignments and JSON serialization did not emit that notice. Audit those uses as well as the removed methods and filters below; post objects no longer serialize to the legacy property shape.
 
 ## Properties → methods
 
