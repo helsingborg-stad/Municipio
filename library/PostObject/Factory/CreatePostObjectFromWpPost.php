@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Municipio\PostObject\Factory;
 
 use AcfService\AcfService;
+use Municipio\PostObject\BackwardsCompatibility\LegacyPropertyAccessReporter;
+use Municipio\PostObject\BackwardsCompatibility\LegacyPropertyAccessReporterInterface;
 use Municipio\Helper\StringToTime;
 use Municipio\Helper\Term\Term;
 use Municipio\PostObject\Date\ArchiveDateFormatResolver;
@@ -47,6 +49,8 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
 {
     public const DECORATE_FILTER_NAME = 'Municipio/DecoratePostObject';
 
+    private ?LegacyPropertyAccessReporterInterface $legacyPropertyAccessReporter = null;
+
     /**
      * Constructor.
      */
@@ -74,11 +78,21 @@ class CreatePostObjectFromWpPost implements PostObjectFromWpPostFactoryInterface
         $postObject = new IconResolvingPostObject($postObject, $this->getIconResolver($postObject));
         $postObject = new PostObjectWithCachedContent($postObject, $this->wpService);
         $postObject = new PostObjectWithFilters($postObject, $this->wpService);
-        $postObject = new BackwardsCompatiblePostObject($postObject, $camelCasedPost);
+        $postObject = new BackwardsCompatiblePostObject($postObject, $camelCasedPost, $this->getLegacyPropertyAccessReporter());
 
         $postObject = $this->wpService->applyFilters(self::DECORATE_FILTER_NAME, $postObject);
 
         return $postObject;
+    }
+
+    /**
+     * Get the legacy property access reporter, shared by all post objects created by this factory.
+     *
+     * @return LegacyPropertyAccessReporterInterface
+     */
+    private function getLegacyPropertyAccessReporter(): LegacyPropertyAccessReporterInterface
+    {
+        return $this->legacyPropertyAccessReporter ??= new LegacyPropertyAccessReporter($this->wpService);
     }
 
     /**
