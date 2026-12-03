@@ -47,9 +47,7 @@ class Search extends \Municipio\Controller\Archive
             return [];
         }
 
-        foreach ($posts as $postKey => $post) {
-            $posts[$postKey] = \Municipio\Helper\Post::preparePostObject($post);
-        }
+        $posts = array_map(\Municipio\Helper\Post::convertWpPostToPostObject(...), $posts);
 
         return \apply_filters('Municipio/Controller/Search/prepareSearchResultObject', $posts);
     }
