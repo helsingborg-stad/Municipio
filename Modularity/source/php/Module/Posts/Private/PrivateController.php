@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modularity\Module\Posts\Private;
 
+use Modularity\Helper\WpService;
 use Modularity\Module\Posts\Posts;
 
 class PrivateController
@@ -43,7 +44,7 @@ class PrivateController
         $user = wp_get_current_user();
         $data['userMetaKey'] = $this->userMetaKey;
         $data['currentUser'] = $user->ID;
-        $data['privateModuleMetaKey'] = $this->getPrivateMetaKey($fields);
+        $data['privateModuleMetaKey'] = (new PrivateMetaKeyResolver(WpService::get()))->resolve($fields, (int) $this->postsInstance->ID);
         $data['userCanEditPosts'] = true;
         $data['filteredPosts'] = $this->getUserStructuredPosts(
             $data['posts'],
@@ -52,17 +53,6 @@ class PrivateController
         );
 
         return $data;
-    }
-
-    private function getPrivateMetaKey(array $fields): string|int
-    {
-        $privateModuleMetaKey = null;
-
-        if (!empty($fields['save_as_custom_meta_key'])) {
-            $privateModuleMetaKey = sanitize_title($fields['save_as_custom_meta_key']);
-        }
-
-        return !empty($privateModuleMetaKey) ? $privateModuleMetaKey : $this->postsInstance->ID;
     }
 
     private function getUserStructuredPosts(array $posts, int $currentUser, string $privateModuleMetaKey): array
