@@ -2,13 +2,14 @@
     <script class="pdf-script" type="text/php">
         $GLOBALS['chapters']['{{$postIndex + 1}}'] = $pdf->get_page_number();
     </script>
-    @if (!empty($post->postTitleFiltered))
-        <h2 class="pdf-post__heading pdf-heading--h1" id="post-{{$postIndex}}">{{ $post->postTitleFiltered }}</h2>
+    @php($featuredImage = $post->getImage(1080))
+    @if (!empty($post->getTitle()))
+        <h2 class="pdf-post__heading pdf-heading--h1" id="post-{{$postIndex}}">{{ $post->getTitle() }}</h2>
     @endif
-    @if (!empty($post->images['featuredImage']['src']))
-        <img class="pdf-post__featured-image" src="{{$post->images['featuredImage']['src']}}" alt="{{$post->images['featuredImage']['alt'] ?? ''}}">
+    @if (!empty($featuredImage?->getUrl()))
+        <img class="pdf-post__featured-image" src="{{ $featuredImage->getUrl() }}" alt="{{ $featuredImage->getAltText() ?? '' }}">
     @endif
-    @if (!empty($post->postContentFiltered))
-        {!! $post->postContentFiltered !!}
+    @if (!empty($post->getContent()))
+        {!! $post->getContent() !!}
     @endif
 </article>

@@ -100,39 +100,21 @@ class PdfArchiveEndpoint extends RestApiEndpoint
     {
         $posts = $this->getPostsFromArchiveQuery($postType, $queryParams);
 
-        $postsWithTerms    = [];
-        $postsWithoutTerms = [];
-        if (!empty($posts)) {
-            $sortByTerm = get_field('field_pdf_sort_posts_by_term', 'option');
-            $data       = null;
-
-            if (!empty($sortByTerm)) {
-                $data = ['taxonomiesToDisplay' => get_object_taxonomies($postType)];
-            }
-
-            foreach ($posts as $post) {
-                $post = \Municipio\Helper\Post::preparePostObject($post, $data);
-
-                if (!empty($post->id) && empty(get_field('post_single_show_featured_image', $post->id))) {
-                    $post->images = false;
-                }
-                if (!empty($sortByTerm) && !empty($post->termsUnlinked[0]['label'])) {
-                    $postsWithTerms[$post->termsUnlinked[0]['label']][] = $post;
-                } else {
-                    $postsWithoutTerms[] = $post;
-                }
-            }
-
-            // sort based on the term name.
-            ksort($postsWithTerms);
-
-            if (!empty($postsWithoutTerms)) {
-                $postsWithoutTermsName                                              = get_field('field_pdf_sort_posts_without_term_label', 'option');
-                $postsWithTerms[$postsWithoutTermsName ?? __('Other', 'Municipio')] = $postsWithoutTerms;
-            }
+        if (empty($posts)) {
+            return [];
         }
 
-        return $postsWithTerms;
+        $sortByTerm = get_field('field_pdf_sort_posts_by_term', 'option');
+        $taxonomies = !empty($sortByTerm) ? get_object_taxonomies($postType) : [];
+        $otherLabel = get_field('field_pdf_sort_posts_without_term_label', 'option') ?? __('Other', 'Municipio');
+
+        $pdfPostObjectFactory = new PdfPostObjectFactory(
+            \Municipio\Helper\AcfService::get(),
+            \Municipio\Helper\Post::convertWpPostToPostObject(...)
+        );
+
+        return (new PostsGroupedByFirstTerm($taxonomies, (string) $otherLabel))
+            ->group(array_map($pdfPostObjectFactory->create(...), $posts));
     }
 
     /**

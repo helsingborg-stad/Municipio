@@ -93,21 +93,29 @@ class PdfIdEndpoint extends RestApiEndpoint
                 $id   = trim($id);
                 $post = get_post($id);
                 if ($this->shouldRenderPost($post)) {
-                    $post = \Municipio\Helper\Post::preparePostObject($post);
+                    $postObject = $this->getPdfPostObjectFactory()->create($post);
+                    $postType   = $postObject->getPostType();
 
-                    if (!empty($post->id) && empty(get_field('post_single_show_featured_image', $post->id))) {
-                        $post->images = false;
+                    if ($postType !== '') {
+                        $postTypes[$postType] = $postType;
                     }
 
-                    if (!empty($post->postType)) {
-                        $postTypes[$post->postType] = $post->postType;
-                    }
-
-                    array_push($posts, $post);
+                    $posts[] = $postObject;
                 }
             }
         }
         return [[$posts], $postTypes];
+    }
+
+    /**
+     * Get the factory for the post objects rendered in the PDF.
+     */
+    private function getPdfPostObjectFactory(): PdfPostObjectFactory
+    {
+        return new PdfPostObjectFactory(
+            \Municipio\Helper\AcfService::get(),
+            \Municipio\Helper\Post::convertWpPostToPostObject(...)
+        );
     }
 
     /**
