@@ -6,6 +6,7 @@ namespace Municipio\Chat\Render\Integration;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use WpService\Implementations\FakeWpService;
 
 class EneoTest extends TestCase
 {
@@ -22,7 +23,7 @@ class EneoTest extends TestCase
             'name' => 'MyAssistant',
             'greetings_phrase' => 'Hello there',
             'avatar' => 'https://example.com/avatar.png',
-        ]);
+        ], new FakeWpService());
 
         static::assertSame([
             'attributeList' => [
@@ -36,7 +37,7 @@ class EneoTest extends TestCase
     #[TestDox('transform() defaults greeting phrase and avatar to empty strings when missing')]
     public function testTransformDefaultsMissingKeys(): void
     {
-        $result = (new Eneo())->transform([], ['name' => 'Bot']);
+        $result = (new Eneo())->transform([], ['name' => 'Bot'], new FakeWpService());
 
         static::assertSame('', $result['attributeList']['data-js-chat-bot-greeting-phrase']);
         static::assertSame('', $result['attributeList']['data-js-chat-bot-avatar']);
@@ -48,7 +49,7 @@ class EneoTest extends TestCase
         $result = (new Eneo())->transform([], [
             'name' => 'Bot',
             'greetings_phrase' => "One\r\nTwo\rThree\nFour",
-        ]);
+        ], new FakeWpService());
 
         static::assertSame('One&#10;Two&#10;Three&#10;Four', $result['attributeList']['data-js-chat-bot-greeting-phrase']);
     }
@@ -64,7 +65,7 @@ class EneoTest extends TestCase
             ],
         ];
 
-        $result = (new Eneo())->transform($data, ['name' => 'Bot', 'avatar' => 'a.png']);
+        $result = (new Eneo())->transform($data, ['name' => 'Bot', 'avatar' => 'a.png'], new FakeWpService());
 
         static::assertSame('chat', $result['id']);
         static::assertSame('keep', $result['attributeList']['data-existing']);

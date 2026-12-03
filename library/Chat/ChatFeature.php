@@ -41,7 +41,7 @@ class ChatFeature
         }
 
         $bladeRenderer = new BladeRenderer(ComponentBladeService::create(ChatRender::getViewPathsDir(), $this->wpService));
-        $render = new ChatRender($bladeRenderer);
+        $render = new ChatRender($bladeRenderer, $this->wpService);
 
         RestApiEndpointsRegistry::add(new ChatEndpoint($config, new PIIRedactorFactory($this->wpService), new EneoAssistantIntegration(), $this->wpService));
         RestApiEndpointsRegistry::add(new ChatStatsEndpoint($this->wpService));
