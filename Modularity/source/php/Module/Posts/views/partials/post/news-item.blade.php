@@ -9,10 +9,10 @@
     'readTime'            => $getReadingTime($post),
     'link'                => $post->getPermalink(),
     'context'             => ['module.posts.news-item'],
-    'hasPlaceholderImage' => $standing ? false : $post->hasPlaceholderImage,
-    'classList' => $post->classList ?? [],
+    'hasPlaceholderImage' => $standing ? false : $postViewStates->get($post)->hasPlaceholderImage,
+    'classList' => $postViewStates->get($post)->classList,
     'standing' => $standing,
-    'attributeList' => $post->attributeList ?? [],
+    'attributeList' => $postViewStates->get($post)->attributeList,
 ])
     @slot('headerLeftArea')
         @if (!empty($getOriginalBlogName($post)))

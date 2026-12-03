@@ -11,14 +11,14 @@
     'dateBadge' => \Municipio\Helper\DateFormat::getUnresolvedDateFormat($post) == 'date-badge',
     'classList' => ['u-height--100'],
     'containerAware' => true,
-    'hasPlaceholder' => $post->hasPlaceholderImage,
+    'hasPlaceholder' => $postViewStates->get($post)->hasPlaceholderImage,
     'image' => $post->getImage() ?? false,
     'icon' => $post->getIcon() ? [
         'icon' => $post->getIcon()->getIcon(),
         'color' => 'white',
     ] : null,
     'iconBackgroundColor' => $post->getIcon() ? $post->getIcon()->getCustomColor() : null,
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
     @slot('aboveContent')
         @includeWhen(!empty($getReadingTime($post)), 'partials.read-time')

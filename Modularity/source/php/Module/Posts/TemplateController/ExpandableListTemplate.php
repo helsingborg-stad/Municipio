@@ -171,7 +171,7 @@ class ExpandableListTemplate extends AbstractController
 
                 $accordion[$index]['heading'] = $item->getTitle() ?? '';
                 $accordion[$index]['content'] = $this->rewriteContentHeadings($getContent($item));
-                $accordion[$index]['classList'] = $item->classList ?? [];
+                $accordion[$index]['classList'] = $this->getPostViewStates()->get($item)->classList;
                 $accordion[$index]['attributeList'] = ['data-js-item-id' => $item->getId()];
             }
         }

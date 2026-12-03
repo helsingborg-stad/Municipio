@@ -17,9 +17,9 @@
         'color' => 'white',
     ] : false,
     'iconBackgroundColor' => $post->getIcon() ? $post->getIcon()->getCustomColor() : null,
-    'hasPlaceholder' => $post->hasPlaceholderImage,
+    'hasPlaceholder' => $postViewStates->get($post)->hasPlaceholderImage,
     'classList' => array_merge($classList ?? []),
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
     @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
 
