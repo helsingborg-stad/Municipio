@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modularity\Module\Posts\Private;
 
+use Modularity\Helper\WpService;
 use Modularity\Module\Posts\Helper\ViewState\PostViewStates;
 use Modularity\Module\Posts\Posts;
 use Municipio\PostObject\PostObjectInterface;
@@ -45,10 +46,10 @@ class PrivateController
         $user = wp_get_current_user();
         $data['userMetaKey'] = $this->userMetaKey;
         $data['currentUser'] = $user->ID;
-        $data['privateModuleMetaKey'] = $this->getPrivateMetaKey($fields);
+        $data['privateModuleMetaKey'] = (new PrivateMetaKeyResolver(WpService::get()))->resolve($fields, (int) $this->postsInstance->ID);
         $data['userCanEditPosts'] = true;
 
-        $hiddenPostIds = $this->getHiddenPostIds($data['currentUser'], (string) $data['privateModuleMetaKey']);
+        $hiddenPostIds = $this->getHiddenPostIds($data['currentUser'], $data['privateModuleMetaKey']);
         $data['isPostChecked'] = static fn(PostObjectInterface $post): bool => !in_array($post->getId(), $hiddenPostIds, true);
 
         if (($data['postViewStates'] ?? null) instanceof PostViewStates) {
@@ -56,17 +57,6 @@ class PrivateController
         }
 
         return $data;
-    }
-
-    private function getPrivateMetaKey(array $fields): string|int
-    {
-        $privateModuleMetaKey = null;
-
-        if (!empty($fields['save_as_custom_meta_key'])) {
-            $privateModuleMetaKey = sanitize_title($fields['save_as_custom_meta_key']);
-        }
-
-        return !empty($privateModuleMetaKey) ? $privateModuleMetaKey : $this->postsInstance->ID;
     }
 
     /**
