@@ -19,6 +19,7 @@ use Municipio\ImagePreload\Header\HeroImageModuleProvider;
 use Municipio\ImagePreload\Header\HeroImagePreloadResolver;
 use Municipio\ImagePreload\Header\HeroSidebarModuleProvider;
 use Municipio\ImagePreload\Header\HeroWidgetModuleProvider;
+use Municipio\PostObject\PostObjectInterface;
 use Municipio\Styleguide\Customize\ResolvePostTypeScope;
 use Municipio\Theme\Footer\FooterAreas;
 use WpService\WpService;
@@ -864,7 +865,7 @@ class BaseController
     protected function anyPostHasImage(array $posts)
     {
         foreach ($posts as $post) {
-            if (!empty($post->images['thumbnail16:9']['src'])) {
+            if ($post instanceof PostObjectInterface && $post->getImage() !== null) {
                 return true;
             }
         }
