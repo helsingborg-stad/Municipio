@@ -2,6 +2,8 @@
 
 namespace Municipio\Controller;
 
+use Municipio\PostsList\ViewCallableProviders\GetExcerpt;
+
 /**
  * Search controller
  */
@@ -26,6 +28,7 @@ class Search extends \Municipio\Controller\Archive
 
         //Result
         $this->data['posts'] = $this->getSearchResult($this->wpQuery->posts);
+        $this->data['getExcerpt'] = (new GetExcerpt($this->wpService))->getCallable();
 
         //Hooks
         $this->data['hook']->searchNotices    = $this->hook('search_notices');

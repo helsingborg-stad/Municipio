@@ -8,7 +8,7 @@
             'variant' => 'h1',
             'classList' => ['page-header__title', 'u-margin__top--0', 'u-margin__bottom--3']
         ])
-            {{ $post->postTitle }}
+            {{ $post->getTitle() }}
         @endtypography
 
         @typography([ 'element' => 'b'])
