@@ -18,7 +18,7 @@
         'color' => 'white',
     ] : false,
     'iconBackgroundColor' => $post->getIcon() ? $post->getIcon()->getCustomColor() : null,
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
     @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
     @slot('metaArea')

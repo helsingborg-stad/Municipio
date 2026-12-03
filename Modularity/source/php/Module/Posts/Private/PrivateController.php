@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Modularity\Module\Posts\Private;
 
+use Modularity\Module\Posts\Helper\ViewState\PostViewStates;
 use Modularity\Module\Posts\Posts;
+use Municipio\PostObject\PostObjectInterface;
 
 class PrivateController
 {
@@ -45,11 +47,13 @@ class PrivateController
         $data['currentUser'] = $user->ID;
         $data['privateModuleMetaKey'] = $this->getPrivateMetaKey($fields);
         $data['userCanEditPosts'] = true;
-        $data['filteredPosts'] = $this->getUserStructuredPosts(
-            $data['posts'],
-            $data['currentUser'],
-            $data['privateModuleMetaKey'],
-        );
+
+        $hiddenPostIds = $this->getHiddenPostIds($data['currentUser'], (string) $data['privateModuleMetaKey']);
+        $data['isPostChecked'] = static fn(PostObjectInterface $post): bool => !in_array($post->getId(), $hiddenPostIds, true);
+
+        if (($data['postViewStates'] ?? null) instanceof PostViewStates) {
+            $this->hidePosts($data['posts'], $hiddenPostIds, $data['postViewStates']);
+        }
 
         return $data;
     }
@@ -65,27 +69,36 @@ class PrivateController
         return !empty($privateModuleMetaKey) ? $privateModuleMetaKey : $this->postsInstance->ID;
     }
 
-    private function getUserStructuredPosts(array $posts, int $currentUser, string $privateModuleMetaKey): array
+    /**
+     * Get the IDs of the posts the user has chosen to hide.
+     *
+     * @return int[]
+     */
+    private function getHiddenPostIds(int $currentUser, string $privateModuleMetaKey): array
     {
         $userPosts = get_user_meta($currentUser, $this->userMetaKey, true);
+        $visibilityByPostId = is_array($userPosts) && is_array($userPosts[$privateModuleMetaKey] ?? null)
+            ? $userPosts[$privateModuleMetaKey]
+            : [];
 
-        foreach ($posts as &$post) {
-            $post->classList ??= [];
+        return array_map('intval', array_keys(array_filter($visibilityByPostId, static fn($isVisible) => empty($isVisible))));
+    }
 
-            if (
-                !empty($userPosts)
-                && !empty($userPosts[$privateModuleMetaKey])
-                && isset($userPosts[$privateModuleMetaKey][$post->getId()])
-                && empty($userPosts[$privateModuleMetaKey][$post->getId()])
-            ) {
-                $post->checked = false;
-                $post->classList[] = 'u-display--none';
-            } else {
-                $post->checked = true;
+    /**
+     * Hide the posts the user has chosen to hide.
+     *
+     * @param PostObjectInterface[] $posts
+     * @param int[] $hiddenPostIds
+     */
+    private function hidePosts(array $posts, array $hiddenPostIds, PostViewStates $viewStates): void
+    {
+        foreach ($posts as $post) {
+            if (!in_array($post->getId(), $hiddenPostIds, true)) {
+                continue;
             }
-        }
 
-        return $posts;
+            $viewStates->set($post, $viewStates->get($post)->withClass('u-display--none'));
+        }
     }
 
     private function allowsUserModification(array $fields): bool

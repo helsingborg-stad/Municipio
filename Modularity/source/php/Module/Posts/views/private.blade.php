@@ -69,7 +69,7 @@
                                 'attributeList' => [
                                     'name' => $post->getId()
                                 ],
-                                'checked' => $post->checked,
+                                'checked' => $isPostChecked($post),
                                 'classList' => ['u-display--flex']
                             ])
                             @endoption
