@@ -11,6 +11,15 @@ const getStorage = (): Storage | null => {
 const store = new AppFavoritesStore(getStorage(), document.location.host);
 
 /**
+ * Set aria-pressed from our own state. The styleguide's AriaPressedToggler also flips aria-pressed
+ * on click, so the value is set again after all click listeners have run.
+ */
+const setPressed = (element: HTMLElement, pressed: boolean): void => {
+	element.setAttribute("aria-pressed", String(pressed));
+	window.setTimeout(() => element.setAttribute("aria-pressed", String(pressed)), 0);
+};
+
+/**
  * Back button: go back in history when we came from this site, otherwise follow the link.
  */
 const initBackButton = (): void => {
@@ -37,7 +46,7 @@ const initFavoriteButtons = (): void => {
 			return;
 		}
 
-		const render = () => button.setAttribute("aria-pressed", String(store.has(favorite.id)));
+		const render = () => setPressed(button, store.has(favorite.id));
 
 		button.addEventListener("click", () => {
 			store.toggle(favorite);
@@ -61,8 +70,10 @@ const initFavoritesList = (): void => {
 		return;
 	}
 
+	let isOpen = false;
 	const setOpen = (open: boolean) => {
-		toggle.setAttribute("aria-pressed", String(open));
+		isOpen = open;
+		setPressed(toggle, open);
 		panel.hidden = !open;
 		if (main) {
 			main.hidden = open;
@@ -72,7 +83,7 @@ const initFavoritesList = (): void => {
 		}
 	};
 
-	toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-pressed") !== "true"));
+	toggle.addEventListener("click", () => setOpen(!isOpen));
 };
 
 const renderFavorites = (list: HTMLUListElement, emptyText: string): void => {
@@ -141,12 +152,14 @@ const initFiltersToggle = (): void => {
 
 	// Keep filters open after filtering, so the visitor sees what is applied.
 	const isFiltered = new URLSearchParams(window.location.search).toString().replace(/(^|&)app=[01]/, "") !== "";
+	let isOpen = false;
 	const setOpen = (open: boolean) => {
-		toggle.setAttribute("aria-pressed", String(open));
+		isOpen = open;
+		setPressed(toggle, open);
 		document.body.classList.toggle("app-filters-open", open);
 	};
 
-	toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-pressed") !== "true"));
+	toggle.addEventListener("click", () => setOpen(!isOpen));
 	setOpen(isFiltered);
 };
 
