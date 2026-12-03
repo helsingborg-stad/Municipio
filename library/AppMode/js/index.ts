@@ -1,0 +1,158 @@
+import { AppFavoritesStore, type AppFavorite } from "./favorites";
+
+const getStorage = (): Storage | null => {
+	try {
+		return window.localStorage;
+	} catch {
+		return null;
+	}
+};
+
+const store = new AppFavoritesStore(getStorage(), document.location.host);
+
+/**
+ * Back button: go back in history when we came from this site, otherwise follow the link.
+ */
+const initBackButton = (): void => {
+	document.querySelectorAll<HTMLAnchorElement>("[data-js-app-back]").forEach((link) => {
+		link.addEventListener("click", (event) => {
+			const cameFromThisSite = document.referrer !== "" && new URL(document.referrer).host === document.location.host;
+
+			if (cameFromThisSite && window.history.length > 1) {
+				event.preventDefault();
+				window.history.back();
+			}
+		});
+	});
+};
+
+/**
+ * Heart on a single post: save or remove the post as a favorite.
+ */
+const initFavoriteButtons = (): void => {
+	document.querySelectorAll<HTMLButtonElement>("[data-js-app-favorite]").forEach((button) => {
+		const favorite = parseFavorite(button.dataset.jsAppFavorite);
+
+		if (!favorite) {
+			return;
+		}
+
+		const render = () => button.setAttribute("aria-pressed", String(store.has(favorite.id)));
+
+		button.addEventListener("click", () => {
+			store.toggle(favorite);
+			render();
+		});
+
+		render();
+	});
+};
+
+/**
+ * Heart on an archive: show or hide the list of saved favorites.
+ */
+const initFavoritesList = (): void => {
+	const toggle = document.querySelector<HTMLButtonElement>("[data-js-app-favorites-toggle]");
+	const panel = document.querySelector<HTMLElement>("[data-js-app-favorites]");
+	const list = panel?.querySelector<HTMLUListElement>("[data-js-app-favorites-list]");
+	const main = document.getElementById("main-content");
+
+	if (!toggle || !panel || !list) {
+		return;
+	}
+
+	const setOpen = (open: boolean) => {
+		toggle.setAttribute("aria-pressed", String(open));
+		panel.hidden = !open;
+		if (main) {
+			main.hidden = open;
+		}
+		if (open) {
+			renderFavorites(list, panel.dataset.emptyText ?? "");
+		}
+	};
+
+	toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-pressed") !== "true"));
+};
+
+const renderFavorites = (list: HTMLUListElement, emptyText: string): void => {
+	list.replaceChildren();
+	const favorites = store.all();
+
+	if (favorites.length === 0) {
+		const empty = document.createElement("li");
+		empty.className = "app-favorites__empty";
+		empty.textContent = emptyText;
+		list.append(empty);
+		return;
+	}
+
+	favorites.forEach((favorite) => {
+		const item = document.createElement("li");
+		item.className = "app-favorites__item";
+
+		const link = document.createElement("a");
+		link.className = "app-favorites__link";
+		link.href = favorite.url;
+
+		if (favorite.image) {
+			const image = document.createElement("img");
+			image.className = "app-favorites__image";
+			image.src = favorite.image;
+			image.alt = "";
+			image.loading = "lazy";
+			link.append(image);
+		}
+
+		const title = document.createElement("span");
+		title.className = "app-favorites__title";
+		title.textContent = favorite.title;
+		link.append(title);
+
+		item.append(link);
+		list.append(item);
+	});
+};
+
+const parseFavorite = (value?: string): AppFavorite | null => {
+	try {
+		const parsed = JSON.parse(value ?? "");
+		return typeof parsed?.id === "string" && typeof parsed?.url === "string" ? parsed : null;
+	} catch {
+		return null;
+	}
+};
+
+/**
+ * Filter button on archives: show or hide the archive filters.
+ */
+const initFiltersToggle = (): void => {
+	const toggle = document.querySelector<HTMLButtonElement>("[data-js-app-filters-toggle]");
+	const hasFilters = document.querySelector(".s-archive-filter") !== null;
+
+	if (!toggle) {
+		return;
+	}
+
+	if (!hasFilters) {
+		toggle.hidden = true;
+		return;
+	}
+
+	// Keep filters open after filtering, so the visitor sees what is applied.
+	const isFiltered = new URLSearchParams(window.location.search).toString().replace(/(^|&)app=[01]/, "") !== "";
+	const setOpen = (open: boolean) => {
+		toggle.setAttribute("aria-pressed", String(open));
+		document.body.classList.toggle("app-filters-open", open);
+	};
+
+	toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-pressed") !== "true"));
+	setOpen(isFiltered);
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+	initFiltersToggle();
+	initBackButton();
+	initFavoriteButtons();
+	initFavoritesList();
+});

@@ -7,14 +7,19 @@
         {{-- Banner Notices --}}
         @include('templates.sections.banner-notices')
 
-        {{-- Site banner --}}
-        @include('templates.sections.site-banner')
+        @if (!empty($isAppMode))
+            {{-- App bar (app mode) --}}
+            @include('partials.app-mode.app-bar')
+        @else
+            {{-- Site banner --}}
+            @include('templates.sections.site-banner')
 
-        {{-- Site header --}}
-        @include('templates.sections.site-header')
+            {{-- Site header --}}
+            @include('templates.sections.site-header')
 
-        {{-- Helper navigation --}}
-        @include('templates.sections.helper-nav')
+            {{-- Helper navigation --}}
+            @include('templates.sections.helper-nav')
+        @endif
 
         {{-- Hero area and top sidebar --}}
         @hasSection('hero-top-sidebar')
@@ -36,20 +41,26 @@
         {{-- After page layout --}}
         @yield('after-layout')
         
-        {{-- Bottom sidebar --}}
-        @include('templates.sections.bottom-sidebar')
+        @if (empty($isAppMode))
+            {{-- Bottom sidebar --}}
+            @include('templates.sections.bottom-sidebar')
+        @endif
     </div>
 
+    @if (!empty($isAppMode))
+        {{-- Tab bar (app mode) --}}
+        @include('partials.app-mode.tab-bar')
+    @else
+        {{-- Pre footer image --}}
+        @include('partials.pre-footer-image')
 
-    {{-- Pre footer image --}}
-    @include('partials.pre-footer-image')
+        @section('footer')
+            @includeIf('partials.footer')
+        @show
 
-    @section('footer')
-        @includeIf('partials.footer')
-    @show
-
-    {{-- Floating menu --}}
-    @include('partials.navigation.floating')
+        {{-- Floating menu --}}
+        @include('partials.navigation.floating')
+    @endif
 
     {{-- Notices Notice::add() --}}
     {{-- Shows up in the bottom left corner as toast messages --}}

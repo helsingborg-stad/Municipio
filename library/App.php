@@ -421,6 +421,14 @@ class App
         ))->addHooks();
 
         /**
+         * App mode (no header/footer, app bar and tab bar)
+         */
+        \Municipio\AppMode\AppMode::createFromGlobals(
+            $this->wpService,
+            $this->wpUtilService->enqueue(),
+        )->addHooks();
+
+        /**
          * OpenStreetMap feature
          */
         (new \Municipio\Integrations\OpenStreetMap\OpenStreetMapFeature($this->wpService))->addHooks();

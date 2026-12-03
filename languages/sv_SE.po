@@ -31512,3 +31512,35 @@ msgstr "Lägg till i Apple Wallet"
 #: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
 msgid "Add to Google Wallet"
 msgstr "Lägg till i Google Wallet"
+
+#: library/AppMode
+msgid "App tab bar"
+msgstr "Appens flikmeny"
+
+#: library/AppMode
+msgid "Back"
+msgstr "Tillbaka"
+
+#: library/AppMode
+msgid "Show favorites"
+msgstr "Visa favoriter"
+
+#: library/AppMode
+msgid "Save as favorite"
+msgstr "Spara som favorit"
+
+#: library/AppMode
+msgid "Favorites"
+msgstr "Favoriter"
+
+#: library/AppMode
+msgid "You have no favorites yet. Tap the heart on an event to save it here."
+msgstr "Du har inga favoriter än. Tryck på hjärtat på ett evenemang för att spara det här."
+
+#: library/AppMode
+msgid "App navigation"
+msgstr "Appnavigering"
+
+#: library/AppMode
+msgid "Show filters"
+msgstr "Visa filter"
