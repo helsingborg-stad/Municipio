@@ -3,10 +3,13 @@
 ]])
 
 @section('hero-top-sidebar')
-    @include('partials.navigation.helper', [
-        'classList' => ['o-container', 'o-container--helper-nav'],
-    ])
-    @parent
+    {{-- App mode: no breadcrumbs, print button or top sidebar. --}}
+    @if (empty($isAppMode))
+        @include('partials.navigation.helper', [
+            'classList' => ['o-container', 'o-container--helper-nav'],
+        ])
+        @parent
+    @endif
 @stop
 
 {{-- Adding expire notice if needed --}}
@@ -16,6 +19,9 @@
 
 {{-- Main content area --}}
 @section('layout')
+    @if (!empty($isAppMode))
+        @include('partials.app-mode.event')
+    @else
     @scope(['name' => ['single-schema-event', $postType . '-single-schema-event']])
         @include('partials.schema.event.expired-notice', ['classes' => []])
 
@@ -42,4 +48,5 @@
 
         @includeWhen($relatedEventsBlock, 'partials.schema.event.related-posts')
     @endscope
+    @endif
 @stop

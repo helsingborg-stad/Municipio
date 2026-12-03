@@ -25,6 +25,10 @@
             </button>
         @endif
         @if (!empty($appFavorite))
+            <button type="button" class="app-bar__button" data-js-app-share hidden aria-label="{{ __('Share', 'municipio') }}">
+                @icon(['icon' => 'share', 'size' => 'md'])
+                @endicon
+            </button>
             <button
                 type="button"
                 class="app-bar__button"

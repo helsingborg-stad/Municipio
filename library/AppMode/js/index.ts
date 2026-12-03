@@ -163,7 +163,30 @@ const initFiltersToggle = (): void => {
 	setOpen(isFiltered);
 };
 
+/**
+ * Share button: uses the device share sheet when available, otherwise stays hidden.
+ */
+const initShareButtons = (): void => {
+	if (typeof navigator.share !== "function") {
+		return;
+	}
+
+	document.querySelectorAll<HTMLButtonElement>("[data-js-app-share]").forEach((button) => {
+		const favorite = parseFavorite(button.parentElement?.querySelector<HTMLElement>("[data-js-app-favorite]")?.dataset.jsAppFavorite);
+
+		button.hidden = false;
+		button.addEventListener("click", () => {
+			navigator
+				.share({ title: favorite?.title ?? document.title, url: favorite?.url ?? window.location.href })
+				.catch(() => {
+					// Cancelled by the user or not allowed: nothing to do.
+				});
+		});
+	});
+};
+
 const init = (): void => {
+	initShareButtons();
 	initFiltersToggle();
 	initBackButton();
 	initFavoriteButtons();
