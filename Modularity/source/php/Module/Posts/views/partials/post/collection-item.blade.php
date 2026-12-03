@@ -1,11 +1,11 @@
 @collection__item([
     'link' => $post->getPermalink(),
-    'classList' => $post->classList ?? [],
+    'classList' => $postViewStates->get($post)->classList,
     'context' => ['module.posts.collection__item'],
     'before' => $getReadingTime($post),
     'containerAware' => true,
     'bordered' => true,
-    'attributeList' => array_merge($post->attributeList ?? [
+    'attributeList' => array_merge($postViewStates->get($post)->attributeList ?: [
         'aria-labelledby' => 'post-' . $ID . '-' . $post->getId() . '-title'
     ])
 ])

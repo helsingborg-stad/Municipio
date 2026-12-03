@@ -13,6 +13,8 @@ use Modularity\Module\Posts\Helper\EventStartTimestampResolver;
 use Modularity\Module\Posts\Helper\GetFloatingCallToAction;
 use Modularity\Module\Posts\Helper\GetTagsPerSite;
 use Modularity\Module\Posts\Helper\RunInPostSite;
+use Modularity\Module\Posts\Helper\ViewState\PostViewStateFactory;
+use Modularity\Module\Posts\Helper\ViewState\PostViewStates;
 use Municipio\Helper\Memoize\MemoizedFunction;
 use Municipio\Helper\Post;
 use Municipio\Helper\ReadingTime;
@@ -42,6 +44,8 @@ class AbstractController
 
     protected DomainChecker $domainChecker;
 
+    private ?PostViewStates $postViewStates = null;
+
     /**
      * AbstractController constructor.
      *
@@ -54,6 +58,7 @@ class AbstractController
         $this->domainChecker = $module->domainChecker;
         $this->data = $this->addDataViewData($module->data, $module->fields);
         $this->data['posts'] = $this->preparePosts($module);
+        $this->data['postViewStates'] = $this->getPostViewStates();
         $this->data = array_merge($this->data, $this->getPostFieldCallables($this->data['posts']));
         $this->data['getPostDateTimestamp'] = [$this, 'getPostDateTimestamp'];
 
@@ -134,13 +139,45 @@ class AbstractController
      */
     public function preparePosts(\Modularity\Module\Posts\Posts $module)
     {
-        $stickyPosts = $module->data['stickyPosts'] ?? [];
-        $stickyPosts = $this->addStickyPostsData($stickyPosts);
-        $stickyPosts = $this->addPostData($stickyPosts);
-        $posts = $this->addPostData($module->data['posts']);
-        $posts = array_merge($stickyPosts, $posts);
+        $viewStateFactory = $this->createPostViewStateFactory();
+        $viewStates = $this->getPostViewStates();
 
-        return $posts;
+        $stickyPosts = $this->addPostData($module->data['stickyPosts'] ?? []);
+        foreach ($stickyPosts as $post) {
+            $viewStates->set($post, $viewStateFactory->createSticky($post));
+        }
+
+        $posts = $this->addPostData($module->data['posts']);
+        foreach ($posts as $index => $post) {
+            $viewStates->set($post, $viewStateFactory->create($post, $index));
+        }
+
+        return array_merge($stickyPosts, $posts);
+    }
+
+    /**
+     * Get the view states of the prepared posts.
+     */
+    protected function getPostViewStates(): PostViewStates
+    {
+        return $this->postViewStates ??= new PostViewStates();
+    }
+
+    /**
+     * Create the factory for the view states of the posts, from the module settings.
+     */
+    private function createPostViewStateFactory(): PostViewStateFactory
+    {
+        $columnsClass = $this->data['posts_columns'] ?? null;
+        $highlightedColumnsClass = $this->data['highlight_first_column'] ?? null;
+
+        return new PostViewStateFactory(
+            in_array('image', $this->data['posts_fields'] ?? [], true),
+            is_string($columnsClass) && $columnsClass !== '' ? $columnsClass : 'o-grid-12@md',
+            is_string($highlightedColumnsClass) && $highlightedColumnsClass !== '' ? $highlightedColumnsClass : null,
+            !empty($this->fields['posts_open_links_in_new_tab']),
+            $this->domainChecker,
+        );
     }
 
     /**
@@ -178,11 +215,11 @@ class AbstractController
     }
 
     /**
-     * Prepare posts data by setting default values and post flags.
+     * Create the post objects of the posts.
      *
      * @param \WP_Post[] $posts Array of WP_Post objects
      *
-     * @return array
+     * @return PostObjectInterface[]
      * TODO: This should require an array, but cant because sometimes it gets null.
      */
     public function addPostData($posts = [])
@@ -206,13 +243,12 @@ class AbstractController
             $posts ?? [],
         );
 
-        foreach ($posts as $index => &$post) {
-            $post = $this->setPostViewData($post, $index);
-            $post->classList ??= [];
-            $post = $this->addHighlightData($post, $index);
-        }
+        $displayImage = in_array('image', $this->data['posts_fields'] ?? [], true);
 
-        return $posts;
+        return array_map(
+            static fn(PostObjectInterface $post) => new PostObjectWithImageVisibility($post, $displayImage),
+            $posts,
+        );
     }
 
     private function removePostsModuleBlocksFromContent(string $content): string
@@ -222,80 +258,8 @@ class AbstractController
         return preg_replace($pattern, '', $content);
     }
 
-    /**
-     * Add post columns class.
-     *
-     * @param object $post
-     * @param false|int $index
-     *
-     * @return object
-     */
-    private function addHighlightData(object $post, $index): object
-    {
-        $columnsClass = $this->data['posts_columns'] ?? 'o-grid-12@md';
-
-        if (!empty($post->isSticky)) {
-            $columnsClass = 'o-grid-12@md';
-            $post->isHighlighted = true;
-        } elseif ($index === 0 && !empty($this->data['highlight_first_column'])) {
-            $columnsClass = $this->data['highlight_first_column'];
-            $post->isHighlighted = true;
-        }
-
-        $post->classList[] = $columnsClass;
-
-        return $post;
-    }
-
-    /**
-     * Set boolean flags for hiding/showing specific post details.
-     *
-     * @param object $post
-     * @param false|int $index
-     *
-     * @return object
-     */
-    private function setPostViewData(object $post, $index = false)
-    {
-        $shouldDisplayImage = in_array('image', $this->data['posts_fields'] ?? []);
-
-        $post = new PostObjectWithImageVisibility(
-            $post,
-            $shouldDisplayImage,
-        );
-
-        $post->hasPlaceholderImage = $shouldDisplayImage && is_null($post->getImage());
-        $post->attributeList = ['data-js-item-id' => $post->getId()];
-
-        if (!empty($this->fields['posts_open_links_in_new_tab']) && !$this->domainChecker->isSameDomain($post->getPermalink())) {
-            $post->attributeList['target'] = '_blank';
-        }
-
-        return $post;
-    }
-
     public function postUsesSchemaTypeEvent(object $post): bool
     {
         return $post->getSchemaProperty('@type') === 'Event';
-    }
-
-    /**
-     * Add sticky posts data.
-     *
-     * @param array $stickyPosts
-     *
-     * @return array
-     */
-    private function addStickyPostsData(array $stickyPosts = [])
-    {
-        if (empty($stickyPosts)) {
-            return [];
-        }
-
-        foreach ($stickyPosts as &$post) {
-            $post->isSticky = true;
-        }
-
-        return $stickyPosts;
     }
 }

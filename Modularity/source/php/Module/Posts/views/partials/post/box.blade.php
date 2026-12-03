@@ -10,7 +10,7 @@
     'dateBadge' => \Municipio\Helper\DateFormat::getUnresolvedDateFormat($post) == 'date-badge',
     'ratio' => $ratio,
     'image' => $post->getImage(),
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
     @slot('metaArea')
         @includeWhen(!empty($getReadingTime($post)), 'partials.read-time')
