@@ -2,13 +2,13 @@
     'layout' => 'card',
     'title' => $post->getTitle(),
     'context' => ['module.posts.segment'],
-    'tags' => $post->termsUnlinked,
+    'tags' => $getTags($post),
     'image' => $post->getImage() ?? false,
     'date'  => $showDate ? [
         'timestamp' => $getPostDateTimestamp($post),
         'format'    => $post->getArchiveDateFormat(),
     ] : false,
-    'content' => $post->excerptShort,
+    'content' => $getExcerpt($post),
     'buttons' => [['text' => $lang['readMore'], 'href' => $post->getPermalink(), 'color' => 'primary']],
     'containerAware' => true,
     'reverseColumns' => !empty($imagePosition),
@@ -21,13 +21,10 @@
     'classList' => array_merge($classList ?? []),
     'attributeList' => $post->attributeList ?? []
 ])
-    @includeWhen(
-        !empty($post->callToActionItems['floating']['icon']),
-        'partials.floating'
-    )
+    @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
 
     @slot('aboveContent')
-        @includeWhen(!empty($post->readingTime), 'partials.read-time')
-        @includeWhen($post->commentCount !== false, 'partials.comment-count')
+        @includeWhen(!empty($getReadingTime($post)), 'partials.read-time')
+        @includeWhen($getCommentCount($post) !== false, 'partials.comment-count')
     @endslot
 @endsegment

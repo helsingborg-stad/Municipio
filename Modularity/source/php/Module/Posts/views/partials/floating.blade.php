@@ -1,6 +1,7 @@
 @slot('floating')
-    @element($post->callToActionItems['floating']['wrapper'] ?? [])
-        @icon($post->callToActionItems['floating']['icon'])
+    @php($floatingCallToAction = $getFloatingCallToAction($post))
+    @element($floatingCallToAction['wrapper'])
+        @icon($floatingCallToAction['icon'])
         @endicon
     @endelement
 @endslot

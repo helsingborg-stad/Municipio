@@ -2,8 +2,8 @@
     'link' => $post->getPermalink(),
     'heading' => $post->getTitle(),
     'context' => ['module.posts.index'],
-    'content' => $post->excerptShort ?: '',
-    'tags' => $post->termsUnlinked,
+    'content' => $getExcerpt($post) ?: '',
+    'tags' => $getTags($post),
     'date' => $showDate ? [
         'timestamp' => $getPostDateTimestamp($post),
         'format'    => $post->getArchiveDateFormat(),
@@ -21,12 +21,9 @@
     'attributeList' => $post->attributeList ?? []
 ])
     @slot('aboveContent')
-        @includeWhen(!empty($post->readingTime), 'partials.read-time')
-        @includeWhen($post->commentCount !== false, 'partials.comment-count')
+        @includeWhen(!empty($getReadingTime($post)), 'partials.read-time')
+        @includeWhen($getCommentCount($post) !== false, 'partials.comment-count')
     @endslot
 
-    @includeWhen(
-        !empty($post->callToActionItems['floating']['icon']), 
-        'partials.floating'
-    )
+    @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
 @endcard
