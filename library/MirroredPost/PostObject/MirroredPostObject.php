@@ -115,7 +115,7 @@ class MirroredPostObject extends AbstractPostObjectDecorator implements PostObje
         try {
             return $callback();
         } finally {
-            $this->wpService->switchToBlog($currentBlog);
+            $this->wpService->restoreCurrentBlog();
         }
     }
 }

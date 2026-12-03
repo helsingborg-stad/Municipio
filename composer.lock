@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c09e7f756e231789c2c9891d8248905f",
+    "content-hash": "3ded9cee94c29dff4cca74649ec46b9b",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -1285,16 +1285,16 @@
         },
         {
             "name": "helsingborg-stad/component-library",
-            "version": "5.49.0",
+            "version": "5.50.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/component-library.git",
-                "reference": "1695346257064965c28228991c1eabb9be68788d"
+                "reference": "d8851441867d12a534b6d754f81494f19926d7de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/1695346257064965c28228991c1eabb9be68788d",
-                "reference": "1695346257064965c28228991c1eabb9be68788d",
+                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/d8851441867d12a534b6d754f81494f19926d7de",
+                "reference": "d8851441867d12a534b6d754f81494f19926d7de",
                 "shasum": ""
             },
             "require": {
@@ -1327,9 +1327,10 @@
             "description": "A library of components for use in WordPress",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/component-library/issues",
-                "source": "https://github.com/helsingborg-stad/component-library/tree/5.49.0"
+                "source": "https://github.com/helsingborg-stad/component-library/tree/5.50.1"
             },
-            "time": "2026-11-27T07:31:53+00:00"
+            "time": "2026-12-03T06:12:27+00:00",
+            "published-time": "2026-12-03T06:12:36+00:00"
         },
         {
             "name": "helsingborg-stad/material-design-icons-json-svg-font-reduced",
@@ -1402,20 +1403,20 @@
         },
         {
             "name": "helsingborg-stad/styleguide",
-            "version": "3.53.0",
+            "version": "3.53.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/styleguide.git",
-                "reference": "eea41154b4a1b149a6f5b02581675be23c5691f2"
+                "reference": "c4e6c45a5a60451b9228feb87fe3acfb76b39670"
             },
             "dist": {
                 "type": "zip",
                 "url": "https://github.com/helsingborg-stad/styleguide/releases/download/%prettyVersion%/styleguide-%prettyVersion%.zip",
-                "reference": "eea41154b4a1b149a6f5b02581675be23c5691f2"
+                "reference": "c4e6c45a5a60451b9228feb87fe3acfb76b39670"
             },
             "require": {
                 "erusev/parsedown": "^1.7",
-                "helsingborg-stad/component-library": "5.49.0",
+                "helsingborg-stad/component-library": "5.50.1",
                 "php": "^8.2",
                 "ramsey/uuid": "4.10.0"
             },
@@ -1474,9 +1475,10 @@
             ],
             "support": {
                 "issues": "https://github.com/helsingborg-stad/styleguide/issues",
-                "source": "https://github.com/helsingborg-stad/styleguide/tree/3.53.0"
+                "source": "https://github.com/helsingborg-stad/styleguide/tree/3.53.1"
             },
-            "time": "2026-12-02T08:05:59+00:00"
+            "time": "2026-12-03T06:29:32+00:00",
+            "published-time": "2026-12-03T06:32:37+00:00"
         },
         {
             "name": "helsingborg-stad/wpservice",
@@ -7651,11 +7653,11 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "johannheyne/advanced-custom-fields-table-field": 20,
         "clark-nikdel-powell/post-type-select-for-acf": 20,
-        "jeradin/acf-website-field": 20,
-        "jeradin/acf-dynamic-table-field": 20,
         "enshrined/svg-sanitize": 20,
+        "jeradin/acf-dynamic-table-field": 20,
+        "jeradin/acf-website-field": 20,
+        "johannheyne/advanced-custom-fields-table-field": 20,
         "landrok/language-detector": 20,
         "spatie/phpunit-snapshot-assertions": 20
     },
@@ -7664,6 +7666,6 @@
     "platform": {
         "php": "^8.2"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
 }

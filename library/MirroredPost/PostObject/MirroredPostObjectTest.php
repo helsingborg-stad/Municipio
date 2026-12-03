@@ -41,7 +41,8 @@ class MirroredPostObjectTest extends TestCase
         $permaLink = $decorator->getPermalink();
 
         static::assertSame(2, $wpService->methodCalls['switchToBlog'][0][0]);
-        static::assertSame(1, $wpService->methodCalls['switchToBlog'][1][0]);
+        static::assertCount(1, $wpService->methodCalls['switchToBlog']);
+        static::assertCount(1, $wpService->methodCalls['restoreCurrentBlog']);
         static::assertSame('http://other-site.com/hello-world/', $permaLink);
     }
 
@@ -55,7 +56,8 @@ class MirroredPostObjectTest extends TestCase
         $icon = $decorator->getIcon();
 
         static::assertSame(2, $wpService->methodCalls['switchToBlog'][0][0]);
-        static::assertSame(1, $wpService->methodCalls['switchToBlog'][1][0]);
+        static::assertCount(1, $wpService->methodCalls['switchToBlog']);
+        static::assertCount(1, $wpService->methodCalls['restoreCurrentBlog']);
         static::assertNull($icon);
     }
 
@@ -69,7 +71,8 @@ class MirroredPostObjectTest extends TestCase
         $schemaValue = $decorator->getSchemaProperty('some-property');
 
         static::assertSame(2, $wpService->methodCalls['switchToBlog'][0][0]);
-        static::assertSame(1, $wpService->methodCalls['switchToBlog'][1][0]);
+        static::assertCount(1, $wpService->methodCalls['switchToBlog']);
+        static::assertCount(1, $wpService->methodCalls['restoreCurrentBlog']);
         static::assertSame('schema-value', $schemaValue);
     }
 
@@ -83,7 +86,8 @@ class MirroredPostObjectTest extends TestCase
 
         $schemaData = $decorator->getSchema();
 
-        static::assertCount(2, $wpService->methodCalls['switchToBlog']);
+        static::assertCount(1, $wpService->methodCalls['switchToBlog']);
+        static::assertCount(1, $wpService->methodCalls['restoreCurrentBlog']);
         static::assertSame($schema, $schemaData);
     }
 
