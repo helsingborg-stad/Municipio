@@ -6,6 +6,7 @@ use AcfService\AcfService;
 use AcfService\Implementations\FakeAcfService;
 use Municipio\PostObject\PostObjectInterface;
 use Municipio\SchemaData\SchemaObjectFromPost\SchemaObjectFromPostInterface;
+use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
@@ -44,6 +45,29 @@ class CreatePostObjectFromWpPostTest extends TestCase
         $postObject = $factory->create($post);
 
         $this->assertEquals('custom_post_object', $postObject->getTitle());
+    }
+
+    #[TestDox('create() returns a post object whose excerpt does not reveal the content of a password protected post')]
+    public function testExcerptDoesNotRevealContentOfPasswordProtectedPost(): void
+    {
+        $post               = $this->getWpPost();
+        $post->post_content = 'secret content';
+        $post->post_excerpt = '';
+        $factory            = new CreatePostObjectFromWpPost(
+            $this->getWpService([
+                'postPasswordRequired' => static fn() => true,
+                'getThePasswordForm'   => static fn() => '<form>password</form>',
+                '__'                   => static fn(string $text) => $text,
+                'stripShortcodes'      => static fn(string $text) => $text,
+                'wpStripAllTags'       => static fn(string $text) => strip_tags($text),
+            ]),
+            $this->getAcfService(),
+            $this->getSchemaObjectFromPost()
+        );
+
+        $postObject = $factory->create($post);
+
+        $this->assertStringNotContainsString('secret content', $postObject->getExcerpt());
     }
 
     private function getWpPost(): \WP_Post
