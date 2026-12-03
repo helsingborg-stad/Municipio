@@ -22,6 +22,10 @@ class Post
     public static $runtimeCache = [];
     private static PostObjectFromWpPostFactoryInterface $postObjectFromWpPostFactory;
 
+    private const LEGACY_DEPRECATED_IN      = '7.103.0';
+    private const LEGACY_POST_REPLACEMENT   = 'Municipio\\Helper\\Post::convertWpPostToPostObject()';
+    private const LEGACY_FILTER_REPLACEMENT = 'Municipio/DecoratePostObject';
+
     /**
      * Set dependencies
      */
@@ -39,16 +43,20 @@ class Post
      * @param mixed $data Additional data for post object
      *
      * @return PostObjectInterface $postObject
+     * @deprecated 7.103.0 Use Municipio\Helper\Post::convertWpPostToPostObject() and the PostObjectInterface methods.
      */
     public static function preparePostObject(\WP_Post $post, $data = null): PostObjectInterface
     {
-        //Deprecate
-        _doing_it_wrong(
-            __METHOD__,
-            __('This method is deprecated. Use Municipio\PostObject instead.', 'municipio'),
-            '5.176.12'
-        );
+        _deprecated_function(__METHOD__, self::LEGACY_DEPRECATED_IN, self::LEGACY_POST_REPLACEMENT);
 
+        return self::prepareLegacyPostObject($post, $data);
+    }
+
+    /**
+     * Create a post object with the legacy properties of a singular post.
+     */
+    private static function prepareLegacyPostObject(\WP_Post $post, $data = null): PostObjectInterface
+    {
         // Create a unique cache key based on the post ID and serialized data
         $cacheGroup = 'preparePostObject';
         $cacheKey   = md5(serialize(get_object_vars($post)) . '_' . serialize($data));
@@ -58,7 +66,7 @@ class Post
         }
 
         // Perform the original operations
-        $post = self::complementObject(
+        $post = self::complementLegacyPost(
             $post,
             [
                 'excerpt',
@@ -84,10 +92,13 @@ class Post
      *
      * @param object $post WP_Post object
      * @param mixed $data Additional data for post object
+     * @deprecated 7.103.0 Use Municipio\Helper\Post::convertWpPostToPostObject() and the PostObjectInterface methods.
      */
     public static function preparePostObjectSingular(\WP_Post $post, $data = null): void
     {
-        self::preparePostObject($post, $data);
+        _deprecated_function(__METHOD__, self::LEGACY_DEPRECATED_IN, self::LEGACY_POST_REPLACEMENT);
+
+        self::prepareLegacyPostObject($post, $data);
     }
 
     /**
@@ -98,9 +109,12 @@ class Post
      * @param mixed $data Additional data for post object
      *
      * @return PostObjectInterface $postObject
+     * @deprecated 7.103.0 Use Municipio\Helper\Post::convertWpPostToPostObject() and the PostObjectInterface methods.
      */
     public static function preparePostObjectArchive(\WP_Post $post, $data = null): PostObjectInterface
     {
+        _deprecated_function(__METHOD__, self::LEGACY_DEPRECATED_IN, self::LEGACY_POST_REPLACEMENT);
+
         $cacheGroup = 'preparePostObjectArchive';
         $cacheKey   = md5($post->guid . '_' . serialize($data));
 
@@ -108,7 +122,7 @@ class Post
             return self::getFromCache($cacheGroup, $cacheKey);
         }
 
-        $post = self::complementObject(
+        $post = self::complementLegacyPost(
             $post,
             [
             'excerpt',
@@ -172,13 +186,25 @@ class Post
      * @param   array   $appendFields  Data to append on object
      *
      * @return  object   $postObject    The post object, with appended data
+     * @deprecated 7.103.0 Use Municipio\Helper\Post::convertWpPostToPostObject() and the PostObjectInterface methods.
      */
     public static function complementObject(\WP_Post $postObject, array $appendFields = [], $data = null): \WP_Post
     {
-        //Check that a post object is entered
-        $appendFields = apply_filters(
+        _deprecated_function(__METHOD__, self::LEGACY_DEPRECATED_IN, self::LEGACY_POST_REPLACEMENT);
+
+        return self::complementLegacyPost($postObject, $appendFields, $data);
+    }
+
+    /**
+     * Add the legacy properties to a post.
+     */
+    private static function complementLegacyPost(\WP_Post $postObject, array $appendFields = [], $data = null): \WP_Post
+    {
+        $appendFields = apply_filters_deprecated(
             'Municipio/Helper/Post/complementPostObject',
-            array_merge([], $appendFields) //Ability to add default
+            [$appendFields],
+            self::LEGACY_DEPRECATED_IN,
+            self::LEGACY_FILTER_REPLACEMENT
         );
 
         // Check if password is required for the post
@@ -195,8 +221,8 @@ class Post
             $hasExcerpt ? $excerptContent :
             wp_trim_words(
                 $excerptContent,
-                apply_filters('Municipio/Helper/Post/ExcerptLenght', 55),
-                apply_filters('Municipio/Helper/Post/MoreTag', "...")
+                apply_filters_deprecated('Municipio/Helper/Post/ExcerptLenght', [55], self::LEGACY_DEPRECATED_IN),
+                apply_filters_deprecated('Municipio/Helper/Post/MoreTag', ['...'], self::LEGACY_DEPRECATED_IN)
             );
 
             //Create excerpt if not defined by editor
@@ -204,16 +230,16 @@ class Post
             $hasExcerpt ? $excerptContent :
             wp_trim_words(
                 $excerptContent,
-                apply_filters('Municipio/Helper/Post/ExcerptLenghtShort', 20),
-                apply_filters('Municipio/Helper/Post/MoreTag', "...")
+                apply_filters_deprecated('Municipio/Helper/Post/ExcerptLenghtShort', [20], self::LEGACY_DEPRECATED_IN),
+                apply_filters_deprecated('Municipio/Helper/Post/MoreTag', ['...'], self::LEGACY_DEPRECATED_IN)
             );
 
             $postObject->excerpt_shorter =
             $hasExcerpt ? $excerptContent :
             wp_trim_words(
                 $excerptContent,
-                apply_filters('Municipio/Helper/Post/ExcerptLenghtShorter', 10),
-                apply_filters('Municipio/Helper/Post/MoreTag', "...")
+                apply_filters_deprecated('Municipio/Helper/Post/ExcerptLenghtShorter', [10], self::LEGACY_DEPRECATED_IN),
+                apply_filters_deprecated('Municipio/Helper/Post/MoreTag', ['...'], self::LEGACY_DEPRECATED_IN)
             );
 
             //No content in post
@@ -225,7 +251,7 @@ class Post
 
         //Get filtered content
         if (!$passwordRequired && in_array('post_content_filtered', $appendFields)) {
-            $postObject->post_content_filtered = self::getFilteredContent($postObject);
+            $postObject->post_content_filtered = self::filterLegacyContent($postObject);
         }
 
         //Get permalink
@@ -321,15 +347,31 @@ class Post
             );
         }
 
-        return apply_filters('Municipio/Helper/Post/postObject', $postObject);
+        return apply_filters_deprecated(
+            'Municipio/Helper/Post/postObject',
+            [$postObject],
+            self::LEGACY_DEPRECATED_IN,
+            self::LEGACY_FILTER_REPLACEMENT
+        );
     }
 
     /**
      * Get filtered content
      * @param  WP_Post $postObject The post object
      * @return string              The filtered content
+     * @deprecated 7.103.0 Use Municipio\PostObject\PostObjectInterface::getContent().
      */
     public static function getFilteredContent(object $postObject): string
+    {
+        _deprecated_function(__METHOD__, self::LEGACY_DEPRECATED_IN, 'Municipio\\PostObject\\PostObjectInterface::getContent()');
+
+        return self::filterLegacyContent($postObject);
+    }
+
+    /**
+     * Get the filtered content of a post for the legacy properties.
+     */
+    private static function filterLegacyContent(object $postObject): string
     {
         /* Caching */
         static $runtimeCache = [];
@@ -463,7 +505,7 @@ class Post
             }
         }
 
-        return \apply_filters('Municipio/Helper/Post/getPostTerms', $termsList, $postId);
+        return \apply_filters_deprecated('Municipio/Helper/Post/getPostTerms', [$termsList, $postId], self::LEGACY_DEPRECATED_IN);
     }
 
     /**
