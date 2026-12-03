@@ -150,9 +150,16 @@ const initFiltersToggle = (): void => {
 	setOpen(isFiltered);
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+const init = (): void => {
 	initFiltersToggle();
 	initBackButton();
 	initFavoriteButtons();
 	initFavoritesList();
-});
+};
+
+// The script may run after DOMContentLoaded (deferred or injected), so init right away when ready.
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", init);
+} else {
+	init();
+}
