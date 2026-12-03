@@ -19,14 +19,14 @@
                     'bordered' => true
                 ])
                     @foreach ($posts as $post)
-                        @if ($post->permalink && $post->getTitle())
+                        @if ($post->getPermalink() && $post->getTitle())
                             @collection__item([
-                                'icon' => $post->icon,
+                                'icon' => $getListIcon($post),
                                 'link' => $post->getPermalink(),
-                                'attributeList' => array_merge($post->attributeList, [
+                                'attributeList' => array_merge($postViewStates->get($post)->attributeList, [
                                     'aria-labelledby' => 'post-' . $ID . '-' . $post->getId() . '-title'
                                 ]),
-                                'classList' => $post->classList
+                                'classList' => $postViewStates->get($post)->classList
                             ])
                                 @typography([
                                     'element' => 'h2',

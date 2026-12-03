@@ -108,39 +108,29 @@ class ExpandableListTemplate extends AbstractController
     }
 
     /**
-     * Rewrite post content headings to fit into accordion structure
-     *
-     * @param array $preparedPosts Array of prepared posts
-     *
-     * @return array
+     * Rewrite the headings of the content to fit into the accordion structure.
      */
-    private function rewritePostContent($preparedPosts): array
+    private function rewriteContentHeadings(string $content): string
     {
         $increment = 2;
 
-        foreach ($preparedPosts as &$post) {
-            for ($i = 5; $i >= 1; $i--) {
-                $newLevel = $i + $increment;
+        for ($i = 5; $i >= 1; $i--) {
+            $newLevel = min($i + $increment, 6);
 
-                if ($newLevel > 6) {
-                    $newLevel = 6;
-                }
-
-                $post->postContentFiltered = preg_replace(
-                    [
-                        '/<h' . $i . '([^>]*)>/i',
-                        '/<\/h' . $i . '>/i',
-                    ],
-                    [
-                        '<h' . $newLevel . '$1>',
-                        '</h' . $newLevel . '>',
-                    ],
-                    $post->postContentFiltered,
-                );
-            }
+            $content = preg_replace(
+                [
+                    '/<h' . $i . '([^>]*)>/i',
+                    '/<\/h' . $i . '>/i',
+                ],
+                [
+                    '<h' . $newLevel . '$1>',
+                    '</h' . $newLevel . '>',
+                ],
+                $content,
+            );
         }
 
-        return $preparedPosts;
+        return $content;
     }
 
     private function shouldUsePostTitleForHeading(string $title): bool
@@ -159,8 +149,11 @@ class ExpandableListTemplate extends AbstractController
     {
         $accordion = [];
 
-        $this->data['posts'] = $this->rewritePostContent($this->preparePosts($this->module));
+        $this->data['posts'] = $this->preparePosts($this->module);
         $columnValues = $this->getColumnValues();
+        $getContent = $this->createRunInPostSite()->wrap(
+            static fn(\Municipio\PostObject\PostObjectInterface $post): string => $post->getContent(),
+        );
 
         if (!empty($this->data['posts']) && is_array($this->data['posts'])) {
             foreach ($this->data['posts'] as $index => $item) {
@@ -177,8 +170,8 @@ class ExpandableListTemplate extends AbstractController
                 }
 
                 $accordion[$index]['heading'] = $item->getTitle() ?? '';
-                $accordion[$index]['content'] = $item->postContentFiltered ?? '';
-                $accordion[$index]['classList'] = $item->classList ?? [];
+                $accordion[$index]['content'] = $this->rewriteContentHeadings($getContent($item));
+                $accordion[$index]['classList'] = $this->getPostViewStates()->get($item)->classList;
                 $accordion[$index]['attributeList'] = ['data-js-item-id' => $item->getId()];
             }
         }

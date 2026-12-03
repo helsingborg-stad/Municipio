@@ -13,5 +13,5 @@
         ],
     ])
     @endicon
-    {!! $post->commentCount !!}
+    {!! $getCommentCount($post) !!}
 @endtypography
