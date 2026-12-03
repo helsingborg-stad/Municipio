@@ -4,33 +4,35 @@ declare(strict_types=1);
 
 namespace Municipio\AppMode;
 
+use Municipio\AppMode\Settings\AppSettingsInterface;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\AddFilter;
 use WpService\Contracts\ApplyFilters;
+use WpService\Contracts\GetBloginfo;
 use WpService\Contracts\GetPermalink;
 use WpService\Contracts\GetPostType;
 use WpService\Contracts\GetQueriedObjectId;
+use WpService\Contracts\GetTheArchiveTitle;
 use WpService\Contracts\GetThePostThumbnailUrl;
 use WpService\Contracts\GetTheTitle;
-use WpService\Contracts\HasNavMenu;
+use WpService\Contracts\HomeUrl;
+use WpService\Contracts\IsArchive;
 use WpService\Contracts\IsPostTypeArchive;
 use WpService\Contracts\IsSingular;
 use WpService\Contracts\IsSsl;
-use WpService\Contracts\RegisterNavMenus;
-use WpService\Contracts\__;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * App mode renders the site without header, footer and sidebars, with an app bar on top
  * and a tab bar at the bottom. It is meant for sites shown inside a mobile app (WebView).
  *
- * App mode is available when a menu is assigned to the "App tab bar" menu location, and only
- * applies inside the app, so the website looks as usual for everyone else:
+ * Editors manage it in Settings → App (see Settings\AppSettings). It only applies inside the app,
+ * so the website looks as usual for everyone else:
  *
- * - The app's WebView adds a token to its user agent ("MunicipioApp" by default, filter
- *   Municipio/AppMode/userAgentToken), e.g. with react-native-webview:
- *   applicationNameForUserAgent="MunicipioApp/1.0". Requests with the token are in app mode.
+ * - The app's WebView adds a token to its user agent ("MunicipioApp" by default, set in the
+ *   settings), e.g. with react-native-webview: applicationNameForUserAgent="MunicipioApp/1.0".
+ *   Requests with the token are in app mode.
  * - The app should open its start url with ?app=1. This sets a session cookie, which LiteSpeed
  *   varies its cache on. The WebView has its own cookie store, separate from the phone's browser.
  * - In a regular browser, ?app=1 is a preview for testing: the session cookie is removed when the
@@ -42,21 +44,19 @@ class AppMode implements Hookable
 
     public const COOKIE_NAME = 'municipio_app';
 
-    public const DEFAULT_USER_AGENT_TOKEN = 'MunicipioApp';
-
-    public const MENU_LOCATION = 'app-tab-menu';
-
     private ?bool $isActive = null;
 
     /**
      * Constructor.
      */
     public function __construct(
-        private AddAction&AddFilter&ApplyFilters&HasNavMenu&RegisterNavMenus&IsSsl&IsSingular&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetThePostThumbnailUrl&GetQueriedObjectId&__ $wpService,
+        private AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         private EnqueueManagerInterface $enqueue,
+        private AppSettingsInterface $settings,
         private array $query = [],
         private array $cookies = [],
         private string $userAgent = '',
+        private string $requestUri = '/',
     ) {
     }
 
@@ -64,10 +64,19 @@ class AppMode implements Hookable
      * Create an instance from the current request.
      */
     public static function createFromGlobals(
-        AddAction&AddFilter&ApplyFilters&HasNavMenu&RegisterNavMenus&IsSsl&IsSingular&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetThePostThumbnailUrl&GetQueriedObjectId&__ $wpService,
-        EnqueueManagerInterface $enqueue
+        AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        EnqueueManagerInterface $enqueue,
+        AppSettingsInterface $settings,
     ): self {
-        return new self($wpService, $enqueue, $_GET, $_COOKIE, (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
+        return new self(
+            $wpService,
+            $enqueue,
+            $settings,
+            $_GET,
+            $_COOKIE,
+            (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
+            (string) ($_SERVER['REQUEST_URI'] ?? '/'),
+        );
     }
 
     /**
@@ -75,32 +84,21 @@ class AppMode implements Hookable
      */
     public function addHooks(): void
     {
-        $this->wpService->addAction('after_setup_theme', [$this, 'registerMenuLocation']);
         $this->wpService->addAction('template_redirect', [$this, 'persistChoice'], 1);
         $this->wpService->addAction('wp_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->wpService->addFilter('Municipio/AppMode/isActive', [$this, 'isActive']);
         $this->wpService->addFilter('Municipio/bodyClass', [$this, 'addBodyClass']);
-        $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addFavoriteViewData']);
+        $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addViewData']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('litespeed_vary_curr_cookies', [$this, 'addVaryCookie']);
     }
 
     /**
-     * Register the tab bar menu location.
-     */
-    public function registerMenuLocation(): void
-    {
-        $this->wpService->registerNavMenus([
-            self::MENU_LOCATION => $this->wpService->__('App tab bar', 'municipio'),
-        ]);
-    }
-
-    /**
-     * Whether app mode is available on this site.
+     * Whether app mode is turned on in Settings → App.
      */
     public function isEnabled(): bool
     {
-        return $this->wpService->hasNavMenu(self::MENU_LOCATION);
+        return $this->settings->isEnabled();
     }
 
     /**
@@ -130,7 +128,7 @@ class AppMode implements Hookable
      */
     public function isAppUserAgent(): bool
     {
-        $token = trim((string) $this->wpService->applyFilters('Municipio/AppMode/userAgentToken', self::DEFAULT_USER_AGENT_TOKEN));
+        $token = trim((string) $this->wpService->applyFilters('Municipio/AppMode/userAgentToken', $this->settings->getUserAgentToken()));
 
         return $token !== '' && stripos($this->userAgent, $token) !== false;
     }
@@ -176,51 +174,63 @@ class AppMode implements Hookable
     }
 
     /**
-     * Add a body class when app mode is active.
+     * Body classes for app mode and its appearance settings.
      *
      * @param string $bodyClass Space separated body classes.
      */
     public function addBodyClass($bodyClass): string
     {
-        return $this->isActive() ? trim($bodyClass . ' is-app-mode') : (string) $bodyClass;
+        if (!$this->isActive()) {
+            return (string) $bodyClass;
+        }
+
+        return trim(implode(' ', [
+            (string) $bodyClass,
+            'is-app-mode',
+            'app-bar-color--' . $this->settings->getBarColor(),
+            'app-tab-color--' . $this->settings->getActiveTabColor(),
+            'app-tab-style--' . $this->settings->getTabStyle(),
+        ]));
     }
 
     /**
-     * Add favorite data for posts that can be saved as favorites in the app.
-     *
-     * - appFavorite: the current post, on single pages of favorite post types.
-     * - appFavoritesList: true on archives of favorite post types, to show the saved favorites.
+     * View data for app mode: tabs, app bar, pages in the app, favorites and sharing.
      *
      * @param array $data View data.
      */
-    public function addFavoriteViewData($data): array
+    public function addViewData($data): array
     {
         $data = is_array($data) ? $data : [];
 
-        if (!$this->isActive()) {
+        $data['isAppMode'] = $this->isActive();
+
+        if (!$data['isAppMode']) {
             return $data;
         }
 
-        $postTypes = (array) $this->wpService->applyFilters('Municipio/AppMode/favoritePostTypes', ['event']);
+        $startUrl   = $this->settings->getStartUrl() ?: $this->wpService->homeUrl('/');
+        $navigation = new AppNavigation(
+            $this->settings->getTabs(),
+            $this->requestUri,
+            $startUrl,
+            $this->getPageTitle(),
+        );
 
-        if ($postTypes !== [] && $this->wpService->isSingular($postTypes)) {
-            $postId              = $this->wpService->getQueriedObjectId();
-            $data['appFavorite'] = [
-                'id'    => $this->wpService->getPostType($postId) . ':' . $postId,
-                'url'   => $this->wpService->getPermalink($postId),
-                'title' => html_entity_decode($this->wpService->getTheTitle($postId), ENT_QUOTES),
-                'image' => $this->wpService->getThePostThumbnailUrl($postId, 'medium') ?: null,
-            ];
+        $data['appTabMenu'] = $navigation->getTabs();
+        $data['appBar']     = $navigation->getBar();
+
+        if ($this->settings->getAppName() !== '' && $this->isCurrentPath($startUrl)) {
+            $data['appBar']['title'] = $this->settings->getAppName();
         }
 
-        if ($postTypes !== [] && $this->wpService->isPostTypeArchive($postTypes)) {
-            $data['appFavoritesList'] = true;
-        }
+        $data['appConfig'] = [
+            'pages' => $this->settings->limitsPages() ? $this->getAppPages($startUrl) : null,
+        ];
 
         // Archive filters are collapsed behind a button in the app bar.
         $data['appFiltersToggle'] = $this->wpService->isPostTypeArchive();
 
-        return $data;
+        return $this->addFavoriteViewData($data);
     }
 
     /**
@@ -253,6 +263,93 @@ class AppMode implements Hookable
         }
 
         return $cookies;
+    }
+
+    /**
+     * Pages that are part of the app, as paths for the browser script.
+     * Links to other pages on the site open in the phone's browser.
+     *
+     * @return array{exact: string[], prefix: string[]}
+     */
+    public function getAppPages(string $startUrl): array
+    {
+        $homePath = $this->getPath($this->wpService->homeUrl('/'));
+        $subPages = $this->settings->includesSubPages();
+        $pages    = ['exact' => [$this->getPath($startUrl)], 'prefix' => []];
+
+        foreach ($this->settings->getTabs() as $tab) {
+            $path = $this->getPath($tab['href']);
+            // A tab's pages belong to it (e.g. events below the calendar), except for the home page.
+            $pages[$path === $homePath ? 'exact' : 'prefix'][] = $path;
+        }
+
+        foreach ($this->settings->getPageUrls() as $url) {
+            $path = $this->getPath($url);
+            $pages[$subPages && $path !== $homePath ? 'prefix' : 'exact'][] = $path;
+        }
+
+        return [
+            'exact'  => array_values(array_unique($pages['exact'])),
+            'prefix' => array_values(array_unique($pages['prefix'])),
+        ];
+    }
+
+    /**
+     * Favorites (heart on single posts, list on archives) and the share button.
+     */
+    private function addFavoriteViewData(array $data): array
+    {
+        $postTypes = (array) $this->wpService->applyFilters('Municipio/AppMode/favoritePostTypes', $this->settings->getFavoritePostTypes());
+
+        if ($this->wpService->isSingular()) {
+            $postId = $this->wpService->getQueriedObjectId();
+            $item   = [
+                'id'    => $this->wpService->getPostType($postId) . ':' . $postId,
+                'url'   => $this->wpService->getPermalink($postId),
+                'title' => html_entity_decode($this->wpService->getTheTitle($postId), ENT_QUOTES),
+                'image' => $this->wpService->getThePostThumbnailUrl($postId, 'medium') ?: null,
+            ];
+
+            if ($postTypes !== [] && $this->wpService->isSingular($postTypes)) {
+                $data['appFavorite'] = $item;
+            }
+
+            if ($this->settings->isShareEnabled()) {
+                $data['appShare'] = ['title' => $item['title'], 'url' => $item['url']];
+            }
+        }
+
+        if ($postTypes !== [] && $this->wpService->isPostTypeArchive($postTypes)) {
+            $data['appFavoritesList'] = true;
+        }
+
+        return $data;
+    }
+
+    /**
+     * Title of the current page, used in the app bar outside the tabs.
+     */
+    private function getPageTitle(): string
+    {
+        if ($this->wpService->isSingular()) {
+            return html_entity_decode($this->wpService->getTheTitle($this->wpService->getQueriedObjectId()), ENT_QUOTES);
+        }
+
+        if ($this->wpService->isArchive()) {
+            return html_entity_decode(strip_tags($this->wpService->getTheArchiveTitle()), ENT_QUOTES);
+        }
+
+        return $this->settings->getAppName() ?: (string) $this->wpService->getBloginfo('name');
+    }
+
+    private function isCurrentPath(string $url): bool
+    {
+        return $this->getPath($url) === $this->getPath($this->requestUri);
+    }
+
+    private function getPath(string $url): string
+    {
+        return rtrim((string) (parse_url($url, PHP_URL_PATH) ?? ''), '/') . '/';
     }
 
     private function hasCookie(): bool

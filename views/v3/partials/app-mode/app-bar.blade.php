@@ -1,5 +1,5 @@
 {{-- App bar: shown instead of the site header in app mode --}}
-<header class="app-bar" id="app-bar" data-js-app-bar>
+<header class="app-bar" id="app-bar" data-js-app-bar data-js-app-config="{{ json_encode($appConfig ?? []) }}">
     <div class="app-bar__start">
         @if (!empty($appBar['backUrl']))
             <a class="app-bar__button" href="{{ $appBar['backUrl'] }}" data-js-app-back aria-label="{{ __('Back', 'municipio') }}">
@@ -24,11 +24,13 @@
                 @endicon
             </button>
         @endif
-        @if (!empty($appFavorite))
-            <button type="button" class="app-bar__button" data-js-app-share hidden aria-label="{{ __('Share', 'municipio') }}">
+        @if (!empty($appShare))
+            <button type="button" class="app-bar__button" data-js-app-share="{{ json_encode($appShare) }}" hidden aria-label="{{ __('Share', 'municipio') }}">
                 @icon(['icon' => 'share', 'size' => 'md'])
                 @endicon
             </button>
+        @endif
+        @if (!empty($appFavorite))
             <button
                 type="button"
                 class="app-bar__button"

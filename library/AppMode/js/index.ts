@@ -1,4 +1,5 @@
 import { AppFavoritesStore, type AppFavorite } from "./favorites";
+import { isInApp, type AppPages } from "./appPages";
 
 const getStorage = (): Storage | null => {
 	try {
@@ -172,12 +173,17 @@ const initShareButtons = (): void => {
 	}
 
 	document.querySelectorAll<HTMLButtonElement>("[data-js-app-share]").forEach((button) => {
-		const favorite = parseFavorite(button.parentElement?.querySelector<HTMLElement>("[data-js-app-favorite]")?.dataset.jsAppFavorite);
+		let share: { title?: string; url?: string } = {};
+		try {
+			share = JSON.parse(button.dataset.jsAppShare ?? "{}");
+		} catch {
+			// Fall back to the current page.
+		}
 
 		button.hidden = false;
 		button.addEventListener("click", () => {
 			navigator
-				.share({ title: favorite?.title ?? document.title, url: favorite?.url ?? window.location.href })
+				.share({ title: share.title ?? document.title, url: share.url ?? window.location.href })
 				.catch(() => {
 					// Cancelled by the user or not allowed: nothing to do.
 				});
@@ -185,7 +191,35 @@ const initShareButtons = (): void => {
 	});
 };
 
+/**
+ * Links to pages that are not part of the app open in the phone's browser (target _blank, which
+ * the app's WebView hands over to the system browser). Links to other sites always do.
+ */
+const initExternalLinks = (): void => {
+	const bar = document.querySelector<HTMLElement>("[data-js-app-config]");
+	let config: { pages?: AppPages | null } = {};
+	try {
+		config = JSON.parse(bar?.dataset.jsAppConfig ?? "{}");
+	} catch {
+		return;
+	}
+
+	document.addEventListener("click", (event) => {
+		const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+
+		if (!link || link.target === "_blank" || link.hasAttribute("download") || !/^https?:$/.test(link.protocol)) {
+			return;
+		}
+
+		if (!isInApp(new URL(link.href), window.location, config.pages ?? null)) {
+			link.target = "_blank";
+			link.rel = "noopener";
+		}
+	});
+};
+
 const init = (): void => {
+	initExternalLinks();
 	initShareButtons();
 	initFiltersToggle();
 	initBackButton();

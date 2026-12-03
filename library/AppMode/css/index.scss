@@ -1,10 +1,14 @@
 // App mode: app bar on top, tab bar at the bottom, no site header or footer.
+// Appearance (Settings → App) is set with body classes app-bar-color--*, app-tab-color--*, app-tab-style--*.
 
 .is-app-mode {
 	--app-bar-height: calc(var(--base, 8px) * 7);
 	--app-tab-bar-height: calc(var(--base, 8px) * 9);
 	--app-accent: var(--color--secondary, #eb5e5b);
 	--app-accent-contrast: var(--color--secondary-contrast, #fff);
+	--app-bar-background: var(--app-accent);
+	--app-bar-color: var(--app-accent-contrast);
+	--app-tab-active: var(--app-accent);
 
 	padding-bottom: calc(var(--app-tab-bar-height) + env(safe-area-inset-bottom));
 
@@ -26,8 +30,8 @@
 	align-items: center;
 	min-height: var(--app-bar-height);
 	padding: env(safe-area-inset-top) calc(var(--base, 8px) * 1) 0;
-	background: var(--app-accent);
-	color: var(--app-accent-contrast);
+	background: var(--app-bar-background);
+	color: var(--app-bar-color);
 
 	&__title {
 		overflow: hidden;
@@ -109,11 +113,11 @@
 		text-decoration: none;
 
 		&.is-active {
-			color: var(--app-accent);
+			color: var(--app-tab-active);
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--app-accent);
+			outline: 2px solid var(--app-tab-active);
 			outline-offset: -4px;
 		}
 	}
@@ -511,4 +515,28 @@
 // The grid layout's container has u-margin__y--4 (an !important utility).
 .is-app-mode.single-event .o-container.u-margin__y--4 {
 	margin-top: 0 !important;
+}
+
+// Appearance settings (Settings → App).
+.is-app-mode.app-bar-color--primary {
+	--app-bar-background: var(--color--primary, #0f0f10);
+	--app-bar-color: var(--color--primary-contrast, #fff);
+}
+
+.is-app-mode.app-tab-color--primary {
+	--app-tab-active: var(--color--primary, #0f0f10);
+}
+
+// Icon only: the label stays for screen readers.
+.is-app-mode.app-tab-style--icon {
+	--app-tab-bar-height: calc(var(--base, 8px) * 7);
+
+	.app-tab-bar__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
 }

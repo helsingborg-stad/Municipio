@@ -1,0 +1,291 @@
+[
+    {
+        "key": "group_6b0a7a0000001",
+        "title": "App settings",
+        "fields": [
+            {
+                "key": "field_6b0a7a0000002",
+                "label": "General",
+                "name": "",
+                "type": "tab",
+                "placement": "top"
+            },
+            {
+                "key": "field_6b0a7a0000003",
+                "label": "Enable app mode",
+                "name": "app_enabled",
+                "type": "true_false",
+                "instructions": "When enabled, the site is shown as an app inside the app: without header and footer, with an app bar on top and tabs at the bottom. Visitors on the website are not affected. The app needs at least one tab.",
+                "default_value": 0,
+                "ui": 1
+            },
+            {
+                "key": "field_6b0a7a0000004",
+                "label": "App name",
+                "name": "app_name",
+                "type": "text",
+                "instructions": "Shown in the app bar on the start page."
+            },
+            {
+                "key": "field_6b0a7a0000005",
+                "label": "Start page",
+                "name": "app_start_page",
+                "type": "page_link",
+                "instructions": "The page the app opens on. Give the app this address with ?app=1 at the end. To preview the app in a browser, open the same address with ?app=1 (lasts until the browser is closed, or turn it off with ?app=0).",
+                "post_type": [
+                    "page"
+                ],
+                "allow_null": 1,
+                "allow_archives": 0,
+                "multiple": 0
+            },
+            {
+                "key": "field_6b0a7a0000006",
+                "label": "App identifier",
+                "name": "app_user_agent_token",
+                "type": "text",
+                "instructions": "The text the app adds to its user agent, so the site knows it is shown in the app. Only change this together with the app.",
+                "placeholder": "MunicipioApp"
+            },
+            {
+                "key": "field_6b0a7a0000010",
+                "label": "Tabs",
+                "name": "",
+                "type": "tab",
+                "placement": "top"
+            },
+            {
+                "key": "field_6b0a7a0000011",
+                "label": "Tabs",
+                "name": "app_tabs",
+                "type": "repeater",
+                "instructions": "The tabs at the bottom of the app, in order. Pages below a tab (e.g. events in a calendar) belong to that tab.",
+                "layout": "block",
+                "min": 0,
+                "max": 5,
+                "button_label": "Add tab",
+                "sub_fields": [
+                    {
+                        "key": "field_6b0a7a0000012",
+                        "label": "Page",
+                        "name": "link",
+                        "type": "page_link",
+                        "instructions": "A page or an archive, e.g. the calendar.",
+                        "required": 1,
+                        "post_type": [],
+                        "allow_null": 0,
+                        "allow_archives": 1,
+                        "multiple": 0,
+                        "wrapper": {
+                            "width": "40"
+                        }
+                    },
+                    {
+                        "key": "field_6b0a7a0000013",
+                        "label": "Label",
+                        "name": "label",
+                        "type": "text",
+                        "instructions": "Short text under the icon.",
+                        "required": 1,
+                        "maxlength": 14,
+                        "wrapper": {
+                            "width": "20"
+                        }
+                    },
+                    {
+                        "key": "field_6b0a7a0000014",
+                        "label": "Icon",
+                        "name": "icon",
+                        "type": "icon",
+                        "wrapper": {
+                            "width": "20"
+                        }
+                    },
+                    {
+                        "key": "field_6b0a7a0000015",
+                        "label": "Title in app bar",
+                        "name": "title",
+                        "type": "text",
+                        "instructions": "Optional. The label is used when empty.",
+                        "wrapper": {
+                            "width": "20"
+                        }
+                    }
+                ]
+            },
+            {
+                "key": "field_6b0a7a0000020",
+                "label": "Pages in the app",
+                "name": "",
+                "type": "tab",
+                "placement": "top"
+            },
+            {
+                "key": "field_6b0a7a0000021",
+                "label": "Which pages are part of the app?",
+                "name": "app_pages_scope",
+                "type": "radio",
+                "instructions": "Links to pages that are not part of the app open in the phone's browser.",
+                "choices": {
+                    "all": "All pages on the site",
+                    "selected": "Only the tabs and the pages selected below"
+                },
+                "default_value": "all",
+                "layout": "vertical"
+            },
+            {
+                "key": "field_6b0a7a0000022",
+                "label": "Pages in the app",
+                "name": "app_pages",
+                "type": "page_link",
+                "instructions": "Pages besides the tabs, e.g. pages linked from the tabs.",
+                "post_type": [
+                    "page"
+                ],
+                "allow_null": 1,
+                "allow_archives": 0,
+                "multiple": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6b0a7a0000021",
+                            "operator": "==",
+                            "value": "selected"
+                        }
+                    ]
+                ]
+            },
+            {
+                "key": "field_6b0a7a0000023",
+                "label": "Include sub pages",
+                "name": "app_pages_include_children",
+                "type": "true_false",
+                "instructions": "Sub pages of the selected pages and tabs are also part of the app.",
+                "default_value": 1,
+                "ui": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6b0a7a0000021",
+                            "operator": "==",
+                            "value": "selected"
+                        }
+                    ]
+                ]
+            },
+            {
+                "key": "field_6b0a7a0000030",
+                "label": "Appearance",
+                "name": "",
+                "type": "tab",
+                "placement": "top"
+            },
+            {
+                "key": "field_6b0a7a0000031",
+                "label": "App bar colour",
+                "name": "app_bar_color",
+                "type": "select",
+                "instructions": "Uses the site's colours from the customizer.",
+                "choices": {
+                    "secondary": "Secondary colour",
+                    "primary": "Primary colour"
+                },
+                "default_value": "secondary",
+                "wrapper": {
+                    "width": "33"
+                }
+            },
+            {
+                "key": "field_6b0a7a0000032",
+                "label": "Active tab colour",
+                "name": "app_tab_active_color",
+                "type": "select",
+                "choices": {
+                    "secondary": "Secondary colour",
+                    "primary": "Primary colour"
+                },
+                "default_value": "secondary",
+                "wrapper": {
+                    "width": "33"
+                }
+            },
+            {
+                "key": "field_6b0a7a0000033",
+                "label": "Tab style",
+                "name": "app_tab_style",
+                "type": "radio",
+                "choices": {
+                    "icon_label": "Icon and text",
+                    "icon": "Icon only"
+                },
+                "default_value": "icon_label",
+                "layout": "vertical",
+                "wrapper": {
+                    "width": "33"
+                }
+            },
+            {
+                "key": "field_6b0a7a0000040",
+                "label": "Features",
+                "name": "",
+                "type": "tab",
+                "placement": "top"
+            },
+            {
+                "key": "field_6b0a7a0000041",
+                "label": "Favorites",
+                "name": "app_favorites_enabled",
+                "type": "true_false",
+                "instructions": "Visitors can save posts as favorites with a heart. Favorites are saved on the phone.",
+                "default_value": 1,
+                "ui": 1
+            },
+            {
+                "key": "field_6b0a7a0000042",
+                "label": "Post types that can be favorites",
+                "name": "app_favorite_post_types",
+                "type": "checkbox",
+                "instructions": "The list of favorites is shown on the archive of these post types.",
+                "choices": [],
+                "default_value": [
+                    "event"
+                ],
+                "layout": "vertical",
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6b0a7a0000041",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ]
+            },
+            {
+                "key": "field_6b0a7a0000043",
+                "label": "Share button",
+                "name": "app_share_enabled",
+                "type": "true_false",
+                "instructions": "A share button next to the heart, using the phone's share menu.",
+                "default_value": 1,
+                "ui": 1
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "municipio-app-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "active": true,
+        "show_in_rest": 0
+    }
+]

@@ -287,23 +287,6 @@ class BaseController
         $this->menuDirector->buildStandardMenu();
         $this->data['floatingMenu'] = $this->menuBuilder->getMenu()->getMenu();
 
-        // App mode tab bar
-        $this->data['isAppMode'] = (bool) apply_filters('Municipio/AppMode/isActive', false);
-        if ($this->data['isAppMode']) {
-            $this->menuBuilder->setConfig(new MenuConfig('app-tab', \Municipio\AppMode\AppMode::MENU_LOCATION, true));
-            $this->menuDirector->buildStandardMenu();
-
-            $appNavigation = new \Municipio\AppMode\AppNavigation(
-                $this->menuBuilder->getMenu()->getMenu()['items'] ?? [],
-                (string) ($_SERVER['REQUEST_URI'] ?? '/'),
-                home_url('/'),
-                $this->getAppBarFallbackTitle(),
-            );
-
-            $this->data['appTabMenu'] = $appNavigation->getTabs();
-            $this->data['appBar']     = $appNavigation->getBar();
-        }
-
         // Language menu
         $languageMenuConfig = new MenuConfig(
             'language',
@@ -1479,23 +1462,5 @@ class BaseController
         }
 
         return true;
-    }
-
-    /**
-     * Title for the app bar on pages that are not part of the app tab bar.
-     *
-     * @return string
-     */
-    private function getAppBarFallbackTitle(): string
-    {
-        if (is_singular()) {
-            return html_entity_decode(get_the_title(get_queried_object_id()), ENT_QUOTES);
-        }
-
-        if (is_archive()) {
-            return html_entity_decode(wp_strip_all_tags(get_the_archive_title()), ENT_QUOTES);
-        }
-
-        return get_bloginfo('name');
     }
 }
