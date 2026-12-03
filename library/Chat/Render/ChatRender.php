@@ -3,11 +3,13 @@
 namespace Municipio\Chat\Render;
 
 use ComponentLibrary\Renderer\RendererInterface as BladeRenderInterface;
+use WpService\WpService;
 
 class ChatRender implements ChatRenderInterface
 {
     public function __construct(
         private BladeRenderInterface $bladeRenderer,
+        private WpService $wpService
     ) {}
 
     public function render(ChatRenderConfigInterface $renderConfig): string
@@ -42,7 +44,7 @@ class ChatRender implements ChatRenderInterface
     {
         $class = $this->getIntegrationClass($assistant);
         if (class_exists($class)) {
-            $data = (new $class())->transform($data, $assistant);
+            $data = (new $class())->transform($data, $assistant, $this->wpService);
         }
 
         return $data;

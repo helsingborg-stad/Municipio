@@ -6,6 +6,7 @@ namespace Municipio\Chat\Render\Integration;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use WpService\Implementations\FakeWpService;
 
 class PuzzelTest extends TestCase
 {
@@ -26,7 +27,7 @@ class PuzzelTest extends TestCase
             'time_id' => '789',
             'client_id' => 'client',
             'avatar' => 'avatar.png',
-        ]);
+        ], $this->getWpService());
 
         static::assertSame([
             'attributeList' => [
@@ -44,7 +45,7 @@ class PuzzelTest extends TestCase
     #[TestDox('transform() defaults missing settings to empty strings')]
     public function testTransformDefaultsMissingKeys(): void
     {
-        $result = (new Puzzel())->transform([], ['name' => 'Support']);
+        $result = (new Puzzel())->transform([], ['name' => 'Support'], $this->getWpService());
 
         static::assertSame([
             'data-js-chat-support-customer-id' => '',
@@ -68,11 +69,16 @@ class PuzzelTest extends TestCase
             ],
         ];
 
-        $result = (new Puzzel())->transform($data, ['name' => 'Support', 'queue_key' => 'new']);
+        $result = (new Puzzel())->transform($data, ['name' => 'Support', 'queue_key' => 'new'], $this->getWpService());
 
         static::assertSame('chat', $result['id']);
         static::assertSame('keep', $result['attributeList']['data-existing']);
         static::assertSame('new', $result['attributeList']['data-js-chat-support-queue-key']);
         static::assertCount(8, $result['attributeList']);
+    }
+
+    private function getWpService(): FakeWpService
+    {
+        return new FakeWpService(['addFilter' => true]);
     }
 }
