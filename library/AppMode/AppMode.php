@@ -23,21 +23,28 @@ use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * App mode renders the site without header, footer and sidebars, with an app bar on top
- * and a tab bar at the bottom. It is meant for sites shown in a mobile app (WebView) or
- * installed as a web app.
+ * and a tab bar at the bottom. It is meant for sites shown inside a mobile app (WebView).
  *
- * App mode is available when a menu is assigned to the "App tab bar" menu location.
- * It is turned on for a visitor with ?app=1 (remembered in a cookie) and off with ?app=0.
+ * App mode is available when a menu is assigned to the "App tab bar" menu location, and only
+ * applies inside the app, so the website looks as usual for everyone else:
+ *
+ * - The app's WebView adds a token to its user agent ("MunicipioApp" by default, filter
+ *   Municipio/AppMode/userAgentToken), e.g. with react-native-webview:
+ *   applicationNameForUserAgent="MunicipioApp/1.0". Requests with the token are in app mode.
+ * - The app should open its start url with ?app=1. This sets a session cookie, which LiteSpeed
+ *   varies its cache on. The WebView has its own cookie store, separate from the phone's browser.
+ * - In a regular browser, ?app=1 is a preview for testing: the session cookie is removed when the
+ *   browser is closed, or with ?app=0.
  */
 class AppMode implements Hookable
 {
     public const QUERY_ARG = 'app';
 
-    public const COOKIE_NAME = 'municipio_app_mode';
+    public const COOKIE_NAME = 'municipio_app';
+
+    public const DEFAULT_USER_AGENT_TOKEN = 'MunicipioApp';
 
     public const MENU_LOCATION = 'app-tab-menu';
-
-    public const COOKIE_LIFETIME = 365 * 24 * 60 * 60;
 
     private ?bool $isActive = null;
 
@@ -49,6 +56,7 @@ class AppMode implements Hookable
         private EnqueueManagerInterface $enqueue,
         private array $query = [],
         private array $cookies = [],
+        private string $userAgent = '',
     ) {
     }
 
@@ -59,7 +67,7 @@ class AppMode implements Hookable
         AddAction&AddFilter&ApplyFilters&HasNavMenu&RegisterNavMenus&IsSsl&IsSingular&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetThePostThumbnailUrl&GetQueriedObjectId&__ $wpService,
         EnqueueManagerInterface $enqueue
     ): self {
-        return new self($wpService, $enqueue, $_GET, $_COOKIE);
+        return new self($wpService, $enqueue, $_GET, $_COOKIE, (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
     }
 
     /**
@@ -114,22 +122,38 @@ class AppMode implements Hookable
             return $this->isActive = $requested;
         }
 
-        return $this->isActive = ($this->cookies[self::COOKIE_NAME] ?? '') === '1';
+        return $this->isActive = $this->isAppUserAgent() || $this->hasCookie();
     }
 
     /**
-     * Remember ?app=1 / ?app=0 in a cookie, so that app mode follows the visitor between pages.
+     * Whether the request comes from the app (its WebView adds a token to the user agent).
+     */
+    public function isAppUserAgent(): bool
+    {
+        $token = trim((string) $this->wpService->applyFilters('Municipio/AppMode/userAgentToken', self::DEFAULT_USER_AGENT_TOKEN));
+
+        return $token !== '' && stripos($this->userAgent, $token) !== false;
+    }
+
+    /**
+     * Remember app mode in a session cookie, so that it follows the visitor between pages until the
+     * browser (or app) is closed. Set by ?app=1 or the app's user agent, removed by ?app=0.
      */
     public function persistChoice(): void
     {
-        $requested = $this->getRequestedChoice();
-
-        if ($requested === null || !$this->isEnabled() || headers_sent()) {
+        if (!$this->isEnabled() || headers_sent()) {
             return;
         }
 
-        setcookie(self::COOKIE_NAME, $requested ? '1' : '', [
-            'expires'  => $requested ? time() + self::COOKIE_LIFETIME : time() - 3600,
+        $requested = $this->getRequestedChoice();
+        $enable    = $requested ?? ($this->isAppUserAgent() ? true : null);
+
+        if ($enable === null || $enable === $this->hasCookie()) {
+            return;
+        }
+
+        setcookie(self::COOKIE_NAME, $enable ? '1' : '', [
+            'expires'  => $enable ? 0 : time() - 3600,
             'path'     => COOKIEPATH ?: '/',
             'domain'   => COOKIE_DOMAIN ?: '',
             'secure'   => $this->wpService->isSsl(),
@@ -229,6 +253,11 @@ class AppMode implements Hookable
         }
 
         return $cookies;
+    }
+
+    private function hasCookie(): bool
+    {
+        return ($this->cookies[self::COOKIE_NAME] ?? '') === '1';
     }
 
     /**

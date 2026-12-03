@@ -11,7 +11,7 @@ use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 class AppModeTest extends TestCase
 {
-    private function createSut(array $query = [], array $cookies = [], bool $hasMenu = true): AppMode
+    private function createSut(array $query = [], array $cookies = [], bool $hasMenu = true, string $userAgent = 'Mozilla/5.0 (iPhone) Safari/604.1'): AppMode
     {
         $wpService = new FakeWpService([
             'addAction'    => true,
@@ -20,7 +20,7 @@ class AppModeTest extends TestCase
             'applyFilters' => fn($hook, $value) => $value,
         ]);
 
-        return new AppMode($wpService, $this->createMock(EnqueueManagerInterface::class), $query, $cookies);
+        return new AppMode($wpService, $this->createMock(EnqueueManagerInterface::class), $query, $cookies, $userAgent);
     }
 
     #[TestDox('is active with ?app=1 or the app mode cookie')]
@@ -29,6 +29,22 @@ class AppModeTest extends TestCase
         $this->assertTrue($this->createSut(['app' => '1'])->isActive());
         $this->assertTrue($this->createSut([], [AppMode::COOKIE_NAME => '1'])->isActive());
         $this->assertFalse($this->createSut()->isActive());
+    }
+
+    #[TestDox('is active in the app, recognized by the token in its user agent')]
+    public function testIsActiveInAppUserAgent(): void
+    {
+        $appUserAgent = 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 MunicipioApp/1.0';
+
+        $this->assertTrue($this->createSut([], [], true, $appUserAgent)->isActive());
+        $this->assertFalse($this->createSut(['app' => '0'], [], true, $appUserAgent)->isActive());
+    }
+
+    #[TestDox('is never active for regular visitors without the app or a preview cookie')]
+    public function testRegularVisitorsSeeTheWebsite(): void
+    {
+        $this->assertFalse($this->createSut()->isActive());
+        $this->assertFalse($this->createSut([], ['municipio_app_mode' => '1'])->isActive(), 'Old one-year cookie is ignored');
     }
 
     #[TestDox('?app=0 turns app mode off even with the cookie')]
