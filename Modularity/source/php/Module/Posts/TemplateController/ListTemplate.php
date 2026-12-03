@@ -50,10 +50,6 @@ class ListTemplate extends AbstractController
         if (!empty($this->data['posts']) && is_array($this->data['posts'])) {
             $this->data['posts'] = $this->preparePosts($this->module);
             foreach ($this->data['posts'] as $post) {
-                if ($post->getPostType() === 'attachment') {
-                    $post->permalink = wp_get_attachment_url($post->getId());
-                }
-
                 $post->icon = 'arrow_forward';
                 $post->classList ??= [];
                 $post->attributeList = ['data-js-item-id' => $post->getId()];

@@ -19,7 +19,7 @@
                     'bordered' => true
                 ])
                     @foreach ($posts as $post)
-                        @if ($post->permalink && $post->getTitle())
+                        @if ($post->getPermalink() && $post->getTitle())
                             @collection__item([
                                 'icon' => $post->icon,
                                 'link' => $post->getPermalink(),

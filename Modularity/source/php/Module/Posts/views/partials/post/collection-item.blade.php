@@ -2,17 +2,14 @@
     'link' => $post->getPermalink(),
     'classList' => $post->classList ?? [],
     'context' => ['module.posts.collection__item'],
-    'before' => $post->readingTime,
+    'before' => $getReadingTime($post),
     'containerAware' => true,
     'bordered' => true,
     'attributeList' => array_merge($post->attributeList ?? [
         'aria-labelledby' => 'post-' . $ID . '-' . $post->getId() . '-title'
     ])
 ])
-    @includeWhen(
-        !empty($post->callToActionItems['floating']['icon']),
-        'partials.floating'
-    )
+    @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
 
     @slot('before')
         @if ($post->getImage())
@@ -59,16 +56,17 @@
                     @endelement
             @endif
         @endgroup
-        @if($post->termsUnlinked)
+        @php($tags = $getTags($post))
+        @if($tags)
             @tags([
-                'tags' => $post->termsUnlinked,
+                'tags' => $tags,
                 'classList' => ['u-padding__y--2'],
                 'format' => false
             ])
             @endtags
         @endif
         @typography([])
-            {!! $post->excerptShort !!}
+            {!! $getExcerpt($post) !!}
         @endtypography
 
     @endgroup
