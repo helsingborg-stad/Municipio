@@ -33,7 +33,7 @@ class Singular extends \Municipio\Controller\BaseController
 
         $originalPostData = $this->displayQuicklinksAfterFirstBlock($originalPostData);
 
-        $this->post = \Municipio\Helper\Post::preparePostObject($originalPostData, $this->data);
+        $this->post = \Municipio\Helper\Post::convertWpPostToPostObject($originalPostData);
         $this->data['post'] = $this->post;
         $this->data['isBlogStyle'] = in_array($this->post->getPostType(), ['post', 'nyheter'], true);
 
@@ -124,7 +124,7 @@ class Singular extends \Municipio\Controller\BaseController
         }
         if ($query->have_posts()) {
             foreach ($query->posts as &$post) {
-                $post = \Municipio\Helper\Post::preparePostObject($post);
+                $post = \Municipio\Helper\Post::convertWpPostToPostObject($post);
             }
         }
 
@@ -454,10 +454,7 @@ class Singular extends \Municipio\Controller\BaseController
 
         // If posts were found, prepare them
         if (!empty($relatedPosts)) {
-            foreach ($relatedPosts as &$post) {
-                $post = \Municipio\Helper\Post::preparePostObject($post);
-            }
-            return $relatedPosts;
+            return array_map(\Municipio\Helper\Post::convertWpPostToPostObject(...), $relatedPosts);
         }
 
         // Return false if no related posts were found
