@@ -97,6 +97,54 @@ class FilterGetFieldToRetriveCommonValuesTest extends TestCase
         static::assertSame('local', $instance->preLoadValue('local', 'options', ['name' => 'unmanaged']));
     }
 
+    #[TestDox('It lets the last configured group win when sources are interleaved.')]
+    public function testLastConfiguredGroupWinsWithInterleavedSources(): void
+    {
+        $currentSite = 0;
+        $wpService   = new FakeWpService([
+            'isMainSite'    => false,
+            'getMainSiteId' => 1,
+            'addFilter'     => true,
+            'getOption'     => function (string $key) use (&$currentSite): string {
+                return $key . '@site-' . $currentSite;
+            },
+        ]);
+
+        $acfService = new class ([]) extends FakeAcfService {
+            public $acfGetFields;
+        };
+        $acfService->acfGetFields = static fn(string $groupId): array => [['name' => 'shared', 'type' => 'text']];
+
+        $config = $this->createStub(CommonFieldGroupsConfigInterface::class);
+        $config->method('getOptionsSelectFieldKey')->willReturn('group');
+        $config->method('getAcfFieldGroupsToFilter')->willReturn([
+            ['group' => 'g1', 'site' => 2],
+            ['group' => 'g2', 'site' => 3],
+            ['group' => 'g3', 'site' => 2],
+        ]);
+        $config->method('getSourceSiteId')->willReturnCallback(static fn(array $group): int => $group['site']);
+
+        $siteSwitcher = $this->createMock(SiteSwitcherInterface::class);
+        $siteSwitcher->expects($this->exactly(2))
+            ->method('runInSite')
+            ->willReturnCallback(function (int $siteId, callable $callable) use (&$currentSite) {
+                $currentSite = $siteId;
+                return $callable();
+            });
+
+        $instance = new FilterGetFieldToRetriveCommonValues(
+            $wpService,
+            $acfService,
+            $siteSwitcher,
+            $config,
+            $this->createStub(SubFieldValueResolverInterface::class),
+        );
+
+        $instance->initializeFieldsToFilter();
+
+        static::assertSame('options_shared@site-2', $instance->preLoadValue(null, 'options', ['name' => 'shared']));
+    }
+
     /**
      * Create the subject with isolated dependencies.
      */

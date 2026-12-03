@@ -91,21 +91,29 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
      */
     private function populateFieldValues(): void
     {
-        // Group fields by source site so each site is only switched to once.
+        // Group fields by source site so each site is only switched to once,
+        // keeping each field's position in the configuration.
         $fieldsBySourceSite = [];
-        foreach ($this->fieldsToFilter as $field) {
+        foreach ($this->fieldsToFilter as $index => $field) {
             $sourceSiteId = $field['_common_field_group_source_site_id'];
             unset($field['_common_field_group_source_site_id']);
 
-            $fieldsBySourceSite[$sourceSiteId][] = $field;
+            $fieldsBySourceSite[$sourceSiteId][$index] = $field;
         }
 
+        $valuesByIndex = [];
         foreach ($fieldsBySourceSite as $sourceSiteId => $fields) {
-            $this->siteSwitcher->runInSite($sourceSiteId, function () use ($fields) {
-                foreach ($fields as $field) {
-                    $this->fetchFieldValue($field);
+            $this->siteSwitcher->runInSite($sourceSiteId, function () use ($fields, &$valuesByIndex) {
+                foreach ($fields as $index => $field) {
+                    $valuesByIndex[$index] = $this->fetchFieldValue($field);
                 }
             });
+        }
+
+        // Merge in configuration order, so later groups win like before.
+        ksort($valuesByIndex);
+        foreach ($valuesByIndex as $values) {
+            $this->fieldsKeyValueStore = array_merge($this->fieldsKeyValueStore, $values);
         }
     }
 
@@ -122,25 +130,26 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
      * Fetch field value
      *
      * @param array $field
-     * @return void
+     * @return array<string, mixed> The values keyed by option name
      */
-    private function fetchFieldValue(array $field): void
+    private function fetchFieldValue(array $field): array
     {
         $baseKey         = $field['name'];
         $optionKey       = "options_" . $field['name'];
         $acfFieldMetaKey = "_options_" . $field['name'];
+        $values          = [];
 
         // Fetch main value and ACF metadata key
-        $this->fieldsKeyValueStore[$optionKey]       = $this->wpService->getOption($optionKey);
-        $this->fieldsKeyValueStore[$acfFieldMetaKey] = $this->wpService->getOption($acfFieldMetaKey);
+        $values[$optionKey]       = $this->wpService->getOption($optionKey);
+        $values[$acfFieldMetaKey] = $this->wpService->getOption($acfFieldMetaKey);
 
         // Handle true/false fields (convert to bool)
-        if ($field['type'] === "true_false" && is_numeric($this->fieldsKeyValueStore[$optionKey])) {
-            $this->fieldsKeyValueStore[$optionKey] = (bool) $this->fieldsKeyValueStore[$optionKey];
+        if ($field['type'] === "true_false" && is_numeric($values[$optionKey])) {
+            $values[$optionKey] = (bool) $values[$optionKey];
         }
 
         // Handle subfields for repeaters or similar structures
-        if (!empty($field['sub_fields']) && is_numeric($this->fieldsKeyValueStore[$optionKey])) {
+        if (!empty($field['sub_fields']) && is_numeric($values[$optionKey])) {
             $this->wpService->addFilter('acf/pre_format_value', function ($null, $value, $postId, $field, $escape_html) use ($baseKey) {
                 if (!in_array($postId, ['options', 'option'])) {
                     return $null;
@@ -151,8 +160,10 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
                 return $null;
             }, 10, 5);
 
-            $this->processSubFields($field, $optionKey);
+            $values = $this->processSubFields($field, $optionKey, $values);
         }
+
+        return $values;
     }
 
     /**
@@ -160,12 +171,13 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
      *
      * @param array $field
      * @param string $optionKey
-     * @return void
+     * @param array $values
+     * @return array<string, mixed>
      */
-    private function processSubFields(array $field, string $optionKey): void
+    private function processSubFields(array $field, string $optionKey, array $values): array
     {
         $fieldArray      = [];
-        $numberOfEntries = (int)$this->fieldsKeyValueStore[$optionKey];
+        $numberOfEntries = (int)$values[$optionKey];
 
         foreach ($field['sub_fields'] as $subField) {
             for ($i = 0; $i < $numberOfEntries; $i++) {
@@ -173,11 +185,13 @@ class FilterGetFieldToRetriveCommonValues implements Hookable
                 $subFieldValue                     = $this->subFieldValueResolver->resolve($subField, $subFieldKey);
                 $fieldArray[$i][$subField['name']] = $subFieldValue;
 
-                $this->fieldsKeyValueStore[$subFieldKey] = $subFieldValue;
+                $values[$subFieldKey] = $subFieldValue;
             }
         }
 
-        $this->fieldsKeyValueStore[$optionKey] = $fieldArray;
+        $values[$optionKey] = $fieldArray;
+
+        return $values;
     }
 
     /**
