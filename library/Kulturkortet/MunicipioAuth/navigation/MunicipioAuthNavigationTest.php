@@ -47,6 +47,45 @@ class MunicipioAuthNavigationTest extends TestCase
         static::assertSame('https://example.test/ticket/?lang=sv', $loginCallbackUrl);
     }
 
+    #[TestDox('should not repeat the home path on sites installed in a subdirectory')]
+    public function testGetHomeUrlOnSubdirectorySite(): void
+    {
+        $wpService = new FakeWpService([
+            'addQueryArg' => static fn(): string => '/kulturkortet-app/profil/?foo=bar',
+            'homeUrl' => static fn(string $path = ''): string => 'http://localhost:8080/kulturkortet-app' . $path,
+        ]);
+
+        $navigation = new MunicipioAuthNavigation($wpService);
+
+        static::assertSame('http://localhost:8080/kulturkortet-app/profil/?foo=bar', $navigation->getHomeUrl());
+    }
+
+    #[TestDox('should keep the request uri on sites installed in the root')]
+    public function testGetHomeUrlOnRootSite(): void
+    {
+        $wpService = new FakeWpService([
+            'addQueryArg' => static fn(): string => '/profil/?foo=bar',
+            'homeUrl' => static fn(string $path = ''): string => 'https://app.kulturkortet.se' . $path,
+        ]);
+
+        $navigation = new MunicipioAuthNavigation($wpService);
+
+        static::assertSame('https://app.kulturkortet.se/profil/?foo=bar', $navigation->getHomeUrl());
+    }
+
+    #[TestDox('should not strip a path that only starts like the home path')]
+    public function testGetHomeUrlDoesNotStripPartialHomePath(): void
+    {
+        $wpService = new FakeWpService([
+            'addQueryArg' => static fn(): string => '/kulturkortet-application/',
+            'homeUrl' => static fn(string $path = ''): string => 'http://localhost:8080/kulturkortet' . $path,
+        ]);
+
+        $navigation = new MunicipioAuthNavigation($wpService);
+
+        static::assertSame('http://localhost:8080/kulturkortet/kulturkortet-application/', $navigation->getHomeUrl());
+    }
+
     #[TestDox('should remove and add query parameters correctly')]
     public function testGetModifiedHomeUrl(): void
     {
