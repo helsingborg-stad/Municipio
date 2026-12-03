@@ -356,7 +356,7 @@ class ModuleManager
 
         // Sanitizing parses the SVG, which is costly to do for every module on
         // every request, so the result is cached until the file changes.
-        $cacheKey = 'module-icon-' . md5($path . '|' . filemtime($path));
+        $cacheKey = 'module-icon-' . hash('xxh128', $path . '|' . filemtime($path));
         $icon     = function_exists('wp_cache_get') ? wp_cache_get($cacheKey, 'modularity') : false;
 
         if (!is_string($icon)) {

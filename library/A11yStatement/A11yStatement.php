@@ -269,11 +269,27 @@ class A11yStatement implements Hookable
         update_post_meta($moduleId, 'modularity-module-hide-title', 0);
         update_post_meta($moduleId, 'mun_a11ystatement_managed_form', 1);
 
-        update_option(
-            self::REPORT_FORM_SIGNATURE_OPTION,
-            self::createReportFormSignature((int) $moduleId, $email, $this->getLocale()),
-            true
-        );
+        // Only remember the configuration once it is actually persisted, so a
+        // failed write is retried on the next request instead of being skipped.
+        if ($this->isReportFormModuleConfigured((int) $moduleId, $email)) {
+            update_option(
+                self::REPORT_FORM_SIGNATURE_OPTION,
+                self::createReportFormSignature((int) $moduleId, $email, $this->getLocale()),
+                true
+            );
+        }
+    }
+
+    /**
+     * Check that the stored module configuration has the expected recipient.
+     */
+    private function isReportFormModuleConfigured(int $moduleId, string $email): bool
+    {
+        $mailHandlerConfig = get_field('MailHandlerConfig', $moduleId);
+        $recipient         = is_array($mailHandlerConfig) ? ($mailHandlerConfig['Recivers'][0]['Email'] ?? null) : null;
+
+        return $recipient === $email
+            && (string) get_post_meta($moduleId, 'mun_a11ystatement_managed_form', true) === '1';
     }
 
     /**
@@ -284,7 +300,7 @@ class A11yStatement implements Hookable
      */
     public static function createReportFormSignature(int $moduleId, string $email, string $locale): string
     {
-        return md5(implode('|', [self::REPORT_FORM_CONFIG_VERSION, $moduleId, $email, $locale]));
+        return hash('xxh128', implode('|', [self::REPORT_FORM_CONFIG_VERSION, $moduleId, $email, $locale]));
     }
 
     private function getLocale(): string
