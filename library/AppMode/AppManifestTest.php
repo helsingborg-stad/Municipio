@@ -35,8 +35,11 @@ class AppManifestTest extends TestCase
             'addQueryArg'              => fn($key, $value, $url) => $url . '?' . $key . '=' . $value,
             'getBloginfo'              => fn($show = '') => $show === 'language' ? 'sv-SE' : 'Kulturkortet.se',
             'getThemeMod'              => fn($name) => $name === 'color_palette_secondary' ? ['base' => '#eb5e5b'] : ['base' => '#0f0f10'],
-            'getSiteIconUrl'           => fn($size = 512) => "https://kulturkortet.se/icon-{$size}.png",
-            'wpGetAttachmentImageSrc'  => fn($id, $size) => ["https://media.example/app-icon-{$size[0]}.png", $size[0], $size[1], true],
+            'getOption'                => fn($name, $default = false) => $name === 'site_icon' ? 7 : $default,
+            // Site icon (7) is 152 px; the app icon (42) exists in every size.
+            'wpGetAttachmentImageSrc'  => fn($id, $size) => $id === 7
+                ? ['https://kulturkortet.se/site-icon-152.png', 152, 152, false]
+                : ["https://media.example/app-icon-{$size[0]}.png", $size[0], $size[1], true],
             'escUrl'                   => fn($url) => $url,
             'escAttr'                  => fn($text) => $text,
         ]);
@@ -54,8 +57,7 @@ class AppManifestTest extends TestCase
         $this->assertSame('/', $manifest['scope']);
         $this->assertSame('standalone', $manifest['display']);
         $this->assertSame('#eb5e5b', $manifest['theme_color']);
-        $this->assertSame(['192x192', '512x512'], array_column($manifest['icons'], 'sizes'));
-        $this->assertSame('https://kulturkortet.se/icon-512.png', $manifest['icons'][1]['src']);
+        $this->assertSame([], $manifest['icons'], 'A 152 px site icon is too small to declare');
     }
 
     #[TestDox('uses the app icon from the settings and the primary colour when chosen')]
@@ -63,6 +65,7 @@ class AppManifestTest extends TestCase
     {
         $manifest = $this->createSut(['getIconId' => 42, 'getBarColor' => 'primary'])->getManifest();
 
+        $this->assertSame(['192x192', '512x512'], array_column($manifest['icons'], 'sizes'));
         $this->assertSame('https://media.example/app-icon-512.png', $manifest['icons'][1]['src']);
         $this->assertSame('#0f0f10', $manifest['theme_color']);
     }
@@ -75,8 +78,17 @@ class AppManifestTest extends TestCase
         $html = ob_get_clean();
 
         $this->assertStringContainsString('<link rel="manifest" href="https://kulturkortet.se/wp-json/municipio/v1/app-manifest">', $html);
-        $this->assertStringContainsString('<link rel="apple-touch-icon" href="https://kulturkortet.se/icon-180.png">', $html);
+        $this->assertStringNotContainsString('apple-touch-icon', $html, 'WordPress prints the site icon itself');
         $this->assertStringContainsString('display-mode: standalone', $html);
+    }
+
+    #[TestDox('prints an apple-touch-icon for a separate app icon')]
+    public function testAppleTouchIconForAppIcon(): void
+    {
+        ob_start();
+        $this->createSut(['getIconId' => 42])->printHeadTags();
+
+        $this->assertStringContainsString('<link rel="apple-touch-icon" href="https://media.example/app-icon-180.png">', ob_get_clean());
     }
 
     #[TestDox('in app mode it sets the theme colour instead of the redirect')]

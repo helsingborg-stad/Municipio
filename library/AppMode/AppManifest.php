@@ -12,7 +12,7 @@ use WpService\Contracts\ApplyFilters;
 use WpService\Contracts\EscAttr;
 use WpService\Contracts\EscUrl;
 use WpService\Contracts\GetBloginfo;
-use WpService\Contracts\GetSiteIconUrl;
+use WpService\Contracts\GetOption;
 use WpService\Contracts\GetThemeMod;
 use WpService\Contracts\HomeUrl;
 use WpService\Contracts\RegisterRestRoute;
@@ -38,7 +38,7 @@ class AppManifest implements Hookable
      * Constructor.
      */
     public function __construct(
-        private AddAction&ApplyFilters&RegisterRestRoute&RestUrl&HomeUrl&AddQueryArg&GetBloginfo&GetSiteIconUrl&GetThemeMod&WpGetAttachmentImageSrc&EscUrl&EscAttr&WpJsonEncode $wpService,
+        private AddAction&ApplyFilters&RegisterRestRoute&RestUrl&HomeUrl&AddQueryArg&GetBloginfo&GetOption&GetThemeMod&WpGetAttachmentImageSrc&EscUrl&EscAttr&WpJsonEncode $wpService,
         private AppSettingsInterface $settings,
     ) {
     }
@@ -122,7 +122,8 @@ class AppManifest implements Hookable
         }
 
         $manifestUrl = $this->wpService->restUrl(self::REST_NAMESPACE . self::REST_ROUTE);
-        $appleIcon   = $this->getIconUrl(180);
+        // WordPress prints the site icon as apple-touch-icon; only a separate app icon needs its own tag.
+        $appleIcon   = $this->settings->getIconId() > 0 ? ($this->getIcon(180)['url'] ?? '') : '';
         $startUrl    = $this->getStartUrl();
         $isAppMode   = (bool) $this->wpService->applyFilters('Municipio/AppMode/isActive', false);
 
@@ -174,36 +175,48 @@ class AppManifest implements Hookable
     }
 
     /**
-     * Manifest icons in the sizes installers need.
+     * Manifest icons with their real sizes: the app icon in 192 and 512 px, or the site icon.
+     * Icons smaller than 192 px are left out (installers ignore them).
      */
     private function getIcons(): array
     {
         $icons = [];
 
         foreach ([192, 512] as $size) {
-            $url = $this->getIconUrl($size);
-            if ($url !== '') {
-                $icons[] = ['src' => $url, 'sizes' => "{$size}x{$size}", 'type' => 'image/png', 'purpose' => 'any'];
+            $image = $this->getIcon($size);
+            if ($image === null || min($image['width'], $image['height']) < 192) {
+                continue;
             }
+
+            $icons[$image['url']] = [
+                'src'     => $image['url'],
+                'sizes'   => "{$image['width']}x{$image['height']}",
+                'type'    => 'image/png',
+                'purpose' => 'any',
+            ];
         }
 
-        return $icons;
+        return array_values($icons);
     }
 
     /**
-     * Url of the app icon (or the site icon) at about the given size.
+     * The app icon, or the site icon, at about the given size.
+     *
+     * @return array{url: string, width: int, height: int}|null
      */
-    private function getIconUrl(int $size): string
+    private function getIcon(int $size): ?array
     {
-        $iconId = $this->settings->getIconId();
+        foreach ([$this->settings->getIconId(), (int) $this->wpService->getOption('site_icon', 0)] as $attachmentId) {
+            if ($attachmentId <= 0) {
+                continue;
+            }
 
-        if ($iconId > 0) {
-            $image = $this->wpService->wpGetAttachmentImageSrc($iconId, [$size, $size]);
+            $image = $this->wpService->wpGetAttachmentImageSrc($attachmentId, [$size, $size]);
             if (is_array($image) && !empty($image[0])) {
-                return (string) $image[0];
+                return ['url' => (string) $image[0], 'width' => (int) $image[1], 'height' => (int) $image[2]];
             }
         }
 
-        return (string) $this->wpService->getSiteIconUrl($size);
+        return null;
     }
 }
