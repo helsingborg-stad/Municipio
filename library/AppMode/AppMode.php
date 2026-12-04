@@ -49,6 +49,8 @@ class AppMode implements Hookable
 
     public const COOKIE_NAME = 'municipio_app';
 
+    public const VIEW_PATH = __DIR__ . '/views';
+
     private ?bool $isActive = null;
 
     /**
@@ -97,6 +99,8 @@ class AppMode implements Hookable
         $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addViewData']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('litespeed_vary_curr_cookies', [$this, 'addVaryCookie']);
+        $this->wpService->addFilter('Municipio/viewPaths', [$this, 'addThemeViewPath'], 20);
+        $this->wpService->addFilter('Municipio/PostsList/viewPaths', [$this, 'addPostsListViewPath']);
     }
 
     /**
@@ -286,6 +290,34 @@ class AppMode implements Hookable
         }
 
         return $items;
+    }
+
+    /**
+     * In app mode, views in AppMode/views override the theme's and the posts list's views, e.g. events in
+     * the posts list as list rows (post/schema/Event) instead of cards.
+     *
+     * The theme's Blade engine searches its view paths from the last one, so the path is added last.
+     *
+     * @param array $paths View paths.
+     */
+    public function addThemeViewPath($paths): array
+    {
+        $paths = is_array($paths) ? array_values($paths) : [];
+
+        return $this->isActive() ? [...array_diff($paths, [self::VIEW_PATH]), self::VIEW_PATH] : $paths;
+    }
+
+    /**
+     * Posts lists rendered on their own (block and REST) search their view paths from the first one,
+     * so the path is added first.
+     *
+     * @param array $paths View paths.
+     */
+    public function addPostsListViewPath($paths): array
+    {
+        $paths = is_array($paths) ? array_values($paths) : [];
+
+        return $this->isActive() ? [self::VIEW_PATH, ...array_diff($paths, [self::VIEW_PATH])] : $paths;
     }
 
     /**

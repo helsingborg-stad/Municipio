@@ -179,4 +179,16 @@ class AppModeTest extends TestCase
     {
         $this->assertSame('MunicipioApp', $this->createSut(['app' => '1'])->addViewData([])['appConfig']['userAgentToken']);
     }
+
+    #[TestDox('in app mode its own views override the theme and posts list views')]
+    public function testViewPaths(): void
+    {
+        $sut = $this->createSut(['app' => '1']);
+
+        // The theme engine searches from the last path, the posts list engine from the first.
+        $this->assertSame(['/theme/views', '/posts-list/views', AppMode::VIEW_PATH], array_values($sut->addThemeViewPath(['/theme/views', '/posts-list/views'])));
+        $this->assertSame([AppMode::VIEW_PATH, '/posts-list/views'], array_values($sut->addPostsListViewPath(['/posts-list/views'])));
+        $this->assertSame(['/theme/views'], $this->createSut()->addThemeViewPath(['/theme/views']));
+        $this->assertSame(['/posts-list/views'], $this->createSut()->addPostsListViewPath(['/posts-list/views']));
+    }
 }
