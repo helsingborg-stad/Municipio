@@ -252,6 +252,11 @@ class AppMode implements Hookable
             $this->getPageTitle(),
         );
 
+        // Breadcrumbs belong to the website: the app has a back button in the app header.
+        if (is_array($data['breadcrumbMenu'] ?? null)) {
+            $data['breadcrumbMenu']['items'] = [];
+        }
+
         $data['appTabMenu']    = $navigation->getTabs();
         $data['appBar']        = $navigation->getBar();
         $data['appAppearance'] = [

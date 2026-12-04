@@ -191,4 +191,13 @@ class AppModeTest extends TestCase
         $this->assertSame(['/theme/views'], $this->createSut()->addThemeViewPath(['/theme/views']));
         $this->assertSame(['/posts-list/views'], $this->createSut()->addPostsListViewPath(['/posts-list/views']));
     }
+
+    #[TestDox('removes the breadcrumbs in app mode (the app header has a back button)')]
+    public function testBreadcrumbs(): void
+    {
+        $data = ['breadcrumbMenu' => ['items' => [['label' => 'Hem']]]];
+
+        $this->assertSame([], $this->createSut(['app' => '1'])->addViewData($data)['breadcrumbMenu']['items']);
+        $this->assertCount(1, $this->createSut()->addViewData($data)['breadcrumbMenu']['items']);
+    }
 }

@@ -2,18 +2,13 @@
 // @appFooter (component-library + styleguide); this file styles the page content in app mode.
 
 .is-app-mode {
-	--app-bar-height: calc(var(--base, 8px) * 7);
+	// Room for the tab bar (@appFooter), which is fixed to the bottom.
 	--app-tab-bar-height: calc(var(--base, 8px) * 9);
-	--app-accent: var(--color--secondary, #eb5e5b);
-	--app-accent-contrast: var(--color--secondary-contrast, #fff);
 
 	padding-bottom: calc(var(--app-tab-bar-height) + env(safe-area-inset-bottom));
 
-	// Navigation that belongs to the website, not the app.
-	.c-breadcrumb,
-	.t-gutenberg-helper-nav,
-	#site-header-flexible-upper,
-	#site-header-flexible-lower {
+	// The one page template's helper navigation row (breadcrumbs are removed in AppMode::addViewData).
+	.t-gutenberg-helper-nav {
 		display: none;
 	}
 }
@@ -91,16 +86,6 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-}
-
-// The website layout adds vertical margins and gaps around the content.
-.is-app-mode.single-event .o-layout-grid--row-gap-12 {
-	row-gap: 0;
-}
-
-// The grid layout's container has u-margin__y--4 (an !important utility).
-.is-app-mode.single-event .o-container.u-margin__y--4 {
-	margin-top: 0 !important;
 }
 
 // Appearance settings (Settings → App).
