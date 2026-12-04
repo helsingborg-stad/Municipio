@@ -1,10 +1,12 @@
 import type MarkdownIt from "markdown-it";
 import { EneoSessionFactory } from "./eneoSessionFactory";
 import { EneoSession } from "./eneoSession";
+import { watchUserScroll } from "../../helper/watchUserScroll";
 
 class Eneo implements EneoInterface {
 	private session: EneoSession | null = null;
 	private streamedContent: string = "";
+	private activeRequestId: number = 0;
 
 	constructor(
 		private readonly sessionFactory: EneoSessionFactory,
@@ -44,6 +46,11 @@ class Eneo implements EneoInterface {
 	}
 
 	public createNewEneoSession(): void {
+		// Cancels a reply that is still streaming, so it doesn't end up in the cleared chat
+		this.activeRequestId++;
+		this.chat.hideTypingIndicator();
+		this.chat.enableSend();
+
 		this.session = this.sessionFactory.create(
 			this.assistantName,
 			this.persistSession,
@@ -78,20 +85,29 @@ class Eneo implements EneoInterface {
 	private async sendMessage(message: string): Promise<void> {
 		if (!this.session) return;
 
+		const requestId = ++this.activeRequestId;
+		const isCancelled = (): boolean => requestId !== this.activeRequestId;
+
 		this.chat.showTypingIndicator();
 		this.chat.disableSend();
 		this.streamedContent = "";
 		let replyMessage: any = null;
 		let contentAdded = false;
+		const userScroll = watchUserScroll(this.chat.getScrollContainer());
 
 		try {
 			for await (const event of this.session.ask(message)) {
+				if (isCancelled()) {
+					break;
+				}
+
 				switch (event.type) {
 					case "text":
 						this.streamedContent = event.content;
 						replyMessage = this.renderReply(
 							this.renderMarkdown(this.streamedContent),
 							replyMessage,
+							!userScroll.hasScrolledAway(),
 						);
 						contentAdded = true;
 						break;
@@ -104,6 +120,7 @@ class Eneo implements EneoInterface {
 							replyMessage = this.renderReply(
 								this.renderMarkdown(this.streamedContent),
 								replyMessage,
+								!userScroll.hasScrolledAway(),
 							);
 						}
 						if (replyMessage) {
@@ -117,10 +134,21 @@ class Eneo implements EneoInterface {
 			}
 		} catch (error) {
 			console.error("[Chat] Error during message processing:", error);
-			this.renderReply(municipioChatLocale.errorMessage, replyMessage);
+			if (!isCancelled()) {
+				this.renderReply(
+					municipioChatLocale.errorMessage,
+					replyMessage,
+					!userScroll.hasScrolledAway(),
+				);
+			}
 		} finally {
-			this.chat.hideTypingIndicator();
-			this.chat.enableSend();
+			userScroll.stop();
+
+			// A cancelled request leaves the UI alone, since the chat was reset when it was cancelled
+			if (!isCancelled()) {
+				this.chat.hideTypingIndicator();
+				this.chat.enableSend();
+			}
 		}
 	}
 
@@ -128,13 +156,16 @@ class Eneo implements EneoInterface {
 	 * Creates the reply message the first time, then edits it.
 	 * Returns the message so the caller can keep a reference to it.
 	 */
-	private renderReply(content: string, replyMessage: any): any {
+	private renderReply(content: string, replyMessage: any, scrollToBottom: boolean): any {
 		if (!replyMessage) {
 			this.chat.hideTypingIndicator();
 			return this.chat.addMessage(content, true);
 		}
 
 		this.chat.editMessage(content, replyMessage);
+		if (scrollToBottom) {
+			this.chat.scrollToBottom();
+		}
 		return replyMessage;
 	}
 }
