@@ -3,8 +3,11 @@ import { EneoSessionFactory } from "./eneoSessionFactory";
 import { EneoSession } from "./eneoSession";
 
 class Eneo implements EneoInterface {
+	private static readonly scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+
 	private session: EneoSession | null = null;
 	private streamedContent: string = "";
+	private activeRequestId: number = 0;
 
 	constructor(
 		private readonly sessionFactory: EneoSessionFactory,
@@ -44,6 +47,11 @@ class Eneo implements EneoInterface {
 	}
 
 	public createNewEneoSession(): void {
+		// Cancels a reply that is still streaming, so it doesn't end up in the cleared chat
+		this.activeRequestId++;
+		this.chat.hideTypingIndicator();
+		this.chat.enableSend();
+
 		this.session = this.sessionFactory.create(
 			this.assistantName,
 			this.persistSession,
@@ -78,20 +86,29 @@ class Eneo implements EneoInterface {
 	private async sendMessage(message: string): Promise<void> {
 		if (!this.session) return;
 
+		const requestId = ++this.activeRequestId;
+		const isCancelled = (): boolean => requestId !== this.activeRequestId;
+
 		this.chat.showTypingIndicator();
 		this.chat.disableSend();
 		this.streamedContent = "";
 		let replyMessage: any = null;
 		let contentAdded = false;
+		const userScroll = this.watchUserScroll();
 
 		try {
 			for await (const event of this.session.ask(message)) {
+				if (isCancelled()) {
+					break;
+				}
+
 				switch (event.type) {
 					case "text":
 						this.streamedContent = event.content;
 						replyMessage = this.renderReply(
 							this.renderMarkdown(this.streamedContent),
 							replyMessage,
+							!userScroll.hasScrolled(),
 						);
 						contentAdded = true;
 						break;
@@ -104,6 +121,7 @@ class Eneo implements EneoInterface {
 							replyMessage = this.renderReply(
 								this.renderMarkdown(this.streamedContent),
 								replyMessage,
+								!userScroll.hasScrolled(),
 							);
 						}
 						if (replyMessage) {
@@ -117,10 +135,21 @@ class Eneo implements EneoInterface {
 			}
 		} catch (error) {
 			console.error("[Chat] Error during message processing:", error);
-			this.renderReply(municipioChatLocale.errorMessage, replyMessage);
+			if (!isCancelled()) {
+				this.renderReply(
+					municipioChatLocale.errorMessage,
+					replyMessage,
+					!userScroll.hasScrolled(),
+				);
+			}
 		} finally {
-			this.chat.hideTypingIndicator();
-			this.chat.enableSend();
+			userScroll.stop();
+
+			// A cancelled request leaves the UI alone, since the chat was reset when it was cancelled
+			if (!isCancelled()) {
+				this.chat.hideTypingIndicator();
+				this.chat.enableSend();
+			}
 		}
 	}
 
@@ -128,14 +157,53 @@ class Eneo implements EneoInterface {
 	 * Creates the reply message the first time, then edits it.
 	 * Returns the message so the caller can keep a reference to it.
 	 */
-	private renderReply(content: string, replyMessage: any): any {
+	private renderReply(content: string, replyMessage: any, scrollToBottom: boolean): any {
 		if (!replyMessage) {
 			this.chat.hideTypingIndicator();
 			return this.chat.addMessage(content, true);
 		}
 
 		this.chat.editMessage(content, replyMessage);
+		if (scrollToBottom) {
+			this.chat.scrollToBottom();
+		}
 		return replyMessage;
+	}
+
+	/**
+	 * Watches for the user scrolling the chat themselves, by wheel, touch, keyboard or
+	 * dragging the scrollbar. Plain scroll events are not used, since scrollToBottom()
+	 * fires them too.
+	 */
+	private watchUserScroll(): { hasScrolled: () => boolean; stop: () => void } {
+		const scrollContainer: HTMLElement | null = this.chat.getScrollContainer();
+		const controller = new AbortController();
+		const options = { passive: true, signal: controller.signal };
+		let hasScrolled = false;
+
+		const markScrolled = (): void => {
+			hasScrolled = true;
+			controller.abort();
+		};
+
+		scrollContainer?.addEventListener("wheel", markScrolled, options);
+		scrollContainer?.addEventListener("touchmove", markScrolled, options);
+		scrollContainer?.addEventListener("keydown", (event: KeyboardEvent) => {
+			if (Eneo.scrollKeys.includes(event.key)) {
+				markScrolled();
+			}
+		}, options);
+		// A pointerdown on the container itself, not on a message inside it, is the scrollbar
+		scrollContainer?.addEventListener("pointerdown", (event: PointerEvent) => {
+			if (event.target === scrollContainer) {
+				markScrolled();
+			}
+		}, options);
+
+		return {
+			hasScrolled: () => hasScrolled,
+			stop: () => controller.abort(),
+		};
 	}
 }
 

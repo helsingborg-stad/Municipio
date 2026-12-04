@@ -28,6 +28,7 @@ function createSetup(session = createSession()) {
 		enableSend: jest.fn(),
 		addMessage: jest.fn().mockReturnValue(replyMessage),
 		editMessage: jest.fn(),
+		scrollToBottom: jest.fn(),
 	};
 	const markdownParser = {
 		render: jest.fn((content: string) => `<p>${content}</p>`),
@@ -171,6 +172,28 @@ describe("Eneo", () => {
 			expect(chat.editMessage).toHaveBeenLastCalledWith("<p>Hej där</p>", replyMessage);
 		});
 
+		it("scrolls to the bottom each time the reply is edited, but not when it is added", async () => {
+			// Arrange
+			const { eneo, chat, chatElement } = createSetup(
+				createSession([
+					{ type: "text", content: "Hej" },
+					{ type: "text", content: "Hej där" },
+				]),
+			);
+			await eneo.init();
+
+			// Act
+			dispatchUserMessage(chatElement, "Hej");
+			await flushPromises();
+
+			// Assert
+			expect(chat.editMessage).toHaveBeenCalledTimes(1);
+			expect(chat.scrollToBottom).toHaveBeenCalledTimes(1);
+			expect(chat.editMessage.mock.invocationCallOrder[0]).toBeLessThan(
+				chat.scrollToBottom.mock.invocationCallOrder[0],
+			);
+		});
+
 		it("hides the typing indicator before the reply is added", async () => {
 			// Arrange
 			const { eneo, chat, chatElement } = createSetup(
@@ -257,6 +280,39 @@ describe("Eneo", () => {
 			expect(chat.addMessage).toHaveBeenCalledWith("Något gick fel", true);
 			expect(chat.editMessage).not.toHaveBeenCalled();
 			expect(chat.hideTypingIndicator).toHaveBeenCalled();
+			expect(chat.enableSend).toHaveBeenCalledTimes(1);
+		});
+
+		it("drops a reply that is still streaming when the chat is cleared", async () => {
+			// Arrange
+			let releaseReply: () => void = () => {};
+			const replyReleased = new Promise<void>((resolve) => {
+				releaseReply = resolve;
+			});
+			const session = {
+				ask: jest.fn(async function* () {
+					await replyReleased;
+					yield { type: "text", content: "Old answer" } as TestEvent;
+					yield { type: "done" } as TestEvent;
+				}),
+				clearSessionForAssistant: jest.fn(),
+			};
+			const { eneo, chat, chatElement, clearAction, feedbackFactory, feedbackApi } = createSetup(session);
+			await eneo.init();
+			const onClear = clearAction.addListener.mock.calls[0][0] as () => void;
+
+			// Act
+			dispatchUserMessage(chatElement, "Hej");
+			await flushPromises();
+			onClear();
+			releaseReply();
+			await flushPromises();
+
+			// Assert
+			expect(chat.addMessage).not.toHaveBeenCalled();
+			expect(feedbackFactory.create).not.toHaveBeenCalled();
+			expect(feedbackApi.postStat).not.toHaveBeenCalled();
+			expect(chat.hideTypingIndicator).toHaveBeenCalledTimes(1);
 			expect(chat.enableSend).toHaveBeenCalledTimes(1);
 		});
 
