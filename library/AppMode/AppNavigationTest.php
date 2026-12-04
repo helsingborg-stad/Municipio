@@ -42,7 +42,7 @@ class AppNavigationTest extends TestCase
         $this->assertSame(['Mitt kort'], $this->activeLabels('https://kulturkortet.se/mitt-kort'));
     }
 
-    #[TestDox('the bar uses the description as title and links back to the tab below it')]
+    #[TestDox('the bar uses the tab description on a tab, and the page title with a back link below it')]
     public function testBar(): void
     {
         $this->assertSame(
@@ -50,8 +50,13 @@ class AppNavigationTest extends TestCase
             (new AppNavigation($this->items(), 'https://kulturkortet.se/mitt-kort/', self::HOME))->getBar()
         );
         $this->assertSame(
+            ['title' => 'Jul på Fredriksdal', 'backUrl' => 'https://kulturkortet.se/kalender/'],
+            (new AppNavigation($this->items(), 'https://kulturkortet.se/kalender/jul/', self::HOME, 'Jul på Fredriksdal'))->getBar()
+        );
+        $this->assertSame(
             ['title' => 'Evenemang', 'backUrl' => 'https://kulturkortet.se/kalender/'],
-            (new AppNavigation($this->items(), 'https://kulturkortet.se/kalender/jul/', self::HOME))->getBar()
+            (new AppNavigation($this->items(), 'https://kulturkortet.se/kalender/jul/', self::HOME))->getBar(),
+            'Without a page title, the tab title'
         );
         $this->assertSame(
             ['title' => 'Här gäller kortet', 'backUrl' => self::HOME],

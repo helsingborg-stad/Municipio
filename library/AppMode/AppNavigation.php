@@ -9,8 +9,9 @@ namespace Municipio\AppMode;
  *
  * - The active tab is the item whose url is the longest match of the current path.
  *   The home item only matches the home page itself.
- * - The app bar title is the active item's description, or its label.
- * - A back link to the active tab is shown when the current page is below it.
+ * - On a tab, the app bar title is the item's description, or its label.
+ * - A page below a tab gets its own title (like the app: an event's or an info page's title), and a back
+ *   link to the tab.
  * - Pages outside all tabs get the fallback title and a back link to the home page.
  */
 class AppNavigation
@@ -65,7 +66,7 @@ class AppNavigation
         $isTabRoot = $this->normalizePath((string) $active['href']) === $this->getCurrentPath();
 
         return [
-            'title'   => $title,
+            'title'   => $isTabRoot ? $title : (trim($this->fallbackTitle) ?: $title),
             'backUrl' => $isTabRoot ? null : (string) $active['href'],
         ];
     }
