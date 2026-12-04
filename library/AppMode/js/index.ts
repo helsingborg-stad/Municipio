@@ -74,15 +74,18 @@ const initFavoriteButtons = (): void => {
 };
 
 /**
- * Heart on an archive: show or hide the list of saved favorites.
+ * Heart on an archive: show or hide the list of saved favorites. The rows are made from the
+ * server rendered templates (@collection__item, @notice).
  */
 const initFavoritesList = (): void => {
 	const toggle = document.querySelector<HTMLButtonElement>("[data-js-app-favorites-toggle]");
 	const panel = document.querySelector<HTMLElement>("[data-js-app-favorites]");
-	const list = panel?.querySelector<HTMLUListElement>("[data-js-app-favorites-list]");
+	const list = panel?.querySelector<HTMLElement>("[data-js-app-favorites-list]");
+	const itemTemplate = panel?.querySelector<HTMLTemplateElement>("[data-js-app-favorite-template]");
+	const emptyTemplate = panel?.querySelector<HTMLTemplateElement>("[data-js-app-favorites-empty-template]");
 	const main = document.getElementById("main-content");
 
-	if (!toggle || !panel || !list) {
+	if (!toggle || !panel || !list || !itemTemplate || !emptyTemplate) {
 		return;
 	}
 
@@ -95,50 +98,43 @@ const initFavoritesList = (): void => {
 			main.hidden = open;
 		}
 		if (open) {
-			renderFavorites(list, panel.dataset.emptyText ?? "");
+			renderFavorites(list, itemTemplate, emptyTemplate);
 		}
 	};
 
 	toggle.addEventListener("click", () => setOpen(!isOpen));
 };
 
-const renderFavorites = (list: HTMLUListElement, emptyText: string): void => {
-	list.replaceChildren();
+const renderFavorites = (list: HTMLElement, itemTemplate: HTMLTemplateElement, emptyTemplate: HTMLTemplateElement): void => {
 	const favorites = store.all();
 
 	if (favorites.length === 0) {
-		const empty = document.createElement("li");
-		empty.className = "app-favorites__empty";
-		empty.textContent = emptyText;
-		list.append(empty);
+		list.replaceChildren(emptyTemplate.content.cloneNode(true));
 		return;
 	}
 
-	favorites.forEach((favorite) => {
-		const item = document.createElement("li");
-		item.className = "app-favorites__item";
+	list.replaceChildren(
+		...favorites.map((favorite) => {
+			const item = itemTemplate.content.cloneNode(true) as DocumentFragment;
+			const link = item.querySelector<HTMLAnchorElement>("a");
+			const image = item.querySelector<HTMLImageElement>("img");
+			const title = item.querySelector<HTMLElement>("h2");
 
-		const link = document.createElement("a");
-		link.className = "app-favorites__link";
-		link.href = favorite.url;
+			if (link) {
+				link.href = favorite.url;
+			}
+			if (image && favorite.image) {
+				image.src = favorite.image;
+			} else {
+				image?.closest("[class*='__before']")?.remove();
+			}
+			if (title) {
+				title.textContent = favorite.title;
+			}
 
-		if (favorite.image) {
-			const image = document.createElement("img");
-			image.className = "app-favorites__image";
-			image.src = favorite.image;
-			image.alt = "";
-			image.loading = "lazy";
-			link.append(image);
-		}
-
-		const title = document.createElement("span");
-		title.className = "app-favorites__title";
-		title.textContent = favorite.title;
-		link.append(title);
-
-		item.append(link);
-		list.append(item);
-	});
+			return item;
+		}),
+	);
 };
 
 const parseFavorite = (value?: string): AppFavorite | null => {

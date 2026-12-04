@@ -1,8 +1,14 @@
 {{-- App header: shown instead of the site header in app mode (component: @appHeader) --}}
 {{-- Preview in a regular browser (?app=1): shown by the script, never in the app or an installed web app --}}
-<div class="app-preview" data-js-app-preview hidden>
-    <span class="app-preview__text">{{ __('Preview of the app', 'municipio') }}</span>
-    <a class="app-preview__link" href="?app=0">{{ __('Show the website', 'municipio') }}</a>
+<div data-js-app-preview hidden>
+    @notice([
+        'type' => 'info',
+        'stretch' => true,
+        'icon' => ['icon' => 'smartphone', 'size' => 'md'],
+        'message' => ['text' => __('Preview of the app', 'municipio')],
+        'action' => ['text' => __('Show the website', 'municipio'), 'url' => '?app=0'],
+    ])
+    @endnotice
 </div>
 @appHeader([
     'id' => 'app-header',
@@ -49,14 +55,34 @@
 @endappHeader
 
 @if (!empty($appFavoritesList))
+    {{-- Favorites (saved in the browser): the script fills the list from the item template, like the event list rows --}}
     <section
-        class="app-favorites"
+        class="app-favorites u-padding--2"
         id="app-favorites"
         hidden
         data-js-app-favorites
-        data-empty-text="{{ __('You have no favorites yet. Tap the heart on an event to save it here.', 'municipio') }}"
         aria-label="{{ __('Favorites', 'municipio') }}"
     >
-        <ul class="app-favorites__list" data-js-app-favorites-list></ul>
+        @collection(['compact' => true, 'classList' => ['app-event-row'], 'attributeList' => ['data-js-app-favorites-list' => '']])
+        @endcollection
+
+        <template data-js-app-favorite-template>
+            @collection__item(['link' => '#'])
+                @slot('before')
+                    <img src="" alt="" loading="lazy">
+                @endslot
+                @typography(['element' => 'h2', 'variant' => 'h6', 'classList' => ['u-margin__y--0', 'app-event-row__title']])
+                @endtypography
+            @endcollection__item
+        </template>
+
+        <template data-js-app-favorites-empty-template>
+            @notice([
+                'type' => 'info',
+                'icon' => ['icon' => 'favorite', 'size' => 'md'],
+                'message' => ['text' => __('You have no favorites yet. Tap the heart on an event to save it here.', 'municipio')],
+            ])
+            @endnotice
+        </template>
     </section>
 @endif

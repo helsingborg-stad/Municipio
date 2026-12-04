@@ -18,43 +18,6 @@
 	}
 }
 
-.app-favorites {
-	padding: calc(var(--base, 8px) * 2);
-
-	&__list {
-		display: grid;
-		gap: calc(var(--base, 8px) * 1);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	&__link {
-		display: flex;
-		align-items: center;
-		gap: calc(var(--base, 8px) * 2);
-		padding: calc(var(--base, 8px) * 1);
-		border-radius: var(--radius-md, 8px);
-		background: var(--color--surface, #fff);
-		color: inherit;
-		font-weight: 700;
-		text-decoration: none;
-	}
-
-	&__image {
-		flex: 0 0 auto;
-		width: calc(var(--base, 8px) * 8);
-		height: calc(var(--base, 8px) * 8);
-		border-radius: var(--radius-sm, 4px);
-		object-fit: cover;
-	}
-
-	&__empty {
-		padding: calc(var(--base, 8px) * 2);
-		text-align: center;
-	}
-}
-
 // Archives: title only in the app bar, filters behind the filter button, one list (events: AppMode/views).
 .is-app-mode.archive {
 	.t-archive-title {
@@ -81,6 +44,9 @@
 }
 
 .app-event-row {
+	display: grid;
+	gap: calc(var(--base, 8px) * 1);
+
 	// As high as a row with a two line title, place and time, so that all rows are equally high.
 	--app-event-row-image: calc(var(--base, 8px) * 14);
 
@@ -95,6 +61,7 @@
 			overflow: hidden;
 		}
 
+		> img,
 		.c-image:not(.c-image--is-placeholder) img {
 			width: 100%;
 			min-width: 0;
@@ -150,27 +117,4 @@
 
 .c-appheader__button[aria-pressed="true"] .app-heart--on {
 	display: inline-flex;
-}
-
-// Preview in a regular browser (?app=1), with a link back to the website.
-.app-preview {
-	display: flex;
-	flex-wrap: wrap;
-	gap: calc(var(--base, 8px) * 1);
-	align-items: center;
-	justify-content: center;
-	padding: calc(var(--base, 8px) * 1) calc(var(--base, 8px) * 2);
-	background: var(--color--surface-contrast, #000);
-	color: var(--color--surface, #fff);
-	font-size: 0.875rem;
-
-	&[hidden] {
-		display: none;
-	}
-}
-
-.app-preview__link {
-	color: inherit;
-	font-weight: 700;
-	text-decoration: underline;
 }
