@@ -89,12 +89,15 @@
 	}
 }
 
-// Single event image: full width, like the hero on the start page.
-.app-event-image {
+// Full width, like the hero on the start page: the single event image, and blocks with the extra class
+// app-full-width (e.g. a list module, which has no full width setting of its own).
+.app-event-image,
+.is-app-mode .app-full-width {
 	margin-inline: calc(50% - 50vw);
 
 	.c-image,
-	img {
+	img,
+	.c-card {
 		border-radius: 0;
 	}
 }
