@@ -135,15 +135,31 @@
     ])
     @endbutton
 
-    @button([
-        'attributeList' => [
-            'data-js-get-pdf' => true
-        ],
-        'icon' => 'delete',
-        'text' => $lang['clearChat'],
+    {{-- Shown in the chat footer once a chat has ended. The footer takes a single element, so the buttons are wrapped. --}}
+    @element([
         'classList' => [
-            'u-margin__top--1'
+            'u-display--flex'
+        ],
+        'attributeList' => [
+            'data-js-chat-ended-actions' => true,
+            'style' => 'gap: var(--base, 8px)'
         ]
     ])
-    @endbutton
+        @button([
+            'attributeList' => [
+                'data-js-get-pdf' => true
+            ],
+            'icon' => 'picture_as_pdf',
+            'text' => $lang['getPdf']
+        ])
+        @endbutton
+        @button([
+            'attributeList' => [
+                'data-js-mail-me' => true
+            ],
+            'icon' => 'mail',
+            'text' => $lang['mailMe']
+        ])
+        @endbutton
+    @endelement
 @endelement

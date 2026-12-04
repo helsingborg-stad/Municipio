@@ -16,6 +16,7 @@ const createPuzzel = ({
 } = {}) => {
 	let storage: Stored = stored;
 	const waitingInfo = { delete: jest.fn() };
+	const chatEndedActions = document.createElement("div");
 	let sessionEnded = false;
 	const sessionEndedListeners: Array<() => void> = [];
 
@@ -78,6 +79,9 @@ const createPuzzel = ({
 			clearMessages: jest.fn(),
 			close: jest.fn(),
 			onElementClick: jest.fn(),
+			setFooterContent: jest.fn(),
+			clearFooterContent: jest.fn(),
+			displayFooter: jest.fn(),
 		},
 		uiManager: {
 			setTitle: jest.fn(),
@@ -98,6 +102,9 @@ const createPuzzel = ({
 			getChatClosedBannerContent: jest.fn().mockReturnValue("Closed"),
 			getUserLeftContent: jest.fn().mockReturnValue("User left banner"),
 		},
+		footerDataManager: {
+			getChatEndedContent: jest.fn().mockReturnValue(chatEndedActions),
+		},
 		cachedAvailability: { isAvailable: isAvailableCached },
 		infoDataManager: {
 			getWaitingForAgentInfoContent: jest.fn().mockReturnValue("Waiting for an agent"),
@@ -110,7 +117,7 @@ const createPuzzel = ({
 
 	const puzzel = new Puzzel(deps as any);
 
-	return { puzzel, ...deps, waitingInfo, getStorage: () => storage };
+	return { puzzel, ...deps, waitingInfo, chatEndedActions, getStorage: () => storage };
 };
 
 describe("Puzzel", () => {
@@ -590,6 +597,61 @@ describe("Puzzel", () => {
 			expect(puzzelConversationManager.stopListening.mock.invocationCallOrder[0])
 				.toBeLessThan(puzzelConversationManager.resetConversationId.mock.invocationCallOrder[0]);
 		});
+	});
+	describe("chat ended footer", () => {
+		it("shows the PDF and mail buttons when the conversation ends", async () => {
+			const { puzzel, chatHandler, chatEndedActions } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+
+			chatHandler.endSession();
+
+			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(chatEndedActions);
+			expect(chatHandler.displayFooter).toHaveBeenCalledWith(true);
+		});
+
+		it("shows the buttons for a conversation that had already ended, e.g. reloaded after the agent left", async () => {
+			const { puzzel, chatHandler, chatHistoryHandler } = createPuzzel({ stored: storedConversation });
+			chatHistoryHandler.load.mockImplementation(() => chatHandler.endSession());
+
+			await puzzel.init();
+
+			expect(chatHandler.setFooterContent).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not show the buttons when the chat is closed before a conversation started", async () => {
+			const isAvailable = jest.fn().mockResolvedValueOnce(true).mockResolvedValue(false);
+			const { puzzel, outgoingChatHandler, chatHandler } = createPuzzel({ isAvailable });
+			await puzzel.init();
+
+			await getConversationStarter(outgoingChatHandler).ensureConversation();
+
+			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
+			expect(chatHandler.setFooterContent).not.toHaveBeenCalled();
+		});
+
+		it("does not show anything when the template has no buttons", async () => {
+			const { puzzel, chatHandler, footerDataManager } = createPuzzel({ stored: storedConversation });
+			footerDataManager.getChatEndedContent.mockReturnValue(null);
+			await puzzel.init();
+
+			chatHandler.endSession();
+
+			expect(chatHandler.setFooterContent).not.toHaveBeenCalled();
+		});
+
+		it.each([["New chat", "[data-js-new-chat]"], ["Clear chat", "[data-js-clear-chat]"]])(
+			"removes the buttons on %s",
+			async (_label, selector) => {
+				const { puzzel, chatHandler } = createPuzzel({ stored: storedConversation });
+				await puzzel.init();
+				chatHandler.endSession();
+
+				getClickListener(chatHandler, selector)(new Event("click"));
+
+				expect(chatHandler.clearFooterContent).toHaveBeenCalledTimes(1);
+				expect(chatHandler.displayFooter).toHaveBeenLastCalledWith(false);
+			},
+		);
 	});
 });
 

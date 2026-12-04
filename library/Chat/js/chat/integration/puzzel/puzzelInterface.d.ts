@@ -20,6 +20,10 @@ interface BannerDataManagerInterface {
     getClearChatButton(): Node;
 }
 
+interface FooterDataManagerInterface {
+    getChatEndedContent(): Node | null;
+}
+
 interface InfoDataManagerInterface {
     getWaitingForAgentInfoContent(): string;
     getAgentJoinedInfoContent(): string;
@@ -168,5 +172,6 @@ type PuzzelDependencies = {
     uiManager: ChatUiManagerInterface;
     puzzelConfig: PuzzelConfigInterface;
     bannerDataManager: BannerDataManagerInterface;
+    footerDataManager: FooterDataManagerInterface;
     infoDataManager: InfoDataManagerInterface;
 };

@@ -12,5 +12,8 @@ export enum PUZZEL_BANNER_BUTTON_SELECTOR {
     CLEAR_CHAT = "[data-js-clear-chat]",
 }
 
+/** Template selector for the buttons shown in the footer once a conversation has ended. */
+export const PUZZEL_CHAT_ENDED_ACTIONS_SELECTOR = "[data-js-chat-ended-actions]";
+
 /** Stored Puzzel conversations are discarded after this long without any messages. */
 export const PUZZEL_CONVERSATION_MAX_IDLE_MS = 60 * 60 * 1000;

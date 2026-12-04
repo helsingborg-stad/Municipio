@@ -64,6 +64,20 @@ class ChatHandler implements ChatHandlerInterface {
 		}
 	}
 
+	public displayFooter(show: boolean): void {
+		show ? this.chat.showFooter() : this.chat.hideFooter();
+	}
+
+	/** Replaces everything in the footer. Pass a single element, not a DocumentFragment. */
+	public setFooterContent(content: Node): void {
+		this.chat.setFooterContent(content);
+	}
+
+	/** Hiding the footer keeps its content, and the typing indicator shows the footer again, so clear it too. */
+	public clearFooterContent(): void {
+		this.chat.clearFooterContent();
+	}
+
 	public showTypingIndicator(): void {
 		this.chat.showTypingIndicator();
 	}

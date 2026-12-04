@@ -41,6 +41,9 @@ interface ChatHandlerInterface {
 	isSessionEnded(): boolean;
 	onSessionEnded(listener: () => void): void;
 	startNewSession(): void;
+	setFooterContent(content: Node): void;
+	clearFooterContent(): void;
+	displayFooter(show: boolean): void;
 	showTypingIndicator(): void;
 	hideTypingIndicator(): void;
 	onBeforeMessageAdded(listener: (message: any) => void): void;

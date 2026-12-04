@@ -33,7 +33,10 @@ class Puzzel implements ChatIntegrationInterface {
      */
     public async init(): Promise<this|false> {
         this.deps.chatHandler.setDefaultPersistedState(false);
-        this.deps.chatHandler.onSessionEnded(() => this.stopPolling());
+        this.deps.chatHandler.onSessionEnded(() => {
+            this.stopPolling();
+            this.showChatEndedFooter();
+        });
 
         if (this.hasConversation()) {
             if (await this.connect() === "connected") {
@@ -194,6 +197,16 @@ class Puzzel implements ChatIntegrationInterface {
         }
     }
 
+    /** Only a conversation that took place has something to save or mail, not e.g. a closed chat. */
+    private showChatEndedFooter(): void {
+        const content = this.deps.footerDataManager.getChatEndedContent();
+
+        if (this.hasConversation() && content) {
+            this.deps.chatHandler.setFooterContent(content);
+            this.deps.chatHandler.displayFooter(true);
+        }
+    }
+
     private async startSession(): Promise<void> {
         this.deps.chatStatusHandler.handleStatusEvent(this.chatStatus!);
 
@@ -243,6 +256,8 @@ class Puzzel implements ChatIntegrationInterface {
         this.conversation = undefined;
         this.chatStatus = null;
         this.deps.chatHandler.clearMessages();
+        this.deps.chatHandler.clearFooterContent();
+        this.deps.chatHandler.displayFooter(false);
     }
 
     /** Locks the chat with a banner saying whether it is closed or something went wrong. */
