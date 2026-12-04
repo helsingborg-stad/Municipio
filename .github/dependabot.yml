@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Keep the existing security-update-only behavior.
+    open-pull-requests-limit: 0
+    ignore:
+      # The current Jest/coverage dependency tree requires minimatch 9 and 10;
+      # version 11 cannot be installed without incompatible major upgrades.
+      - dependency-name: minimatch
+        versions: [">=11.0.0 <12.0.0"]
