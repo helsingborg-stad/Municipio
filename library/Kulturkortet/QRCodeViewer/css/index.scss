@@ -33,6 +33,12 @@ $_: kulturkortet;
     }
 }
 
+// App mode: the heading row is centered between the app header and the card (the same space as the
+// wrapper's gap above it).
+.is-app-mode .kulturkortet__content-wrapper {
+    padding-top: calc(var(--base, 8px) * 4);
+}
+
 // App mode: the card fills the screen between the heading and the tab bar, with a little less space
 // inside so that it fits on a phone (it grows on smaller screens instead of being cut).
 .is-app-mode .kulturkortet-ticket {
@@ -42,7 +48,7 @@ $_: kulturkortet;
     // Screen height minus the app header, the heading above the card, the tab bar and some space.
     min-height: calc(
         100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--base, 8px) * 7
-        - var(--app-tab-bar-height, 72px) - 1px - var(--base, 8px) * 12
+        - var(--app-tab-bar-height, 72px) - 1px - var(--base, 8px) * 16
     );
 
     .kulturkortet-ticket__inner-card {
