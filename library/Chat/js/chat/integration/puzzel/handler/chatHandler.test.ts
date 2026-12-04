@@ -15,6 +15,10 @@ describe("ChatHandler", () => {
 			enable: jest.fn(),
 			showTypingIndicator: jest.fn(),
 			hideTypingIndicator: jest.fn(),
+			setFooterContent: jest.fn(),
+			showFooter: jest.fn(),
+			clearFooterContent: jest.fn(),
+			hideFooter: jest.fn(),
 			clearMessages: jest.fn(),
 			getElement: jest.fn().mockReturnValue(element),
 		};
@@ -195,6 +199,45 @@ describe("ChatHandler", () => {
 		// Assert
 		expect(chat.showTypingIndicator).toHaveBeenCalledTimes(1);
 		expect(chat.hideTypingIndicator).toHaveBeenCalledTimes(1);
+	});
+
+	it("forwards footer content to the chat", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const content = document.createElement("div");
+
+		// Act
+		handler.setFooterContent(content);
+
+		// Assert
+		expect(chat.setFooterContent).toHaveBeenCalledWith(content);
+	});
+
+	it("forwards clearing the footer content to the chat", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+
+		// Act
+		handler.clearFooterContent();
+
+		// Assert
+		expect(chat.clearFooterContent).toHaveBeenCalledTimes(1);
+	});
+
+	it("shows or hides the footer", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+
+		// Act
+		handler.displayFooter(true);
+		handler.displayFooter(false);
+
+		// Assert
+		expect(chat.showFooter).toHaveBeenCalledTimes(1);
+		expect(chat.hideFooter).toHaveBeenCalledTimes(1);
 	});
 
 	it("forwards clearMessages to the chat", () => {

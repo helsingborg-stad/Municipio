@@ -22,6 +22,7 @@ import CachedPuzzelAvailability from "./cachedPuzzelAvailability";
 import { SESSION_ID_KEY } from "../../enums";
 import PuzzelConversationManager from "./puzzelConversationManager";
 import BannerDataManager from "./bannerDataManager";
+import FooterDataManager from "./footerDataManager";
 import InfoDataManager from "./infoDataManager";
 
 export function createPuzzel(
@@ -55,6 +56,7 @@ export function createPuzzel(
     );
 
     const bannerDataManager = new BannerDataManager(chatTemplate);
+    const footerDataManager = new FooterDataManager(chatTemplate);
     const infoDataManager = new InfoDataManager();
     const chatHandler = new ChatHandler(chat);
     const puzzelTypingIndicatorHandler = new PuzzelTypingIndicatorHandler(chatHandler);
@@ -76,6 +78,7 @@ export function createPuzzel(
         uiManager,
         puzzelConfig,
         bannerDataManager,
+        footerDataManager,
         infoDataManager,
     });
 }
