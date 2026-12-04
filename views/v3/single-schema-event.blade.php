@@ -1,6 +1,8 @@
-@extends('templates.grid', ['layoutData' => [
-    'addToDefaultClassList' => ['u-margin__y--4']
-]])
+{{-- App mode: no top margin and less space between the image, the event card and related events. --}}
+@extends('templates.grid', ['layoutData' => !empty($isAppMode)
+    ? ['classList' => ['o-container', 'o-layout-grid', 'o-layout-grid--cols-1', 'o-layout-grid--row-gap-4']]
+    : ['addToDefaultClassList' => ['u-margin__y--4']]
+])
 
 @section('hero-top-sidebar')
     {{-- App mode: no breadcrumbs, print button or top sidebar. --}}

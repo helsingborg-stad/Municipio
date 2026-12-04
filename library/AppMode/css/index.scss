@@ -89,6 +89,32 @@
 	}
 }
 
+// Single event image: full width, like the hero on the start page.
+.app-event-image {
+	margin-inline: calc(50% - 50vw);
+
+	.c-image,
+	img {
+		border-radius: 0;
+	}
+}
+
+// Facts on a single event (partials/app-mode/event): the icon follows the first line of the text,
+// so it is at the top of a fact with several lines and centered on a fact with one line.
+.app-event-facts {
+	.c-collection__item {
+		align-items: flex-start;
+	}
+
+	// One text line high (same font as the text), with the icon centered in it.
+	.c-collection__icon {
+		box-sizing: content-box;
+		align-self: flex-start;
+		align-items: center;
+		height: 1lh;
+	}
+}
+
 // Appearance settings (Settings → App).
 // Icon only: the tab bar (@appFooter) is lower.
 .is-app-mode.app-tab-style--icon {

@@ -15,7 +15,10 @@
     $external = ['target' => '_blank', 'rel' => 'noopener'];
 @endphp
 
-@include('partials.schema.event.image')
+{{-- Full width image, like the hero on the start page --}}
+<div class="app-event-image">
+    @include('partials.schema.event.image')
+</div>
 
 @paper(['classList' => ['u-padding__x--2', 'u-padding__y--3']])
     @include('partials.schema.event.expired-notice', ['classes' => ['u-margin__bottom--2']])
@@ -24,7 +27,7 @@
         {!! $post->getTitle() !!}
     @endtypography
 
-    @collection(['unbox' => true, 'compact' => true])
+    @collection(['unbox' => true, 'compact' => true, 'classList' => ['app-event-facts']])
         @if (!empty($place['address']))
             @collection__item([
                 'icon' => 'location_on',
