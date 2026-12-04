@@ -5,7 +5,8 @@
 	// Room for the tab bar (@appFooter), which is fixed to the bottom.
 	--app-tab-bar-height: calc(var(--base, 8px) * 9);
 
-	padding-bottom: calc(var(--app-tab-bar-height) + env(safe-area-inset-bottom));
+	// The tab bar's height, its 1px top border and the home indicator area.
+	padding-bottom: calc(var(--app-tab-bar-height) + 1px + env(safe-area-inset-bottom));
 
 	// The one page template's helper navigation row (breadcrumbs are removed in AppMode::addViewData).
 	.t-gutenberg-helper-nav {
