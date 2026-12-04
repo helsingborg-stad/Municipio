@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Municipio\Upgrade\V73;
 
 use Municipio\Upgrade\VersionInterface;
+use Municipio\Upgrade\HeroColorPalettes;
 use WpService\Contracts\GetThemeMod;
 use WpService\Contracts\SetThemeMod;
 use WpService\Contracts\RemoveThemeMod;
@@ -18,7 +19,7 @@ class Version73 implements VersionInterface
         'hero_content_apply_shadows', 'hero_content_apply_rounded_corners',
     ];
 
-    public function __construct(private GetThemeMod&SetThemeMod&RemoveThemeMod $wpService) {}
+    public function __construct(private GetThemeMod&SetThemeMod&RemoveThemeMod $wpService, private ?\Closure $resolvePalette = null) {}
 
     public function upgradeToVersion(): void
     {
@@ -79,17 +80,15 @@ class Version73 implements VersionInterface
         if (array_key_exists('hero_content_bg_color', $legacy)) {
             $put('content-background-enabled', $background === '' ? '0' : '1');
         }
-        $contrast = is_string($legacy['hero_contrast_color'] ?? null) ? trim($legacy['hero_contrast_color']) : '';
         if ($background !== '' && !array_key_exists('--c-hero--color--surface', $hero)) {
-            // Preserve literal custom colors as well as semantic palette references.
-            $put('color--surface', $background);
-            if ($contrast === '' && preg_match('/^var\((--color--[a-z0-9-]+)\)$/', $background, $match)) {
-                $contrast = 'var(' . $match[1] . '-contrast)';
+            $pair = $this->resolvePalette !== null ? ($this->resolvePalette)($background) : HeroColorPalettes::resolve($background);
+            if ($pair === null) {
+                throw new \RuntimeException('Cannot migrate Hero color: no matching palette is available.');
             }
-            $put('color--surface-contrast', $contrast !== '' ? $contrast : 'rgba(255, 255, 255, 1)');
-        } elseif ($background === '' && $contrast !== '') {
-            $put('color--alpha-contrast', $contrast);
+            $put('color--surface', $pair['background']);
+            $put('color--surface-contrast', $pair['contrast']);
         }
+        // Independent legacy text colors are retired; contrast belongs to the palette.
         unset($hero);
         if ($tokens !== $original && !$this->wpService->setThemeMod('tokens', json_encode($tokens, JSON_THROW_ON_ERROR))) {
             throw new \RuntimeException('Could not save migrated Hero settings. Legacy settings were retained.');

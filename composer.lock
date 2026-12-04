@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ee1ab72b083c2d6f9b1d8dc5b933ef7",
+    "content-hash": "2a8460ba92c9964c526861669135d2b8",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
-            "version": "4.55.0",
+            "version": "4.55.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/algolia/algoliasearch-client-php.git",
-                "reference": "c56139f8ce95165af6f0cf0939726267b02f66b3"
+                "reference": "7a3786a9c7266fc7dc17ff7d6a4927ca17389ec1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/algolia/algoliasearch-client-php/zipball/c56139f8ce95165af6f0cf0939726267b02f66b3",
-                "reference": "c56139f8ce95165af6f0cf0939726267b02f66b3",
+                "url": "https://api.github.com/repos/algolia/algoliasearch-client-php/zipball/7a3786a9c7266fc7dc17ff7d6a4927ca17389ec1",
+                "reference": "7a3786a9c7266fc7dc17ff7d6a4927ca17389ec1",
                 "shasum": ""
             },
             "require": {
@@ -71,9 +71,9 @@
             ],
             "support": {
                 "issues": "https://github.com/algolia/algoliasearch-client-php/issues",
-                "source": "https://github.com/algolia/algoliasearch-client-php/tree/4.55.0"
+                "source": "https://github.com/algolia/algoliasearch-client-php/tree/4.55.1"
             },
-            "time": "2026-11-17T13:47:05+00:00"
+            "time": "2026-12-01T14:51:36+00:00"
         },
         {
             "name": "astrotomic/php-deepface",
@@ -1285,16 +1285,16 @@
         },
         {
             "name": "helsingborg-stad/component-library",
-            "version": "5.50.1",
+            "version": "5.52.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/component-library.git",
-                "reference": "d8851441867d12a534b6d754f81494f19926d7de"
+                "reference": "e3643aa8897322ce6b453b8f36c861b5460fae75"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/d8851441867d12a534b6d754f81494f19926d7de",
-                "reference": "d8851441867d12a534b6d754f81494f19926d7de",
+                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/e3643aa8897322ce6b453b8f36c861b5460fae75",
+                "reference": "e3643aa8897322ce6b453b8f36c861b5460fae75",
                 "shasum": ""
             },
             "require": {
@@ -1327,10 +1327,9 @@
             "description": "A library of components for use in WordPress",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/component-library/issues",
-                "source": "https://github.com/helsingborg-stad/component-library/tree/5.50.1"
+                "source": "https://github.com/helsingborg-stad/component-library/tree/5.52.0"
             },
-            "time": "2026-12-03T06:12:27+00:00",
-            "published-time": "2026-12-03T06:12:36+00:00"
+            "time": "2026-12-04T08:09:43+00:00"
         },
         {
             "name": "helsingborg-stad/material-design-icons-json-svg-font-reduced",
@@ -1411,8 +1410,7 @@
                 "issues": "https://github.com/helsingborg-stad/psr-logger/issues",
                 "source": "https://github.com/helsingborg-stad/psr-logger/tree/0.2.9"
             },
-            "time": "2026-06-16T14:27:27+00:00",
-            "published-time": "2026-06-16T14:27:31+00:00"
+            "time": "2026-06-16T14:27:27+00:00"
         },
         {
             "name": "helsingborg-stad/schema-library",
@@ -1453,20 +1451,20 @@
         },
         {
             "name": "helsingborg-stad/styleguide",
-            "version": "3.53.1",
+            "version": "3.56.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/styleguide.git",
-                "reference": "c4e6c45a5a60451b9228feb87fe3acfb76b39670"
+                "reference": "d3c68858738de24441808b59349289104ab37d95"
             },
             "dist": {
                 "type": "zip",
                 "url": "https://github.com/helsingborg-stad/styleguide/releases/download/%prettyVersion%/styleguide-%prettyVersion%.zip",
-                "reference": "c4e6c45a5a60451b9228feb87fe3acfb76b39670"
+                "reference": "d3c68858738de24441808b59349289104ab37d95"
             },
             "require": {
                 "erusev/parsedown": "^1.7",
-                "helsingborg-stad/component-library": "5.50.1",
+                "helsingborg-stad/component-library": "5.52.0",
                 "php": "^8.2",
                 "ramsey/uuid": "4.10.0"
             },
@@ -1525,10 +1523,9 @@
             ],
             "support": {
                 "issues": "https://github.com/helsingborg-stad/styleguide/issues",
-                "source": "https://github.com/helsingborg-stad/styleguide/tree/3.53.1"
+                "source": "https://github.com/helsingborg-stad/styleguide/tree/3.56.8"
             },
-            "time": "2026-12-03T06:29:32+00:00",
-            "published-time": "2026-12-03T06:32:37+00:00"
+            "time": "2026-12-04T09:56:28+00:00"
         },
         {
             "name": "helsingborg-stad/wpservice",
@@ -2320,16 +2317,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.10",
+            "version": "2.10.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "3e956235b26ea34ea721a302e27eae9a32cb9ef0"
+                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3e956235b26ea34ea721a302e27eae9a32cb9ef0",
-                "reference": "3e956235b26ea34ea721a302e27eae9a32cb9ef0",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
+                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
                 "shasum": ""
             },
             "require": {
@@ -2423,7 +2420,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-26T14:08:53+00:00"
+            "time": "2026-12-01T12:13:14+00:00"
         },
         {
             "name": "league/config",
@@ -7703,11 +7700,11 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "clark-nikdel-powell/post-type-select-for-acf": 20,
-        "enshrined/svg-sanitize": 20,
-        "jeradin/acf-dynamic-table-field": 20,
-        "jeradin/acf-website-field": 20,
         "johannheyne/advanced-custom-fields-table-field": 20,
+        "clark-nikdel-powell/post-type-select-for-acf": 20,
+        "jeradin/acf-website-field": 20,
+        "jeradin/acf-dynamic-table-field": 20,
+        "enshrined/svg-sanitize": 20,
         "landrok/language-detector": 20,
         "spatie/phpunit-snapshot-assertions": 20
     },
@@ -7716,6 +7713,6 @@
     "platform": {
         "php": "^8.2"
     },
-    "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
 }

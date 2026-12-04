@@ -35,6 +35,7 @@ use Municipio\Upgrade\V69\Version69;
 use Municipio\Upgrade\V70\Version70;
 use Municipio\Upgrade\V71\Version71;
 use Municipio\Upgrade\V73\Version73;
+use Municipio\Upgrade\V74\Version74;
 use Municipio\Upgrade\Palette\PopulateUsedColors;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
@@ -51,7 +52,7 @@ use WpService\Contracts\UpdateOption;
  */
 class Upgrade
 {
-    private $dbVersion = 73; //The db version we want to achive
+    private $dbVersion = 74; //The db version we want to achive
     private $dbVersionKey = 'municipio_db_version';
     private $db;
 
@@ -1331,6 +1332,18 @@ class Upgrade
     {
         try {
             (new Version73(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Normalizes Hero colors already stored by previous Design versions. */
+    public function v_74(): bool
+    {
+        try {
+            (new Version74(WpService::get()))->upgradeToVersion();
         } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             return false;

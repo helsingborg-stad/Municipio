@@ -29,7 +29,7 @@ class Version73Test extends TestCase
             'hero_content_apply_shadows' => '0',
             'hero_content_apply_rounded_corners' => true,
         ]);
-        $migration = new Version73($service);
+        $migration = new Version73($service, static fn(string $color): array => ['background' => 'var(--color--primary)', 'contrast' => 'var(--color--primary-contrast)']);
         $migration->upgradeToVersion();
         $migration->upgradeToVersion();
         $tokens = json_decode($service->mods['tokens'], true, flags: JSON_THROW_ON_ERROR);
@@ -41,8 +41,8 @@ class Version73Test extends TestCase
             '--c-hero--shadow-enabled' => '0',
             '--c-hero--rounded-enabled' => '1',
             '--c-hero--content-background-enabled' => '1',
-            '--c-hero--color--surface' => '#123456',
-            '--c-hero--color--surface-contrast' => '#ffffff',
+            '--c-hero--color--surface' => 'var(--color--primary)',
+            '--c-hero--color--surface-contrast' => 'var(--color--primary-contrast)',
         ], $tokens['component']['__general__']['hero']);
         self::assertSame($original['token'], $tokens['token']);
         self::assertSame($original['_dark'], $tokens['_dark']);
@@ -79,14 +79,14 @@ class Version73Test extends TestCase
         $hero = json_decode($service->mods['tokens'], true)['component']['__general__']['hero'];
         self::assertSame('0', $hero['--c-hero--content-background-enabled']);
         self::assertSame('none', $hero['--c-hero--image-animation']);
-        self::assertSame('#eeeeee', $hero['--c-hero--color--alpha-contrast']);
+        self::assertArrayNotHasKey('--c-hero--color--alpha-contrast', $hero);
         self::assertArrayNotHasKey('--c-hero--color--surface', $hero);
     }
 
     public function testInfersPaletteContrastWhenNoExplicitLegacyContrastExists(): void
     {
         $service = $this->service(['hero_content_bg_color' => 'var(--color--primary)']);
-        (new Version73($service))->upgradeToVersion();
+        (new Version73($service, static fn(string $color): array => ['background' => 'var(--color--primary)', 'contrast' => 'var(--color--primary-contrast)']))->upgradeToVersion();
         $hero = json_decode($service->mods['tokens'], true)['component']['__general__']['hero'];
         self::assertSame('var(--color--primary-contrast)', $hero['--c-hero--color--surface-contrast']);
     }
