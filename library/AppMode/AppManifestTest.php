@@ -82,6 +82,26 @@ class AppManifestTest extends TestCase
         $this->assertStringContainsString('display-mode: standalone', $html);
     }
 
+    #[TestDox('lists all sizes of an icon that has no smaller copies')]
+    public function testSameImageInSeveralSizes(): void
+    {
+        $wpService = new FakeWpService([
+            'homeUrl'                 => fn($path = '') => 'https://kulturkortet.se' . $path,
+            'addQueryArg'             => fn($key, $value, $url) => $url . '?' . $key . '=' . $value,
+            'applyFilters'            => fn($hook, $value) => $value,
+            'getBloginfo'             => 'Kulturkortet',
+            'getThemeMod'             => [],
+            'getOption'               => 0,
+            'wpGetAttachmentImageSrc' => fn($id, $size) => ['https://media.example/icon.png', $size[0], $size[1], false],
+        ]);
+        $settings = $this->createMock(AppSettingsInterface::class);
+        $settings->method('getIconId')->willReturn(42);
+
+        $icons = (new AppManifest($wpService, $settings))->getManifest()['icons'];
+
+        $this->assertSame([['src' => 'https://media.example/icon.png', 'sizes' => '192x192 512x512', 'type' => 'image/png', 'purpose' => 'any']], $icons);
+    }
+
     #[TestDox('prints an apple-touch-icon for a separate app icon')]
     public function testAppleTouchIconForAppIcon(): void
     {

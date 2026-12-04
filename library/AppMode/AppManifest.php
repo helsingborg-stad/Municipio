@@ -188,9 +188,12 @@ class AppManifest implements Hookable
                 continue;
             }
 
+            $sizes = "{$image['width']}x{$image['height']}";
+
+            // The same image in several sizes (no smaller copy generated): one icon with all sizes.
             $icons[$image['url']] = [
                 'src'     => $image['url'],
-                'sizes'   => "{$image['width']}x{$image['height']}",
+                'sizes'   => isset($icons[$image['url']]) ? $icons[$image['url']]['sizes'] . ' ' . $sizes : $sizes,
                 'type'    => 'image/png',
                 'purpose' => 'any',
             ];
