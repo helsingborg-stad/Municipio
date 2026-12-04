@@ -427,3 +427,26 @@
 .c-appheader__button[aria-pressed="true"] .app-heart--on {
 	display: inline-flex;
 }
+
+// Preview in a regular browser (?app=1), with a link back to the website.
+.app-preview {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--base, 8px) * 1);
+	align-items: center;
+	justify-content: center;
+	padding: calc(var(--base, 8px) * 1) calc(var(--base, 8px) * 2);
+	background: var(--color--surface-contrast, #000);
+	color: var(--color--surface, #fff);
+	font-size: 0.875rem;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.app-preview__link {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: underline;
+}

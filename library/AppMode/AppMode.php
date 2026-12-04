@@ -9,6 +9,7 @@ use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\AddFilter;
 use WpService\Contracts\ApplyFilters;
+use WpService\Contracts\DoAction;
 use WpService\Contracts\GetBloginfo;
 use WpService\Contracts\GetPermalink;
 use WpService\Contracts\GetPostType;
@@ -21,6 +22,7 @@ use WpService\Contracts\IsArchive;
 use WpService\Contracts\IsPostTypeArchive;
 use WpService\Contracts\IsSingular;
 use WpService\Contracts\IsSsl;
+use WpService\Contracts\NocacheHeaders;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
@@ -36,7 +38,10 @@ use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
  * - The app should open its start url with ?app=1. This sets a session cookie, which LiteSpeed
  *   varies its cache on. The WebView has its own cookie store, separate from the phone's browser.
  * - In a regular browser, ?app=1 is a preview for testing: the session cookie is removed when the
- *   browser is closed, or with ?app=0.
+ *   browser is closed, or with ?app=0. The preview shows a link back to the website, and ?app=1 is
+ *   removed from the address so that it is not passed on when the address is copied or shared.
+ * - A page in app mode is never cached for visitors without the cookie (the app's first request),
+ *   so a page cache can not serve it to the website.
  */
 class AppMode implements Hookable
 {
@@ -50,7 +55,7 @@ class AppMode implements Hookable
      * Constructor.
      */
     public function __construct(
-        private AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        private AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         private EnqueueManagerInterface $enqueue,
         private AppSettingsInterface $settings,
         private array $query = [],
@@ -64,7 +69,7 @@ class AppMode implements Hookable
      * Create an instance from the current request.
      */
     public static function createFromGlobals(
-        AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         EnqueueManagerInterface $enqueue,
         AppSettingsInterface $settings,
     ): self {
@@ -85,6 +90,7 @@ class AppMode implements Hookable
     public function addHooks(): void
     {
         $this->wpService->addAction('template_redirect', [$this, 'persistChoice'], 1);
+        $this->wpService->addAction('template_redirect', [$this, 'preventCachingWithoutCookie'], 1);
         $this->wpService->addAction('wp_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->wpService->addFilter('Municipio/AppMode/isActive', [$this, 'isActive']);
         $this->wpService->addFilter('Municipio/bodyClass', [$this, 'addBodyClass']);
@@ -128,9 +134,17 @@ class AppMode implements Hookable
      */
     public function isAppUserAgent(): bool
     {
-        $token = trim((string) $this->wpService->applyFilters('Municipio/AppMode/userAgentToken', $this->settings->getUserAgentToken()));
+        $token = $this->getUserAgentToken();
 
         return $token !== '' && stripos($this->userAgent, $token) !== false;
+    }
+
+    /**
+     * The token the app's WebView adds to its user agent.
+     */
+    public function getUserAgentToken(): string
+    {
+        return trim((string) $this->wpService->applyFilters('Municipio/AppMode/userAgentToken', $this->settings->getUserAgentToken()));
     }
 
     /**
@@ -158,6 +172,24 @@ class AppMode implements Hookable
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
+    }
+
+    /**
+     * A page in app mode for a request without the app mode cookie (the app's first request, by its user
+     * agent or ?app=1) is cached under the same key as the website, because LiteSpeed varies on the cookie.
+     * It must not be cached, or the website could be served in app mode.
+     */
+    public function preventCachingWithoutCookie(): void
+    {
+        if (!$this->isActive() || $this->hasCookie()) {
+            return;
+        }
+
+        $this->wpService->doAction('litespeed_control_set_nocache', 'Municipio app mode without cookie');
+
+        if (!headers_sent()) {
+            $this->wpService->nocacheHeaders();
+        }
     }
 
     /**
@@ -229,7 +261,9 @@ class AppMode implements Hookable
         }
 
         $data['appConfig'] = [
-            'pages' => $this->settings->limitsPages() ? $this->getAppPages($startUrl) : null,
+            'pages'          => $this->settings->limitsPages() ? $this->getAppPages($startUrl) : null,
+            // The browser script shows the preview bar only outside the app (no token, not installed).
+            'userAgentToken' => $this->getUserAgentToken(),
         ];
 
         // Archive filters are collapsed behind a button in the app bar.

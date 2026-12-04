@@ -1,4 +1,9 @@
 {{-- App header: shown instead of the site header in app mode (component: @appHeader) --}}
+{{-- Preview in a regular browser (?app=1): shown by the script, never in the app or an installed web app --}}
+<div class="app-preview" data-js-app-preview hidden>
+    <span class="app-preview__text">{{ __('Preview of the app', 'municipio') }}</span>
+    <a class="app-preview__link" href="?app=0">{{ __('Show the website', 'municipio') }}</a>
+</div>
 @appHeader([
     'id' => 'app-header',
     'title' => $appBar['title'] ?? '',

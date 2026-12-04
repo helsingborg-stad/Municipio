@@ -42,6 +42,7 @@ class AppManifestTest extends TestCase
                 : ["https://media.example/app-icon-{$size[0]}.png", $size[0], $size[1], true],
             'escUrl'                   => fn($url) => $url,
             'escAttr'                  => fn($text) => $text,
+            'wpJsonEncode'             => fn($value) => json_encode($value, JSON_UNESCAPED_SLASHES),
         ]);
 
         return new AppManifest($wpService, $appSettings);
@@ -70,14 +71,16 @@ class AppManifestTest extends TestCase
         $this->assertSame('#0f0f10', $manifest['theme_color']);
     }
 
-    #[TestDox('prints the manifest and home screen tags, and continues an installed app in app mode')]
+    #[TestDox('adds the manifest on phones and tablets only, and continues an installed app in app mode')]
     public function testHeadTags(): void
     {
         ob_start();
         $this->createSut()->printHeadTags();
         $html = ob_get_clean();
 
-        $this->assertStringContainsString('<link rel="manifest" href="https://kulturkortet.se/wp-json/municipio/v1/app-manifest">', $html);
+        $this->assertStringNotContainsString('<link rel="manifest"', $html, 'Not on a computer');
+        $this->assertStringContainsString('l.rel="manifest";l.href="https://kulturkortet.se/wp-json/municipio/v1/app-manifest"', $html);
+        $this->assertStringContainsString('Android|iPhone|iPad|iPod|Mobi', $html);
         $this->assertStringNotContainsString('apple-touch-icon', $html, 'WordPress prints the site icon itself');
         $this->assertStringContainsString('display-mode: standalone', $html);
     }

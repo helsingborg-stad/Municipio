@@ -16,6 +16,8 @@ class AppModeTest extends TestCase
 
     private const APP = 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 MunicipioApp/1.0';
 
+    private FakeWpService $wpService;
+
     private function createSettings(array $overrides = []): AppSettingsInterface
     {
         $values = array_merge([
@@ -47,8 +49,10 @@ class AppModeTest extends TestCase
 
     private function createSut(array $query = [], array $cookies = [], array $settings = [], string $userAgent = self::BROWSER, string $requestUri = '/hem/'): AppMode
     {
-        $wpService = new FakeWpService([
+        $wpService = $this->wpService = new FakeWpService([
             'addAction'          => true,
+            'doAction'           => null,
+            'nocacheHeaders'     => null,
             'addFilter'          => true,
             'applyFilters'       => fn($hook, $value) => $value,
             'homeUrl'            => fn($path = '') => 'https://kulturkortet.se' . $path,
@@ -150,5 +154,29 @@ class AppModeTest extends TestCase
     {
         $this->assertSame(['other', AppMode::COOKIE_NAME], $this->createSut()->addVaryCookie(['other']));
         $this->assertSame([], $this->createSut([], [], ['isEnabled' => false])->addVaryCookie([]));
+    }
+
+    #[TestDox('a page in app mode is not cached for a request without the cookie (the app\'s first request)')]
+    public function testPreventCachingWithoutCookie(): void
+    {
+        foreach ([[[], [], self::APP], [['app' => '1'], [], self::BROWSER]] as [$query, $cookies, $userAgent]) {
+            $this->createSut($query, $cookies, [], $userAgent)->preventCachingWithoutCookie();
+            $this->assertSame([['litespeed_control_set_nocache', 'Municipio app mode without cookie']], $this->wpService->methodCalls['doAction'] ?? null);
+        }
+    }
+
+    #[TestDox('the website, and app mode with the cookie, can be cached as usual')]
+    public function testCachingAllowed(): void
+    {
+        foreach ([[[], [], self::BROWSER], [[], [AppMode::COOKIE_NAME => '1'], self::APP]] as [$query, $cookies, $userAgent]) {
+            $this->createSut($query, $cookies, [], $userAgent)->preventCachingWithoutCookie();
+            $this->assertArrayNotHasKey('doAction', $this->wpService->methodCalls);
+        }
+    }
+
+    #[TestDox('passes the app identifier to the browser script')]
+    public function testUserAgentTokenInConfig(): void
+    {
+        $this->assertSame('MunicipioApp', $this->createSut(['app' => '1'])->addViewData([])['appConfig']['userAgentToken']);
     }
 }

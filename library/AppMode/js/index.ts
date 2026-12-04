@@ -1,5 +1,20 @@
 import { AppFavoritesStore, type AppFavorite } from "./favorites";
 import { isInApp, type AppPages } from "./appPages";
+import { isPreview, websiteUrl, withoutAppArg } from "./appUrl";
+
+type AppConfig = { pages?: AppPages | null; userAgentToken?: string };
+
+const getConfig = (): AppConfig => {
+	try {
+		return JSON.parse(document.querySelector<HTMLElement>("[data-js-app-config]")?.dataset.jsAppConfig ?? "{}");
+	} catch {
+		return {};
+	}
+};
+
+const isInstalled = (): boolean =>
+	window.matchMedia?.("(display-mode: standalone)").matches === true ||
+	(window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 const getStorage = (): Storage | null => {
 	try {
@@ -183,7 +198,7 @@ const initShareButtons = (): void => {
 		button.hidden = false;
 		button.addEventListener("click", () => {
 			navigator
-				.share({ title: share.title ?? document.title, url: share.url ?? window.location.href })
+				.share({ title: share.title ?? document.title, url: share.url ?? withoutAppArg(window.location.href) })
 				.catch(() => {
 					// Cancelled by the user or not allowed: nothing to do.
 				});
@@ -195,15 +210,7 @@ const initShareButtons = (): void => {
  * Links to pages that are not part of the app open in the phone's browser (target _blank, which
  * the app's WebView hands over to the system browser). Links to other sites always do.
  */
-const initExternalLinks = (): void => {
-	const bar = document.querySelector<HTMLElement>("[data-js-app-config]");
-	let config: { pages?: AppPages | null } = {};
-	try {
-		config = JSON.parse(bar?.dataset.jsAppConfig ?? "{}");
-	} catch {
-		return;
-	}
-
+const initExternalLinks = (config: AppConfig): void => {
 	document.addEventListener("click", (event) => {
 		const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
 
@@ -218,8 +225,40 @@ const initExternalLinks = (): void => {
 	});
 };
 
+/**
+ * ?app=1 is removed from the address once app mode is on (it follows in a session cookie), so it is
+ * not passed on when someone copies the address and sends it to someone else.
+ */
+const removeAppArgFromAddress = (): void => {
+	const clean = withoutAppArg(window.location.href);
+
+	if (clean !== window.location.href) {
+		window.history.replaceState(window.history.state, "", clean);
+	}
+};
+
+/**
+ * Preview in a regular browser (?app=1): show a bar with a link back to the website.
+ * Never shown in the app or in an installed web app.
+ */
+const initPreviewBar = (config: AppConfig): void => {
+	const bar = document.querySelector<HTMLElement>("[data-js-app-preview]");
+	const link = bar?.querySelector<HTMLAnchorElement>("a");
+
+	if (!bar || !link || !isPreview(window.navigator.userAgent, config.userAgentToken ?? "", isInstalled())) {
+		return;
+	}
+
+	link.href = websiteUrl(window.location.href);
+	bar.hidden = false;
+};
+
 const init = (): void => {
-	initExternalLinks();
+	const config = getConfig();
+
+	removeAppArgFromAddress();
+	initPreviewBar(config);
+	initExternalLinks(config);
 	initShareButtons();
 	initFiltersToggle();
 	initBackButton();

@@ -25,6 +25,8 @@ use WpService\Contracts\WpJsonEncode;
  *
  * - A web app manifest (REST: /wp-json/municipio/v1/app-manifest) that opens the start page in app mode.
  * - Manifest and home screen tags in the head of every page, so the app can be installed from the website.
+ *   Only on phones and tablets: on a computer the app is not offered for install, and an app added there
+ *   (e.g. Add to Dock in Safari) opens the website.
  * - An installed app that opens a page outside app mode (iOS opens the page it was added from) is sent to
  *   the same page with ?app=1, so it always runs in app mode.
  */
@@ -124,10 +126,8 @@ class AppManifest implements Hookable
         $manifestUrl = $this->wpService->restUrl(self::REST_NAMESPACE . self::REST_ROUTE);
         // WordPress prints the site icon as apple-touch-icon; only a separate app icon needs its own tag.
         $appleIcon   = $this->settings->getIconId() > 0 ? ($this->getIcon(180)['url'] ?? '') : '';
-        $startUrl    = $this->getStartUrl();
         $isAppMode   = (bool) $this->wpService->applyFilters('Municipio/AppMode/isActive', false);
 
-        echo '<link rel="manifest" href="' . $this->wpService->escUrl($manifestUrl) . '">' . "\n";
         echo '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n";
         echo '<meta name="apple-mobile-web-app-title" content="' . $this->wpService->escAttr($this->getName()) . '">' . "\n";
         echo '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">' . "\n";
@@ -138,14 +138,17 @@ class AppManifest implements Hookable
 
         if ($isAppMode) {
             echo '<meta name="theme-color" content="' . $this->wpService->escAttr($this->getBarColor()) . '">' . "\n";
-            return;
         }
 
-        // Opened from the home screen without app mode (iOS opens the page it was added from, which may
-        // even have ?app=0): an installed app always runs in app mode, so continue on the same page with ?app=1.
-        echo '<script>(function(){var s=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;'
-            . 'if(!s){return;}var u=new URL(window.location.href);'
-            . 'u.searchParams.set("' . AppMode::QUERY_ARG . '","1");window.location.replace(u.toString());})();</script>' . "\n";
+        // Phones and tablets only (iPadOS reports itself as a Mac with touch). The manifest link makes the app
+        // installable. An installed app opened without app mode (iOS opens the page it was added from, which may
+        // even have ?app=0) always runs in app mode, so it continues on the same page with ?app=1.
+        $redirect = $isAppMode ? '' : 'var s=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;'
+            . 'if(s){var u=new URL(location.href);u.searchParams.set("' . AppMode::QUERY_ARG . '","1");location.replace(u.toString());}';
+
+        echo '<script>(function(){var m=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;'
+            . 'if(!m){return;}var l=document.createElement("link");l.rel="manifest";l.href=' . $this->wpService->wpJsonEncode($manifestUrl) . ';'
+            . 'document.head.appendChild(l);' . $redirect . '})();</script>' . "\n";
     }
 
     /**

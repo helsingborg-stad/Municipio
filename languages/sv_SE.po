@@ -31708,3 +31708,9 @@ msgstr "Appikon"
 #: library/AppMode
 msgid "Square PNG, at least 512 × 512 px. The site icon is used when empty."
 msgstr "Kvadratisk PNG, minst 512 × 512 px. Webbplatsens ikon används om fältet är tomt."
+
+msgid "Preview of the app"
+msgstr "Förhandsvisning av appen"
+
+msgid "Show the website"
+msgstr "Visa webbplatsen"
