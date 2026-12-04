@@ -35,4 +35,17 @@ class PostsListFeature
     {
         return __DIR__ . '/views';
     }
+
+    /**
+     * View paths for rendering a posts list on its own (block and REST): the template directory, which
+     * the filter Municipio/PostsList/viewPaths can extend, e.g. with views that override single posts.
+     *
+     * @return string[]
+     */
+    public static function getViewPaths(): array
+    {
+        $paths = apply_filters('Municipio/PostsList/viewPaths', [self::getTemplateDir()]);
+
+        return is_array($paths) && $paths !== [] ? array_values($paths) : [self::getTemplateDir()];
+    }
 }
