@@ -3,9 +3,9 @@
 namespace Municipio\Helper;
 
 use Municipio\Helper\Image;
-use WP_Post;
-use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostObject\Factory\PostObjectFromWpPostFactoryInterface;
+use Municipio\PostObject\PostObjectInterface;
+use WP_Post;
 
 /**
  * Class Post
@@ -21,7 +21,7 @@ class Post
      * Set dependencies
      */
     public static function setDependencies(
-        PostObjectFromWpPostFactoryInterface $postObjectFromWpPostFactory
+        PostObjectFromWpPostFactoryInterface $postObjectFromWpPostFactory,
     ) {
         self::$postObjectFromWpPostFactory = $postObjectFromWpPostFactory;
     }
@@ -37,26 +37,6 @@ class Post
         return self::$postObjectFromWpPostFactory->create($post);
     }
 
-    /*
-     * Handle blocks in excerpt or fallback to default excerpt handling.
-     * If the excerpt contains blocks, the blocks are rendered and returned.
-     * Otherwise, the excerpt is returned after applying the_excerpt filter.
-     *
-     * @param string $excerpt The post excerpt.
-     * @return string The excerpt with blocks rendered or default excerpt handling applied.
-     */
-    /*
-    * Get the post excerpt .
-    *
-    * if the post has a manual excerpt, it is returned after stripping shortcodes .
-    * if no manual excerpt is set, and the post content contains < !--more-- > ,
-    * the content is divided at the < !--more-- > tag, and the first part is returned .
-    * if neither manual excerpt nor < !--more-- > tag is present, the entire post content
-    * is returned after stripping shortcodes .
-    *
-    * @param object $postObject The WP_Post object .
-    * @return array[string, bool] .
-    */
     /**
      * Get the post featured image
      *
@@ -67,9 +47,8 @@ class Post
      */
     public static function getFeaturedImage($postId, $size = 'full')
     {
-        $thumbnailId   = get_post_thumbnail_id($postId);
+        $thumbnailId = get_post_thumbnail_id($postId);
         $featuredImage = !empty($thumbnailId) ? Image::getImageAttachmentData($thumbnailId, $size) : false;
-
 
         return \apply_filters('Municipio/Helper/Post/FeaturedImage', $featuredImage);
     }
@@ -105,7 +84,7 @@ class Post
 
         // Filter response, faster than making a more advanced query
         $metaKeys = array_filter($metaKeys, static function ($value) {
-            if (str_starts_with($value, '_') ) {
+            if (str_starts_with($value, '_')) {
                 return false;
             }
             return true;
@@ -166,7 +145,7 @@ class Post
                 //Gutenberg block image
                 'wp-block-image',
                 'wp-element-caption',
-                '<figcaption>'
+                '<figcaption>',
             ],
             [
                 'c-image',
@@ -187,9 +166,9 @@ class Post
                 //Gutenberg block image
                 'c-image',
                 'c-image__caption',
-                '<figcaption class="c-image__caption">'
+                '<figcaption class="c-image__caption">',
             ],
-            $content
+            $content,
         );
     }
 }

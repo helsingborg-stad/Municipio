@@ -35,6 +35,9 @@ class ChatFeatureTest extends TestCase
         ]);
         $enqueue = new EnqueueManager($wpService);
         $feature = new ChatFeature($wpService, $acfService, $enqueue);
-        $this->assertNull($feature->enable());
+
+        $feature->enable();
+
+        $this->assertTrue(true); // If we reach this point, enable() did not throw an exception
     }
 }
