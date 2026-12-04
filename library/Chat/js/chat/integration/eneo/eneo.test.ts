@@ -16,10 +16,36 @@ function createSession(events: TestEvent[] = [], error: Error | null = null) {
 	};
 }
 
+// Streams "Hej" and pauses until continueReply() is called before streaming the rest
+function createPausedSession() {
+	let continueReply: () => void = () => {};
+	const paused = new Promise<void>((resolve) => {
+		continueReply = resolve;
+	});
+	const session = {
+		ask: jest.fn(async function* () {
+			yield { type: "text", content: "Hej" } as TestEvent;
+			await paused;
+			yield { type: "text", content: "Hej där" } as TestEvent;
+			yield { type: "text", content: "Hej där du" } as TestEvent;
+			yield { type: "done" } as TestEvent;
+		}),
+		clearSessionForAssistant: jest.fn(),
+	};
+
+	return { session, continueReply: () => continueReply() };
+}
+
 function createSetup(session = createSession()) {
 	const replyMessage = { id: "reply" };
 	const chatElement = document.createElement("div");
+	// 1000px of content in a 200px tall container, scrolled to the bottom at 800
+	const scrollContainer = document.createElement("div");
+	Object.defineProperty(scrollContainer, "scrollHeight", { value: 1000, configurable: true });
+	Object.defineProperty(scrollContainer, "clientHeight", { value: 200, configurable: true });
+	scrollContainer.scrollTop = 800;
 	const chat = {
+		getScrollContainer: jest.fn().mockReturnValue(scrollContainer),
 		getElement: jest.fn().mockReturnValue(chatElement),
 		setDefaultShouldPersist: jest.fn(),
 		showTypingIndicator: jest.fn(),
@@ -74,6 +100,7 @@ function createSetup(session = createSession()) {
 		session,
 		chat,
 		chatElement,
+		scrollContainer,
 		replyMessage,
 		feedbackFactory,
 		feedbackApi,
@@ -91,6 +118,11 @@ function dispatchUserMessage(chatElement: HTMLElement, content: string, isReply 
 			},
 		}),
 	);
+}
+
+function scrollTo(scrollContainer: HTMLElement, scrollTop: number): void {
+	scrollContainer.scrollTop = scrollTop;
+	scrollContainer.dispatchEvent(new Event("scroll"));
 }
 
 // sendMessage is not awaited by the event listener, so let the async generator run to the end
@@ -209,6 +241,61 @@ describe("Eneo", () => {
 			expect(chat.hideTypingIndicator.mock.invocationCallOrder[0]).toBeLessThan(
 				chat.addMessage.mock.invocationCallOrder[0],
 			);
+		});
+
+		it("stops scrolling to the bottom while the user has scrolled up", async () => {
+			// Arrange
+			const { session, continueReply } = createPausedSession();
+			const { eneo, chat, chatElement, scrollContainer } = createSetup(session);
+			await eneo.init();
+
+			// Act
+			dispatchUserMessage(chatElement, "Hej");
+			await flushPromises();
+			scrollTo(scrollContainer, 500);
+			continueReply();
+			await flushPromises();
+
+			// Assert
+			expect(chat.editMessage).toHaveBeenLastCalledWith("<p>Hej där du</p>", expect.anything());
+			expect(chat.scrollToBottom).not.toHaveBeenCalled();
+		});
+
+		it("scrolls to the bottom again once the user scrolls back to the bottom", async () => {
+			// Arrange
+			const { session, continueReply } = createPausedSession();
+			const { eneo, chat, chatElement, scrollContainer } = createSetup(session);
+			await eneo.init();
+
+			// Act
+			dispatchUserMessage(chatElement, "Hej");
+			await flushPromises();
+			scrollTo(scrollContainer, 500);
+			scrollTo(scrollContainer, 800);
+			continueReply();
+			await flushPromises();
+
+			// Assert
+			expect(chat.scrollToBottom).toHaveBeenCalledTimes(3);
+		});
+
+		it("scrolls to the bottom again for the next reply after the user scrolled up", async () => {
+			// Arrange
+			const { session, continueReply } = createPausedSession();
+			const { eneo, chat, chatElement, scrollContainer } = createSetup(session);
+			await eneo.init();
+			dispatchUserMessage(chatElement, "Hej");
+			await flushPromises();
+			scrollTo(scrollContainer, 500);
+			continueReply();
+			await flushPromises();
+
+			// Act
+			dispatchUserMessage(chatElement, "Hej igen");
+			await flushPromises();
+
+			// Assert
+			expect(chat.scrollToBottom).toHaveBeenCalledTimes(3);
 		});
 
 		it("adds feedback to the reply and posts a message stat when done", async () => {

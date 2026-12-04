@@ -1,10 +1,9 @@
 import type MarkdownIt from "markdown-it";
 import { EneoSessionFactory } from "./eneoSessionFactory";
 import { EneoSession } from "./eneoSession";
+import { watchUserScroll } from "../../helper/watchUserScroll";
 
 class Eneo implements EneoInterface {
-	private static readonly scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
-
 	private session: EneoSession | null = null;
 	private streamedContent: string = "";
 	private activeRequestId: number = 0;
@@ -94,7 +93,7 @@ class Eneo implements EneoInterface {
 		this.streamedContent = "";
 		let replyMessage: any = null;
 		let contentAdded = false;
-		const userScroll = this.watchUserScroll();
+		const userScroll = watchUserScroll(this.chat.getScrollContainer());
 
 		try {
 			for await (const event of this.session.ask(message)) {
@@ -108,7 +107,7 @@ class Eneo implements EneoInterface {
 						replyMessage = this.renderReply(
 							this.renderMarkdown(this.streamedContent),
 							replyMessage,
-							!userScroll.hasScrolled(),
+							!userScroll.hasScrolledAway(),
 						);
 						contentAdded = true;
 						break;
@@ -121,7 +120,7 @@ class Eneo implements EneoInterface {
 							replyMessage = this.renderReply(
 								this.renderMarkdown(this.streamedContent),
 								replyMessage,
-								!userScroll.hasScrolled(),
+								!userScroll.hasScrolledAway(),
 							);
 						}
 						if (replyMessage) {
@@ -139,7 +138,7 @@ class Eneo implements EneoInterface {
 				this.renderReply(
 					municipioChatLocale.errorMessage,
 					replyMessage,
-					!userScroll.hasScrolled(),
+					!userScroll.hasScrolledAway(),
 				);
 			}
 		} finally {
@@ -168,42 +167,6 @@ class Eneo implements EneoInterface {
 			this.chat.scrollToBottom();
 		}
 		return replyMessage;
-	}
-
-	/**
-	 * Watches for the user scrolling the chat themselves, by wheel, touch, keyboard or
-	 * dragging the scrollbar. Plain scroll events are not used, since scrollToBottom()
-	 * fires them too.
-	 */
-	private watchUserScroll(): { hasScrolled: () => boolean; stop: () => void } {
-		const scrollContainer: HTMLElement | null = this.chat.getScrollContainer();
-		const controller = new AbortController();
-		const options = { passive: true, signal: controller.signal };
-		let hasScrolled = false;
-
-		const markScrolled = (): void => {
-			hasScrolled = true;
-			controller.abort();
-		};
-
-		scrollContainer?.addEventListener("wheel", markScrolled, options);
-		scrollContainer?.addEventListener("touchmove", markScrolled, options);
-		scrollContainer?.addEventListener("keydown", (event: KeyboardEvent) => {
-			if (Eneo.scrollKeys.includes(event.key)) {
-				markScrolled();
-			}
-		}, options);
-		// A pointerdown on the container itself, not on a message inside it, is the scrollbar
-		scrollContainer?.addEventListener("pointerdown", (event: PointerEvent) => {
-			if (event.target === scrollContainer) {
-				markScrolled();
-			}
-		}, options);
-
-		return {
-			hasScrolled: () => hasScrolled,
-			stop: () => controller.abort(),
-		};
 	}
 }
 
