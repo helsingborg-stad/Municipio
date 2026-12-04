@@ -216,8 +216,13 @@ class AppMode implements Hookable
             $this->getPageTitle(),
         );
 
-        $data['appTabMenu'] = $navigation->getTabs();
-        $data['appBar']     = $navigation->getBar();
+        $data['appTabMenu']    = $navigation->getTabs();
+        $data['appBar']        = $navigation->getBar();
+        $data['appAppearance'] = [
+            'barColor'       => $this->settings->getBarColor(),
+            'activeTabColor' => $this->settings->getActiveTabColor(),
+            'tabStyle'       => $this->settings->getTabStyle(),
+        ];
 
         if ($this->settings->getAppName() !== '' && $this->isCurrentPath($startUrl)) {
             $data['appBar']['title'] = $this->settings->getAppName();

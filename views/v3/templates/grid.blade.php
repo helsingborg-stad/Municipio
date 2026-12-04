@@ -13,7 +13,7 @@
 
     @if (!empty($isAppMode))
         {{-- App bar (app mode) --}}
-        @include('partials.app-mode.app-bar')
+        @include('partials.app-mode.app-header')
     @else
         {{-- Site banner --}}
         @include('templates.sections.site-banner', [
@@ -37,7 +37,7 @@
 
     @if (!empty($isAppMode))
         {{-- Tab bar (app mode) --}}
-        @include('partials.app-mode.tab-bar')
+        @include('partials.app-mode.app-footer')
     @else
         @include('templates.sections.bottom-sidebar')
 

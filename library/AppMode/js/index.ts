@@ -24,7 +24,7 @@ const setPressed = (element: HTMLElement, pressed: boolean): void => {
  * Back button: go back in history when we came from this site, otherwise follow the link.
  */
 const initBackButton = (): void => {
-	document.querySelectorAll<HTMLAnchorElement>("[data-js-app-back]").forEach((link) => {
+	document.querySelectorAll<HTMLAnchorElement>(".c-appheader__back").forEach((link) => {
 		link.addEventListener("click", (event) => {
 			const cameFromThisSite = document.referrer !== "" && new URL(document.referrer).host === document.location.host;
 

@@ -1,14 +1,11 @@
-// App mode: app bar on top, tab bar at the bottom, no site header or footer.
-// Appearance (Settings → App) is set with body classes app-bar-color--*, app-tab-color--*, app-tab-style--*.
+// App mode: no site header or footer. The app header and tab bar are the components @appHeader and
+// @appFooter (component-library + styleguide); this file styles the page content in app mode.
 
 .is-app-mode {
 	--app-bar-height: calc(var(--base, 8px) * 7);
 	--app-tab-bar-height: calc(var(--base, 8px) * 9);
 	--app-accent: var(--color--secondary, #eb5e5b);
 	--app-accent-contrast: var(--color--secondary-contrast, #fff);
-	--app-bar-background: var(--app-accent);
-	--app-bar-color: var(--app-accent-contrast);
-	--app-tab-active: var(--app-accent);
 
 	padding-bottom: calc(var(--app-tab-bar-height) + env(safe-area-inset-bottom));
 
@@ -18,108 +15,6 @@
 	#site-header-flexible-upper,
 	#site-header-flexible-lower {
 		display: none;
-	}
-}
-
-.app-bar {
-	position: sticky;
-	top: 0;
-	z-index: 100;
-	display: grid;
-	grid-template-columns: var(--app-bar-height) 1fr var(--app-bar-height);
-	align-items: center;
-	min-height: var(--app-bar-height);
-	padding: env(safe-area-inset-top) calc(var(--base, 8px) * 1) 0;
-	background: var(--app-bar-background);
-	color: var(--app-bar-color);
-
-	&__title {
-		overflow: hidden;
-		font-family: var(--font-family-heading, inherit);
-		font-size: 1.125rem;
-		font-weight: 700;
-		text-align: center;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	&__start,
-	&__end {
-		display: flex;
-	}
-
-	&__end {
-		justify-content: flex-end;
-	}
-
-	&__button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: calc(var(--base, 8px) * 6);
-		height: calc(var(--base, 8px) * 6);
-		padding: 0;
-		border: 0;
-		border-radius: 50%;
-		background: transparent;
-		color: inherit;
-		cursor: pointer;
-
-		&:focus-visible {
-			outline: 2px solid currentColor;
-			outline-offset: -4px;
-		}
-	}
-
-	&__button .app-bar__icon--on,
-	&__button[aria-pressed="true"] .app-bar__icon--off {
-		display: none;
-	}
-
-	&__button[aria-pressed="true"] .app-bar__icon--on {
-		display: inline-flex;
-	}
-}
-
-.app-tab-bar {
-	position: fixed;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	z-index: 100;
-	padding-bottom: env(safe-area-inset-bottom);
-	border-top: 1px solid var(--color--surface-border, rgba(0, 0, 0, 0.1));
-	background: var(--color--surface, #fff);
-
-	&__list {
-		display: grid;
-		grid-template-columns: repeat(var(--app-tab-bar-items, 4), 1fr);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	&__link {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: calc(var(--base, 8px) * 0.5);
-		min-height: var(--app-tab-bar-height);
-		color: var(--color--surface-contrast, #000);
-		font-family: var(--font-family-heading, inherit);
-		font-size: 0.875rem;
-		font-weight: 700;
-		text-decoration: none;
-
-		&.is-active {
-			color: var(--app-tab-active);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--app-tab-active);
-			outline-offset: -4px;
-		}
 	}
 }
 
@@ -518,25 +413,17 @@
 }
 
 // Appearance settings (Settings → App).
-.is-app-mode.app-bar-color--primary {
-	--app-bar-background: var(--color--primary, #0f0f10);
-	--app-bar-color: var(--color--primary-contrast, #fff);
-}
-
-.is-app-mode.app-tab-color--primary {
-	--app-tab-active: var(--color--primary, #0f0f10);
-}
-
-// Icon only: the label stays for screen readers.
+// Icon only: the tab bar (@appFooter) is lower.
 .is-app-mode.app-tab-style--icon {
 	--app-tab-bar-height: calc(var(--base, 8px) * 7);
+}
 
-	.app-tab-bar__label {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
-	}
+// Heart buttons in the app header: outline when not saved, filled when saved.
+.c-appheader__button .app-heart--on,
+.c-appheader__button[aria-pressed="true"] .app-heart--off {
+	display: none;
+}
+
+.c-appheader__button[aria-pressed="true"] .app-heart--on {
+	display: inline-flex;
 }
