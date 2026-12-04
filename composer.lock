@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3ded9cee94c29dff4cca74649ec46b9b",
+    "content-hash": "6ee1ab72b083c2d6f9b1d8dc5b933ef7",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -1363,6 +1363,56 @@
                 "source": "https://github.com/helsingborg-stad/material-design-icons-json-svg-font-reduced"
             },
             "time": "2026-10-02T11:54:28+00:00"
+        },
+        {
+            "name": "helsingborg-stad/psr-logger",
+            "version": "0.2.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/helsingborg-stad/psr-logger.git",
+                "reference": "7796b81afd3bdc77dd4bb5fffc7b4556e74d9445"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/helsingborg-stad/psr-logger/zipball/7796b81afd3bdc77dd4bb5fffc7b4556e74d9445",
+                "reference": "7796b81afd3bdc77dd4bb5fffc7b4556e74d9445",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.2",
+                "psr/log": "^2.0 || ^3.0"
+            },
+            "provide": {
+                "psr/log-implementation": "3.0.0"
+            },
+            "require-dev": {
+                "carthage-software/mago": "^1.30",
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^11"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PsrLogger\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nikolas Ramstedt",
+                    "email": "nikolas.ramstedt@helsingborg.se"
+                }
+            ],
+            "description": "Implementation of PSR-3: Logger Interface.",
+            "support": {
+                "issues": "https://github.com/helsingborg-stad/psr-logger/issues",
+                "source": "https://github.com/helsingborg-stad/psr-logger/tree/0.2.9"
+            },
+            "time": "2026-06-16T14:27:27+00:00",
+            "published-time": "2026-06-16T14:27:31+00:00"
         },
         {
             "name": "helsingborg-stad/schema-library",
