@@ -11,3 +11,7 @@ updates:
       # version 11 cannot be installed without incompatible major upgrades.
       - dependency-name: minimatch
         versions: [">=11.0.0 <12.0.0"]
+      # Jest and its coverage tools currently require glob 13 and 10; the
+      # patched releases require a major update of those dependencies.
+      - dependency-name: glob
+        versions: [">=14.0.6 <16.0.0"]
