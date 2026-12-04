@@ -202,7 +202,7 @@ class Puzzel implements ChatIntegrationInterface {
         const content = this.deps.footerDataManager.getChatEndedContent();
 
         if (this.hasConversation() && content) {
-            this.deps.chatHandler.setFooterContent(content);
+            this.deps.chatHandler.setFooterContent(content, true);
             this.deps.chatHandler.displayFooter(true);
         }
     }

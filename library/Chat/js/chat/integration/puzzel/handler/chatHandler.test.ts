@@ -201,7 +201,7 @@ describe("ChatHandler", () => {
 		expect(chat.hideTypingIndicator).toHaveBeenCalledTimes(1);
 	});
 
-	it("forwards footer content to the chat", () => {
+	it("forwards footer content to the chat without reserving space by default", () => {
 		// Arrange
 		const chat = createChat();
 		const handler = new ChatHandler(chat);
@@ -211,7 +211,20 @@ describe("ChatHandler", () => {
 		handler.setFooterContent(content);
 
 		// Assert
-		expect(chat.setFooterContent).toHaveBeenCalledWith(content);
+		expect(chat.setFooterContent).toHaveBeenCalledWith(content, { reserveSpace: false });
+	});
+
+	it("forwards reserveSpace to the chat", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const content = document.createElement("div");
+
+		// Act
+		handler.setFooterContent(content, true);
+
+		// Assert
+		expect(chat.setFooterContent).toHaveBeenCalledWith(content, { reserveSpace: true });
 	});
 
 	it("forwards clearing the footer content to the chat", () => {

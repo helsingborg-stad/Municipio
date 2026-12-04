@@ -605,7 +605,7 @@ describe("Puzzel", () => {
 
 			chatHandler.endSession();
 
-			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(chatEndedActions);
+			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(chatEndedActions, true);
 			expect(chatHandler.displayFooter).toHaveBeenCalledWith(true);
 		});
 
