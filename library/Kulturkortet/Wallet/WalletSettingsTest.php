@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Municipio\Kulturkortet\Wallet;
 
 use AcfService\Contracts\GetField;
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 /** Tests mapping of Kulturkortet Wallet settings to wallet configuration. */
@@ -14,7 +13,6 @@ class WalletSettingsTest extends TestCase
     /**
      * Verifies that the Apple certificate password is read untrimmed from the wp-config.php constant.
      */
-    #[RunInSeparateProcess]
     public function testMapsApplePassCardPasswordFromConstant(): void
     {
         define('MUNICIPIO_WALLET_APPLE_CERTIFICATE_PASSWORD', ' secret ');
@@ -66,9 +64,11 @@ class WalletSettingsTest extends TestCase
     private function createAcfService(array $values): GetField
     {
         $acfService = $this->createMock(GetField::class);
-        $acfService->method('getField')->willReturnCallback(
-            static fn(string $fieldName): mixed => $values[$fieldName] ?? null,
-        );
+        $acfService
+            ->method('getField')
+            ->willReturnCallback(
+                static fn(string $fieldName): mixed => $values[$fieldName] ?? null,
+            );
 
         return $acfService;
     }
