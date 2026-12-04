@@ -1,6 +1,6 @@
 {{--
-    Single event in app mode: one card like in an app.
-    Image, title, a list of facts (place, time, tickets, price, link), more occasions, description.
+    Single event in app mode: one column like in an app, built from the website's components and partials.
+    Image, title, a list of facts (place, time, price, tickets, link), more occasions, description, accessibility.
     Uses the same view data as the website view (Controller\SingularEvent).
 --}}
 @php
@@ -12,143 +12,95 @@
 
         return trim($label . ' – ' . $occasion->getEndTime(), ' –');
     };
+    $external = ['target' => '_blank', 'rel' => 'noopener'];
 @endphp
-<article class="app-event">
-    @if ($post->getImage())
-        <div class="app-event__image">
-            @image([
-                'src' => $post->getImage(),
-                'calculateAspectRatio' => false,
-                'classList' => ['u-width--100', 'u-aspect-ratio--16-9'],
+
+@include('partials.schema.event.image')
+
+@paper(['classList' => ['u-padding__x--2', 'u-padding__y--3']])
+    @include('partials.schema.event.expired-notice', ['classes' => ['u-margin__bottom--2']])
+
+    @typography(['element' => 'h1', 'variant' => 'h3', 'classList' => ['u-margin__top--0']])
+        {!! $post->getTitle() !!}
+    @endtypography
+
+    @collection(['unbox' => true, 'compact' => true])
+        @if (!empty($place['address']))
+            @collection__item([
+                'icon' => 'location_on',
+                'link' => $place['url'] ?? '',
+                'attributeList' => !empty($place['url'])
+                    ? $external + ['aria-label' => $lang->directionsLabel . ': ' . wp_strip_all_tags(str_replace('<br>', ', ', $place['address']))]
+                    : [],
             ])
-            @endimage
-        </div>
+                {!! $place['address'] !!}
+            @endcollection__item
+        @endif
+
+        @if (!empty($onlineAttendance['notice']))
+            @collection__item(['icon' => 'language'])
+                {{ $onlineAttendance['notice'] }}
+            @endcollection__item
+        @endif
+
+        @if (!empty($currentOccasion))
+            @collection__item(['icon' => 'schedule'])
+                {{ $formatOccasion($currentOccasion) }}
+            @endcollection__item
+        @endif
+
+        @if (!empty($priceListItems) && empty($eventIsInThePast))
+            @collection__item(['icon' => 'payments'])
+                @foreach ($priceListItems as $priceListItem)
+                    {{ $priceListItem->getName() }}: {{ $priceListItem->getPrice() }}@if (!$loop->last)<br>@endif
+                @endforeach
+            @endcollection__item
+        @endif
+
+        @if (!empty($bookingLink) && empty($eventIsInThePast))
+            @collection__item(['icon' => 'confirmation_number', 'link' => $bookingLink, 'attributeList' => $external])
+                {{ $lang->bookingButton }}
+            @endcollection__item
+        @endif
+
+        @if ($post->getSchemaProperty('url'))
+            @collection__item(['icon' => 'link', 'link' => $post->getSchemaProperty('url'), 'attributeList' => $external])
+                {{ $lang->readMore }}
+            @endcollection__item
+        @endif
+    @endcollection
+
+    @if ((!empty($occasions) && count($occasions) > 1) || !empty($accessibilityFeatures))
+        @accordion(['classList' => ['u-margin__top--2']])
+            @if (!empty($occasions) && count($occasions) > 1)
+                @accordion__item(['heading' => $lang->moreOccasions])
+                    @collection(['unbox' => true, 'compact' => true])
+                        @foreach ($occasions as $occasion)
+                            @if (!$occasion->isCurrent())
+                                @collection__item(['link' => $occasion->getUrl(), 'icon' => 'chevron_forward', 'iconLast' => true])
+                                    {{ $formatOccasion($occasion) }}
+                                @endcollection__item
+                            @endif
+                        @endforeach
+                    @endcollection
+                @endaccordion__item
+            @endif
+
+            @if (!empty($accessibilityFeatures))
+                @accordion__item(['heading' => $lang->accessibilityTitle])
+                    @collection(['unbox' => true, 'compact' => true])
+                        @foreach ($accessibilityFeatures as $feature)
+                            @collection__item(['icon' => 'accessible'])
+                                {!! $feature !!}
+                            @endcollection__item
+                        @endforeach
+                    @endcollection
+                @endaccordion__item
+            @endif
+        @endaccordion
     @endif
 
-    <div class="app-event__body">
-        @include('partials.schema.event.expired-notice', ['classes' => ['app-event__notice']])
+    @include('partials.schema.event.description')
+@endpaper
 
-        <h1 class="app-event__title">{!! $post->getTitle() !!}</h1>
-
-        <ul class="app-event__facts">
-            @if (!empty($place['address']))
-                <li class="app-event__fact">
-                    @if (!empty($place['url']))
-                        <a class="app-event__fact-link" href="{{ $place['url'] }}" target="_blank" rel="noopener" aria-label="{{ $lang->directionsLabel }}: {{ wp_strip_all_tags(str_replace('<br>', ', ', $place['address'])) }}">
-                    @endif
-                        @icon(['icon' => 'location_on', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                        @endicon
-                        <span class="app-event__fact-text">{!! $place['address'] !!}</span>
-                    @if (!empty($place['url']))
-                        </a>
-                    @endif
-                </li>
-            @endif
-
-            @if (!empty($onlineAttendance['notice']))
-                <li class="app-event__fact">
-                    @icon(['icon' => 'language', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                    @endicon
-                    <span class="app-event__fact-text">{{ $onlineAttendance['notice'] }}</span>
-                </li>
-            @endif
-
-            @if (!empty($currentOccasion))
-                <li class="app-event__fact">
-                    @icon(['icon' => 'schedule', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                    @endicon
-                    <span class="app-event__fact-text">{{ $formatOccasion($currentOccasion) }}</span>
-                </li>
-            @endif
-
-            @if (!empty($priceListItems) && empty($eventIsInThePast))
-                <li class="app-event__fact">
-                    @icon(['icon' => 'payments', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                    @endicon
-                    <span class="app-event__fact-text">
-                        @foreach ($priceListItems as $priceListItem)
-                            {{ $priceListItem->getName() }}: {{ $priceListItem->getPrice() }}@if (!$loop->last)<br>@endif
-                        @endforeach
-                    </span>
-                </li>
-            @endif
-
-            @if (!empty($bookingLink) && empty($eventIsInThePast))
-                <li class="app-event__fact">
-                    <a class="app-event__fact-link" href="{{ $bookingLink }}" target="_blank" rel="noopener">
-                        @icon(['icon' => 'confirmation_number', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                        @endicon
-                        <span class="app-event__fact-text">{{ $lang->bookingButton }}</span>
-                        @icon(['icon' => 'open_in_new', 'size' => 'sm', 'classList' => ['app-event__fact-end']])
-                        @endicon
-                    </a>
-                </li>
-            @endif
-
-            @if ($post->getSchemaProperty('url'))
-                <li class="app-event__fact">
-                    <a class="app-event__fact-link" href="{{ $post->getSchemaProperty('url') }}" target="_blank" rel="noopener">
-                        @icon(['icon' => 'link', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                        @endicon
-                        <span class="app-event__fact-text">{{ $lang->readMore }}</span>
-                        @icon(['icon' => 'open_in_new', 'size' => 'sm', 'classList' => ['app-event__fact-end']])
-                        @endicon
-                    </a>
-                </li>
-            @endif
-        </ul>
-
-        @if (!empty($occasions) && count($occasions) > 1)
-            <details class="app-event__occasions">
-                <summary class="app-event__occasions-summary">
-                    @icon(['icon' => 'calendar_month', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                    @endicon
-                    <span class="app-event__fact-text">{{ $lang->moreOccasions }}</span>
-                    @icon(['icon' => 'expand_more', 'size' => 'md', 'classList' => ['app-event__fact-end']])
-                    @endicon
-                </summary>
-                <ul class="app-event__occasions-list">
-                    @foreach ($occasions as $occasion)
-                        @if (!$occasion->isCurrent())
-                            <li>
-                                <a href="{{ $occasion->getUrl() }}">{{ $formatOccasion($occasion) }}</a>
-                            </li>
-                        @endif
-                    @endforeach
-                </ul>
-            </details>
-        @endif
-
-        <div class="app-event__description">
-            {!! $post->getContent() !!}
-
-            @if (!empty($scheduleDescription))
-                {!! $scheduleDescription !!}
-            @endif
-        </div>
-
-        @if (!empty($accessibilityFeatures))
-            <details class="app-event__occasions">
-                <summary class="app-event__occasions-summary">
-                    @icon(['icon' => 'accessible', 'size' => 'md', 'classList' => ['app-event__fact-icon']])
-                    @endicon
-                    <span class="app-event__fact-text">{{ $lang->accessibilityTitle }}</span>
-                    @icon(['icon' => 'expand_more', 'size' => 'md', 'classList' => ['app-event__fact-end']])
-                    @endicon
-                </summary>
-                <ul class="app-event__occasions-list">
-                    @foreach ($accessibilityFeatures as $feature)
-                        <li>{!! $feature !!}</li>
-                    @endforeach
-                </ul>
-            </details>
-        @endif
-    </div>
-</article>
-
-@if (!empty($relatedEventsBlock))
-    <section class="app-event__related">
-        <h2 class="app-event__related-title">{!! $lang->relatedEventsTitle !!}</h2>
-        {!! $relatedEventsBlock !!}
-    </section>
-@endif
+@includeWhen(!empty($relatedEventsBlock), 'partials.schema.event.related-posts')
