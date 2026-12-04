@@ -167,7 +167,9 @@ const initFiltersToggle = (): void => {
 	}
 
 	// Keep filters open after filtering, so the visitor sees what is applied.
-	const isFiltered = new URLSearchParams(window.location.search).toString().replace(/(^|&)app=[01]/, "") !== "";
+	// Pagination and the posts list's cache key are not filters.
+	const params = new URLSearchParams(window.location.search);
+	const isFiltered = [...params.keys()].some((key) => !["app", "posts_list_cache_key"].includes(key) && !key.endsWith("_page"));
 	let isOpen = false;
 	const setOpen = (open: boolean) => {
 		isOpen = open;

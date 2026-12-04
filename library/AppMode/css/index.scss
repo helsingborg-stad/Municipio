@@ -71,11 +71,58 @@
 	}
 
 	.js-async-posts {
-		gap: 0;
+		gap: calc(var(--base, 8px) * 1);
 	}
 
 	.js-async-posts > * {
 		grid-column: 1 / -1;
+	}
+}
+
+// Event list rows (AppMode/views/post/schema/Event): equal height, a small image with the date badge on top.
+.app-event-row {
+	// As high as a row with a two line title, place and time, so that all rows are equally high.
+	--app-event-row-image: calc(var(--base, 8px) * 14);
+
+	.c-collection__item__before {
+		position: relative;
+		flex: 0 0 var(--app-event-row-image);
+
+		.c-image {
+			width: var(--app-event-row-image);
+			height: var(--app-event-row-image);
+			min-height: 0;
+			overflow: hidden;
+		}
+
+		.c-image:not(.c-image--is-placeholder) img {
+			width: 100%;
+			min-width: 0;
+			height: 100%;
+		}
+
+		.c-datebadge {
+			position: absolute;
+			top: calc(var(--base, 8px) * 0.5);
+			left: calc(var(--base, 8px) * 0.5);
+		}
+	}
+
+	.c-collection__content {
+		min-width: 0;
+	}
+
+	.app-event-row__title {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	.app-event-row__meta {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 }
 
