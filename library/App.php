@@ -430,6 +430,7 @@ class App
             $this->wpUtilService->enqueue(),
             $appSettings,
         )->addHooks();
+        (new \Municipio\AppMode\AppManifest($this->wpService, $appSettings))->addHooks();
 
         /**
          * OpenStreetMap feature

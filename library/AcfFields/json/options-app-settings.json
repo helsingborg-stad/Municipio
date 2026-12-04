@@ -262,6 +262,37 @@
                 ]
             },
             {
+                "key": "field_6b0a7a0000044",
+                "label": "Installable on the phone (web app)",
+                "name": "app_pwa_enabled",
+                "type": "true_false",
+                "instructions": "Visitors can add the app to the home screen from the website (Share → Add to Home Screen on iPhone, Install app on Android). It then opens in app mode, without the browser.",
+                "default_value": 0,
+                "ui": 1
+            },
+            {
+                "key": "field_6b0a7a0000045",
+                "label": "App icon",
+                "name": "app_icon",
+                "type": "image",
+                "instructions": "Square PNG, at least 512 × 512 px. The site icon is used when empty.",
+                "return_format": "id",
+                "preview_size": "thumbnail",
+                "library": "all",
+                "min_width": 512,
+                "min_height": 512,
+                "mime_types": "png",
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6b0a7a0000044",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ]
+            },
+            {
                 "key": "field_6b0a7a0000043",
                 "label": "Share button",
                 "name": "app_share_enabled",

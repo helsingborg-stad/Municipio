@@ -80,4 +80,14 @@ interface AppSettingsInterface
      * Whether the share button is shown.
      */
     public function isShareEnabled(): bool;
+
+    /**
+     * Whether the app can be installed on the phone's home screen (web app / PWA).
+     */
+    public function isInstallable(): bool;
+
+    /**
+     * Attachment id of the app icon (square, at least 512 × 512 px), or 0 to use the site icon.
+     */
+    public function getIconId(): int;
 }

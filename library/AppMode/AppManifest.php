@@ -1,0 +1,209 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Municipio\AppMode;
+
+use Municipio\AppMode\Settings\AppSettingsInterface;
+use Municipio\HooksRegistrar\Hookable;
+use WpService\Contracts\AddAction;
+use WpService\Contracts\AddQueryArg;
+use WpService\Contracts\ApplyFilters;
+use WpService\Contracts\EscAttr;
+use WpService\Contracts\EscUrl;
+use WpService\Contracts\GetBloginfo;
+use WpService\Contracts\GetSiteIconUrl;
+use WpService\Contracts\GetThemeMod;
+use WpService\Contracts\HomeUrl;
+use WpService\Contracts\RegisterRestRoute;
+use WpService\Contracts\RestUrl;
+use WpService\Contracts\WpGetAttachmentImageSrc;
+use WpService\Contracts\WpJsonEncode;
+
+/**
+ * Makes the app installable on the phone's home screen (web app / PWA), when turned on in Settings → App:
+ *
+ * - A web app manifest (REST: /wp-json/municipio/v1/app-manifest) that opens the start page in app mode.
+ * - Manifest and home screen tags in the head of every page, so the app can be installed from the website.
+ * - An installed app that opens a page without ?app=1 (iOS opens the page it was added from) is sent to
+ *   the same page with ?app=1, so it always runs in app mode.
+ */
+class AppManifest implements Hookable
+{
+    public const REST_NAMESPACE = 'municipio/v1';
+
+    public const REST_ROUTE = '/app-manifest';
+
+    /**
+     * Constructor.
+     */
+    public function __construct(
+        private AddAction&ApplyFilters&RegisterRestRoute&RestUrl&HomeUrl&AddQueryArg&GetBloginfo&GetSiteIconUrl&GetThemeMod&WpGetAttachmentImageSrc&EscUrl&EscAttr&WpJsonEncode $wpService,
+        private AppSettingsInterface $settings,
+    ) {
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function addHooks(): void
+    {
+        $this->wpService->addAction('rest_api_init', [$this, 'registerRoute']);
+        $this->wpService->addAction('wp_head', [$this, 'printHeadTags'], 2);
+    }
+
+    /**
+     * Whether the app can be installed.
+     */
+    public function isEnabled(): bool
+    {
+        return $this->settings->isEnabled() && $this->settings->isInstallable();
+    }
+
+    /**
+     * Register the manifest route.
+     */
+    public function registerRoute(): void
+    {
+        $this->wpService->registerRestRoute(self::REST_NAMESPACE, self::REST_ROUTE, [
+            'methods'             => 'GET',
+            'callback'            => [$this, 'respond'],
+            'permission_callback' => '__return_true',
+        ]);
+    }
+
+    /**
+     * The manifest as a REST response.
+     */
+    public function respond(): \WP_REST_Response
+    {
+        if (!$this->isEnabled()) {
+            return new \WP_REST_Response(['message' => 'The app is not installable.'], 404);
+        }
+
+        $response = new \WP_REST_Response($this->getManifest(), 200);
+        $response->header('Content-Type', 'application/manifest+json; charset=utf-8');
+        $response->header('Cache-Control', 'public, max-age=3600');
+
+        return $response;
+    }
+
+    /**
+     * The web app manifest.
+     */
+    public function getManifest(): array
+    {
+        $name     = $this->getName();
+        $homePath = (string) (parse_url($this->wpService->homeUrl('/'), PHP_URL_PATH) ?: '/');
+        $color    = $this->getBarColor();
+
+        return (array) $this->wpService->applyFilters('Municipio/AppMode/manifest', [
+            'id'               => $homePath,
+            'name'             => $name,
+            'short_name'       => mb_substr($name, 0, 12),
+            'lang'             => (string) $this->wpService->getBloginfo('language'),
+            'start_url'        => $this->getStartUrl(),
+            'scope'            => $homePath,
+            'display'          => 'standalone',
+            'orientation'      => 'portrait',
+            'theme_color'      => $color,
+            'background_color' => $color,
+            'icons'            => $this->getIcons(),
+        ]);
+    }
+
+    /**
+     * Manifest, home screen and redirect tags for the head.
+     */
+    public function printHeadTags(): void
+    {
+        if (!$this->isEnabled()) {
+            return;
+        }
+
+        $manifestUrl = $this->wpService->restUrl(self::REST_NAMESPACE . self::REST_ROUTE);
+        $appleIcon   = $this->getIconUrl(180);
+        $startUrl    = $this->getStartUrl();
+        $isAppMode   = (bool) $this->wpService->applyFilters('Municipio/AppMode/isActive', false);
+
+        echo '<link rel="manifest" href="' . $this->wpService->escUrl($manifestUrl) . '">' . "\n";
+        echo '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n";
+        echo '<meta name="apple-mobile-web-app-title" content="' . $this->wpService->escAttr($this->getName()) . '">' . "\n";
+        echo '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">' . "\n";
+
+        if ($appleIcon !== '') {
+            echo '<link rel="apple-touch-icon" href="' . $this->wpService->escUrl($appleIcon) . '">' . "\n";
+        }
+
+        if ($isAppMode) {
+            echo '<meta name="theme-color" content="' . $this->wpService->escAttr($this->getBarColor()) . '">' . "\n";
+            return;
+        }
+
+        // Opened from the home screen without app mode: continue in app mode on the same page.
+        echo '<script>(function(){var s=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;'
+            . 'if(!s){return;}var u=new URL(window.location.href);if(u.searchParams.get("' . AppMode::QUERY_ARG . '")==="0"){return;}'
+            . 'u.searchParams.set("' . AppMode::QUERY_ARG . '","1");window.location.replace(u.toString());})();</script>' . "\n";
+    }
+
+    /**
+     * Start page in app mode, relative to the site so it stays within the scope.
+     */
+    private function getStartUrl(): string
+    {
+        $startUrl = $this->settings->getStartUrl() ?: $this->wpService->homeUrl('/');
+        $path     = (string) (parse_url($startUrl, PHP_URL_PATH) ?: '/');
+
+        return $this->wpService->addQueryArg(AppMode::QUERY_ARG, '1', $path);
+    }
+
+    private function getName(): string
+    {
+        return $this->settings->getAppName() ?: (string) $this->wpService->getBloginfo('name');
+    }
+
+    /**
+     * Hex colour of the app bar (primary or secondary colour from the customizer).
+     */
+    private function getBarColor(): string
+    {
+        $palette = $this->wpService->getThemeMod('color_palette_' . $this->settings->getBarColor());
+        $color   = is_array($palette) ? (string) ($palette['base'] ?? '') : '';
+
+        return preg_match('/^#[0-9a-f]{3,8}$/i', $color) ? $color : '#ffffff';
+    }
+
+    /**
+     * Manifest icons in the sizes installers need.
+     */
+    private function getIcons(): array
+    {
+        $icons = [];
+
+        foreach ([192, 512] as $size) {
+            $url = $this->getIconUrl($size);
+            if ($url !== '') {
+                $icons[] = ['src' => $url, 'sizes' => "{$size}x{$size}", 'type' => 'image/png', 'purpose' => 'any'];
+            }
+        }
+
+        return $icons;
+    }
+
+    /**
+     * Url of the app icon (or the site icon) at about the given size.
+     */
+    private function getIconUrl(int $size): string
+    {
+        $iconId = $this->settings->getIconId();
+
+        if ($iconId > 0) {
+            $image = $this->wpService->wpGetAttachmentImageSrc($iconId, [$size, $size]);
+            if (is_array($image) && !empty($image[0])) {
+                return (string) $image[0];
+            }
+        }
+
+        return (string) $this->wpService->getSiteIconUrl($size);
+    }
+}

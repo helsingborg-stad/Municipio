@@ -167,6 +167,24 @@ class AppSettings implements AppSettingsInterface
     }
 
     /**
+     * @inheritDoc
+     */
+    public function isInstallable(): bool
+    {
+        return $this->getBool('app_pwa_enabled', false);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getIconId(): int
+    {
+        $icon = $this->get('app_icon');
+
+        return is_array($icon) ? (int) ($icon['ID'] ?? $icon['id'] ?? 0) : (int) $icon;
+    }
+
+    /**
      * Read an option field once per request.
      */
     private function get(string $name): mixed
