@@ -41,8 +41,8 @@ interface ChatHandlerInterface {
 	isSessionEnded(): boolean;
 	onSessionEnded(listener: () => void): void;
 	startNewSession(): void;
-	addPendingMessage(): any;
-	deleteMessage(message: any): void;
+	showTypingIndicator(): void;
+	hideTypingIndicator(): void;
 	onBeforeMessageAdded(listener: (message: any) => void): void;
 	onTyping(listener: () => void): void;
 	markMessageFailed(message: any): void;
