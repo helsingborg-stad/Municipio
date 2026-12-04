@@ -78,9 +78,10 @@ class Eneo implements EneoInterface {
 	private async sendMessage(message: string): Promise<void> {
 		if (!this.session) return;
 
-		const pendingMessage = this.chat.addPendingMessage();
+		this.chat.showTypingIndicator();
 		this.chat.disableSend();
 		this.streamedContent = "";
+		let replyMessage: any = null;
 		let contentAdded = false;
 
 		try {
@@ -88,27 +89,27 @@ class Eneo implements EneoInterface {
 				switch (event.type) {
 					case "text":
 						this.streamedContent = event.content;
-						this.chat.editMessage(
+						replyMessage = this.renderReply(
 							this.renderMarkdown(this.streamedContent),
-							pendingMessage,
+							replyMessage,
 						);
 						contentAdded = true;
 						break;
 					case "tool_call":
+						// No text to show yet, so the typing indicator stays up while the tool runs
 						contentAdded = true;
 						break;
 					case "done":
 						if (this.streamedContent) {
-							this.chat.editMessage(
+							replyMessage = this.renderReply(
 								this.renderMarkdown(this.streamedContent),
-								pendingMessage,
+								replyMessage,
 							);
 						}
-						this.chat.enableSend();
-						if (!contentAdded) {
-							this.chat.deleteMessage(pendingMessage);
-						} else {
-							this.feedbackFactory.create(pendingMessage);
+						if (replyMessage) {
+							this.feedbackFactory.create(replyMessage);
+						}
+						if (contentAdded) {
 							this.postMessageStat();
 						}
 						break;
@@ -116,9 +117,25 @@ class Eneo implements EneoInterface {
 			}
 		} catch (error) {
 			console.error("[Chat] Error during message processing:", error);
+			this.renderReply(municipioChatLocale.errorMessage, replyMessage);
+		} finally {
+			this.chat.hideTypingIndicator();
 			this.chat.enableSend();
-			this.chat.editMessage(municipioChatLocale.errorMessage, pendingMessage);
 		}
+	}
+
+	/**
+	 * Creates the reply message the first time, then edits it.
+	 * Returns the message so the caller can keep a reference to it.
+	 */
+	private renderReply(content: string, replyMessage: any): any {
+		if (!replyMessage) {
+			this.chat.hideTypingIndicator();
+			return this.chat.addMessage(content, true);
+		}
+
+		this.chat.editMessage(content, replyMessage);
+		return replyMessage;
 	}
 }
 

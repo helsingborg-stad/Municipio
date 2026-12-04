@@ -134,4 +134,16 @@
         ]
     ])
     @endbutton
+
+    @button([
+        'attributeList' => [
+            'data-js-get-pdf' => true
+        ],
+        'icon' => 'delete',
+        'text' => $lang['clearChat'],
+        'classList' => [
+            'u-margin__top--1'
+        ]
+    ])
+    @endbutton
 @endelement
