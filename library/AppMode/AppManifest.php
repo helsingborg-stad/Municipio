@@ -25,7 +25,7 @@ use WpService\Contracts\WpJsonEncode;
  *
  * - A web app manifest (REST: /wp-json/municipio/v1/app-manifest) that opens the start page in app mode.
  * - Manifest and home screen tags in the head of every page, so the app can be installed from the website.
- * - An installed app that opens a page without ?app=1 (iOS opens the page it was added from) is sent to
+ * - An installed app that opens a page outside app mode (iOS opens the page it was added from) is sent to
  *   the same page with ?app=1, so it always runs in app mode.
  */
 class AppManifest implements Hookable
@@ -141,9 +141,10 @@ class AppManifest implements Hookable
             return;
         }
 
-        // Opened from the home screen without app mode: continue in app mode on the same page.
+        // Opened from the home screen without app mode (iOS opens the page it was added from, which may
+        // even have ?app=0): an installed app always runs in app mode, so continue on the same page with ?app=1.
         echo '<script>(function(){var s=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;'
-            . 'if(!s){return;}var u=new URL(window.location.href);if(u.searchParams.get("' . AppMode::QUERY_ARG . '")==="0"){return;}'
+            . 'if(!s){return;}var u=new URL(window.location.href);'
             . 'u.searchParams.set("' . AppMode::QUERY_ARG . '","1");window.location.replace(u.toString());})();</script>' . "\n";
     }
 
