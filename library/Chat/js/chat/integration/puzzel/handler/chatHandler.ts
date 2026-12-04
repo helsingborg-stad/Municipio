@@ -64,12 +64,12 @@ class ChatHandler implements ChatHandlerInterface {
 		}
 	}
 
-	public addPendingMessage(): any {
-		return this.chat.addPendingMessage();
+	public showTypingIndicator(): void {
+		this.chat.showTypingIndicator();
 	}
 
-	public deleteMessage(message: any): void {
-		this.chat.deleteMessage(message);
+	public hideTypingIndicator(): void {
+		this.chat.hideTypingIndicator();
 	}
 
 	public onBeforeMessageAdded(listener: (message: any) => void): void {

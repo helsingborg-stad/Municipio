@@ -13,8 +13,8 @@ describe("ChatHandler", () => {
 			setBannerContent: jest.fn(),
 			disable: jest.fn(),
 			enable: jest.fn(),
-			addPendingMessage: jest.fn().mockReturnValue({ id: "pending" }),
-			deleteMessage: jest.fn(),
+			showTypingIndicator: jest.fn(),
+			hideTypingIndicator: jest.fn(),
 			clearMessages: jest.fn(),
 			getElement: jest.fn().mockReturnValue(element),
 		};
@@ -181,6 +181,20 @@ describe("ChatHandler", () => {
 
 		// Assert
 		expect(listener).toHaveBeenCalledTimes(1);
+	});
+
+	it("forwards showing and hiding the typing indicator to the chat", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+
+		// Act
+		handler.showTypingIndicator();
+		handler.hideTypingIndicator();
+
+		// Assert
+		expect(chat.showTypingIndicator).toHaveBeenCalledTimes(1);
+		expect(chat.hideTypingIndicator).toHaveBeenCalledTimes(1);
 	});
 
 	it("forwards clearMessages to the chat", () => {
