@@ -69,17 +69,17 @@
 	&:not(.app-filters-open) .s-archive-filter {
 		display: none;
 	}
+}
 
-	.js-async-posts {
-		gap: calc(var(--base, 8px) * 1);
-	}
+// Event list rows (AppMode/views/post/schema/Event): one list, equal height, a small image with the date badge on top.
+.is-app-mode .js-async-posts:has(.app-event-row) {
+	gap: calc(var(--base, 8px) * 1);
 
-	.js-async-posts > * {
+	> * {
 		grid-column: 1 / -1;
 	}
 }
 
-// Event list rows (AppMode/views/post/schema/Event): equal height, a small image with the date badge on top.
 .app-event-row {
 	// As high as a row with a two line title, place and time, so that all rows are equally high.
 	--app-event-row-image: calc(var(--base, 8px) * 14);
@@ -170,58 +170,6 @@
 		margin: 0;
 		color: #fff;
 		text-decoration: none;
-	}
-}
-
-// Posts lists on pages: two columns of compact tiles.
-.is-app-mode:not(.archive) .js-async-posts {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: calc(var(--base, 8px) * 2);
-
-	> * {
-		grid-column: auto;
-	}
-
-	.c-segment--card {
-		min-height: 0;
-	}
-
-	.c-segment__image-container {
-		aspect-ratio: 1;
-	}
-
-	.c-segment__image,
-	.c-segment__image .c-image__image-wrapper,
-	.c-segment__image img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.c-segment__content {
-		margin: 0;
-		padding: 0;
-	}
-
-	.c-segment__content-card {
-		margin: 0;
-		border-radius: 0 0 var(--radius-md, 8px) var(--radius-md, 8px);
-	}
-
-	.c-segment__content-card .c-card__paint-container {
-		padding: calc(var(--base, 8px) * 1.5);
-	}
-
-	.c-segment__above-content h2 {
-		overflow: hidden;
-		font-size: 1rem;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	// Title only, like the app's tiles.
-	.c-segment__above-content > :not(h2) {
-		display: none;
 	}
 }
 
