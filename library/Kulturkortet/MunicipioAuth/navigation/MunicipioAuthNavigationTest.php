@@ -98,4 +98,21 @@ class MunicipioAuthNavigationTest extends TestCase
         $modifiedUrl = $navigation->getModifiedHomeUrl(['foo'], ['new' => 'value']);
         static::assertSame('https://www.example.com/home/?action=logout&new=value', $modifiedUrl);
     }
+
+    #[TestDox('reads the current request uri without passing $_GET')]
+    public function testRequestUriWithoutGet(): void
+    {
+        $calls = [];
+        $wpService = new FakeWpService([
+            'homeUrl' => static fn(string $path = ''): string => 'https://www.example.com' . $path,
+            'addQueryArg' => static function (...$args) use (&$calls): string {
+                $calls[] = $args;
+                return '/profil/?foo=bar';
+            },
+            'removeQueryArg' => static fn($key, string $url): string => $url,
+        ]);
+
+        $this->assertSame('https://www.example.com/profil/?foo=bar', (new MunicipioAuthNavigation($wpService))->getHomeUrl());
+        $this->assertSame([[[]]], $calls);
+    }
 }

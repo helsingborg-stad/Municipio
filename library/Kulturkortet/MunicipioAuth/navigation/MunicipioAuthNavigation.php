@@ -26,10 +26,14 @@ class MunicipioAuthNavigation implements MunicipioAuthNavigationInterface
             : $this->wpService->removeQueryArg($this->requestOnlyQueryArgs, $url);
     }
 
-    /** Returns the original page URL, including request-only parameters. */
+    /**
+     * Returns the original page URL, including request-only parameters.
+     * add_query_arg() without arguments returns the current request uri with its query string, so the
+     * superglobal $_GET is not needed.
+     */
     private function getRequestUrl(): string
     {
-        return $this->homeUrl ?? $this->wpService->homeUrl($this->stripHomePath($this->wpService->addQueryArg($_GET)));
+        return $this->homeUrl ?? $this->wpService->homeUrl($this->stripHomePath($this->wpService->addQueryArg([])));
     }
 
     /**
