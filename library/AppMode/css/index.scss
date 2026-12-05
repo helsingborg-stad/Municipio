@@ -15,6 +15,12 @@
 	}
 }
 
+// The tab bar (@appFooter) has equal tabs without gaps. A site's own CSS (Customizer → Additional CSS, layer
+// "theme") may set a gap on every horizontal Nav, which would shift the tabs; app mode CSS is unlayered.
+.is-app-mode .c-appfooter__nav {
+	gap: 0;
+}
+
 // Archives: title only in the app bar, filters behind the filter button, one list (events: AppMode/views).
 .is-app-mode.archive {
 	.t-archive-title {
