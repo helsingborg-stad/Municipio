@@ -78,7 +78,7 @@ class PostsListRender extends RestApiEndpoint
 
             $renderer = new PostsListBlockRenderer(
                 new PostsListFactory($wpService, $wpdb, new SchemaToPostTypeResolver($acfService, $wpService)),
-                new ClosureSafeRenderer(ComponentBladeService::create([PostsListFeature::getTemplateDir()], $wpService)),
+                new ClosureSafeRenderer(ComponentBladeService::create(PostsListFeature::getViewPaths(), $wpService)),
                 $wpService,
             );
 

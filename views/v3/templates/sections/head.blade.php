@@ -1,6 +1,7 @@
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- viewport-fit=cover in app mode: the app bar extends under the status bar of an installed web app --}}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0{{ !empty($isAppMode) ? ', viewport-fit=cover' : '' }}">
 
     <title>{!! $pageTitle !!}</title>
 

@@ -1,12 +1,17 @@
-@extends('templates.grid', ['layoutData' => [
-    'addToDefaultClassList' => ['u-margin__y--4']
-]])
+{{-- App mode: no top margin and less space between the image, the event card and related events. --}}
+@extends('templates.grid', ['layoutData' => !empty($isAppMode)
+    ? ['classList' => ['o-container', 'o-layout-grid', 'o-layout-grid--cols-1', 'o-layout-grid--row-gap-4']]
+    : ['addToDefaultClassList' => ['u-margin__y--4']]
+])
 
 @section('hero-top-sidebar')
-    @include('partials.navigation.helper', [
-        'classList' => ['o-container', 'o-container--helper-nav'],
-    ])
-    @parent
+    {{-- App mode: no breadcrumbs, print button or top sidebar. --}}
+    @if (empty($isAppMode))
+        @include('partials.navigation.helper', [
+            'classList' => ['o-container', 'o-container--helper-nav'],
+        ])
+        @parent
+    @endif
 @stop
 
 {{-- Adding expire notice if needed --}}
@@ -16,6 +21,9 @@
 
 {{-- Main content area --}}
 @section('layout')
+    @if (!empty($isAppMode))
+        @include('partials.app-mode.event')
+    @else
     @scope(['name' => ['single-schema-event', $postType . '-single-schema-event']])
         @include('partials.schema.event.expired-notice', ['classes' => []])
 
@@ -42,4 +50,5 @@
 
         @includeWhen($relatedEventsBlock, 'partials.schema.event.related-posts')
     @endscope
+    @endif
 @stop

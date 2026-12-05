@@ -421,6 +421,18 @@ class App
         ))->addHooks();
 
         /**
+         * App mode (no header/footer, app bar and tab bar)
+         */
+        $appSettings = new \Municipio\AppMode\Settings\AppSettings($this->acfService);
+        (new \Municipio\AppMode\Settings\AppSettingsPage($this->wpService, $this->acfService))->addHooks();
+        \Municipio\AppMode\AppMode::createFromGlobals(
+            $this->wpService,
+            $this->wpUtilService->enqueue(),
+            $appSettings,
+        )->addHooks();
+        (new \Municipio\AppMode\AppManifest($this->wpService, $appSettings))->addHooks();
+
+        /**
          * OpenStreetMap feature
          */
         (new \Municipio\Integrations\OpenStreetMap\OpenStreetMapFeature($this->wpService))->addHooks();

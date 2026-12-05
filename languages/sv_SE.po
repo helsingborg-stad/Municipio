@@ -31512,3 +31512,205 @@ msgstr "Lägg till i Apple Wallet"
 #: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerAuthViewFactory.php
 msgid "Add to Google Wallet"
 msgstr "Lägg till i Google Wallet"
+
+#: library/AppMode
+msgid "App tab bar"
+msgstr "Appens flikmeny"
+
+#: library/AppMode
+msgid "Back"
+msgstr "Tillbaka"
+
+#: library/AppMode
+msgid "Show favorites"
+msgstr "Visa favoriter"
+
+#: library/AppMode
+msgid "Save as favorite"
+msgstr "Spara som favorit"
+
+#: library/AppMode
+msgid "Favorites"
+msgstr "Favoriter"
+
+#: library/AppMode
+msgid "You have no favorites yet. Tap the heart on an event to save it here."
+msgstr "Du har inga favoriter än. Tryck på hjärtat på ett evenemang för att spara det här."
+
+#: library/AppMode
+msgid "App navigation"
+msgstr "Appnavigering"
+
+#: library/AppMode
+msgid "Show filters"
+msgstr "Visa filter"
+
+#: library/AppMode
+msgid "App settings"
+msgstr "App-inställningar"
+
+#: library/AppMode
+msgid "App"
+msgstr "App"
+
+#: library/AppMode
+msgid "Enable app mode"
+msgstr "Aktivera appläget"
+
+#: library/AppMode
+msgid "When enabled, the site is shown as an app inside the app: without header and footer, with an app bar on top and tabs at the bottom. Visitors on the website are not affected. The app needs at least one tab."
+msgstr "När appläget är aktiverat visas webbplatsen som en app inne i appen: utan sidhuvud och sidfot, med ett toppfält och flikar längst ner. Besökare på webbplatsen påverkas inte. Appen behöver minst en flik."
+
+#: library/AppMode
+msgid "App name"
+msgstr "Appens namn"
+
+#: library/AppMode
+msgid "Shown in the app bar on the start page."
+msgstr "Visas i toppfältet på startsidan."
+
+#: library/AppMode
+msgid "Start page"
+msgstr "Startsida"
+
+#: library/AppMode
+msgid "The page the app opens on. Give the app this address with ?app=1 at the end. To preview the app in a browser, open the same address with ?app=1 (lasts until the browser is closed, or turn it off with ?app=0)."
+msgstr "Sidan appen öppnar på. Appen ska använda den här adressen med ?app=1 på slutet. För att förhandsgranska appen i en webbläsare, öppna samma adress med ?app=1 (gäller tills webbläsaren stängs, eller stäng av med ?app=0)."
+
+#: library/AppMode
+msgid "App identifier"
+msgstr "Appens identifierare"
+
+#: library/AppMode
+msgid "The text the app adds to its user agent, so the site knows it is shown in the app. Only change this together with the app."
+msgstr "Texten appen lägger till i sin user agent, så att webbplatsen vet att den visas i appen. Ändra bara tillsammans med appen."
+
+#: library/AppMode
+msgid "The tabs at the bottom of the app, in order. Pages below a tab (e.g. events in a calendar) belong to that tab."
+msgstr "Flikarna längst ner i appen, i ordning. Sidor under en flik (till exempel evenemang i en kalender) hör till den fliken."
+
+#: library/AppMode
+msgid "Add tab"
+msgstr "Lägg till flik"
+
+#: library/AppMode
+msgid "A page or an archive, e.g. the calendar."
+msgstr "En sida eller ett arkiv, till exempel kalendern."
+
+#: library/AppMode
+msgid "Short text under the icon."
+msgstr "Kort text under ikonen."
+
+#: library/AppMode
+msgid "Title in app bar"
+msgstr "Titel i toppfältet"
+
+#: library/AppMode
+msgid "Optional. The label is used when empty."
+msgstr "Valfritt. Etiketten används om fältet är tomt."
+
+#: library/AppMode
+msgid "Pages in the app"
+msgstr "Sidor i appen"
+
+#: library/AppMode
+msgid "Which pages are part of the app?"
+msgstr "Vilka sidor hör till appen?"
+
+#: library/AppMode
+msgid "Links to pages that are not part of the app open in the phone's browser."
+msgstr "Länkar till sidor som inte hör till appen öppnas i telefonens webbläsare."
+
+#: library/AppMode
+msgid "All pages on the site"
+msgstr "Alla sidor på webbplatsen"
+
+#: library/AppMode
+msgid "Only the tabs and the pages selected below"
+msgstr "Bara flikarna och sidorna som väljs nedan"
+
+#: library/AppMode
+msgid "Pages besides the tabs, e.g. pages linked from the tabs."
+msgstr "Sidor utöver flikarna, till exempel sidor som länkas från flikarna."
+
+#: library/AppMode
+msgid "Include sub pages"
+msgstr "Ta med undersidor"
+
+#: library/AppMode
+msgid "Sub pages of the selected pages and tabs are also part of the app."
+msgstr "Undersidor till valda sidor och flikar hör också till appen."
+
+#: library/AppMode
+msgid "App bar colour"
+msgstr "Toppfältets färg"
+
+#: library/AppMode
+msgid "Uses the site's colours from the customizer."
+msgstr "Använder webbplatsens färger från anpassaren."
+
+#: library/AppMode
+msgid "Secondary colour"
+msgstr "Sekundär färg"
+
+#: library/AppMode
+msgid "Primary colour"
+msgstr "Primär färg"
+
+#: library/AppMode
+msgid "Active tab colour"
+msgstr "Färg på aktiv flik"
+
+#: library/AppMode
+msgid "Tab style"
+msgstr "Flikarnas stil"
+
+#: library/AppMode
+msgid "Icon only"
+msgstr "Bara ikon"
+
+#: library/AppMode
+msgid "Features"
+msgstr "Funktioner"
+
+#: library/AppMode
+msgid "Visitors can save posts as favorites with a heart. Favorites are saved on the phone."
+msgstr "Besökare kan spara inlägg som favoriter med ett hjärta. Favoriterna sparas i telefonen."
+
+#: library/AppMode
+msgid "Post types that can be favorites"
+msgstr "Posttyper som kan bli favoriter"
+
+#: library/AppMode
+msgid "The list of favorites is shown on the archive of these post types."
+msgstr "Listan med favoriter visas på arkivet för de här posttyperna."
+
+#: library/AppMode
+msgid "Share button"
+msgstr "Dela-knapp"
+
+#: library/AppMode
+msgid "A share button next to the heart, using the phone's share menu."
+msgstr "En dela-knapp bredvid hjärtat, som använder telefonens delningsmeny."
+
+#: library/AppMode
+msgid "Installable on the phone (web app)"
+msgstr "Kan installeras på telefonen (webbapp)"
+
+#: library/AppMode
+msgid "Visitors can add the app to the home screen from the website (Share → Add to Home Screen on iPhone, Install app on Android). It then opens in app mode, without the browser."
+msgstr "Besökare kan lägga till appen på hemskärmen från webbplatsen (Dela → Lägg till på hemskärmen på iPhone, Installera app på Android). Den öppnas då i appläget, utan webbläsaren."
+
+#: library/AppMode
+msgid "App icon"
+msgstr "Appikon"
+
+#: library/AppMode
+msgid "Square PNG, at least 512 × 512 px. The site icon is used when empty."
+msgstr "Kvadratisk PNG, minst 512 × 512 px. Webbplatsens ikon används om fältet är tomt."
+
+msgid "Preview of the app"
+msgstr "Förhandsvisning av appen"
+
+msgid "Show the website"
+msgstr "Visa webbplatsen"

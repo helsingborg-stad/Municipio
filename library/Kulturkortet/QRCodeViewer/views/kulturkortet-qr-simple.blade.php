@@ -1,4 +1,6 @@
-@element([])
+@element([
+    'classList' => array_filter(['kulturkortet-simple', !empty($isLogin) ? 'kulturkortet-simple--login' : null]),
+])
     @typography([
         'element' => 'h2',
         'variant' => 'h4'

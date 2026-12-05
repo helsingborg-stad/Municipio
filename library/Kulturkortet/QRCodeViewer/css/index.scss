@@ -6,3 +6,54 @@ $_: kulturkortet;
 .#{$_}__content-wrapper {
     width: min(var(--base, 0.5rem) * 50, 100%);
 }
+// App mode: show the login and message views as a card, with a BankID styled login button.
+.is-app-mode .kulturkortet-simple {
+    margin-top: calc(var(--base, 8px) * 3);
+    padding: calc(var(--base, 8px) * 3);
+    border-radius: var(--radius-md, 8px);
+    background: var(--color--surface, #fff);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    h2 {
+        margin-top: 0;
+        text-transform: none;
+    }
+
+    .c-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    &--login .c-button {
+        // BankID brand green.
+        --c-button-primary-color: #00b23c;
+        --c-button-primary-color-contrasting: #fff;
+        background-color: #00b23c;
+        color: #fff;
+    }
+}
+
+// App mode: the heading row is centered between the app header and the card (the same space as the
+// wrapper's gap above it).
+.is-app-mode .kulturkortet__content-wrapper {
+    padding-top: calc(var(--base, 8px) * 4);
+}
+
+// App mode: the card fills the screen between the heading and the tab bar, with a little less space
+// inside so that it fits on a phone (it grows on smaller screens instead of being cut).
+.is-app-mode .kulturkortet-ticket {
+    --kulturkortet-ticket--padding: calc(var(--base, 8px) * 2);
+    display: flex;
+    flex-direction: column;
+    // Screen height minus the app header, the heading above the card, the tab bar and some space.
+    min-height: calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--base, 8px) * 7
+        - var(--app-tab-bar-height, 72px) - 1px - var(--base, 8px) * 16
+    );
+
+    .kulturkortet-ticket__inner-card {
+        flex: 1;
+        justify-content: space-evenly;
+        gap: calc(var(--base, 8px) * 3);
+    }
+}
