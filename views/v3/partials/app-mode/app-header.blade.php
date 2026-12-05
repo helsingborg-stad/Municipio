@@ -21,35 +21,61 @@
         'data-js-app-config' => json_encode($appConfig ?? []),
     ],
 ])
+    {{-- Actions are basic buttons that inherit the bar colour; the label is for screen readers --}}
     @if (empty($appBar['backUrl']) && !empty($appFavoritesList))
-        @slot('start')
-            <button type="button" class="c-appheader__button" data-js-app-favorites-toggle aria-pressed="false" aria-controls="app-favorites" aria-label="{{ __('Show favorites', 'municipio') }}">
+        @slot('before')
+            @button([
+                'style' => 'basic',
+                'color' => 'inherit',
+                'toggle' => true,
+                'text' => __('Show favorites', 'municipio'),
+                'classListText' => ['u-sr__only'],
+                'attributeList' => ['data-js-app-favorites-toggle' => '', 'aria-controls' => 'app-favorites'],
+            ])
                 @icon(['icon' => 'favorite', 'size' => 'md', 'filled' => false, 'classList' => ['app-heart--off']])
                 @endicon
                 @include('partials.app-mode.heart-filled')
-            </button>
+            @endbutton
         @endslot
     @endif
 
-    @slot('end')
+    @slot('after')
         @if (!empty($appFiltersToggle))
-            <button type="button" class="c-appheader__button" data-js-app-filters-toggle aria-pressed="false" aria-label="{{ __('Show filters', 'municipio') }}">
-                @icon(['icon' => 'tune', 'size' => 'md'])
-                @endicon
-            </button>
+            @button([
+                'style' => 'basic',
+                'color' => 'inherit',
+                'toggle' => true,
+                'icon' => 'tune',
+                'text' => __('Show filters', 'municipio'),
+                'classListText' => ['u-sr__only'],
+                'attributeList' => ['data-js-app-filters-toggle' => ''],
+            ])
+            @endbutton
         @endif
         @if (!empty($appShare))
-            <button type="button" class="c-appheader__button" data-js-app-share="{{ json_encode($appShare) }}" hidden aria-label="{{ __('Share', 'municipio') }}">
-                @icon(['icon' => 'share', 'size' => 'md'])
-                @endicon
-            </button>
+            @button([
+                'style' => 'basic',
+                'color' => 'inherit',
+                'icon' => 'share',
+                'text' => __('Share', 'municipio'),
+                'classListText' => ['u-sr__only'],
+                'attributeList' => ['data-js-app-share' => json_encode($appShare), 'hidden' => 'hidden'],
+            ])
+            @endbutton
         @endif
         @if (!empty($appFavorite))
-            <button type="button" class="c-appheader__button" data-js-app-favorite="{{ json_encode($appFavorite) }}" aria-pressed="false" aria-label="{{ __('Save as favorite', 'municipio') }}">
+            @button([
+                'style' => 'basic',
+                'color' => 'inherit',
+                'toggle' => true,
+                'text' => __('Save as favorite', 'municipio'),
+                'classListText' => ['u-sr__only'],
+                'attributeList' => ['data-js-app-favorite' => json_encode($appFavorite)],
+            ])
                 @icon(['icon' => 'favorite', 'size' => 'md', 'filled' => false, 'classList' => ['app-heart--off']])
                 @endicon
                 @include('partials.app-mode.heart-filled')
-            </button>
+            @endbutton
         @endif
     @endslot
 @endappHeader

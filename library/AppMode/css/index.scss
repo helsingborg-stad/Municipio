@@ -3,7 +3,8 @@
 
 .is-app-mode {
 	// Room for the tab bar (@appFooter), which is fixed to the bottom.
-	--app-tab-bar-height: calc(var(--base, 8px) * 9);
+	// The tab bar (@appFooter) uses the Nav height lg (8 × base), or md (6.5 × base) with icon only.
+	--app-tab-bar-height: calc(var(--base, 8px) * 8);
 
 	// The tab bar's height, its 1px top border and the home indicator area.
 	padding-bottom: calc(var(--app-tab-bar-height) + 1px + env(safe-area-inset-bottom));
@@ -121,15 +122,15 @@
 // Appearance settings (Settings → App).
 // Icon only: the tab bar (@appFooter) is lower.
 .is-app-mode.app-tab-style--icon {
-	--app-tab-bar-height: calc(var(--base, 8px) * 7);
+	--app-tab-bar-height: calc(var(--base, 8px) * 6.5);
 }
 
 // Heart buttons in the app header: outline when not saved, filled when saved.
-.c-appheader__button .app-heart--on,
-.c-appheader__button[aria-pressed="true"] .app-heart--off {
+.c-appheader .app-heart--on,
+.c-appheader [aria-pressed="true"] .app-heart--off {
 	display: none;
 }
 
-.c-appheader__button[aria-pressed="true"] .app-heart--on {
+.c-appheader [aria-pressed="true"] .app-heart--on {
 	display: inline-flex;
 }
