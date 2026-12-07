@@ -80,7 +80,7 @@ class ChatRenderConfigTest extends TestCase
         static::assertSame('Write your question here', $lang['placeholder']);
         static::assertSame('Minimize', $lang['minimize']);
         static::assertSame(
-            ['chat', 'close', 'endChat', 'cancel', 'send', 'placeholder', 'clear', 'like', 'dislike', 'minimize', 'newChat', 'clearChat'],
+            ['chat', 'close', 'endChat', 'cancel', 'send', 'placeholder', 'clear', 'like', 'dislike', 'minimize', 'newChat', 'clearChat', 'getPdf', 'mailMe'],
             array_keys($lang),
         );
     }
