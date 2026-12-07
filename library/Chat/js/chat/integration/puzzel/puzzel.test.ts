@@ -1,4 +1,7 @@
 import Puzzel from "./puzzel";
+import { downloadFile } from "../../helper/downloadFile";
+
+jest.mock("../../helper/downloadFile", () => ({ downloadFile: jest.fn() }));
 
 type Stored = { conversationData?: unknown; authenticationData?: unknown } | null;
 
@@ -35,6 +38,7 @@ const createPuzzel = ({
 			listenForConversationStatus: jest.fn().mockResolvedValue(undefined),
 			stopListeningForConversationStatus: jest.fn(),
 			resetConversationId: jest.fn(),
+			downloadPdf: jest.fn().mockResolvedValue(new Blob(["pdf"], { type: "application/pdf" })),
 			getConversationStatus,
 		},
 		conversationStorageManager: {
@@ -652,6 +656,76 @@ describe("Puzzel", () => {
 				expect(chatHandler.displayFooter).toHaveBeenLastCalledWith(false);
 			},
 		);
+	});
+
+	describe("get PDF", () => {
+		beforeEach(() => {
+			jest.useFakeTimers({ now: new Date(2026, 11, 7, 14, 30) });
+			(downloadFile as jest.Mock).mockClear();
+		});
+
+		afterEach(() => {
+			jest.useRealTimers();
+		});
+
+		it("downloads the conversation's transcript as a PDF named after today's date", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			const pdf = new Blob(["transcript"], { type: "application/pdf" });
+			puzzelConversationManager.downloadPdf.mockResolvedValue(pdf);
+
+			getClickListener(chatHandler, "[data-js-get-pdf]")(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(puzzelConversationManager.downloadPdf).toHaveBeenCalledTimes(1);
+			expect(downloadFile).toHaveBeenCalledWith(pdf, "chat-2026-12-07.pdf");
+		});
+
+		it("downloads it only once when clicked again while it is being fetched", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			const listener = getClickListener(chatHandler, "[data-js-get-pdf]");
+
+			listener(new Event("click"));
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(puzzelConversationManager.downloadPdf).toHaveBeenCalledTimes(2);
+			expect(downloadFile).toHaveBeenCalledTimes(2);
+		});
+
+		it("does nothing without a conversation, e.g. after it was cleared", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel();
+			await puzzel.init();
+
+			getClickListener(chatHandler, "[data-js-get-pdf]")(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(puzzelConversationManager.downloadPdf).not.toHaveBeenCalled();
+			expect(downloadFile).not.toHaveBeenCalled();
+		});
+
+		it("logs the error and allows a new try when the PDF could not be fetched", async () => {
+			const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			puzzelConversationManager.downloadPdf.mockRejectedValueOnce(new Error("400 Bad Request"));
+			const listener = getClickListener(chatHandler, "[data-js-get-pdf]");
+
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(downloadFile).not.toHaveBeenCalled();
+			expect(consoleError).toHaveBeenCalledWith("Failed to download the conversation as PDF.", expect.any(Error));
+
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(downloadFile).toHaveBeenCalledTimes(1);
+			consoleError.mockRestore();
+		});
 	});
 });
 

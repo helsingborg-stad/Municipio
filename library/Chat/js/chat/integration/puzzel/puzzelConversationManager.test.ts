@@ -8,6 +8,7 @@ describe("PuzzelConversationManager", () => {
 		listenForConversationApi: { execute: jest.fn().mockResolvedValue(["chat"]), listen: jest.fn().mockResolvedValue(undefined), stopListening: jest.fn() },
 		sendUserMessageApi: { execute: jest.fn().mockResolvedValue(undefined) },
 		getConversationStatusApi: { execute: jest.fn().mockResolvedValue(["status"]), listen: jest.fn().mockResolvedValue(undefined), stopListening: jest.fn() },
+		downloadPdfApi: { execute: jest.fn().mockResolvedValue("pdf") },
 		conversationStorage: { getConversationId: jest.fn().mockReturnValue(storedConversationId) },
 	});
 
@@ -18,6 +19,7 @@ describe("PuzzelConversationManager", () => {
 		deps.listenForConversationApi as any,
 		deps.sendUserMessageApi as any,
 		deps.getConversationStatusApi as any,
+		deps.downloadPdfApi as any,
 		deps.conversationStorage as any,
 	);
 
@@ -110,6 +112,7 @@ describe("PuzzelConversationManager", () => {
 		await manager.listenForMetaData(callback);
 		await manager.listenForConversation(callback);
 		await manager.listenForConversationStatus(callback);
+		const pdf = await manager.downloadPdf();
 
 		// Assert
 		expect(started).toEqual({ conversationId: "conv" });
@@ -121,6 +124,8 @@ describe("PuzzelConversationManager", () => {
 		expect(deps.listenForMetaDataApi.listen).toHaveBeenCalledWith("conv-1", callback);
 		expect(deps.listenForConversationApi.listen).toHaveBeenCalledWith("conv-1", callback);
 		expect(deps.getConversationStatusApi.listen).toHaveBeenCalledWith("conv-1", callback);
+		expect(pdf).toBe("pdf");
+		expect(deps.downloadPdfApi.execute).toHaveBeenCalledWith("conv-1");
 	});
 
 	it("stops all listeners for the current conversation", () => {
