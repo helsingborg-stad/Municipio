@@ -47,6 +47,10 @@ class ApplyI18n
         return match ($string) {
             'Acceptance' => $this->wpService->_x('Acceptance', 'design-builder-component-data', 'municipio'),
             'Accordion' => $this->wpService->_x('Accordion', 'design-builder-component-data', 'municipio'),
+            'AppFooter' => $this->wpService->_x('AppFooter', 'design-builder-component-data', 'municipio'),
+            'AppHeader' => $this->wpService->_x('AppHeader', 'design-builder-component-data', 'municipio'),
+            'The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.' => $this->wpService->_x('The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.', 'design-builder-component-data', 'municipio'),
+            'The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.' => $this->wpService->_x('The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.', 'design-builder-component-data', 'municipio'),
             'Avatar' => $this->wpService->_x('Avatar', 'design-builder-component-data', 'municipio'),
             'Block' => $this->wpService->_x('Block', 'design-builder-component-data', 'municipio'),
             'Box' => $this->wpService->_x('Box', 'design-builder-component-data', 'municipio'),

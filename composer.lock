@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b500cb3a7730aecf2ff21c1487e12388",
+    "content-hash": "61d6c46a336c86e7fbd57f7e26312bd6",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -1285,26 +1285,27 @@
         },
         {
             "name": "helsingborg-stad/component-library",
-            "version": "5.52.1",
+            "version": "6.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/component-library.git",
-                "reference": "43015d3926f3dc3d31f53f0060a47f9895b414dc"
+                "reference": "d29ee3a60f025766207af7ecfbd37472136a5ee4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/43015d3926f3dc3d31f53f0060a47f9895b414dc",
-                "reference": "43015d3926f3dc3d31f53f0060a47f9895b414dc",
+                "url": "https://api.github.com/repos/helsingborg-stad/component-library/zipball/d29ee3a60f025766207af7ecfbd37472136a5ee4",
+                "reference": "d29ee3a60f025766207af7ecfbd37472136a5ee4",
                 "shasum": ""
             },
             "require": {
                 "helsingborg-stad/blade": "^3.5.0",
                 "helsingborg-stad/material-design-icons-json-svg-font-reduced": "^1.0",
-                "helsingborg-stad/wpservice": "^2.0",
-                "php": "^8.0"
+                "helsingborg-stad/wpservice": "^3.0",
+                "php": "^8.2|^8.3|^8.4|^8.5"
             },
             "require-dev": {
                 "carthage-software/mago": "^1.0.0-rc.3",
+                "doctrine/instantiator": "2.0.*",
                 "mockery/mockery": "^1.6",
                 "phpunit/phpunit": "^9.6"
             },
@@ -1327,9 +1328,9 @@
             "description": "A library of components for use in WordPress",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/component-library/issues",
-                "source": "https://github.com/helsingborg-stad/component-library/tree/5.52.1"
+                "source": "https://github.com/helsingborg-stad/component-library/tree/6.0.0"
             },
-            "time": "2026-12-04T15:15:22+00:00"
+            "time": "2026-12-07T12:57:06+00:00"
         },
         {
             "name": "helsingborg-stad/material-design-icons-json-svg-font-reduced",
@@ -1451,20 +1452,20 @@
         },
         {
             "name": "helsingborg-stad/styleguide",
-            "version": "3.59.2",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/styleguide.git",
-                "reference": "48befcbea7c67280506f27b3d1c9dca8d2f30cc4"
+                "reference": "9dc00e96abbaff11ea10333693b69dc500eafc37"
             },
             "dist": {
                 "type": "zip",
                 "url": "https://github.com/helsingborg-stad/styleguide/releases/download/%prettyVersion%/styleguide-%prettyVersion%.zip",
-                "reference": "48befcbea7c67280506f27b3d1c9dca8d2f30cc4"
+                "reference": "9dc00e96abbaff11ea10333693b69dc500eafc37"
             },
             "require": {
                 "erusev/parsedown": "^1.7",
-                "helsingborg-stad/component-library": "5.52.1",
+                "helsingborg-stad/component-library": "6.0.0",
                 "php": "^8.2",
                 "ramsey/uuid": "4.10.0"
             },
@@ -1523,26 +1524,26 @@
             ],
             "support": {
                 "issues": "https://github.com/helsingborg-stad/styleguide/issues",
-                "source": "https://github.com/helsingborg-stad/styleguide/tree/3.59.2"
+                "source": "https://github.com/helsingborg-stad/styleguide/tree/4.0.0"
             },
-            "time": "2026-12-04T15:22:39+00:00"
+            "time": "2026-12-07T13:08:48+00:00"
         },
         {
             "name": "helsingborg-stad/wpservice",
-            "version": "2.0.9",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/wpservice.git",
-                "reference": "3ed37137b25defbc98e24904f8523ea2f86e3c24"
+                "reference": "a060553f063107137a93fbe6d274d9e3238a96c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/wpservice/zipball/3ed37137b25defbc98e24904f8523ea2f86e3c24",
-                "reference": "3ed37137b25defbc98e24904f8523ea2f86e3c24",
+                "url": "https://api.github.com/repos/helsingborg-stad/wpservice/zipball/a060553f063107137a93fbe6d274d9e3238a96c9",
+                "reference": "a060553f063107137a93fbe6d274d9e3238a96c9",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.2"
+                "php": "8.2 - 8.5"
             },
             "require-dev": {
                 "helsingborg-stad/phpcs": "^0.3.5",
@@ -1572,9 +1573,9 @@
             "description": "Simplifies WordPress integration by providing a centralized WpService that exposes global WordPress functions in a streamlined manner. Simplify your development workflow and enhance WordPress integration with ease.",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/wpservice/issues",
-                "source": "https://github.com/helsingborg-stad/wpservice/tree/2.0.9"
+                "source": "https://github.com/helsingborg-stad/wpservice/tree/3.0.0"
             },
-            "time": "2025-10-07T11:25:27+00:00"
+            "time": "2026-11-11T14:28:13+00:00"
         },
         {
             "name": "helsingborg-stad/wputilservice",
@@ -7700,11 +7701,11 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "johannheyne/advanced-custom-fields-table-field": 20,
         "clark-nikdel-powell/post-type-select-for-acf": 20,
-        "jeradin/acf-website-field": 20,
-        "jeradin/acf-dynamic-table-field": 20,
         "enshrined/svg-sanitize": 20,
+        "jeradin/acf-dynamic-table-field": 20,
+        "jeradin/acf-website-field": 20,
+        "johannheyne/advanced-custom-fields-table-field": 20,
         "landrok/language-detector": 20,
         "spatie/phpunit-snapshot-assertions": 20
     },
@@ -7713,6 +7714,6 @@
     "platform": {
         "php": "^8.2"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }

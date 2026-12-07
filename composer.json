@@ -32,7 +32,7 @@
 		"pragmarx/ia-arr": "^7.3",
 		"symfony/polyfill-php80": "v1.43.0",
 		"dompdf/dompdf": "v3.1.6",
-		"helsingborg-stad/wpservice": "^2.0.0",
+		"helsingborg-stad/wpservice": "^3.0",
 		"helsingborg-stad/acfservice": "^1.0.0",
 		"helsingborg-stad/schema-library": "1.0.0",
 		"johannheyne/advanced-custom-fields-table-field": "dev-master",
@@ -48,7 +48,7 @@
 		"freshleafmedia/autofocus": "^1.0",
 		"astrotomic/php-deepface": "0.5.0",
 		"helsingborg-stad/wputilservice": "0.3.5",
-		"helsingborg-stad/styleguide": "3.59.2",
+		"helsingborg-stad/styleguide": "4.0.0",
 		"firebase/php-jwt": "v7.2.2",
 		"algolia/algoliasearch-client-php": "4.55.1",
 		"helsingborg-stad/psr-logger": "^0.2.9"
