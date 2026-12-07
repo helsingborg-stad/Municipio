@@ -6720,6 +6720,26 @@ msgstr ""
 
 #: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:50
 msgctxt "design-builder-component-data"
+msgid "AppFooter"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:51
+msgctxt "design-builder-component-data"
+msgid "AppHeader"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:52
+msgctxt "design-builder-component-data"
+msgid "The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:53
+msgctxt "design-builder-component-data"
+msgid "The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:50
+msgctxt "design-builder-component-data"
 msgid "Avatar"
 msgstr ""
 
