@@ -26,10 +26,32 @@ class MunicipioAuthNavigation implements MunicipioAuthNavigationInterface
             : $this->wpService->removeQueryArg($this->requestOnlyQueryArgs, $url);
     }
 
-    /** Returns the original page URL, including request-only parameters. */
+    /**
+     * Returns the original page URL, including request-only parameters.
+     * add_query_arg() without arguments returns the current request uri with its query string, so the
+     * superglobal $_GET is not needed.
+     */
     private function getRequestUrl(): string
     {
-        return $this->homeUrl ?? $this->wpService->homeUrl($this->wpService->addQueryArg($_GET));
+        return $this->homeUrl ?? $this->wpService->homeUrl($this->stripHomePath($this->wpService->addQueryArg([])));
+    }
+
+    /**
+     * Remove the home path from a request uri, so that home_url() does not add it twice
+     * on sites installed in a subdirectory (e.g. https://example.com/site/).
+     *
+     * @param string $requestUri The request uri, including the home path.
+     * @return string The request uri relative to the home url.
+     */
+    private function stripHomePath(string $requestUri): string
+    {
+        $homePath = rtrim((string) parse_url($this->wpService->homeUrl(), PHP_URL_PATH), '/');
+
+        if ($homePath === '' || ($requestUri !== $homePath && !preg_match('#^' . preg_quote($homePath, '#') . '[/?]#', $requestUri))) {
+            return $requestUri;
+        }
+
+        return substr($requestUri, strlen($homePath)) ?: '/';
     }
 
     public function getModifiedHomeUrl(array $removeQueryArgs = [], array $addQueryArgs = []): string
