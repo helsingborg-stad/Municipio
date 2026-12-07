@@ -20,6 +20,8 @@ describe("PuzzelAgentLeftHandler", () => {
 		getUserLeftInfoContent: jest.fn(),
 		getWaitingForAgentInfoContent: jest.fn(),
 		getInfoContentFromType: jest.fn(),
+		getMailSentInfoContent: jest.fn(),
+		getMailNotSentInfoContent: jest.fn(),
 	};
 
 	it("shows the inactive banner, adds left info and disables chat when an agent leaves", () => {

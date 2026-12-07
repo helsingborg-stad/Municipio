@@ -162,4 +162,57 @@
         ])
         @endbutton
     @endelement
+
+    @form([
+        'validation' => false,
+        'classList' => [
+            'u-display--flex',
+            'u-flex-direction--column'
+        ],
+        'attributeList' => [
+            'data-js-mail-form' => true,
+            'style' => 'gap: var(--base, 8px)',
+        ]
+    ])
+        @field([
+            'type' => 'email',
+            'name' => 'email',
+            'label' => $lang['email'],
+            'placeholder' => $lang['emailPlaceholder'],
+            'required' => true,
+            'fieldAttributeList' => [
+                'autocomplete' => 'email'
+            ]
+        ])
+        @endfield
+        @element([
+            'classList' => [
+                'u-display--flex',
+                'u-justify-content--end'
+            ],
+            'attributeList' => [
+                'style' => 'gap: var(--base, 8px)'
+            ]
+        ])
+            @button([
+                'type' => 'button',
+                'icon' => 'arrow_back',
+                'text' => $lang['cancel'],
+                'style' => 'outlined',
+                'color' => 'primary',
+                'reversePositions' => true,
+                'attributeList' => [
+                    'data-js-mail-cancel' => true
+                ]
+            ])
+            @endbutton
+            @button([
+                'type' => 'submit',
+                'icon' => 'send',
+                'text' => $lang['send'],
+                'color' => 'primary'
+            ])
+            @endbutton
+        @endelement
+    @endelement
 @endelement

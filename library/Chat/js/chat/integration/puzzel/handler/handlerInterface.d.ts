@@ -53,4 +53,5 @@ interface ChatHandlerInterface {
 	clearMessages(): void;
 	close(): void;
 	onElementClick(selector: string, listener: (event: Event) => void): void;
+	onFormSubmit(selector: string, listener: (form: HTMLFormElement) => void): void;
 }

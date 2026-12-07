@@ -9,6 +9,7 @@ describe("PuzzelConversationManager", () => {
 		sendUserMessageApi: { execute: jest.fn().mockResolvedValue(undefined) },
 		getConversationStatusApi: { execute: jest.fn().mockResolvedValue(["status"]), listen: jest.fn().mockResolvedValue(undefined), stopListening: jest.fn() },
 		downloadPdfApi: { execute: jest.fn().mockResolvedValue("pdf") },
+		sendEmailApi: { execute: jest.fn().mockResolvedValue(undefined) },
 		conversationStorage: { getConversationId: jest.fn().mockReturnValue(storedConversationId) },
 	});
 
@@ -20,6 +21,7 @@ describe("PuzzelConversationManager", () => {
 		deps.sendUserMessageApi as any,
 		deps.getConversationStatusApi as any,
 		deps.downloadPdfApi as any,
+		deps.sendEmailApi as any,
 		deps.conversationStorage as any,
 	);
 
@@ -113,6 +115,7 @@ describe("PuzzelConversationManager", () => {
 		await manager.listenForConversation(callback);
 		await manager.listenForConversationStatus(callback);
 		const pdf = await manager.downloadPdf();
+		await manager.sendEmail("visitor@example.com");
 
 		// Assert
 		expect(started).toEqual({ conversationId: "conv" });
@@ -126,6 +129,7 @@ describe("PuzzelConversationManager", () => {
 		expect(deps.getConversationStatusApi.listen).toHaveBeenCalledWith("conv-1", callback);
 		expect(pdf).toBe("pdf");
 		expect(deps.downloadPdfApi.execute).toHaveBeenCalledWith("conv-1");
+		expect(deps.sendEmailApi.execute).toHaveBeenCalledWith("conv-1", "visitor@example.com");
 	});
 
 	it("stops all listeners for the current conversation", () => {

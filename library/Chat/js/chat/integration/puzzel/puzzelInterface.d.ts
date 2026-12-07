@@ -22,6 +22,7 @@ interface BannerDataManagerInterface {
 
 interface FooterDataManagerInterface {
     getChatEndedContent(): Node | null;
+    getMailFormContent(): Node | null;
 }
 
 interface InfoDataManagerInterface {
@@ -29,6 +30,8 @@ interface InfoDataManagerInterface {
     getAgentJoinedInfoContent(): string;
     getAgentLeftInfoContent(): string;
     getUserLeftInfoContent(): string;
+    getMailSentInfoContent(): string;
+    getMailNotSentInfoContent(): string;
     getInfoContentFromType(type: string, senderRole?: string): string | null;
 }
 
@@ -51,6 +54,7 @@ interface PuzzelConversationManagerInterface {
     getCurrentMetaData(): Promise<PuzzelMetaDataEvent[]>;
     getConversationStatus(): Promise<PuzzelConversationStatusResponse[]>;
     downloadPdf(): Promise<Blob>;
+    sendEmail(to: string): Promise<void>;
 }
 
 interface PuzzelAvailabilityManagerInterface {

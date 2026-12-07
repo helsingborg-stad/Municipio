@@ -20,6 +20,7 @@ const createPuzzel = ({
 	let storage: Stored = stored;
 	const waitingInfo = { delete: jest.fn() };
 	const chatEndedActions = document.createElement("div");
+	const mailForm = createMailForm();
 	let sessionEnded = false;
 	const sessionEndedListeners: Array<() => void> = [];
 
@@ -33,6 +34,7 @@ const createPuzzel = ({
 			startConversation: jest.fn().mockResolvedValue({ conversationId: "new-conversation" }),
 			sendUserJoinEventToConversation: jest.fn().mockResolvedValue(undefined),
 			sendUserLeaveEvent: jest.fn().mockResolvedValue(undefined),
+			sendEmail: jest.fn().mockResolvedValue(undefined),
 			listenForMetaData: jest.fn().mockResolvedValue(undefined),
 			listenForConversation: jest.fn().mockResolvedValue(undefined),
 			listenForConversationStatus: jest.fn().mockResolvedValue(undefined),
@@ -83,6 +85,7 @@ const createPuzzel = ({
 			clearMessages: jest.fn(),
 			close: jest.fn(),
 			onElementClick: jest.fn(),
+			onFormSubmit: jest.fn(),
 			setFooterContent: jest.fn(),
 			clearFooterContent: jest.fn(),
 			displayFooter: jest.fn(),
@@ -108,6 +111,7 @@ const createPuzzel = ({
 		},
 		footerDataManager: {
 			getChatEndedContent: jest.fn().mockReturnValue(chatEndedActions),
+			getMailFormContent: jest.fn().mockReturnValue(mailForm),
 		},
 		cachedAvailability: { isAvailable: isAvailableCached },
 		infoDataManager: {
@@ -115,13 +119,15 @@ const createPuzzel = ({
 			getAgentJoinedInfoContent: jest.fn(),
 			getAgentLeftInfoContent: jest.fn(),
 			getUserLeftInfoContent: jest.fn().mockReturnValue("User left"),
+			getMailSentInfoContent: jest.fn().mockReturnValue("Mail sent"),
+			getMailNotSentInfoContent: jest.fn().mockReturnValue("Mail not sent"),
 			getInfoContentFromType: jest.fn(),
 		},
 	};
 
 	const puzzel = new Puzzel(deps as any);
 
-	return { puzzel, ...deps, waitingInfo, chatEndedActions, getStorage: () => storage };
+	return { puzzel, ...deps, waitingInfo, chatEndedActions, mailForm, getStorage: () => storage };
 };
 
 describe("Puzzel", () => {
@@ -727,6 +733,101 @@ describe("Puzzel", () => {
 			consoleError.mockRestore();
 		});
 	});
+
+	describe("mail me", () => {
+		const endConversation = async () => {
+			const created = createPuzzel({ stored: storedConversation });
+			await created.puzzel.init();
+			created.chatHandler.endSession();
+			created.chatHandler.setFooterContent.mockClear();
+
+			return created;
+		};
+
+		const submitMailForm = async (
+			{ chatHandler, mailForm }: { chatHandler: { onFormSubmit: jest.Mock }; mailForm: HTMLFormElement },
+			email = "visitor@example.com",
+		) => {
+			(mailForm.querySelector('input[name="email"]') as HTMLInputElement).value = email;
+			const call = chatHandler.onFormSubmit.mock.calls.find(([selector]) => selector === "[data-js-mail-form]");
+			await call![1](mailForm);
+		};
+
+		it("replaces the chat ended buttons with the mail form", async () => {
+			const { chatHandler, mailForm } = await endConversation();
+
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(mailForm, true);
+			expect(chatHandler.displayFooter).toHaveBeenLastCalledWith(true);
+		});
+
+		it("does not show the form without a conversation, e.g. after it was cleared", async () => {
+			const { chatHandler } = await endConversation();
+			getClickListener(chatHandler, "[data-js-clear-chat]")(new Event("click"));
+
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			expect(chatHandler.setFooterContent).not.toHaveBeenCalled();
+		});
+
+		it("shows the chat ended buttons again when the form is cancelled", async () => {
+			const { chatHandler, chatEndedActions } = await endConversation();
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			getClickListener(chatHandler, "[data-js-mail-cancel]")(new Event("click"));
+
+			expect(chatHandler.setFooterContent).toHaveBeenLastCalledWith(chatEndedActions, true);
+		});
+
+		it("emails the conversation to the given address, tells the user, and shows the chat ended buttons again", async () => {
+			const created = await endConversation();
+			const { chatHandler, puzzelConversationManager, chatEndedActions } = created;
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			await submitMailForm(created, "  visitor@example.com ");
+
+			expect(puzzelConversationManager.sendEmail).toHaveBeenCalledWith("visitor@example.com");
+			expect(chatHandler.addInfo).toHaveBeenLastCalledWith("Mail sent");
+			expect(chatHandler.setFooterContent).toHaveBeenLastCalledWith(chatEndedActions, true);
+		});
+
+		it("keeps the form and tells the user when the email could not be sent", async () => {
+			const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+			const created = await endConversation();
+			const { chatHandler, puzzelConversationManager, mailForm } = created;
+			puzzelConversationManager.sendEmail.mockRejectedValueOnce(new Error("400 Bad Request"));
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			await submitMailForm(created);
+
+			expect(chatHandler.addInfo).toHaveBeenLastCalledWith("Mail not sent");
+			expect(chatHandler.setFooterContent).toHaveBeenLastCalledWith(mailForm, true);
+			expect(consoleError).toHaveBeenCalledWith("Failed to email the conversation.", expect.any(Error));
+			consoleError.mockRestore();
+		});
+
+		it("sends it only once when submitted again while it is being sent", async () => {
+			const created = await endConversation();
+			let resolveSend: () => void = () => {};
+			created.puzzelConversationManager.sendEmail.mockImplementationOnce(() => new Promise<void>((resolve) => { resolveSend = resolve; }));
+
+			const first = submitMailForm(created);
+			await submitMailForm(created);
+			resolveSend();
+			await first;
+
+			expect(created.puzzelConversationManager.sendEmail).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not send anything without an address", async () => {
+			const created = await endConversation();
+
+			await submitMailForm(created, "   ");
+
+			expect(created.puzzelConversationManager.sendEmail).not.toHaveBeenCalled();
+		});
+	});
 });
 
 function getClickListener(chatHandler: { onElementClick: jest.Mock }, selector: string): (event: Event) => void {
@@ -741,4 +842,11 @@ function getClickListener(chatHandler: { onElementClick: jest.Mock }, selector: 
 
 function getConversationStarter(outgoingChatHandler: { register: jest.Mock }): PuzzelConversationStarterInterface {
 	return outgoingChatHandler.register.mock.calls[0][0];
+}
+
+function createMailForm(): HTMLFormElement {
+	const form = document.createElement("form");
+	form.setAttribute("data-js-mail-form", "");
+	form.innerHTML = '<input type="email" name="email">';
+	return form;
 }

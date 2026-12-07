@@ -12,6 +12,8 @@ declare global {
 		agentJoinedChat: string;
 		agentLeftChat: string;
 		userLeftChat: string;
+		mailSent: string;
+		mailNotSent: string;
 	}
 
 	const municipioChatLocale: MunicipioChatLocale;

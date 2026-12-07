@@ -1,7 +1,5 @@
+import { PUZZEL_TRANSCRIPT_TEMPLATE_PATH } from "../enums";
 import { throwErrorIfResponseNotOk } from "./helper/throwError";
-
-/** The standard transcript template, the same one Puzzel's own chat client uses. */
-export const PUZZEL_TRANSCRIPT_TEMPLATE_PATH = "BaseTemplate.html";
 
 /** Fetches the transcript of a conversation as a PDF. Puzzel sends no file name, so the caller picks one. */
 class DownloadPdf implements DownloadPdfInterface {
