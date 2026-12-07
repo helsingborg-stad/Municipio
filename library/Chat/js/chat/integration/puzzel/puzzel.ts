@@ -1,10 +1,12 @@
-import { PUZZEL_BANNER_BUTTON_SELECTOR, PUZZEL_CHAT_STATUS } from "./enums";
+import { downloadFile } from "../../helper/downloadFile";
+import { PUZZEL_BANNER_BUTTON_SELECTOR, PUZZEL_CHAT_STATUS, PUZZEL_FOOTER_BUTTON_SELECTOR } from "./enums";
 
 class Puzzel implements ChatIntegrationInterface {
     private authenticated: AuthenticationData | undefined;
     private conversation: RouteConversationResponse | undefined;
     private chatStatus: PuzzelConversationStatusResponse | null = null;
     private startingConversation: Promise<boolean> | null = null;
+    private downloadingPdf = false;
 
     public constructor(private readonly deps: PuzzelDependencies) {
     }
@@ -121,6 +123,7 @@ class Puzzel implements ChatIntegrationInterface {
     private setupChat(): void {
         this.setupUi();
         this.registerBannerButtons();
+        this.registerFooterButtons();
         this.deps.outgoingChatHandler.register({
             hasConversation: () => this.hasConversation(),
             ensureConversation: () => this.ensureConversation(),
@@ -224,6 +227,40 @@ class Puzzel implements ChatIntegrationInterface {
     private registerBannerButtons(): void {
         this.deps.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.CLEAR_CHAT, () => this.clearChat());
         this.deps.chatHandler.onElementClick(PUZZEL_BANNER_BUTTON_SELECTOR.NEW_CHAT, () => this.startNewChat());
+    }
+
+    /** The listeners are delegated, so they also catch the buttons added to the footer once the chat has ended. */
+    private registerFooterButtons(): void {
+        this.deps.chatHandler.onElementClick(PUZZEL_FOOTER_BUTTON_SELECTOR.GET_PDF, () => this.downloadPdf());
+    }
+
+    /**
+     * Saves the conversation's transcript as a PDF. Clicks while it is being fetched are ignored,
+     * so it is only saved once.
+     */
+    private async downloadPdf(): Promise<void> {
+        if (this.downloadingPdf || !this.hasConversation()) {
+            return;
+        }
+
+        this.downloadingPdf = true;
+
+        try {
+            const pdf = await this.deps.puzzelConversationManager.downloadPdf();
+            downloadFile(pdf, this.getPdfFileName());
+        } catch (error) {
+            console.error("Failed to download the conversation as PDF.", error);
+        } finally {
+            this.downloadingPdf = false;
+        }
+    }
+
+    /** Puzzel sends no file name, so the PDF is named after today's date, e.g. chat-2026-12-07.pdf. */
+    private getPdfFileName(): string {
+        const today = new Date();
+        const pad = (value: number) => String(value).padStart(2, "0");
+
+        return `chat-${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}.pdf`;
     }
 
     private clearChat(): void {

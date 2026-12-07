@@ -39,3 +39,7 @@ interface GetChatOpenInterface {
 interface GetQueueInfoInterface {
     execute(): Promise<boolean>;
 }
+
+interface DownloadPdfInterface {
+    execute(conversationId: string): Promise<Blob>;
+}

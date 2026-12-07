@@ -1,3 +1,4 @@
+import DownloadPdf from "./api/downloadPdf";
 import GetConversation from "./api/getConversation";
 import GetChatOpen from "./api/getChatOpen";
 import GetQueueInfo from "./api/getQueueInfo";
@@ -52,6 +53,7 @@ export function createPuzzel(
         new GetConversation(puzzelConfig, puzzelAuthenticator),
         new SendUserMessage(puzzelConfig, puzzelAuthenticator),
         new GetConversationStatus(puzzelConfig, puzzelAuthenticator),
+        new DownloadPdf(puzzelConfig, puzzelAuthenticator),
         conversationStorageManager,
     );
 
