@@ -95,6 +95,7 @@ class GetTaxonomyFiltersSelectComponentArgumentsTest extends TestCase
         $this->assertEquals([
             [
                 'label'      => 'Category',
+                'name'       => 'queryVarNamePrefix_category',
                 'checkboxes' => [
                     ['type' => 'checkbox', 'label' => 'Term 1 (1)', 'name' => 'queryVarNamePrefix_category[]', 'value' => 'term-1', 'checked' => true],
                     ['type' => 'checkbox', 'label' => 'Term 2 (1)', 'name' => 'queryVarNamePrefix_category[]', 'value' => 'term-2', 'checked' => false],

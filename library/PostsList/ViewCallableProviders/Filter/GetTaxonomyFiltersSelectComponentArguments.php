@@ -118,7 +118,8 @@ class GetTaxonomyFiltersSelectComponentArguments implements ViewCallableProvider
             if ($taxonomyConfig->getFilterType() === TaxonomyFilterType::CHECKBOX) {
                 $allSelectArguments[] = [
                     'label'      => $label,
-                    'checkboxes' => $this->buildCheckboxes($terms, $name, $preselected),
+                    'name'       => $name,
+                    'checkboxes' =>$this->buildCheckboxes($terms, $name, $preselected),
                 ];
                 continue;
             }
