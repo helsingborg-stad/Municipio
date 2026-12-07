@@ -1,3 +1,6 @@
+@use "../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/tokens" as tokens;
+@use "../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/mq";
+
 .box-title {
     padding: 10.66667px 16px;
     margin: 0;
@@ -86,3 +89,55 @@
     }
 }
     
+
+// Events in a posts list (PostsList/views/post/schema/Event) on a phone: a compact row instead of a card, so
+// that more events fit on the screen. A small square image with the date badge on top, and the title (at most
+// two lines), place and time beside it. From sm, the card as usual.
+@include mq.mq($until: sm) {
+    .c-segment.c-segment--card.s-posts-list-event {
+        --s-posts-list-event--image: #{tokens.getCalculatedValue("", "space", 14)};
+
+        flex-direction: row;
+        align-items: flex-start;
+        gap: tokens.getCalculatedValue("", "space", 2);
+        min-height: 0;
+
+        .c-segment__image {
+            flex: 0 0 var(--s-posts-list-event--image);
+            width: var(--s-posts-list-event--image);
+            aspect-ratio: 1;
+        }
+
+        .c-segment__floating {
+            top: tokens.getCalculatedValue("", "space", 0.5);
+            right: auto;
+            left: tokens.getCalculatedValue("", "space", 0.5);
+        }
+
+        .c-segment__content {
+            flex: 1 1 0;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .c-segment__content-card,
+        .c-segment__content-card.c-card.c-card--flat {
+            border: 0;
+            background: none;
+            box-shadow: none;
+        }
+
+        .c-segment__content-card .c-card__paint-container {
+            padding: 0;
+        }
+
+        // The base line height, so that the third line's accents (Å) do not show below the second.
+        h2 {
+            line-height: tokens.getRawValue("", "line-height-base");
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+    }
+}

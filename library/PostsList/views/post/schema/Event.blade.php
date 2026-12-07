@@ -3,6 +3,7 @@
     'image'             => $post->getImage(),
     'link'              => $getSchemaEventPermalink($post),
     'containerAware'    => true,
+    'classList'         => ['s-posts-list-event'],
     'attributeList'     => ['data-js-posts-list-item' => true],
 ])
     @if(!empty($getSchemaEventDateBadgeDate($post)))
