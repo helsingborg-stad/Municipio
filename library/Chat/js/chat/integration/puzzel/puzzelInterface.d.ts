@@ -50,6 +50,7 @@ interface PuzzelConversationManagerInterface {
     getCurrentConversation(): Promise<PuzzelConversationEvent[]>;
     getCurrentMetaData(): Promise<PuzzelMetaDataEvent[]>;
     getConversationStatus(): Promise<PuzzelConversationStatusResponse[]>;
+    downloadPdf(): Promise<Blob>;
 }
 
 interface PuzzelAvailabilityManagerInterface {
