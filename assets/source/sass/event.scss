@@ -141,3 +141,13 @@
         }
     }
 }
+
+// The title on a single event (partials/schema/event/title-area), beside the date badge: one size step smaller
+// than a page title (font-size-700), and two on a phone, so that long titles are not broken in the middle of words.
+.s-event-title {
+    --c-typography--h1-font-size: #{tokens.getRawValue("", "font-size-600")};
+
+    @include mq.mq($until: sm) {
+        --c-typography--h1-font-size: #{tokens.getRawValue("", "font-size-500")};
+    }
+}
