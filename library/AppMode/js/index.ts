@@ -1,4 +1,3 @@
-import { AppFavoritesStore, type AppFavorite } from "./favorites";
 import { isInApp, type AppPages } from "./appPages";
 import { isPreview, websiteUrl, withoutAppArg } from "./appUrl";
 
@@ -15,16 +14,6 @@ const getConfig = (): AppConfig => {
 const isInstalled = (): boolean =>
 	window.matchMedia?.("(display-mode: standalone)").matches === true ||
 	(window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-
-const getStorage = (): Storage | null => {
-	try {
-		return window.localStorage;
-	} catch {
-		return null;
-	}
-};
-
-const store = new AppFavoritesStore(getStorage(), document.location.host);
 
 /**
  * Set aria-pressed from our own state. The styleguide's AriaPressedToggler also flips aria-pressed
@@ -49,101 +38,6 @@ const initBackButton = (): void => {
 			}
 		});
 	});
-};
-
-/**
- * Heart on a single post: save or remove the post as a favorite.
- */
-const initFavoriteButtons = (): void => {
-	document.querySelectorAll<HTMLButtonElement>("[data-js-app-favorite]").forEach((button) => {
-		const favorite = parseFavorite(button.dataset.jsAppFavorite);
-
-		if (!favorite) {
-			return;
-		}
-
-		const render = () => setPressed(button, store.has(favorite.id));
-
-		button.addEventListener("click", () => {
-			store.toggle(favorite);
-			render();
-		});
-
-		render();
-	});
-};
-
-/**
- * Heart on an archive: show or hide the list of saved favorites. The rows are made from the
- * server rendered templates (@collection__item, @notice).
- */
-const initFavoritesList = (): void => {
-	const toggle = document.querySelector<HTMLButtonElement>("[data-js-app-favorites-toggle]");
-	const panel = document.querySelector<HTMLElement>("[data-js-app-favorites]");
-	const list = panel?.querySelector<HTMLElement>("[data-js-app-favorites-list]");
-	const itemTemplate = panel?.querySelector<HTMLTemplateElement>("[data-js-app-favorite-template]");
-	const emptyTemplate = panel?.querySelector<HTMLTemplateElement>("[data-js-app-favorites-empty-template]");
-	const main = document.getElementById("main-content");
-
-	if (!toggle || !panel || !list || !itemTemplate || !emptyTemplate) {
-		return;
-	}
-
-	let isOpen = false;
-	const setOpen = (open: boolean) => {
-		isOpen = open;
-		setPressed(toggle, open);
-		panel.hidden = !open;
-		if (main) {
-			main.hidden = open;
-		}
-		if (open) {
-			renderFavorites(list, itemTemplate, emptyTemplate);
-		}
-	};
-
-	toggle.addEventListener("click", () => setOpen(!isOpen));
-};
-
-const renderFavorites = (list: HTMLElement, itemTemplate: HTMLTemplateElement, emptyTemplate: HTMLTemplateElement): void => {
-	const favorites = store.all();
-
-	if (favorites.length === 0) {
-		list.replaceChildren(emptyTemplate.content.cloneNode(true));
-		return;
-	}
-
-	list.replaceChildren(
-		...favorites.map((favorite) => {
-			const item = itemTemplate.content.cloneNode(true) as DocumentFragment;
-			const link = item.querySelector<HTMLAnchorElement>("a");
-			const image = item.querySelector<HTMLImageElement>("img");
-			const title = item.querySelector<HTMLElement>("h2");
-
-			if (link) {
-				link.href = favorite.url;
-			}
-			if (image && favorite.image) {
-				image.src = favorite.image;
-			} else {
-				image?.closest("[class*='__before']")?.remove();
-			}
-			if (title) {
-				title.textContent = favorite.title;
-			}
-
-			return item;
-		}),
-	);
-};
-
-const parseFavorite = (value?: string): AppFavorite | null => {
-	try {
-		const parsed = JSON.parse(value ?? "");
-		return typeof parsed?.id === "string" && typeof parsed?.url === "string" ? parsed : null;
-	} catch {
-		return null;
-	}
 };
 
 /**
@@ -260,8 +154,6 @@ const init = (): void => {
 	initShareButtons();
 	initFiltersToggle();
 	initBackButton();
-	initFavoriteButtons();
-	initFavoritesList();
 };
 
 // The script may run after DOMContentLoaded (deferred or injected), so init right away when ready.

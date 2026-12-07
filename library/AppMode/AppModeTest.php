@@ -35,7 +35,6 @@ class AppModeTest extends TestCase
             'getBarColor'          => 'secondary',
             'getActiveTabColor'    => 'secondary',
             'getTabStyle'          => 'icon_label',
-            'getFavoritePostTypes' => ['event'],
             'isShareEnabled'       => true,
         ], $overrides);
 
@@ -47,9 +46,9 @@ class AppModeTest extends TestCase
         return $settings;
     }
 
-    private function createSut(array $query = [], array $cookies = [], array $settings = [], string $userAgent = self::BROWSER, string $requestUri = '/hem/'): AppMode
+    private function createSut(array $query = [], array $cookies = [], array $settings = [], string $userAgent = self::BROWSER, string $requestUri = '/hem/', array $wp = []): AppMode
     {
-        $wpService = $this->wpService = new FakeWpService([
+        $wpService = $this->wpService = new FakeWpService([...[
             'addAction'          => true,
             'doAction'           => null,
             'nocacheHeaders'     => null,
@@ -60,7 +59,7 @@ class AppModeTest extends TestCase
             'isArchive'          => false,
             'isPostTypeArchive'  => false,
             'getBloginfo'        => 'Kulturkortet',
-        ]);
+        ], ...$wp]);
 
         return new AppMode($wpService, $this->createMock(EnqueueManagerInterface::class), $this->createSettings($settings), $query, $cookies, $userAgent, $requestUri);
     }
@@ -180,16 +179,22 @@ class AppModeTest extends TestCase
         $this->assertSame('MunicipioApp', $this->createSut(['app' => '1'])->addViewData([])['appConfig']['userAgentToken']);
     }
 
-    #[TestDox('in app mode its own views override the theme and posts list views')]
-    public function testViewPaths(): void
+    #[TestDox('adds the share button on single posts, unless turned off in the settings')]
+    public function testShare(): void
     {
-        $sut = $this->createSut(['app' => '1']);
+        $wp = [
+            'isSingular'          => true,
+            'getQueriedObjectId'  => 12,
+            'getTheTitle'         => 'Jazz &amp; blues',
+            'getPermalink'        => 'https://kulturkortet.se/kalender/jazz/',
+        ];
 
-        // The theme engine searches from the last path, the posts list engine from the first.
-        $this->assertSame(['/theme/views', '/posts-list/views', AppMode::VIEW_PATH], array_values($sut->addThemeViewPath(['/theme/views', '/posts-list/views'])));
-        $this->assertSame([AppMode::VIEW_PATH, '/posts-list/views'], array_values($sut->addPostsListViewPath(['/posts-list/views'])));
-        $this->assertSame(['/theme/views'], $this->createSut()->addThemeViewPath(['/theme/views']));
-        $this->assertSame(['/posts-list/views'], $this->createSut()->addPostsListViewPath(['/posts-list/views']));
+        $this->assertSame(
+            ['title' => 'Jazz & blues', 'url' => 'https://kulturkortet.se/kalender/jazz/'],
+            $this->createSut(['app' => '1'], wp: $wp)->addViewData([])['appShare'],
+        );
+        $this->assertArrayNotHasKey('appShare', $this->createSut(['app' => '1'], settings: ['isShareEnabled' => false], wp: $wp)->addViewData([]));
+        $this->assertArrayNotHasKey('appShare', $this->createSut(['app' => '1'])->addViewData([]));
     }
 
     #[TestDox('removes the breadcrumbs in app mode (the app header has a back button)')]

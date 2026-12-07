@@ -21,7 +21,7 @@
 	gap: 0;
 }
 
-// Archives: title only in the app bar, filters behind the filter button, one list (events: AppMode/views).
+// Archives: title only in the app bar, filters behind the filter button.
 .is-app-mode.archive {
 	.t-archive-title {
 		position: absolute;
@@ -37,68 +37,8 @@
 	}
 }
 
-// Event list rows (AppMode/views/post/schema/Event): one list, equal height, a small image with the date badge on top.
-.is-app-mode .js-async-posts:has(.app-event-row) {
-	gap: calc(var(--base, 8px) * 1);
-
-	> * {
-		grid-column: 1 / -1;
-	}
-}
-
-.app-event-row {
-	display: grid;
-	gap: calc(var(--base, 8px) * 1);
-
-	// As high as a row with a two line title, place and time, so that all rows are equally high.
-	--app-event-row-image: calc(var(--base, 8px) * 14);
-
-	.c-collection__item__before {
-		position: relative;
-		flex: 0 0 var(--app-event-row-image);
-
-		.c-image {
-			width: var(--app-event-row-image);
-			height: var(--app-event-row-image);
-			min-height: 0;
-			overflow: hidden;
-		}
-
-		> img,
-		.c-image:not(.c-image--is-placeholder) img {
-			width: 100%;
-			min-width: 0;
-			height: 100%;
-		}
-
-		.c-datebadge {
-			position: absolute;
-			top: calc(var(--base, 8px) * 0.5);
-			left: calc(var(--base, 8px) * 0.5);
-		}
-	}
-
-	.c-collection__content {
-		min-width: 0;
-	}
-
-	.app-event-row__title {
-		display: -webkit-box;
-		overflow: hidden;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-	}
-
-	.app-event-row__meta {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-}
-
-// Full width, like the hero on the start page: the single event image, and blocks with the extra class
-// app-full-width (e.g. a list module, which has no full width setting of its own).
-.app-event-image,
+// Full width, like the hero on the start page: blocks with the extra class app-full-width (e.g. a list
+// module, which has no full width setting of its own).
 .is-app-mode .app-full-width {
 	margin-inline: calc(50% - 50vw);
 
@@ -109,34 +49,9 @@
 	}
 }
 
-// Facts on a single event (partials/app-mode/event): the icon follows the first line of the text,
-// so it is at the top of a fact with several lines and centered on a fact with one line.
-.app-event-facts {
-	.c-collection__item {
-		align-items: flex-start;
-	}
-
-	// One text line high (same font as the text), with the icon centered in it.
-	.c-collection__icon {
-		box-sizing: content-box;
-		align-self: flex-start;
-		align-items: center;
-		height: 1lh;
-	}
-}
-
 // Appearance settings (Settings → App).
 // Icon only: the tab bar (@appFooter) is lower.
 .is-app-mode.app-tab-style--icon {
 	--app-tab-bar-height: calc(var(--base, 8px) * 6.5);
 }
 
-// Heart buttons in the app header: outline when not saved, filled when saved.
-.c-appheader .app-heart--on,
-.c-appheader [aria-pressed="true"] .app-heart--off {
-	display: none;
-}
-
-.c-appheader [aria-pressed="true"] .app-heart--on {
-	display: inline-flex;
-}

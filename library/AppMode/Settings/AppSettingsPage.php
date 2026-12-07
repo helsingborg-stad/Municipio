@@ -8,8 +8,6 @@ use AcfService\Contracts\AddOptionsSubPage;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
-use WpService\Contracts\AddFilter;
-use WpService\Contracts\GetPostTypes;
 
 /**
  * Registers Settings → App, where editors manage the app: tabs, pages in the app, appearance and features.
@@ -23,7 +21,7 @@ class AppSettingsPage implements Hookable
      * Constructor.
      */
     public function __construct(
-        private AddAction&AddFilter&GetPostTypes&__ $wpService,
+        private AddAction&__ $wpService,
         private AddOptionsSubPage $acfService,
     ) {
     }
@@ -34,7 +32,6 @@ class AppSettingsPage implements Hookable
     public function addHooks(): void
     {
         $this->wpService->addAction('init', [$this, 'registerOptionsPage']);
-        $this->wpService->addFilter('acf/load_field/name=app_favorite_post_types', [$this, 'loadFavoritePostTypeChoices']);
     }
 
     /**
@@ -49,25 +46,5 @@ class AppSettingsPage implements Hookable
             'capability'  => 'manage_options',
             'parent_slug' => 'options-general.php',
         ]);
-    }
-
-    /**
-     * Public post types as choices for favorites.
-     *
-     * @param array $field ACF field.
-     */
-    public function loadFavoritePostTypeChoices($field): array
-    {
-        $field = is_array($field) ? $field : [];
-
-        $field['choices'] = [];
-        foreach ($this->wpService->getPostTypes(['public' => true], 'objects') as $name => $postType) {
-            if (in_array($name, ['attachment', 'page'], true)) {
-                continue;
-            }
-            $field['choices'][$name] = $postType->labels->name ?? $name;
-        }
-
-        return $field;
     }
 }

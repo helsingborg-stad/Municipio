@@ -48,24 +48,20 @@ class AppSettingsTest extends TestCase
         $this->assertSame('secondary', $sut->getBarColor());
         $this->assertSame('secondary', $sut->getActiveTabColor());
         $this->assertSame('icon_label', $sut->getTabStyle());
-        $this->assertSame(['event'], $sut->getFavoritePostTypes());
         $this->assertTrue($sut->isShareEnabled());
         $this->assertFalse($sut->limitsPages());
         $this->assertTrue($sut->includesSubPages());
     }
 
-    #[TestDox('turns favorites off and ignores unknown appearance values')]
+    #[TestDox('ignores unknown appearance values')]
     public function testOverrides(): void
     {
         $sut = $this->createSut([
-            'app_favorites_enabled'   => false,
-            'app_favorite_post_types' => ['event'],
             'app_bar_color'           => 'hotpink',
             'app_tab_style'           => 'icon',
             'app_pages_scope'         => 'selected',
         ]);
 
-        $this->assertSame([], $sut->getFavoritePostTypes());
         $this->assertSame('secondary', $sut->getBarColor());
         $this->assertSame('icon', $sut->getTabStyle());
         $this->assertTrue($sut->limitsPages());

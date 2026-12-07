@@ -12,10 +12,8 @@ use WpService\Contracts\ApplyFilters;
 use WpService\Contracts\DoAction;
 use WpService\Contracts\GetBloginfo;
 use WpService\Contracts\GetPermalink;
-use WpService\Contracts\GetPostType;
 use WpService\Contracts\GetQueriedObjectId;
 use WpService\Contracts\GetTheArchiveTitle;
-use WpService\Contracts\GetThePostThumbnailUrl;
 use WpService\Contracts\GetTheTitle;
 use WpService\Contracts\HomeUrl;
 use WpService\Contracts\IsArchive;
@@ -49,15 +47,13 @@ class AppMode implements Hookable
 
     public const COOKIE_NAME = 'municipio_app';
 
-    public const VIEW_PATH = __DIR__ . '/views';
-
     private ?bool $isActive = null;
 
     /**
      * Constructor.
      */
     public function __construct(
-        private AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        private AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         private EnqueueManagerInterface $enqueue,
         private AppSettingsInterface $settings,
         private array $query = [],
@@ -71,7 +67,7 @@ class AppMode implements Hookable
      * Create an instance from the current request.
      */
     public static function createFromGlobals(
-        AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPostType&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetThePostThumbnailUrl&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         EnqueueManagerInterface $enqueue,
         AppSettingsInterface $settings,
     ): self {
@@ -99,8 +95,6 @@ class AppMode implements Hookable
         $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addViewData']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('litespeed_vary_curr_cookies', [$this, 'addVaryCookie']);
-        $this->wpService->addFilter('Municipio/viewPaths', [$this, 'addThemeViewPath'], 20);
-        $this->wpService->addFilter('Municipio/PostsList/viewPaths', [$this, 'addPostsListViewPath']);
     }
 
     /**
@@ -230,7 +224,7 @@ class AppMode implements Hookable
     }
 
     /**
-     * View data for app mode: tabs, app bar, pages in the app, favorites and sharing.
+     * View data for app mode: tabs, app bar, pages in the app and sharing.
      *
      * @param array $data View data.
      */
@@ -278,7 +272,7 @@ class AppMode implements Hookable
         // Archive filters are collapsed behind a button in the app bar.
         $data['appFiltersToggle'] = $this->wpService->isPostTypeArchive();
 
-        return $this->addFavoriteViewData($data);
+        return $this->addShareViewData($data);
     }
 
     /**
@@ -295,34 +289,6 @@ class AppMode implements Hookable
         }
 
         return $items;
-    }
-
-    /**
-     * In app mode, views in AppMode/views override the theme's and the posts list's views, e.g. events in
-     * the posts list as list rows (post/schema/Event) instead of cards.
-     *
-     * The theme's Blade engine searches its view paths from the last one, so the path is added last.
-     *
-     * @param array $paths View paths.
-     */
-    public function addThemeViewPath($paths): array
-    {
-        $paths = is_array($paths) ? array_values($paths) : [];
-
-        return $this->isActive() ? [...array_diff($paths, [self::VIEW_PATH]), self::VIEW_PATH] : $paths;
-    }
-
-    /**
-     * Posts lists rendered on their own (block and REST) search their view paths from the first one,
-     * so the path is added first.
-     *
-     * @param array $paths View paths.
-     */
-    public function addPostsListViewPath($paths): array
-    {
-        $paths = is_array($paths) ? array_values($paths) : [];
-
-        return $this->isActive() ? [self::VIEW_PATH, ...array_diff($paths, [self::VIEW_PATH])] : $paths;
     }
 
     /**
@@ -371,32 +337,16 @@ class AppMode implements Hookable
     }
 
     /**
-     * Favorites (heart on single posts, list on archives) and the share button.
+     * The share button on single posts.
      */
-    private function addFavoriteViewData(array $data): array
+    private function addShareViewData(array $data): array
     {
-        $postTypes = (array) $this->wpService->applyFilters('Municipio/AppMode/favoritePostTypes', $this->settings->getFavoritePostTypes());
-
-        if ($this->wpService->isSingular()) {
-            $postId = $this->wpService->getQueriedObjectId();
-            $item   = [
-                'id'    => $this->wpService->getPostType($postId) . ':' . $postId,
-                'url'   => $this->wpService->getPermalink($postId),
+        if ($this->settings->isShareEnabled() && $this->wpService->isSingular()) {
+            $postId           = $this->wpService->getQueriedObjectId();
+            $data['appShare'] = [
                 'title' => html_entity_decode($this->wpService->getTheTitle($postId), ENT_QUOTES),
-                'image' => $this->wpService->getThePostThumbnailUrl($postId, 'medium') ?: null,
+                'url'   => $this->wpService->getPermalink($postId),
             ];
-
-            if ($postTypes !== [] && $this->wpService->isSingular($postTypes)) {
-                $data['appFavorite'] = $item;
-            }
-
-            if ($this->settings->isShareEnabled()) {
-                $data['appShare'] = ['title' => $item['title'], 'url' => $item['url']];
-            }
-        }
-
-        if ($postTypes !== [] && $this->wpService->isPostTypeArchive($postTypes)) {
-            $data['appFavoritesList'] = true;
         }
 
         return $data;

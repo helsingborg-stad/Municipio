@@ -143,24 +143,6 @@ class AppSettings implements AppSettingsInterface
     /**
      * @inheritDoc
      */
-    public function getFavoritePostTypes(): array
-    {
-        if (!$this->getBool('app_favorites_enabled', true)) {
-            return [];
-        }
-
-        $postTypes = $this->get('app_favorite_post_types');
-
-        if ($postTypes === null) {
-            return ['event'];
-        }
-
-        return is_array($postTypes) ? array_values(array_filter($postTypes, 'is_string')) : [];
-    }
-
-    /**
-     * @inheritDoc
-     */
     public function isShareEnabled(): bool
     {
         return $this->getBool('app_share_enabled', true);

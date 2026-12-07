@@ -70,13 +70,6 @@ interface AppSettingsInterface
     public function getTabStyle(): string;
 
     /**
-     * Post types that can be saved as favorites (empty when favorites are turned off).
-     *
-     * @return string[]
-     */
-    public function getFavoritePostTypes(): array;
-
-    /**
      * Whether the share button is shown.
      */
     public function isShareEnabled(): bool;
