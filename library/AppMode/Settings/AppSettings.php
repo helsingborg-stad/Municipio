@@ -45,6 +45,14 @@ class AppSettings implements AppSettingsInterface
     /**
      * @inheritDoc
      */
+    public function getShortName(): string
+    {
+        return trim((string) $this->get('app_short_name'));
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function getStartUrl(): string
     {
         return is_string($this->get('app_start_page')) ? $this->get('app_start_page') : '';

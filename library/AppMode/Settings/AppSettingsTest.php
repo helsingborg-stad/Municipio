@@ -45,6 +45,7 @@ class AppSettingsTest extends TestCase
         $sut = $this->createSut([]);
 
         $this->assertSame('MunicipioApp', $sut->getUserAgentToken());
+        $this->assertSame('', $sut->getShortName());
         $this->assertSame('secondary', $sut->getBarColor());
         $this->assertSame('secondary', $sut->getActiveTabColor());
         $this->assertSame('icon_label', $sut->getTabStyle());

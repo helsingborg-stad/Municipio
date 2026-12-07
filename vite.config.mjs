@@ -107,6 +107,7 @@ const entries = {
 
 	/* App mode */
 	"js/app-mode": "./library/AppMode/js/index.ts",
+	"js/app-install": "./library/AppMode/js/install.ts",
 	"app-mode": "./library/AppMode/css/index.scss",
 
 	/* Kulturkortet */

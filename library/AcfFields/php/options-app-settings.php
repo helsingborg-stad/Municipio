@@ -30,11 +30,19 @@ if (function_exists('acf_add_local_field_group')) {
                 'instructions' => __('Shown in the app bar on the start page.', 'municipio'),
             ],
             [
+                'key' => 'field_6b0a7a0000007',
+                'label' => __('Short name', 'municipio'),
+                'name' => 'app_short_name',
+                'type' => 'text',
+                'instructions' => __('Shown below the icon on the home screen, at most 12 characters. The app name is shortened when empty.', 'municipio'),
+                'maxlength' => 12,
+            ],
+            [
                 'key' => 'field_6b0a7a0000005',
                 'label' => __('Start page', 'municipio'),
                 'name' => 'app_start_page',
                 'type' => 'page_link',
-                'instructions' => __('The page the app opens on. Give the app this address with ?app=1 at the end. To preview the app in a browser, open the same address with ?app=1 (lasts until the browser is closed, or turn it off with ?app=0).', 'municipio'),
+                'instructions' => __('The page the app opens on. The link for the app and a preview are below.', 'municipio'),
                 'post_type' => ['page'],
                 'allow_null' => 1,
                 'allow_archives' => 0,
@@ -47,6 +55,15 @@ if (function_exists('acf_add_local_field_group')) {
                 'type' => 'text',
                 'instructions' => __('The text the app adds to its user agent, so the site knows it is shown in the app. Only change this together with the app.', 'municipio'),
                 'placeholder' => 'MunicipioApp',
+            ],
+            [
+                'key' => 'field_6b0a7a0000008',
+                'label' => __('Link for the app', 'municipio'),
+                'name' => '',
+                'type' => 'message',
+                'message' => '',
+                'esc_html' => 0,
+                'new_lines' => '',
             ],
 
             // Tabs

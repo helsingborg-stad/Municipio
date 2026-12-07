@@ -20,6 +20,11 @@ interface AppSettingsInterface
     public function getAppName(): string;
 
     /**
+     * The app's short name, shown below the icon on the home screen, or an empty string.
+     */
+    public function getShortName(): string;
+
+    /**
      * Url of the page the app opens on, or an empty string.
      */
     public function getStartUrl(): string;

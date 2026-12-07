@@ -118,7 +118,7 @@ const initExternalLinks = (config: AppConfig): void => {
 };
 
 /**
- * ?app=1 is removed from the address once app mode is on (it follows in a session cookie), so it is
+ * ?app=1 is removed from the address once app mode is on (it follows in a cookie), so it is
  * not passed on when someone copies the address and sends it to someone else.
  */
 const removeAppArgFromAddress = (): void => {

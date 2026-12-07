@@ -13,6 +13,7 @@
 @appHeader([
     'id' => 'app-header',
     'title' => $appBar['title'] ?? '',
+    'titleHeadingLevel' => $appBar['titleHeadingLevel'] ?? 0,
     'backHref' => $appBar['backUrl'] ?? '',
     'backLabel' => __('Back', 'municipio'),
     'color' => $appAppearance['barColor'] ?? 'secondary',

@@ -18,7 +18,7 @@ use WpService\Contracts\HomeUrl;
 use WpService\Contracts\RegisterRestRoute;
 use WpService\Contracts\RestUrl;
 use WpService\Contracts\WpGetAttachmentImageSrc;
-use WpService\Contracts\WpJsonEncode;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * Makes the app installable on the phone's home screen (web app / PWA), when turned on in Settings → App:
@@ -40,8 +40,9 @@ class AppManifest implements Hookable
      * Constructor.
      */
     public function __construct(
-        private AddAction&ApplyFilters&RegisterRestRoute&RestUrl&HomeUrl&AddQueryArg&GetBloginfo&GetOption&GetThemeMod&WpGetAttachmentImageSrc&EscUrl&EscAttr&WpJsonEncode $wpService,
+        private AddAction&ApplyFilters&RegisterRestRoute&RestUrl&HomeUrl&AddQueryArg&GetBloginfo&GetOption&GetThemeMod&WpGetAttachmentImageSrc&EscUrl&EscAttr $wpService,
         private AppSettingsInterface $settings,
+        private EnqueueManagerInterface $enqueue,
     ) {
     }
 
@@ -52,6 +53,7 @@ class AppManifest implements Hookable
     {
         $this->wpService->addAction('rest_api_init', [$this, 'registerRoute']);
         $this->wpService->addAction('wp_head', [$this, 'printHeadTags'], 2);
+        $this->wpService->addAction('wp_enqueue_scripts', [$this, 'enqueueAssets']);
     }
 
     /**
@@ -102,7 +104,7 @@ class AppManifest implements Hookable
         return (array) $this->wpService->applyFilters('Municipio/AppMode/manifest', [
             'id'               => $homePath,
             'name'             => $name,
-            'short_name'       => mb_substr($name, 0, 12),
+            'short_name'       => $this->getShortName(),
             'lang'             => (string) $this->wpService->getBloginfo('language'),
             'start_url'        => $this->getStartUrl(),
             'scope'            => $homePath,
@@ -115,7 +117,7 @@ class AppManifest implements Hookable
     }
 
     /**
-     * Manifest, home screen and redirect tags for the head.
+     * Home screen tags and the manifest's address for the head.
      */
     public function printHeadTags(): void
     {
@@ -129,7 +131,7 @@ class AppManifest implements Hookable
         $isAppMode   = (bool) $this->wpService->applyFilters('Municipio/AppMode/isActive', false);
 
         echo '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n";
-        echo '<meta name="apple-mobile-web-app-title" content="' . $this->wpService->escAttr($this->getName()) . '">' . "\n";
+        echo '<meta name="apple-mobile-web-app-title" content="' . $this->wpService->escAttr($this->getShortName()) . '">' . "\n";
         echo '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">' . "\n";
 
         if ($appleIcon !== '') {
@@ -140,15 +142,19 @@ class AppManifest implements Hookable
             echo '<meta name="theme-color" content="' . $this->wpService->escAttr($this->getBarColor()) . '">' . "\n";
         }
 
-        // Phones and tablets only (iPadOS reports itself as a Mac with touch). The manifest link makes the app
-        // installable. An installed app opened without app mode (iOS opens the page it was added from, which may
-        // even have ?app=0) always runs in app mode, so it continues on the same page with ?app=1.
-        $redirect = $isAppMode ? '' : 'var s=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;'
-            . 'if(s){var u=new URL(location.href);u.searchParams.set("' . AppMode::QUERY_ARG . '","1");location.replace(u.toString());}';
+        // The script (js/app-install) adds the manifest on phones and tablets, and continues an installed app in
+        // app mode. No inline script: the address is passed in a meta tag.
+        echo '<meta name="municipio-app-manifest" content="' . $this->wpService->escUrl($manifestUrl) . '">' . "\n";
+    }
 
-        echo '<script>(function(){var m=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;'
-            . 'if(!m){return;}var l=document.createElement("link");l.rel="manifest";l.href=' . $this->wpService->wpJsonEncode($manifestUrl) . ';'
-            . 'document.head.appendChild(l);' . $redirect . '})();</script>' . "\n";
+    /**
+     * The install script, on every page while the app is installable.
+     */
+    public function enqueueAssets(): void
+    {
+        if ($this->isEnabled()) {
+            $this->enqueue->add('js/app-install.js');
+        }
     }
 
     /**
@@ -165,6 +171,14 @@ class AppManifest implements Hookable
     private function getName(): string
     {
         return $this->settings->getAppName() ?: (string) $this->wpService->getBloginfo('name');
+    }
+
+    /**
+     * The name below the icon on the home screen: the short name, or the name shortened.
+     */
+    private function getShortName(): string
+    {
+        return $this->settings->getShortName() ?: mb_substr($this->getName(), 0, 12);
     }
 
     /**

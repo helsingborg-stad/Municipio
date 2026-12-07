@@ -9,7 +9,6 @@ use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\AddFilter;
 use WpService\Contracts\ApplyFilters;
-use WpService\Contracts\DoAction;
 use WpService\Contracts\GetBloginfo;
 use WpService\Contracts\GetPermalink;
 use WpService\Contracts\GetQueriedObjectId;
@@ -20,7 +19,6 @@ use WpService\Contracts\IsArchive;
 use WpService\Contracts\IsPostTypeArchive;
 use WpService\Contracts\IsSingular;
 use WpService\Contracts\IsSsl;
-use WpService\Contracts\NocacheHeaders;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
@@ -33,13 +31,14 @@ use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
  * - The app's WebView adds a token to its user agent ("MunicipioApp" by default, set in the
  *   settings), e.g. with react-native-webview: applicationNameForUserAgent="MunicipioApp/1.0".
  *   Requests with the token are in app mode.
- * - The app should open its start url with ?app=1. This sets a session cookie, which LiteSpeed
- *   varies its cache on. The WebView has its own cookie store, separate from the phone's browser.
- * - In a regular browser, ?app=1 is a preview for testing: the session cookie is removed when the
- *   browser is closed, or with ?app=0. The preview shows a link back to the website, and ?app=1 is
- *   removed from the address so that it is not passed on when the address is copied or shared.
- * - A page in app mode is never cached for visitors without the cookie (the app's first request),
- *   so a page cache can not serve it to the website.
+ * - The app should open its start url with ?app=1. This sets a cookie, so that app mode follows
+ *   between pages. The WebView has its own cookie store, separate from the phone's browser.
+ * - In a regular browser, ?app=1 is a preview for testing, turned off with ?app=0. The preview shows a
+ *   link back to the website, and ?app=1 is removed from the address so that it is not passed on when
+ *   the address is copied or shared.
+ * - LiteSpeed Cache caches app mode pages separately: app mode is added to its vary (filter
+ *   litespeed_vary, cookie _lscache_vary), which the server varies on. A request whose vary changes
+ *   (the app's first request, ?app=0) is not cached by the plugin.
  */
 class AppMode implements Hookable
 {
@@ -47,13 +46,18 @@ class AppMode implements Hookable
 
     public const COOKIE_NAME = 'municipio_app';
 
+    /**
+     * As long as LiteSpeed Cache keeps a guest's vary cookie, so that both end together.
+     */
+    public const COOKIE_LIFETIME = 2 * 24 * 60 * 60;
+
     private ?bool $isActive = null;
 
     /**
      * Constructor.
      */
     public function __construct(
-        private AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        private AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         private EnqueueManagerInterface $enqueue,
         private AppSettingsInterface $settings,
         private array $query = [],
@@ -67,7 +71,7 @@ class AppMode implements Hookable
      * Create an instance from the current request.
      */
     public static function createFromGlobals(
-        AddAction&AddFilter&ApplyFilters&DoAction&NocacheHeaders&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         EnqueueManagerInterface $enqueue,
         AppSettingsInterface $settings,
     ): self {
@@ -88,13 +92,13 @@ class AppMode implements Hookable
     public function addHooks(): void
     {
         $this->wpService->addAction('template_redirect', [$this, 'persistChoice'], 1);
-        $this->wpService->addAction('template_redirect', [$this, 'preventCachingWithoutCookie'], 1);
         $this->wpService->addAction('wp_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->wpService->addFilter('Municipio/AppMode/isActive', [$this, 'isActive']);
         $this->wpService->addFilter('Municipio/bodyClass', [$this, 'addBodyClass']);
         $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addViewData']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
-        $this->wpService->addFilter('litespeed_vary_curr_cookies', [$this, 'addVaryCookie']);
+        $this->wpService->addFilter('Municipio/Partials/Navigation/HelperNavBeforeContent', [$this, 'hideHelperNavigation']);
+        $this->wpService->addFilter('litespeed_vary', [$this, 'addCacheVary']);
     }
 
     /**
@@ -146,8 +150,8 @@ class AppMode implements Hookable
     }
 
     /**
-     * Remember app mode in a session cookie, so that it follows the visitor between pages until the
-     * browser (or app) is closed. Set by ?app=1 or the app's user agent, removed by ?app=0.
+     * Remember app mode in a cookie, so that it follows the visitor between pages. Set by ?app=1 or the
+     * app's user agent, removed by ?app=0.
      */
     public function persistChoice(): void
     {
@@ -163,31 +167,13 @@ class AppMode implements Hookable
         }
 
         setcookie(self::COOKIE_NAME, $enable ? '1' : '', [
-            'expires'  => $enable ? 0 : time() - 3600,
+            'expires'  => $enable ? time() + self::COOKIE_LIFETIME : time() - 3600,
             'path'     => COOKIEPATH ?: '/',
             'domain'   => COOKIE_DOMAIN ?: '',
             'secure'   => $this->wpService->isSsl(),
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
-    }
-
-    /**
-     * A page in app mode for a request without the app mode cookie (the app's first request, by its user
-     * agent or ?app=1) is cached under the same key as the website, because LiteSpeed varies on the cookie.
-     * It must not be cached, or the website could be served in app mode.
-     */
-    public function preventCachingWithoutCookie(): void
-    {
-        if (!$this->isActive() || $this->hasCookie()) {
-            return;
-        }
-
-        $this->wpService->doAction('litespeed_control_set_nocache', 'Municipio app mode without cookie');
-
-        if (!headers_sent()) {
-            $this->wpService->nocacheHeaders();
-        }
     }
 
     /**
@@ -272,7 +258,24 @@ class AppMode implements Hookable
         // Archive filters are collapsed behind a button in the app bar.
         $data['appFiltersToggle'] = $this->wpService->isPostTypeArchive();
 
+        // The archive title is shown in the app bar, which is then the page's heading (level 1).
+        if (!empty($data['archiveTitle'])) {
+            $data['archiveTitle']          = '';
+            $data['appBar']['titleHeadingLevel'] = 1;
+        }
+
         return $this->addShareViewData($data);
+    }
+
+    /**
+     * No helper navigation (breadcrumbs, accessibility items) above the content: the app has a back button in
+     * the app header.
+     *
+     * @param bool $show Whether the helper navigation is shown.
+     */
+    public function hideHelperNavigation($show): bool
+    {
+        return $this->isActive() ? false : (bool) $show;
     }
 
     /**
@@ -292,19 +295,19 @@ class AppMode implements Hookable
     }
 
     /**
-     * Make LiteSpeed cache app mode and regular pages separately.
+     * Cache app mode pages separately in LiteSpeed Cache: app mode is part of its vary for this request.
      *
-     * @param array $cookies Vary cookies.
+     * @param array $vary LiteSpeed Cache vary values.
      */
-    public function addVaryCookie($cookies): array
+    public function addCacheVary($vary): array
     {
-        $cookies = is_array($cookies) ? $cookies : [];
+        $vary = is_array($vary) ? $vary : [];
 
-        if ($this->isEnabled()) {
-            $cookies[] = self::COOKIE_NAME;
+        if ($this->isActive()) {
+            $vary[self::COOKIE_NAME] = 1;
         }
 
-        return $cookies;
+        return $vary;
     }
 
     /**

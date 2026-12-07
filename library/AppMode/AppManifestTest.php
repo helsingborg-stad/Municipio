@@ -8,9 +8,12 @@ use Municipio\AppMode\Settings\AppSettingsInterface;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 class AppManifestTest extends TestCase
 {
+    private ?EnqueueManagerInterface $enqueue = null;
+
     private function createSut(array $settings = [], bool $isAppMode = false): AppManifest
     {
         $values = array_merge([
@@ -42,10 +45,19 @@ class AppManifestTest extends TestCase
                 : ["https://media.example/app-icon-{$size[0]}.png", $size[0], $size[1], true],
             'escUrl'                   => fn($url) => $url,
             'escAttr'                  => fn($text) => $text,
-            'wpJsonEncode'             => fn($value) => json_encode($value, JSON_UNESCAPED_SLASHES),
         ]);
 
-        return new AppManifest($wpService, $appSettings);
+        $this->enqueue = $this->createMock(EnqueueManagerInterface::class);
+
+        return new AppManifest($wpService, $appSettings, $this->enqueue);
+    }
+
+    #[TestDox('the short name is the one in the settings, or the name shortened to 12 characters')]
+    public function testShortName(): void
+    {
+        $this->assertSame('Kulturkortet', $this->createSut()->getManifest()['short_name']);
+        $this->assertSame('KK', $this->createSut(['getShortName' => 'KK'])->getManifest()['short_name']);
+        $this->assertSame('Helsingborgs', $this->createSut(['getAppName' => 'Helsingborgs museer'])->getManifest()['short_name']);
     }
 
     #[TestDox('the manifest opens the start page in app mode, standalone, in the app bar colour')]
@@ -71,18 +83,29 @@ class AppManifestTest extends TestCase
         $this->assertSame('#0f0f10', $manifest['theme_color']);
     }
 
-    #[TestDox('adds the manifest on phones and tablets only, and continues an installed app in app mode')]
+    #[TestDox('passes the manifest address to the install script in a meta tag, without an inline script')]
     public function testHeadTags(): void
     {
         ob_start();
         $this->createSut()->printHeadTags();
         $html = ob_get_clean();
 
-        $this->assertStringNotContainsString('<link rel="manifest"', $html, 'Not on a computer');
-        $this->assertStringContainsString('l.rel="manifest";l.href="https://kulturkortet.se/wp-json/municipio/v1/app-manifest"', $html);
-        $this->assertStringContainsString('Android|iPhone|iPad|iPod|Mobi', $html);
+        $this->assertStringContainsString('<meta name="municipio-app-manifest" content="https://kulturkortet.se/wp-json/municipio/v1/app-manifest">', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringNotContainsString('<link rel="manifest"', $html, 'Added by the script, on phones and tablets only');
         $this->assertStringNotContainsString('apple-touch-icon', $html, 'WordPress prints the site icon itself');
-        $this->assertStringContainsString('display-mode: standalone', $html);
+    }
+
+    #[TestDox('enqueues the install script only while the app is installable')]
+    public function testEnqueueAssets(): void
+    {
+        $sut = $this->createSut();
+        $this->enqueue->expects($this->once())->method('add')->with('js/app-install.js');
+        $sut->enqueueAssets();
+
+        $sut = $this->createSut(['isInstallable' => false]);
+        $this->enqueue->expects($this->never())->method('add');
+        $sut->enqueueAssets();
     }
 
     #[TestDox('lists all sizes of an icon that has no smaller copies')]
@@ -100,7 +123,7 @@ class AppManifestTest extends TestCase
         $settings = $this->createMock(AppSettingsInterface::class);
         $settings->method('getIconId')->willReturn(42);
 
-        $icons = (new AppManifest($wpService, $settings))->getManifest()['icons'];
+        $icons = (new AppManifest($wpService, $settings, $this->createMock(EnqueueManagerInterface::class)))->getManifest()['icons'];
 
         $this->assertSame([['src' => 'https://media.example/icon.png', 'sizes' => '192x192 512x512', 'type' => 'image/png', 'purpose' => 'any']], $icons);
     }
@@ -114,7 +137,7 @@ class AppManifestTest extends TestCase
         $this->assertStringContainsString('<link rel="apple-touch-icon" href="https://media.example/app-icon-180.png">', ob_get_clean());
     }
 
-    #[TestDox('in app mode it sets the theme colour instead of the redirect')]
+    #[TestDox('in app mode it sets the theme colour')]
     public function testHeadTagsInAppMode(): void
     {
         ob_start();
@@ -122,7 +145,6 @@ class AppManifestTest extends TestCase
         $html = ob_get_clean();
 
         $this->assertStringContainsString('<meta name="theme-color" content="#eb5e5b">', $html);
-        $this->assertStringNotContainsString('display-mode: standalone', $html);
     }
 
     #[TestDox('prints nothing when the app is not installable')]

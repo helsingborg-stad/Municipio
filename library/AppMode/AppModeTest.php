@@ -50,8 +50,6 @@ class AppModeTest extends TestCase
     {
         $wpService = $this->wpService = new FakeWpService([...[
             'addAction'          => true,
-            'doAction'           => null,
-            'nocacheHeaders'     => null,
             'addFilter'          => true,
             'applyFilters'       => fn($hook, $value) => $value,
             'homeUrl'            => fn($path = '') => 'https://kulturkortet.se' . $path,
@@ -64,7 +62,7 @@ class AppModeTest extends TestCase
         return new AppMode($wpService, $this->createMock(EnqueueManagerInterface::class), $this->createSettings($settings), $query, $cookies, $userAgent, $requestUri);
     }
 
-    #[TestDox('is active in the app (user agent token), with ?app=1 or the session cookie')]
+    #[TestDox('is active in the app (user agent token), with ?app=1 or the app mode cookie')]
     public function testIsActive(): void
     {
         $this->assertTrue($this->createSut([], [], [], self::APP)->isActive());
@@ -148,29 +146,14 @@ class AppModeTest extends TestCase
         $this->assertSame($items, $this->createSut()->removePrintItem($items));
     }
 
-    #[TestDox('adds a LiteSpeed vary cookie when app mode is enabled')]
-    public function testVaryCookie(): void
+    #[TestDox('adds app mode to the LiteSpeed Cache vary in app mode only, so app pages are cached separately')]
+    public function testCacheVary(): void
     {
-        $this->assertSame(['other', AppMode::COOKIE_NAME], $this->createSut()->addVaryCookie(['other']));
-        $this->assertSame([], $this->createSut([], [], ['isEnabled' => false])->addVaryCookie([]));
-    }
-
-    #[TestDox('a page in app mode is not cached for a request without the cookie (the app\'s first request)')]
-    public function testPreventCachingWithoutCookie(): void
-    {
-        foreach ([[[], [], self::APP], [['app' => '1'], [], self::BROWSER]] as [$query, $cookies, $userAgent]) {
-            $this->createSut($query, $cookies, [], $userAgent)->preventCachingWithoutCookie();
-            $this->assertSame([['litespeed_control_set_nocache', 'Municipio app mode without cookie']], $this->wpService->methodCalls['doAction'] ?? null);
-        }
-    }
-
-    #[TestDox('the website, and app mode with the cookie, can be cached as usual')]
-    public function testCachingAllowed(): void
-    {
-        foreach ([[[], [], self::BROWSER], [[], [AppMode::COOKIE_NAME => '1'], self::APP]] as [$query, $cookies, $userAgent]) {
-            $this->createSut($query, $cookies, [], $userAgent)->preventCachingWithoutCookie();
-            $this->assertArrayNotHasKey('doAction', $this->wpService->methodCalls);
-        }
+        $this->assertSame(['role' => 'x', AppMode::COOKIE_NAME => 1], $this->createSut(['app' => '1'])->addCacheVary(['role' => 'x']));
+        $this->assertSame([AppMode::COOKIE_NAME => 1], $this->createSut([], [], [], self::APP)->addCacheVary([]));
+        $this->assertSame([AppMode::COOKIE_NAME => 1], $this->createSut([], [AppMode::COOKIE_NAME => '1'])->addCacheVary([]));
+        $this->assertSame([], $this->createSut()->addCacheVary([]));
+        $this->assertSame([], $this->createSut([], [AppMode::COOKIE_NAME => '1'], ['isEnabled' => false])->addCacheVary([]));
     }
 
     #[TestDox('passes the app identifier to the browser script')]
@@ -195,6 +178,23 @@ class AppModeTest extends TestCase
         );
         $this->assertArrayNotHasKey('appShare', $this->createSut(['app' => '1'], settings: ['isShareEnabled' => false], wp: $wp)->addViewData([]));
         $this->assertArrayNotHasKey('appShare', $this->createSut(['app' => '1'])->addViewData([]));
+    }
+
+    #[TestDox('shows the archive title in the app bar as the page heading instead of above the list')]
+    public function testArchiveTitle(): void
+    {
+        $data = $this->createSut(['app' => '1'])->addViewData(['archiveTitle' => 'Evenemang']);
+
+        $this->assertSame('', $data['archiveTitle']);
+        $this->assertSame(1, $data['appBar']['titleHeadingLevel']);
+        $this->assertSame('Evenemang', $this->createSut()->addViewData(['archiveTitle' => 'Evenemang'])['archiveTitle']);
+    }
+
+    #[TestDox('hides the helper navigation in app mode only')]
+    public function testHelperNavigation(): void
+    {
+        $this->assertFalse($this->createSut(['app' => '1'])->hideHelperNavigation(true));
+        $this->assertTrue($this->createSut()->hideHelperNavigation(true));
     }
 
     #[TestDox('removes the breadcrumbs in app mode (the app header has a back button)')]
