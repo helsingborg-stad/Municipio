@@ -60,7 +60,6 @@ class ChatEnqueue implements Hookable
                     'municipio',
                 ),
                 'agentJoinedChat' => $this->wpService->__(
-                    /* translators: %s: the agent's name, or "Agent" when it is unknown */
                     '%s has joined the chat',
                     'municipio',
                 ),
@@ -69,7 +68,6 @@ class ChatEnqueue implements Hookable
                     'municipio',
                 ),
                 'agentLeftChat' => $this->wpService->__(
-                    /* translators: %s: the agent's name, or "Agent" when it is unknown */
                     '%s has left the chat',
                     'municipio',
                 ),
