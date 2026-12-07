@@ -3,6 +3,7 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
         private chatHandler: ChatHandlerInterface,
         private infoDataManager: InfoDataManagerInterface,
         private bannerDataManager: BannerDataManagerInterface,
+        private titleHandler: PuzzelTitleHandlerInterface,
     ) {}
 
     public load(conversationEvents: PuzzelConversationEvent[], metaDataEvents: PuzzelMetaDataEvent[]): void {
@@ -27,7 +28,11 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
                     event.senderRole === 'agent' ? true : false,
                 );
             } else {
-                const info = this.infoDataManager.getInfoContentFromType(event.type, event.senderRole);
+                if (event.type === 'participantJoinEvent' && event.senderRole === 'agent') {
+                    this.titleHandler.setAgentName(event.senderName);
+                }
+
+                const info = this.infoDataManager.getInfoContentFromType(event.type, event.senderRole, event.senderName);
 
                 if (info) {
                     this.chatHandler.addInfo(info);

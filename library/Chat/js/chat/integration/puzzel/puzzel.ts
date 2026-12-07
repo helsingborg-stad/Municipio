@@ -340,6 +340,7 @@ class Puzzel implements ChatIntegrationInterface {
         this.deps.chatHandler.clearMessages();
         this.deps.chatHandler.clearFooterContent();
         this.deps.chatHandler.displayFooter(false);
+        this.deps.titleHandler.clearAgentName();
     }
 
     /** Locks the chat with a banner saying whether it is closed or something went wrong. */
@@ -354,7 +355,7 @@ class Puzzel implements ChatIntegrationInterface {
     }
 
     private setupUi(): void {
-        this.deps.uiManager.setTitle(this.deps.puzzelConfig.getName());
+        this.deps.titleHandler.showTitle();
         this.deps.uiManager.setAvatar(this.deps.puzzelConfig.getAvatar());
         this.deps.uiManager.clearActions();
         this.deps.uiManager.addMinimizeAction();

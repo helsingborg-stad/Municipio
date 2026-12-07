@@ -16,7 +16,7 @@ describe("PuzzelAgentLeftHandler", () => {
 
 	const infoDataManager = {
 		getAgentJoinedInfoContent: jest.fn(),
-		getAgentLeftInfoContent: () => "Left",
+		getAgentLeftInfoContent: jest.fn().mockReturnValue("Left"),
 		getUserLeftInfoContent: jest.fn(),
 		getWaitingForAgentInfoContent: jest.fn(),
 		getInfoContentFromType: jest.fn(),
@@ -30,10 +30,11 @@ describe("PuzzelAgentLeftHandler", () => {
 		const handler = new PuzzelAgentLeftHandler(chatHandler as any, bannerDataManager as any, infoDataManager);
 
 		// Act
-		const result = handler.handleMetaDataEvent({ senderRole: "agent", type: "participantLeaveEvent" } as any);
+		const result = handler.handleMetaDataEvent({ senderRole: "agent", type: "participantLeaveEvent", senderName: "Dennis" } as any);
 
 		// Assert
 		expect(result).toBe(true);
+		expect(infoDataManager.getAgentLeftInfoContent).toHaveBeenCalledWith("Dennis");
 		expect(chatHandler.setBannerContent).toHaveBeenCalledWith("Inactive");
 		expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
 		expect(chatHandler.addInfo).toHaveBeenCalledWith("Left");

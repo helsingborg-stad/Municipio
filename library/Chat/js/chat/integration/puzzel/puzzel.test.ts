@@ -60,6 +60,7 @@ const createPuzzel = ({
 		agentLeftHandler: { handleMetaDataEvent: jest.fn() },
 		agentJoinedHandler: { handleMetaDataEvent: jest.fn() },
 		chatHistoryHandler: { load: jest.fn() },
+		titleHandler: { setAgentName: jest.fn(), clearAgentName: jest.fn(), showTitle: jest.fn() },
 		chatStatusHandler: {
 			getStatus: jest.fn((statuses) => (statuses?.length ? statuses[statuses.length - 1] : null)),
 			getCurrentStatus: jest.fn(),
@@ -141,7 +142,7 @@ describe("Puzzel", () => {
 
 	describe("check on page load", () => {
 		it.each([true, false])("uses the cached availability (%p) and starts nothing", async (available) => {
-			const { puzzel, cachedAvailability, puzzelAvailabilityManager, puzzelAuthenticator, uiManager, outgoingChatHandler } =
+			const { puzzel, cachedAvailability, puzzelAvailabilityManager, puzzelAuthenticator, titleHandler, outgoingChatHandler } =
 				createPuzzel({ isAvailableCached: jest.fn().mockResolvedValue(available) });
 
 			const canStart = await puzzel.canStart();
@@ -150,7 +151,7 @@ describe("Puzzel", () => {
 			expect(cachedAvailability.isAvailable).toHaveBeenCalledTimes(1);
 			expect(puzzelAvailabilityManager.isAvailable).not.toHaveBeenCalled();
 			expect(puzzelAuthenticator.authenticate).not.toHaveBeenCalled();
-			expect(uiManager.setTitle).not.toHaveBeenCalled();
+			expect(titleHandler.showTitle).not.toHaveBeenCalled();
 			expect(outgoingChatHandler.register).not.toHaveBeenCalled();
 		});
 
@@ -183,7 +184,7 @@ describe("Puzzel", () => {
 
 	describe("without an ongoing conversation", () => {
 		it("sets up the chat without starting a conversation when Puzzel is available", async () => {
-			const { puzzel, uiManager, puzzelAvailabilityManager, puzzelConversationManager, outgoingChatHandler, getStorage } = createPuzzel();
+			const { puzzel, uiManager, titleHandler, puzzelAvailabilityManager, puzzelConversationManager, outgoingChatHandler, getStorage } = createPuzzel();
 
 			const initialized = await puzzel.init();
 
@@ -193,7 +194,7 @@ describe("Puzzel", () => {
 			expect(puzzelConversationManager.listenForConversation).not.toHaveBeenCalled();
 			expect(getStorage()).toBeNull();
 			expect(outgoingChatHandler.register).toHaveBeenCalledTimes(1);
-			expect(uiManager.setTitle).toHaveBeenCalledWith("Puzzel Assistant");
+			expect(titleHandler.showTitle).toHaveBeenCalledTimes(1);
 			expect(uiManager.setAvatar).toHaveBeenCalledWith("https://example.com/puzzel.png");
 			expect(uiManager.clearActions).toHaveBeenCalledTimes(1);
 			expect(uiManager.addMinimizeAction).toHaveBeenCalledTimes(1);
@@ -330,6 +331,16 @@ describe("Puzzel", () => {
 	});
 
 	describe("with an ongoing conversation", () => {
+		it("shows the title after loading the history, so the agent named in it is kept", async () => {
+			const { puzzel, chatHistoryHandler, titleHandler } = createPuzzel({ stored: storedConversation });
+
+			await puzzel.init();
+
+			expect(titleHandler.showTitle).toHaveBeenCalledTimes(1);
+			expect(chatHistoryHandler.load.mock.invocationCallOrder[0])
+				.toBeLessThan(titleHandler.showTitle.mock.invocationCallOrder[0]);
+		});
+
 		it("resumes it and loads the history without starting a new conversation", async () => {
 			const { puzzel, puzzelAuthenticator, puzzelConversationManager, chatHistoryHandler, chatStatusHandler, conversationStorageManager, outgoingChatHandler } =
 				createPuzzel({ stored: storedConversation });
@@ -535,7 +546,7 @@ describe("Puzzel", () => {
 
 	describe("clear chat", () => {
 		it("clears the stored conversation, the visitor token and the messages, then closes the chat, when the clear chat button is clicked", async () => {
-			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, puzzelAuthenticator, getStorage } = createPuzzel({
+			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, puzzelAuthenticator, titleHandler, getStorage } = createPuzzel({
 				stored: storedConversation,
 			});
 
@@ -557,6 +568,7 @@ describe("Puzzel", () => {
 			expect(puzzelAuthenticator.clearAuthentication).toHaveBeenCalledTimes(1);
 			expect(chatHandler.clearMessages).toHaveBeenCalledTimes(1);
 			expect(chatHandler.close).toHaveBeenCalledTimes(1);
+			expect(titleHandler.clearAgentName).toHaveBeenCalledTimes(1);
 			expect(getStorage()).toBeNull();
 		});
 
@@ -576,7 +588,7 @@ describe("Puzzel", () => {
 
 	describe("new chat", () => {
 		it("empties the chat and starts the new conversation with the user's next message", async () => {
-			const { puzzel, chatHandler, outgoingChatHandler, puzzelConversationManager, puzzelAuthenticator, conversationStorageManager, getStorage } =
+			const { puzzel, chatHandler, outgoingChatHandler, puzzelConversationManager, puzzelAuthenticator, conversationStorageManager, titleHandler, getStorage } =
 				createPuzzel({ stored: storedConversation });
 			await puzzel.init();
 
@@ -589,6 +601,7 @@ describe("Puzzel", () => {
 			expect(chatHandler.enable).toHaveBeenCalledTimes(1);
 			expect(conversationStorageManager.clearChatBubbleOpenState).not.toHaveBeenCalled();
 			expect(chatHandler.close).not.toHaveBeenCalled();
+			expect(titleHandler.clearAgentName).toHaveBeenCalledTimes(1);
 			expect(puzzelConversationManager.startConversation).not.toHaveBeenCalled();
 			expect(getStorage()).toBeNull();
 

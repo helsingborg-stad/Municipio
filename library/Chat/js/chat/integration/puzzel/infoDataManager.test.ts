@@ -66,4 +66,37 @@ describe("InfoDataManager", () => {
 		// Act / Assert
 		expect(manager.getInfoContentFromType(type, role)).toBe(expected);
 	});
+
+	it("names the agent who joined or left", () => {
+		// Arrange
+		const manager = new InfoDataManager();
+
+		// Act / Assert
+		expect(manager.getAgentJoinedInfoContent(" Dennis ")).toBe("Dennis has joined the chat");
+		expect(manager.getAgentLeftInfoContent("Dennis")).toBe("Dennis has left the chat");
+		expect(manager.getInfoContentFromType("participantJoinEvent", "agent", "Dennis")).toBe("Dennis has joined the chat");
+		expect(manager.getInfoContentFromType("participantLeaveEvent", "agent", "Dennis")).toBe("Dennis has left the chat");
+	});
+
+	it.each([
+		["no name", undefined],
+		["an empty name", " "],
+		["a non string name", 42],
+	])("says Agent, translated, when there is %s", (_label, name) => {
+		// Arrange
+		setLocale({ agent: "Handläggare", agentJoinedChat: "%s har anslutit till chatten", agentLeftChat: "%s har lämnat chatten" });
+		const manager = new InfoDataManager();
+
+		// Act / Assert
+		expect(manager.getAgentJoinedInfoContent(name)).toBe("Handläggare har anslutit till chatten");
+		expect(manager.getAgentLeftInfoContent(name)).toBe("Handläggare har lämnat chatten");
+	});
+
+	it("inserts the name as it is, also when it contains replacement patterns", () => {
+		// Arrange
+		const manager = new InfoDataManager();
+
+		// Act / Assert
+		expect(manager.getAgentJoinedInfoContent("$& $1")).toBe("$& $1 has joined the chat");
+	});
 });

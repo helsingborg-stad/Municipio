@@ -27,12 +27,12 @@ interface FooterDataManagerInterface {
 
 interface InfoDataManagerInterface {
     getWaitingForAgentInfoContent(): string;
-    getAgentJoinedInfoContent(): string;
-    getAgentLeftInfoContent(): string;
+    getAgentJoinedInfoContent(agentName?: unknown): string;
+    getAgentLeftInfoContent(agentName?: unknown): string;
     getUserLeftInfoContent(): string;
     getMailSentInfoContent(): string;
     getMailNotSentInfoContent(): string;
-    getInfoContentFromType(type: string, senderRole?: string): string | null;
+    getInfoContentFromType(type: string, senderRole?: string, senderName?: unknown): string | null;
 }
 
 interface PuzzelConversationManagerInterface {
@@ -172,6 +172,7 @@ type PuzzelDependencies = {
     agentLeftHandler: MetaDataHandler;
     agentJoinedHandler: MetaDataHandler;
     chatHistoryHandler: PuzzelChatHistoryHandlerInterface;
+    titleHandler: PuzzelTitleHandlerInterface;
     chatStatusHandler: PuzzelChatStatusHandlerInterface;
     chatHandler: ChatHandlerInterface;
     uiManager: ChatUiManagerInterface;

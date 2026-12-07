@@ -55,8 +55,13 @@ class ChatEnqueue implements Hookable
                     'Waiting for an agent',
                     'municipio',
                 ),
+                'agent' => $this->wpService->__(
+                    'Agent',
+                    'municipio',
+                ),
                 'agentJoinedChat' => $this->wpService->__(
-                    'Agent has joined the chat',
+                    /* translators: %s: the agent's name, or "Agent" when it is unknown */
+                    '%s has joined the chat',
                     'municipio',
                 ),
                 'userLeftChat' => $this->wpService->__(
@@ -64,7 +69,8 @@ class ChatEnqueue implements Hookable
                     'municipio',
                 ),
                 'agentLeftChat' => $this->wpService->__(
-                    'Agent has left the chat',
+                    /* translators: %s: the agent's name, or "Agent" when it is unknown */
+                    '%s has left the chat',
                     'municipio',
                 ),
                 'mailSent' => $this->wpService->__(

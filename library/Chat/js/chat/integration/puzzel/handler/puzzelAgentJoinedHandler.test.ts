@@ -7,8 +7,10 @@ describe("PuzzelAgentJoinedHandler", () => {
 		enable: jest.fn(),
 	});
 
+	const createTitleHandler = () => ({ setAgentName: jest.fn(), clearAgentName: jest.fn(), showTitle: jest.fn() });
+
 	const infoDataManager = {
-		getAgentJoinedInfoContent: () => "Joined",
+		getAgentJoinedInfoContent: jest.fn().mockReturnValue("Joined"),
 		getAgentLeftInfoContent: jest.fn(),
 		getUserLeftInfoContent: jest.fn(),
 		getWaitingForAgentInfoContent: jest.fn(),
@@ -20,13 +22,16 @@ describe("PuzzelAgentJoinedHandler", () => {
 	it("hides the banner, adds joined info and enables chat when an agent joins", () => {
 		// Arrange
 		const chatHandler = createChatHandler();
-		const handler = new PuzzelAgentJoinedHandler(chatHandler as any, infoDataManager);
+		const titleHandler = createTitleHandler();
+		const handler = new PuzzelAgentJoinedHandler(chatHandler as any, infoDataManager, titleHandler);
 
 		// Act
-		const result = handler.handleMetaDataEvent({ senderRole: "agent", type: "participantJoinEvent" } as any);
+		const result = handler.handleMetaDataEvent({ senderRole: "agent", type: "participantJoinEvent", senderName: "Dennis" } as any);
 
 		// Assert
 		expect(result).toBe(true);
+		expect(titleHandler.setAgentName).toHaveBeenCalledWith("Dennis");
+		expect(infoDataManager.getAgentJoinedInfoContent).toHaveBeenCalledWith("Dennis");
 		expect(chatHandler.displayBanner).toHaveBeenCalledWith(false);
 		expect(chatHandler.addInfo).toHaveBeenCalledWith("Joined");
 		expect(chatHandler.enable).toHaveBeenCalledTimes(1);
@@ -39,13 +44,15 @@ describe("PuzzelAgentJoinedHandler", () => {
 	])("ignores %s", (_label, data) => {
 		// Arrange
 		const chatHandler = createChatHandler();
-		const handler = new PuzzelAgentJoinedHandler(chatHandler as any, infoDataManager);
+		const titleHandler = createTitleHandler();
+		const handler = new PuzzelAgentJoinedHandler(chatHandler as any, infoDataManager, titleHandler);
 
 		// Act
 		const result = handler.handleMetaDataEvent(data as any);
 
 		// Assert
 		expect(result).toBe(false);
+		expect(titleHandler.setAgentName).not.toHaveBeenCalled();
 		expect(chatHandler.displayBanner).not.toHaveBeenCalled();
 		expect(chatHandler.addInfo).not.toHaveBeenCalled();
 		expect(chatHandler.enable).not.toHaveBeenCalled();

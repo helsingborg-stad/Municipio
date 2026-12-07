@@ -12,6 +12,7 @@ import ConversationStorageManager from "./authentication/conversationStorageMana
 import PuzzelAuthenticator from "./authentication/puzzelAuthenticator";
 import ChatHandler from "./handler/chatHandler";
 import PuzzelAgentJoinedHandler from "./handler/puzzelAgentJoinedHandler";
+import PuzzelTitleHandler from "./handler/puzzelTitleHandler";
 import PuzzelAgentLeftHandler from "./handler/puzzelAgentLeftHandler";
 import PuzzelChatHistoryHandler from "./handler/puzzelChatHistoryHandler";
 import PuzzelChatStatusHandler from "./handler/puzzelChatStatusHandler";
@@ -64,6 +65,7 @@ export function createPuzzel(
     const infoDataManager = new InfoDataManager();
     const chatHandler = new ChatHandler(chat);
     const puzzelTypingIndicatorHandler = new PuzzelTypingIndicatorHandler(chatHandler);
+    const titleHandler = new PuzzelTitleHandler(uiManager, puzzelConfig);
 
     return new Puzzel({
         puzzelAuthenticator,
@@ -75,8 +77,9 @@ export function createPuzzel(
         incomingMessageHandler: new PuzzelIncomingMessageHandler(chatHandler, puzzelTypingIndicatorHandler),
         outgoingChatHandler: new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
         agentLeftHandler: new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
-        agentJoinedHandler: new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
-        chatHistoryHandler: new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
+        agentJoinedHandler: new PuzzelAgentJoinedHandler(chatHandler, infoDataManager, titleHandler),
+        chatHistoryHandler: new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager, titleHandler),
+        titleHandler,
         chatStatusHandler: new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
         chatHandler,
         uiManager,

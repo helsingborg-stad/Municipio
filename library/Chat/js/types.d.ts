@@ -9,6 +9,7 @@ declare global {
 		agentLeftChatInactive: string;
 		userLeftChatInactive: string;
 		waitingForAgent: string;
+		agent: string;
 		agentJoinedChat: string;
 		agentLeftChat: string;
 		userLeftChat: string;

@@ -20,6 +20,12 @@ interface PuzzelIncomingMessageHandlerInterface {
 	handleConversationEvent(data: PuzzelConversationEvent): void;
 }
 
+interface PuzzelTitleHandlerInterface {
+	setAgentName(name: unknown): void;
+	clearAgentName(): void;
+	showTitle(): void;
+}
+
 interface PuzzelChatHistoryHandlerInterface {
 	load(conversationEvents: PuzzelConversationEvent[], metaDataEvents: PuzzelMetaDataEvent[]): void;
 }
