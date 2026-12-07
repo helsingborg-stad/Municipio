@@ -1,5 +1,6 @@
+@use "sass:map";
 @use "../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/tokens" as tokens;
-@use "../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/mq";
+@use "../../../vendor/helsingborg-stad/styleguide/source/sass/setting/var_default";
 
 .box-title {
     padding: 10.66667px 16px;
@@ -90,10 +91,16 @@
 }
     
 
-// Events in a posts list (PostsList/views/post/schema/Event) on a phone: a compact row instead of a card, so
-// that more events fit on the screen. A small square image with the date badge on top, and the title (at most
-// two lines), place and time beside it. From sm, the card as usual.
-@include mq.mq($until: sm) {
+// A posts list (PostsList/views/posts-list) is a container, so that its posts can adapt to the width of the list:
+// on a phone, and also in a narrow column on a larger screen.
+.s-posts-list {
+    container: posts-list / inline-size;
+}
+
+// Events in a narrow posts list (PostsList/views/post/schema/Event): a compact row instead of a card, so that
+// more events fit on the screen. A small square image with the date badge on top, and the title (at most two
+// lines), place and time beside it. In a wider list, the card as usual.
+@container posts-list (width < #{map.get(var_default.$container-breakpoints-map, sm)}) {
     .c-segment.c-segment--card.s-posts-list-event {
         --s-posts-list-event--image: #{tokens.getCalculatedValue("", "space", 14)};
 
@@ -143,11 +150,15 @@
 }
 
 // The title on a single event (partials/schema/event/title-area), beside the date badge: one size step smaller
-// than a page title (font-size-700), and two on a phone, so that long titles are not broken in the middle of words.
+// than a page title (font-size-700), and two in a narrow title area (a phone), so that long titles are not broken
+// in the middle of words. The size is the typography's own variable for h1.
 .s-event-title {
+    container: event-title / inline-size;
     --c-typography--h1-font-size: #{tokens.getRawValue("", "font-size-600")};
+}
 
-    @include mq.mq($until: sm) {
+@container event-title (width < #{map.get(var_default.$container-breakpoints-map, sm)}) {
+    .s-event-title .c-typography {
         --c-typography--h1-font-size: #{tokens.getRawValue("", "font-size-500")};
     }
 }
