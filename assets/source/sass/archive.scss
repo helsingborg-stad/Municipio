@@ -16,6 +16,11 @@
 // Taxonomy filters are wrapped so they can be replaced after async filtering; keep them as direct grid items.
 .s-archive-filter__taxonomies {
     display: contents;
+
+    // The grid's column defaults (.o-grid > *) do not reach through the wrapper: full width unless a column class says otherwise.
+    > * {
+        width: 100%;
+    }
 }
 
 // Checkbox taxonomy filters: center the options against the height of the select fields beside them.

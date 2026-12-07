@@ -60,7 +60,7 @@
             @button([
                 ...$getFilterFormSubmitButtonArguments(),
                 'color' => 'primary',
-                'classList' => ['u-display--block@xs', 'u-width--100@xs'],
+                'classList' => ['u-width--100@xs'],
             ])
             @endbutton
         </div>
@@ -69,7 +69,7 @@
             <div class="o-grid-fit@xs o-grid-fit@sm o-grid-fit@md u-display--flex u-align-items--end">
                 @button([
                     ...$getFilterFormResetButtonArguments(),
-                    'classList' => ['u-display--block@xs', 'u-width--100@xs'],
+                    'classList' => ['u-width--100@xs'],
                 ])
                 @endbutton
             </div>
