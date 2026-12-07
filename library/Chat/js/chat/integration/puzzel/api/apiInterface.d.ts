@@ -43,3 +43,7 @@ interface GetQueueInfoInterface {
 interface DownloadPdfInterface {
     execute(conversationId: string): Promise<Blob>;
 }
+
+interface SendEmailInterface {
+    execute(conversationId: string, to: string): Promise<void>;
+}

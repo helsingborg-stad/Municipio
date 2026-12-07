@@ -1,5 +1,5 @@
 import { downloadFile } from "../../helper/downloadFile";
-import { PUZZEL_BANNER_BUTTON_SELECTOR, PUZZEL_CHAT_STATUS, PUZZEL_FOOTER_BUTTON_SELECTOR } from "./enums";
+import { PUZZEL_BANNER_BUTTON_SELECTOR, PUZZEL_CHAT_STATUS, PUZZEL_FOOTER_BUTTON_SELECTOR, PUZZEL_MAIL_FORM_SELECTOR } from "./enums";
 
 class Puzzel implements ChatIntegrationInterface {
     private authenticated: AuthenticationData | undefined;
@@ -7,6 +7,7 @@ class Puzzel implements ChatIntegrationInterface {
     private chatStatus: PuzzelConversationStatusResponse | null = null;
     private startingConversation: Promise<boolean> | null = null;
     private downloadingPdf = false;
+    private sendingEmail = false;
 
     public constructor(private readonly deps: PuzzelDependencies) {
     }
@@ -232,6 +233,50 @@ class Puzzel implements ChatIntegrationInterface {
     /** The listeners are delegated, so they also catch the buttons added to the footer once the chat has ended. */
     private registerFooterButtons(): void {
         this.deps.chatHandler.onElementClick(PUZZEL_FOOTER_BUTTON_SELECTOR.GET_PDF, () => this.downloadPdf());
+        this.deps.chatHandler.onElementClick(PUZZEL_FOOTER_BUTTON_SELECTOR.MAIL_ME, () => this.showMailForm());
+        this.deps.chatHandler.onElementClick(PUZZEL_FOOTER_BUTTON_SELECTOR.MAIL_CANCEL, () => this.showChatEndedFooter());
+        this.deps.chatHandler.onFormSubmit(PUZZEL_MAIL_FORM_SELECTOR, (form) => this.sendEmail(form));
+    }
+
+    /** Replaces the chat ended buttons with the form asking for the email to send the conversation to. */
+    private showMailForm(): void {
+        const content = this.deps.footerDataManager.getMailFormContent();
+
+        if (this.hasConversation() && content) {
+            this.deps.chatHandler.setFooterContent(content, true);
+            this.deps.chatHandler.displayFooter(true);
+
+            if (content instanceof HTMLElement) {
+                content.querySelector("input")?.focus();
+            }
+        }
+    }
+
+    /**
+     * Emails the conversation's transcript to the address in the form. The browser has already
+     * validated the address, since it is a required email field. Once Puzzel has accepted it, the
+     * chat ended buttons are shown again. If it failed, the form stays so the user can try again.
+     * Submits while it is being sent are ignored, so it is only sent once.
+     */
+    private async sendEmail(form: HTMLFormElement): Promise<void> {
+        const to = String(new FormData(form).get("email") ?? "").trim();
+
+        if (this.sendingEmail || !to || !this.hasConversation()) {
+            return;
+        }
+
+        this.sendingEmail = true;
+
+        try {
+            await this.deps.puzzelConversationManager.sendEmail(to);
+            this.deps.chatHandler.addInfo(this.deps.infoDataManager.getMailSentInfoContent());
+            this.showChatEndedFooter();
+        } catch (error) {
+            console.error("Failed to email the conversation.", error);
+            this.deps.chatHandler.addInfo(this.deps.infoDataManager.getMailNotSentInfoContent());
+        } finally {
+            this.sendingEmail = false;
+        }
     }
 
     /**

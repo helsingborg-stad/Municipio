@@ -13,6 +13,8 @@ describe("PuzzelAgentJoinedHandler", () => {
 		getUserLeftInfoContent: jest.fn(),
 		getWaitingForAgentInfoContent: jest.fn(),
 		getInfoContentFromType: jest.fn(),
+		getMailSentInfoContent: jest.fn(),
+		getMailNotSentInfoContent: jest.fn(),
 	};
 
 	it("hides the banner, adds joined info and enables chat when an agent joins", () => {

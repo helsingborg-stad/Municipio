@@ -305,4 +305,24 @@ describe("ChatHandler", () => {
 		// Assert
 		expect(listener).toHaveBeenCalledTimes(1);
 	});
+
+	it("calls the submit listener, instead of sending the form, only for forms matching the selector", () => {
+		// Arrange
+		const chat = createChat();
+		const handler = new ChatHandler(chat);
+		const listener = jest.fn();
+		chat.element.innerHTML = `<form data-js-mail-form></form><form data-js-other></form>`;
+		handler.onFormSubmit("[data-js-mail-form]", listener);
+		const mailForm = chat.element.querySelector("[data-js-mail-form]")!;
+		const submit = new Event("submit", { bubbles: true, cancelable: true });
+
+		// Act
+		chat.element.querySelector("[data-js-other]")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+		mailForm.dispatchEvent(submit);
+
+		// Assert
+		expect(listener).toHaveBeenCalledTimes(1);
+		expect(listener).toHaveBeenCalledWith(mailForm);
+		expect(submit.defaultPrevented).toBe(true);
+	});
 });

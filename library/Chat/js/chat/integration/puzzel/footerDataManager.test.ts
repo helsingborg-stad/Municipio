@@ -32,4 +32,29 @@ describe("FooterDataManager", () => {
 		// Assert
 		expect(content).toBeNull();
 	});
+
+	it("returns a copy of the mail form from the template", () => {
+		// Arrange
+		const template = createTemplate('<form data-js-mail-form><input type="email" name="email"><button data-js-mail-cancel></button></form>');
+		const manager = new FooterDataManager(template);
+
+		// Act
+		const content = manager.getMailFormContent() as HTMLElement;
+
+		// Assert
+		expect(content.matches("form[data-js-mail-form]")).toBe(true);
+		expect(content.querySelector('input[name="email"]')).not.toBeNull();
+		expect(content).not.toBe(template.content.firstElementChild);
+	});
+
+	it.each([
+		["the template has no mail form", createTemplate("<div></div>")],
+		["there is no template", null],
+	])("returns no mail form when %s", (_label, template) => {
+		// Act
+		const content = new FooterDataManager(template).getMailFormContent();
+
+		// Assert
+		expect(content).toBeNull();
+	});
 });

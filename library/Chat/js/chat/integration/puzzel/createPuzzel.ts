@@ -5,6 +5,7 @@ import GetQueueInfo from "./api/getQueueInfo";
 import GetConversationStatus from "./api/getConversationStatus";
 import GetMetaData from "./api/getMetaData";
 import SendMetadata from "./api/sendMetadata";
+import SendEmail from "./api/sendEmail";
 import SendUserMessage from "./api/sendUserMessage";
 import StartConversation from "./api/startConversation";
 import ConversationStorageManager from "./authentication/conversationStorageManager";
@@ -54,6 +55,7 @@ export function createPuzzel(
         new SendUserMessage(puzzelConfig, puzzelAuthenticator),
         new GetConversationStatus(puzzelConfig, puzzelAuthenticator),
         new DownloadPdf(puzzelConfig, puzzelAuthenticator),
+        new SendEmail(puzzelConfig, puzzelAuthenticator),
         conversationStorageManager,
     );
 

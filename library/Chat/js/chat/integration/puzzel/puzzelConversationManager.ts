@@ -9,6 +9,7 @@ class PuzzelConversationManager implements PuzzelConversationManagerInterface {
         private sendUserMessageApi: SendUserMessageInterface,
         private getConversationStatusApi: GetConversationStatusInterface,
         private downloadPdfApi: DownloadPdfInterface,
+        private sendEmailApi: SendEmailInterface,
         private conversationStorage: ConversationStorageManagerInterface,
     ) {
     }
@@ -47,6 +48,10 @@ class PuzzelConversationManager implements PuzzelConversationManagerInterface {
 
     public async downloadPdf(): Promise<Blob> {
         return await this.downloadPdfApi.execute(this.getConversationId());
+    }
+
+    public async sendEmail(to: string): Promise<void> {
+        await this.sendEmailApi.execute(this.getConversationId(), to);
     }
 
     public async getCurrentConversation(): Promise<PuzzelConversationEvent[]> {

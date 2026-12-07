@@ -136,6 +136,16 @@ class ChatHandler implements ChatHandlerInterface {
 			}
 		});
 	}
+
+	/** Delegated like onElementClick. The form is never sent to its action, the listener handles it instead. */
+	public onFormSubmit(selector: string, listener: (form: HTMLFormElement) => void): void {
+		this.chat.getElement().addEventListener("submit", (event: Event) => {
+			if (event.target instanceof HTMLFormElement && event.target.matches(selector)) {
+				event.preventDefault();
+				listener(event.target);
+			}
+		});
+	}
 }
 
 export default ChatHandler;

@@ -81,6 +81,8 @@ class ChatRenderConfig implements ChatRenderConfigInterface
             'clearChat' => $this->wpService->__('Clear chat', 'municipio'),
             'getPdf' => $this->wpService->__('Get PDF', 'municipio'),
             'mailMe' => $this->wpService->__('Mail me', 'municipio'),
+            'email' => $this->wpService->__('Email', 'municipio'),
+            'emailPlaceholder' => $this->wpService->__('name@example.com', 'municipio'),
         ];
     }
 }
