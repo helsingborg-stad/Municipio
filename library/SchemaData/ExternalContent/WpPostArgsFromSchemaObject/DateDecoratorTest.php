@@ -3,6 +3,7 @@
 namespace Municipio\SchemaData\ExternalContent\WpPostArgsFromSchemaObject;
 
 use Municipio\SchemaData\ExternalContent\Sources\Source;
+use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use Municipio\Schema\BaseType;
 
@@ -26,6 +27,17 @@ class DateDecoratorTest extends TestCase
         $this->assertEquals('2021-01-02', $wpPost['post_modified']);
     }
 
+    #[TestDox('sets post_date_gmt to current UTC time instead of local post_date when datePublished is missing')]
+    public function testSetsGmtDateWhenDatePublishedIsMissing()
+    {
+        $inner = $this->createMock(WpPostArgsFromSchemaObjectInterface::class);
+        $inner->method('transform')->willReturn([]);
+
+        $wpPost = (new DateDecorator($inner))->transform($this->getBaseTypeInstance());
+
+        $this->assertArrayNotHasKey('post_date', $wpPost);
+        $this->assertEqualsWithDelta(time(), strtotime($wpPost['post_date_gmt'] . ' UTC'), 5);
+    }
 
     private function getBaseTypeInstance(array $properties = []): BaseType
     {

@@ -1,17 +1,25 @@
+import ChatInitializer from "./chatInitializer";
+import { removeChat, showBubbleTriggers } from "./chat/helper/removeChat";
 import Popover from "./popover/popover";
+import {
+	persistChatBubbleInitializeState,
+	persistChatBubbleOpenState,
+	shouldInitializeChatBubbleOnInit,
+	shouldOpenChatBubbleOnInit,
+} from "./chat/chatBubbleOpenState";
+
+const bubbleStateListeners = new WeakMap<HTMLElement, EventListener>();
 
 /**
  * Checks whether chat markup exists on the page before event listeners are registered.
  */
-let chatInitializer: any = null;
-
 document.addEventListener("popover:initialized", (e: any) => {
 	const popover = e.detail;
 
 	if (popover.id !== "chat-global-root") return;
 
 	const chatContainer = popover.element?.querySelector(
-		"[data-js-municipio-ai-chat-wrapper]",
+		"[data-js-municipio-chat-wrapper]",
 	);
 	const messageArea = popover.element?.querySelector("[data-js-message-area]");
 
@@ -23,47 +31,83 @@ document.addEventListener("popover:initialized", (e: any) => {
 document.addEventListener("chat:initialized", async (e: any) => {
 	const chat = e.detail;
 
-	if (!chat.getElement().hasAttribute("data-js-municipio-ai-chat")) return;
-	if (chat.getElement().hasAttribute("municipio-ai-chat-bubble")) {
+	if (!chat.getElement().hasAttribute("data-js-municipio-chat")) return;
+	if (chat.getElement().hasAttribute("data-js-municipio-chat-bubble")) {
 		return initChatBubble(chat);
 	}
 
 	initializeChat(chat);
 });
 
-function initChatBubble(chat: any) {
+/**
+ * The bubble is rendered hidden. A cheap check on page load decides whether it is shown; the chat
+ * itself is set up when the bubble is opened. With no assistant able to start, the bubble is removed.
+ */
+async function initChatBubble(chat: any) {
 	const popover = getPopover();
-	const isOpen = popover?.matches(':popover-open');
 
-
-	if (!popover || isOpen) {
-		scrollToBottom(chat);
-		return initializeChat(chat);
+	if (!popover) {
+		await initializeChat(chat);
+		return;
 	}
 
-	const listener = () => {
+	const initializer = new ChatInitializer(chat);
+
+	if (!await initializer.hasAvailableAssistant()) {
+		removeChat(chat.getElement());
+		return;
+	}
+
+	showBubbleTriggers(popover.id);
+	registerBubbleOpenStateListener(popover, chat);
+
+	if (
+		shouldOpenChatBubbleOnInit(chat) &&
+		!popover.matches(":popover-open")
+	) {
+		popover.showPopover();
+		await initializeChat(chat, initializer);
+		return;
+	}
+
+	if (shouldInitializeChatBubbleOnInit(chat)) {
+		await initializeChat(chat, initializer);
+		persistChatBubbleInitializeState(chat, false);
+		return;
+	}
+
+	const listener = async () => {
 		popover.removeEventListener('toggle', listener);
-		scrollToBottom(chat);
-		initializeChat(chat);
+		await initializeChat(chat, initializer);
 	};
 
 	popover.addEventListener('toggle', listener);
 }
 
-function scrollToBottom(chat: any) {
-	chat.getScrollContainer().scrollTop = chat.getScrollContainer().scrollHeight;
+async function initializeChat(chat: any, initializer: ChatInitializerInterface = new ChatInitializer(chat)) {
+	chat.getElement().classList.add('u-preloader');
 	chat.getElement().classList.remove("u-visibility--hidden");
-}
-
-async function initializeChat(chat: any) {
-	if (!chatInitializer) {
-		chatInitializer = new (await import("./chatFactory")).default();
-	}
-
-	await chatInitializer.init(chat);
+	await initializer.init();
+	chat.getScrollContainer().scrollTop = chat.getScrollContainer().scrollHeight;
+	chat.getElement().classList.remove('u-preloader');
 }
 
 function getPopover(): HTMLElement | null {
 	const popover = document.querySelector(`#chat-global-root`);
 	return popover ? (popover as HTMLElement) : null;
+}
+
+function registerBubbleOpenStateListener(popover: HTMLElement, chat: any): void {
+	const existingListener = bubbleStateListeners.get(popover);
+
+	if (existingListener) {
+		popover.removeEventListener("toggle", existingListener);
+	}
+
+	const stateListener: EventListener = () => {
+		persistChatBubbleOpenState(chat, popover.matches(":popover-open"));
+	};
+
+	popover.addEventListener("toggle", stateListener);
+	bubbleStateListeners.set(popover, stateListener);
 }

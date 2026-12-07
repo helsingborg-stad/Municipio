@@ -3,6 +3,8 @@
 namespace Municipio\Controller;
 
 use Municipio\Helper\WP;
+use Municipio\PostObject\CallToActionItems\CallToActionItemsResolver;
+use Municipio\PostObject\Language\PostLanguageResolver;
 use Municipio\PostObject\PostObjectInterface;
 use WP_Post;
 
@@ -31,9 +33,9 @@ class Singular extends \Municipio\Controller\BaseController
 
         $originalPostData = $this->displayQuicklinksAfterFirstBlock($originalPostData);
 
-        $this->post = \Municipio\Helper\Post::preparePostObject($originalPostData, $this->data);
+        $this->post = \Municipio\Helper\Post::convertWpPostToPostObject($originalPostData);
         $this->data['post'] = $this->post;
-        $this->data['isBlogStyle'] = in_array($this->data['post']->postType, ['post', 'nyheter']) ? true : false;
+        $this->data['isBlogStyle'] = in_array($this->post->getPostType(), ['post', 'nyheter'], true);
 
         $this->data['displayFeaturedImage'] = $this->maybeRunInOtherSite(fn() => $this->displayFeaturedImageOnSinglePost($this->post->getId()));
         $this->data['displayFeaturedImageCaption'] = $this->maybeRunInOtherSite(fn() => $this->displayFeaturedImageCaptionOnSinglePost($this->post->getId()));
@@ -42,6 +44,12 @@ class Singular extends \Municipio\Controller\BaseController
             $this->post->getId(),
             [1366, 910],
         ));
+        $this->data['callToActionItems'] = $this->maybeRunInOtherSite(
+            fn() => (new CallToActionItemsResolver($this->wpService))->resolve($this->post)
+        );
+        $this->data['postLanguage'] = $this->maybeRunInOtherSite(
+            fn() => (new PostLanguageResolver($this->wpService, $this->acfService))->resolve($this->post)
+        );
 
         //Signature options
         $this->data['signature'] = $this->getSignature($this->data['post']);
@@ -51,12 +59,12 @@ class Singular extends \Municipio\Controller\BaseController
 
         //Comments
         if (get_option('comment_moderation') === '1') {
-            $this->data['comments'] = get_approved_comments($this->data['post']->id, array(
+            $this->data['comments'] = get_approved_comments($this->post->getId(), array(
                 'order' => get_option('comment_order'),
             ));
         } else {
             $this->data['comments'] = get_comments(array(
-                'post_id' => $this->data['post']->id,
+                'post_id' => $this->post->getId(),
                 'order' => get_option('comment_order'),
             ));
         }
@@ -116,7 +124,7 @@ class Singular extends \Municipio\Controller\BaseController
         }
         if ($query->have_posts()) {
             foreach ($query->posts as &$post) {
-                $post = \Municipio\Helper\Post::preparePostObject($post);
+                $post = \Municipio\Helper\Post::convertWpPostToPostObject($post);
             }
         }
 
@@ -191,25 +199,27 @@ class Singular extends \Municipio\Controller\BaseController
     }
 
     /**
-     * @param $id
+     * @param int $postId
      * @return object
      */
-    private function getAuthor($id): object
+    private function getAuthor(int $postId): object
     {
+        $authorId = (int) $this->wpService->getPostField('post_author', $postId);
+
         $author = array(
-            'id' => $this->data['post']->postAuthor,
-            'link' => get_author_posts_url($this->data['post']->postAuthor),
+            'id' => $authorId,
+            'link' => get_author_posts_url($authorId),
             'name' => null,
             'avatar' => null,
         );
 
         //Get setting for username
-        $displayName = get_the_author_meta('display_name', $this->data['post']->postAuthor);
+        $displayName = get_the_author_meta('display_name', $authorId);
 
         //List of less-fancy displaynames
         $prohoboitedUserNames = [
-            get_the_author_meta('user_login', $this->data['post']->postAuthor),
-            get_the_author_meta('nickname', $this->data['post']->postAuthor),
+            get_the_author_meta('user_login', $authorId),
+            get_the_author_meta('nickname', $authorId),
         ];
 
         //Assign only if fancy variant of name
@@ -218,7 +228,7 @@ class Singular extends \Municipio\Controller\BaseController
         }
 
         //Get avatar url
-        $avatar = get_avatar_url($this->data['post']->postAuthor, ['default' => 'blank']);
+        $avatar = get_avatar_url($authorId, ['default' => 'blank']);
         if (!preg_match('/d=blank/i', $avatar)) {
             $author['avatar'] = $avatar;
         }
@@ -291,15 +301,12 @@ class Singular extends \Municipio\Controller\BaseController
      * If the post type is set to display age notification, and the post is older than the set number
      * of days, return a string with the number of days
      *
-     * @param object post The post object
+     * @param PostObjectInterface $post The post object
      *
-     * @return A string
+     * @return string|false
      */
-    public function getPostAgeNotice(object $post)
+    public function getPostAgeNotice(PostObjectInterface $post)
     {
-        if (!is_object($post)) {
-            return false;
-        }
 
         if (function_exists('get_field')) {
             $postTypes = (array) get_field('avabile_dynamic_post_types', 'option');
@@ -307,14 +314,14 @@ class Singular extends \Municipio\Controller\BaseController
 
             if (is_array($postTypes) && !empty($postTypes)) {
                 foreach ($postTypes as $type) {
-                    $thisType = get_post_type_object($post->postType)->rewrite['slug'] ?? '';
+                    $thisType = get_post_type_object($post->getPostType())->rewrite['slug'] ?? '';
                     if (isset($type['slug']) && $type['slug'] !== $thisType) {
                         continue;
                     }
 
                     $type = (object) \Municipio\Helper\FormatObject::camelCase($type);
                     if (isset($type->displayAgeNotificationOnPosts) && $type->displayAgeNotificationOnPosts === (bool) true) {
-                        $postAge = $this->getPostAge($post->postDate);
+                        $postAge = $this->getPostAge('@' . $post->getPublishedTime());
                         if ($postAge > $type->postAgeDays) {
                             return sprintf(
                                 _n(
@@ -447,10 +454,7 @@ class Singular extends \Municipio\Controller\BaseController
 
         // If posts were found, prepare them
         if (!empty($relatedPosts)) {
-            foreach ($relatedPosts as &$post) {
-                $post = \Municipio\Helper\Post::preparePostObject($post);
-            }
-            return $relatedPosts;
+            return array_map(\Municipio\Helper\Post::convertWpPostToPostObject(...), $relatedPosts);
         }
 
         // Return false if no related posts were found

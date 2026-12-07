@@ -87,13 +87,14 @@ class PostsList implements PostsListInterface
             'getSchemaEventHasMoreOccasions' => (new ViewCallableProviders\Schema\Event\EventHasMoreOccasions())->getCallable(),
             'getEventMoreOccasionsLabel' => fn() => $this->wpService->_x('More occasions available', 'label for more occasions available on event', 'municipio'),
             'getSchemaEventPlaceName' => (new ViewCallableProviders\Schema\Event\GetPlaceName())->getCallable(),
+            'getSchemaEventOnlineAttendanceLabel' => (new ViewCallableProviders\Schema\Event\GetOnlineAttendanceLabel($this->wpService))->getCallable(),
             'getSchemaEventDate' => (new ViewCallableProviders\Schema\Event\GetDate($this->wpService, $this->getPostsConfig->getDateFrom()))->getCallable(),
             'getSchemaEventDateBadgeDate' => (new ViewCallableProviders\Schema\Event\GetDateBadgeDate($this->getPostsConfig->getDateFrom()))->getCallable(),
             'getSchemaEventPermalink' => (new ViewCallableProviders\Schema\Event\GetPermalink($this->getPostsConfig->getDateFrom()))->getCallable(),
             // Schema Exhibition event view utilities
             'getSchemaExhibitionOccasionText' => (new ViewCallableProviders\Schema\ExhibitionEvent\GetOccasionText($this->wpService))->getCallable(),
             // Filter utilities
-            'getTaxonomyFilterSelectComponentArguments' => (new ViewCallableProviders\Filter\GetTaxonomyFiltersSelectComponentArguments($this->filterConfig, $this->getPostsConfig, $this->wpService, $this->queryVars->getPrefix()))->getCallable(),
+            'getTaxonomyFilterSelectComponentArguments' => (new ViewCallableProviders\Filter\GetTaxonomyFiltersSelectComponentArguments($this->filterConfig, $this->getPostsConfig, $this->wpService, $this->queryVars->getPrefix(), new ViewCallableProviders\Filter\TermPostCounts\ContextualTermPostCounts($this->getPostsConfig, $this->filterConfig, $this->appearanceConfig, $this->wpQueryFactory, $this->wpdb, $this->wpService)))->getCallable(),
             'getFilterFormSubmitButtonArguments' => (new ViewCallableProviders\Filter\GetFilterSubmitButtonArguments($this->getPostsConfig, $this->wpService))->getCallable(),
             'getFilterFormResetButtonArguments' => (new ViewCallableProviders\Filter\GetFilterResetButtonArguments($this->getPostsConfig, $this->filterConfig, $this->wpService))->getCallable(),
             'getTextSearchFieldArguments' => (new ViewCallableProviders\Filter\GetTextSearchFieldArguments($this->getPostsConfig, $this->queryVars->getSearchParameterName(), $this->wpService))->getCallable(),

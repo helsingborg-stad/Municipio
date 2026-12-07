@@ -40,8 +40,8 @@
     @endscope
 @stop
 
-@section('below')
+@section('below-content')
     @include('partials.navigation.fixed')
     @parent
-    @includeWhen(!empty($relatedPosts), 'partials.schema.place.related-posts')
+    @includeWhen(!empty($relatedPostItems), 'partials.schema.place.related-posts')
 @stop

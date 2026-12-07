@@ -6,18 +6,20 @@ namespace Municipio\Chat;
 
 use AcfService\Contracts\AddOptionsPage;
 use AcfService\Contracts\GetField;
-use Municipio\Helper\ComponentBladeService;
 use ComponentLibrary\Renderer\Renderer as BladeRenderer;
 use Municipio\Api\RestApiEndpointsRegistry;
 use Municipio\Chat\Admin\ChatAdminPage;
 use Municipio\Chat\Admin\ChatStatsMetaBox;
 use Municipio\Chat\Api\ChatEndpoint;
 use Municipio\Chat\Api\ChatStatsEndpoint;
+use Municipio\Chat\Api\Integration\EneoAssistantIntegration;
 use Municipio\Chat\Config\ChatConfig;
 use Municipio\Chat\PIIRedactor\PIIRedactorFactory;
 use Municipio\Chat\Render\ChatBubble;
 use Municipio\Chat\Render\ChatEnqueue;
 use Municipio\Chat\Render\ChatRender;
+use Municipio\Helper\ComponentBladeService;
+use PsrLogger\Client\PhpErrorLogger;
 use WpService\WpService;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
@@ -40,9 +42,9 @@ class ChatFeature
         }
 
         $bladeRenderer = new BladeRenderer(ComponentBladeService::create(ChatRender::getViewPathsDir(), $this->wpService));
-        $render = new ChatRender($bladeRenderer);
+        $render = new ChatRender($bladeRenderer, $this->wpService);
 
-        RestApiEndpointsRegistry::add(new ChatEndpoint($config, new PIIRedactorFactory($this->wpService), $this->wpService));
+        RestApiEndpointsRegistry::add(new ChatEndpoint($config, new PIIRedactorFactory($this->wpService), new EneoAssistantIntegration(), $this->wpService, new PhpErrorLogger()));
         RestApiEndpointsRegistry::add(new ChatStatsEndpoint($this->wpService));
 
         // Acf repeater crashes when below are reigstered

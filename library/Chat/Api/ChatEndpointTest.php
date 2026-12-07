@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Municipio\Chat\Api;
 
 use AcfService\Implementations\FakeAcfService;
+use Municipio\Chat\Api\Integration\ChatAssistantIntegrationInterface;
+use Municipio\Chat\Api\Integration\EneoAssistantIntegration;
 use Municipio\Chat\Config\ChatConfig;
 use Municipio\Chat\Config\ChatConfigInterface;
 use Municipio\Chat\PIIRedactor\Exception\PIIRedactionException;
@@ -14,6 +16,7 @@ use Municipio\Chat\PIIRedactor\PIIRedactorInterface;
 use Municipio\Chat\PIIRedactor\RedactionResult;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use WpService\Contracts\RegisterRestRoute;
 use WpService\Implementations\FakeWpService;
 
@@ -21,6 +24,12 @@ use WpService\Implementations\FakeWpService;
 function sanitize_text_field(string $value): string
 {
     return $value;
+}
+
+/** Provide a response object where the WordPress test stub returns null. */
+function rest_ensure_response(mixed $response): \WP_REST_Response
+{
+    return new \WP_REST_Response($response);
 }
 
 class MockPIIRedactorFactory implements PIIRedactorFactoryInterface
@@ -40,10 +49,51 @@ class MockPIIRedactorFactory implements PIIRedactorFactoryInterface
 
 class ChatEndpointTest extends TestCase
 {
+    #[TestDox('handleRequest() does not call integration when message is missing')]
+    public function testHandleRequestDoesNotCallIntegrationWhenMessageIsMissing(): void
+    {
+        $integration = new FakeChatAssistantIntegration();
+        $endpoint = $this->createEndpoint(integration: $integration);
+        $request = $this->createRequest([]);
+
+        $response = $endpoint->handleRequest($request);
+
+        static::assertInstanceOf(\WP_Error::class, $response);
+        static::assertFalse($integration->wasRegisterResponseHandlerCalled);
+    }
+
+    #[TestDox('handleRequest() does not call integration when pii redaction fails')]
+    public function testHandleRequestDoesNotCallIntegrationWhenPiiRedactionFails(): void
+    {
+        $config = $this->getConfig([
+            'chat_default_assistant' => 'a1',
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'a1', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
+            ],
+        ]);
+
+        $throwingRedactor = new class implements PIIRedactorInterface {
+            public function extractAndRedactPII(string $input): RedactionResult
+            {
+                throw new PIIRedactionException('Presidio unavailable');
+            }
+        };
+
+        $integration = new FakeChatAssistantIntegration();
+        $throwingRedactorFactory = new MockPIIRedactorFactory($throwingRedactor);
+        $endpoint = $this->createEndpoint($config, $throwingRedactorFactory, $integration);
+        $request = $this->createRequest(['message' => 'Hello']);
+
+        $response = $endpoint->handleRequest($request);
+
+        static::assertInstanceOf(\WP_Error::class, $response);
+        static::assertFalse($integration->wasRegisterResponseHandlerCalled);
+    }
+
     #[TestDox('class can be instantiated')]
     public function testClassCanBeInstantiated(): void
     {
-        $endpoint = new ChatEndpoint($this->getConfig(), $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint();
 
         static::assertInstanceOf(ChatEndpoint::class, $endpoint);
     }
@@ -51,7 +101,7 @@ class ChatEndpointTest extends TestCase
     #[TestDox('handleRegisterRestRoute() returns true')]
     public function testHandleRegisterRestRouteCanBeCalled(): void
     {
-        $endpoint = new ChatEndpoint($this->getConfig(), $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint();
 
         static::assertTrue($endpoint->handleRegisterRestRoute());
     }
@@ -59,7 +109,7 @@ class ChatEndpointTest extends TestCase
     #[TestDox('handleRequest() returns a WP_Error when no message parameter is provided')]
     public function testHandleRequestReturnsErrorWhenMessageIsMissing(): void
     {
-        $endpoint = new ChatEndpoint($this->getConfig(), $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint();
         $request = $this->createRequest([]);
 
         $response = $endpoint->handleRequest($request);
@@ -70,7 +120,7 @@ class ChatEndpointTest extends TestCase
     #[TestDox('handleRequest() returns a WP_Error when the message parameter is empty')]
     public function testHandleRequestReturnsErrorWhenMessageIsEmpty(): void
     {
-        $endpoint = new ChatEndpoint($this->getConfig(), $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint();
         $request = $this->createRequest(['message' => '']);
 
         $response = $endpoint->handleRequest($request);
@@ -83,12 +133,12 @@ class ChatEndpointTest extends TestCase
     {
         $config = $this->getConfig([
             'chat_default_assistant' => 'unknown-id',
-            'chat_assistants' => [
-                ['id' => 'other-id', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'other-id', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
             ],
         ]);
 
-        $endpoint = new ChatEndpoint($config, $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint($config);
         $request = $this->createRequest(['message' => 'Hello']);
 
         $response = $endpoint->handleRequest($request);
@@ -101,12 +151,12 @@ class ChatEndpointTest extends TestCase
     {
         $config = $this->getConfig([
             'chat_default_assistant' => 'a1',
-            'chat_assistants' => [
-                ['id' => 'a1', 'api_key' => 'k', 'assistant_id' => 'a'],
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'a1', 'api_key' => 'k', 'assistant_id' => 'a'],
             ],
         ]);
 
-        $endpoint = new ChatEndpoint($config, $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint($config);
         $request = $this->createRequest(['message' => 'Hello']);
 
         $response = $endpoint->handleRequest($request);
@@ -119,12 +169,12 @@ class ChatEndpointTest extends TestCase
     {
         $config = $this->getConfig([
             'chat_default_assistant' => 'a1',
-            'chat_assistants' => [
-                ['id' => 'a1', 'server_url' => 'https://x', 'assistant_id' => 'a'],
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'a1', 'server_url' => 'https://x', 'assistant_id' => 'a'],
             ],
         ]);
 
-        $endpoint = new ChatEndpoint($config, $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint($config);
         $request = $this->createRequest(['message' => 'Hello']);
 
         $response = $endpoint->handleRequest($request);
@@ -137,12 +187,12 @@ class ChatEndpointTest extends TestCase
     {
         $config = $this->getConfig([
             'chat_default_assistant' => 'a1',
-            'chat_assistants' => [
-                ['id' => 'a1', 'server_url' => 'https://x', 'api_key' => 'k'],
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'a1', 'server_url' => 'https://x', 'api_key' => 'k'],
             ],
         ]);
 
-        $endpoint = new ChatEndpoint($config, $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint($config);
         $request = $this->createRequest(['message' => 'Hello']);
 
         $response = $endpoint->handleRequest($request);
@@ -155,12 +205,12 @@ class ChatEndpointTest extends TestCase
     {
         $config = $this->getConfig([
             'chat_default_assistant' => 'Private',
-            'chat_assistants' => [
+            'chat_integrations' => [
                 ['name' => 'Private', 'logged_in_only' => 1, 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
             ],
         ]);
         $redactorFactory = new MockPIIRedactorFactory();
-        $endpoint = new ChatEndpoint($config, $redactorFactory, static::createWpService());
+        $endpoint = $this->createEndpoint($config, $redactorFactory);
 
         $response = $endpoint->handleRequest($this->createRequest(['message' => 'Hello']));
 
@@ -172,12 +222,12 @@ class ChatEndpointTest extends TestCase
     public function testGuestCannotUseRestrictedNamedAssistant(): void
     {
         $config = $this->getConfig([
-            'chat_assistants' => [
+            'chat_integrations' => [
                 ['name' => 'Private', 'logged_in_only' => 1, 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
             ],
         ]);
         $redactorFactory = new MockPIIRedactorFactory();
-        $endpoint = new ChatEndpoint($config, $redactorFactory, static::createWpService());
+        $endpoint = $this->createEndpoint($config, $redactorFactory);
 
         $response = $endpoint->handleRequest($this->createRequest(['message' => 'Hello', 'assistant_name' => 'Private']));
 
@@ -189,7 +239,7 @@ class ChatEndpointTest extends TestCase
     public function testLoggedInUserCanUseRestrictedAssistant(): void
     {
         $config = $this->getConfig([
-            'chat_assistants' => [
+            'chat_integrations' => [
                 ['name' => 'Private', 'logged_in_only' => 1, 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
             ],
         ], true);
@@ -200,7 +250,7 @@ class ChatEndpointTest extends TestCase
             }
         };
         $redactorFactory = new MockPIIRedactorFactory($redactor);
-        $endpoint = new ChatEndpoint($config, $redactorFactory, static::createWpService());
+        $endpoint = $this->createEndpoint($config, $redactorFactory);
 
         $response = $endpoint->handleRequest($this->createRequest(['message' => 'Hello', 'assistant_name' => 'Private']));
 
@@ -213,8 +263,8 @@ class ChatEndpointTest extends TestCase
     {
         $config = $this->getConfig([
             'chat_default_assistant' => 'a1',
-            'chat_assistants' => [
-                ['id' => 'a1', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'a1', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
             ],
         ]);
 
@@ -227,7 +277,7 @@ class ChatEndpointTest extends TestCase
 
         $throwingRedactorFactory = new MockPIIRedactorFactory($throwingRedactor);
 
-        $endpoint = new ChatEndpoint($config, $throwingRedactorFactory, static::createWpService());
+        $endpoint = $this->createEndpoint($config, $throwingRedactorFactory);
         $request = $this->createRequest(['message' => 'Hello']);
 
         $response = $endpoint->handleRequest($request);
@@ -235,26 +285,60 @@ class ChatEndpointTest extends TestCase
         static::assertInstanceOf(\WP_Error::class, $response);
     }
 
-    #[TestDox('handleRequest() resolves the assistant by the explicit assistant_id parameter when provided')]
-    public function testHandleRequestPrefersExplicitAssistantIdParameter(): void
+    #[TestDox('handleRequest() resolves assistant from assistant_name parameter when provided')]
+    public function testHandleRequestResolvesAssistantFromAssistantNameParameter(): void
     {
         $config = $this->getConfig([
-            'chat_default_assistant' => 'default-id',
-            'chat_assistants' => [
-                ['id' => 'default-id', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
-                ['id' => 'explicit-id'],
+            'chat_default_assistant' => 'default-name',
+            'chat_integrations' => [
+                ['acf_fc_layout' => 'eneo', 'name' => 'default-name', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'],
+                ['acf_fc_layout' => 'eneo', 'name' => 'explicit-name'],
             ],
         ]);
 
-        $endpoint = new ChatEndpoint($config, $this->getPIIRedactorFactory(), static::createWpService());
+        $endpoint = $this->createEndpoint($config);
         $request = $this->createRequest([
             'message' => 'Hello',
-            'assistant_id' => 'explicit-id',
+            'assistant_name' => 'explicit-name',
         ]);
 
         $response = $endpoint->handleRequest($request);
 
         static::assertInstanceOf(\WP_Error::class, $response);
+    }
+
+    #[TestDox('handleRequest() delegates assistant config validation to the integration and stops on error')]
+    public function testHandleRequestDelegatesValidationToIntegration(): void
+    {
+        $assistant = ['acf_fc_layout' => 'eneo', 'name' => 'a1'];
+        $config = $this->getConfig(['chat_default_assistant' => 'a1', 'chat_integrations' => [$assistant]]);
+        $validationError = new \WP_Error('chat_assistant_incomplete', 'Incomplete', ['status' => 500]);
+        $integration = new FakeChatAssistantIntegration($validationError);
+        $redactorFactory = new MockPIIRedactorFactory();
+        $endpoint = $this->createEndpoint($config, $redactorFactory, $integration);
+
+        $response = $endpoint->handleRequest($this->createRequest(['message' => 'Hello']));
+
+        static::assertSame($validationError, $response);
+        static::assertSame($assistant, $integration->validatedAssistant);
+        static::assertSame(0, $redactorFactory->createCount);
+        static::assertFalse($integration->wasRegisterResponseHandlerCalled);
+    }
+
+    #[TestDox('handleRequest() hands the resolved assistant and redaction result to the integration')]
+    public function testHandleRequestRegistersResponseHandlerOnSuccess(): void
+    {
+        $assistant = ['acf_fc_layout' => 'eneo', 'name' => 'a1', 'server_url' => 'https://x', 'api_key' => 'k', 'assistant_id' => 'a'];
+        $config = $this->getConfig(['chat_default_assistant' => 'a1', 'chat_integrations' => [$assistant]]);
+        $integration = new FakeChatAssistantIntegration();
+        $endpoint = $this->createEndpoint($config, null, $integration);
+
+        $response = $endpoint->handleRequest($this->createRequest(['message' => 'Hello']));
+
+        static::assertNotInstanceOf(\WP_Error::class, $response);
+        static::assertTrue($integration->wasRegisterResponseHandlerCalled);
+        static::assertSame($assistant, $integration->registeredAssistant);
+        static::assertSame('Hello', $integration->registeredRedaction?->redactedText);
     }
 
     private function createRequest(array $params): \WP_REST_Request
@@ -281,6 +365,20 @@ class ChatEndpointTest extends TestCase
         return new MockPIIRedactorFactory();
     }
 
+    private function createEndpoint(
+        ?ChatConfigInterface $config = null,
+        ?PIIRedactorFactoryInterface $piiRedactorFactory = null,
+        ?ChatAssistantIntegrationInterface $integration = null,
+    ): ChatEndpoint {
+        return new ChatEndpoint(
+            $config ?? $this->getConfig(),
+            $piiRedactorFactory ?? $this->getPIIRedactorFactory(),
+            $integration ?? new EneoAssistantIntegration(),
+            static::createWpService(),
+            new NullLogger(),
+        );
+    }
+
     private static function createWpService(): RegisterRestRoute
     {
         return new class implements RegisterRestRoute {
@@ -289,5 +387,34 @@ class ChatEndpointTest extends TestCase
                 return true;
             }
         };
+    }
+}
+
+class FakeChatAssistantIntegration implements ChatAssistantIntegrationInterface
+{
+    public bool $wasRegisterResponseHandlerCalled = false;
+    public ?array $validatedAssistant = null;
+    public ?array $registeredAssistant = null;
+    public ?RedactionResult $registeredRedaction = null;
+
+    public function __construct(
+        private ?\WP_Error $validationError = null,
+    ) {}
+
+    public function validateAssistantConfig(array $assistant): ?\WP_Error
+    {
+        $this->validatedAssistant = $assistant;
+        return $this->validationError;
+    }
+
+    public function registerResponseHandler(
+        \WP_REST_Request $request,
+        array $assistant,
+        array $params,
+        RedactionResult $redaction,
+    ): void {
+        $this->wasRegisterResponseHandlerCalled = true;
+        $this->registeredAssistant = $assistant;
+        $this->registeredRedaction = $redaction;
     }
 }

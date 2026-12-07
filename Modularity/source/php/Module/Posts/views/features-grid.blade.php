@@ -7,10 +7,11 @@
     @if (!$hideTitle && !empty($postTitle)) aria-labelledby="{{ 'mod-posts-' . $ID . '-label' }}" @endif>
     @if($posts)
         @foreach ($posts as $post)
-            <div class="{{!empty($post->classList) ? implode(' ', $post->classList) : ''}}"
-            {{!empty($post->attributeList) ? implode(' ', array_map(function($key, $value) {
+            @php($viewState = $postViewStates->get($post))
+            <div class="{{!empty($viewState->classList) ? implode(' ', $viewState->classList) : ''}}"
+            {{!empty($viewState->attributeList) ? implode(' ', array_map(function($key, $value) {
                 return $key . '=' . $value;
-            }, array_keys($post->attributeList), $post->attributeList)) : '' }}>
+            }, array_keys($viewState->attributeList), $viewState->attributeList)) : '' }}>
                 @include('partials.post.box')
             </div>
         @endforeach

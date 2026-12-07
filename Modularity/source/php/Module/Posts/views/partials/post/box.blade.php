@@ -1,8 +1,8 @@
 @box([
-    'heading' => $post->postTitle,
-    'content' => $post->excerptShort,
+    'heading' => $getPostTitle($post),
+    'content' => $getExcerpt($post),
     'link' => $post->getPermalink(),
-    'meta' => $post->termsUnlinked,
+    'meta' => $getTags($post),
     'date' => $showDate ? [
         'timestamp' => $getPostDateTimestamp($post),
         'format'    => $post->getArchiveDateFormat(),
@@ -10,10 +10,10 @@
     'dateBadge' => \Municipio\Helper\DateFormat::getUnresolvedDateFormat($post) == 'date-badge',
     'ratio' => $ratio,
     'image' => $post->getImage(),
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
     @slot('metaArea')
-        @includeWhen(!empty($post->readingTime), 'partials.read-time')
-        @includeWhen($post->commentCount !== false, 'partials.comment-count')
+        @includeWhen(!empty($getReadingTime($post)), 'partials.read-time')
+        @includeWhen($getCommentCount($post) !== false, 'partials.comment-count')
     @endslot
 @endbox

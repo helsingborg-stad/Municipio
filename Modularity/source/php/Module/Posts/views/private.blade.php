@@ -25,6 +25,7 @@
     ])
     @group([
         'direction' => 'vertical',
+        'display' => 'flex',
         'justifyContent' => 'center'
     ])
         @notice([
@@ -63,12 +64,12 @@
                         <div class="c-collection__icon u-padding__left--0">
                             @option([
                                 'type' => 'checkbox',
-                                'value' => $post->id,
+                                'value' => $post->getId(),
                                 'label' => '',
                                 'attributeList' => [
-                                    'name' => $post->id
+                                    'name' => $post->getId()
                                 ],
-                                'checked' => $post->checked,
+                                'checked' => $isPostChecked($post),
                                 'classList' => ['u-display--flex']
                             ])
                             @endoption

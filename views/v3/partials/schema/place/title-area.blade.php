@@ -7,9 +7,9 @@
     ])
         {!! $post->getTitle() !!}
     @endtypography
-    @if (!empty($post->callToActionItems['floating']['icon']) && !empty($post->callToActionItems['floating']['wrapper']))
-        @element($post->callToActionItems['floating']['wrapper'] ?? [])
-            @icon($post->callToActionItems['floating']['icon'])
+    @if (!empty($callToActionItems['floating']['icon']) && !empty($callToActionItems['floating']['wrapper']))
+        @element($callToActionItems['floating']['wrapper'] ?? [])
+            @icon($callToActionItems['floating']['icon'])
             @endicon
         @endelement
     @endif

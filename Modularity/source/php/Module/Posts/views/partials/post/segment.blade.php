@@ -2,32 +2,29 @@
     'layout' => 'card',
     'title' => $post->getTitle(),
     'context' => ['module.posts.segment'],
-    'tags' => $post->termsUnlinked,
-    'image' => $post->getImage(),
+    'tags' => $getTags($post),
+    'image' => $post->getImage() ?? false,
     'date'  => $showDate ? [
         'timestamp' => $getPostDateTimestamp($post),
         'format'    => $post->getArchiveDateFormat(),
-    ] : null,
-    'content' => $post->excerptShort,
+    ] : false,
+    'content' => $getExcerpt($post),
     'buttons' => [['text' => $lang['readMore'], 'href' => $post->getPermalink(), 'color' => 'primary']],
     'containerAware' => true,
-    'reverseColumns' => $imagePosition,
+    'reverseColumns' => !empty($imagePosition),
     'icon' => $post->getIcon() ? [
         'icon' => $post->getIcon()->getIcon(),
         'color' => 'white',
-    ] : null,
+    ] : false,
     'iconBackgroundColor' => $post->getIcon() ? $post->getIcon()->getCustomColor() : null,
-    'hasPlaceholder' => $post->hasPlaceholderImage,
+    'hasPlaceholder' => $postViewStates->get($post)->hasPlaceholderImage,
     'classList' => array_merge($classList ?? []),
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
-    @includeWhen(
-        !empty($post->callToActionItems['floating']['icon']),
-        'partials.floating'
-    )
+    @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
 
     @slot('aboveContent')
-        @includeWhen(!empty($post->readingTime), 'partials.read-time')
-        @includeWhen($post->commentCount !== false, 'partials.comment-count')
+        @includeWhen(!empty($getReadingTime($post)), 'partials.read-time')
+        @includeWhen($getCommentCount($post) !== false, 'partials.comment-count')
     @endslot
 @endsegment

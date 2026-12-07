@@ -1,16 +1,34 @@
 export {};
 
 declare global {
-	const municipioChatLocale: {
+	interface MunicipioChatLocale {
 		errorMessage: string;
-	};
+		chatClosed: string;
+		messageNotSent: string;
+		queuePosition: string;
+		agentLeftChatInactive: string;
+		userLeftChatInactive: string;
+		waitingForAgent: string;
+		agentJoinedChat: string;
+		agentLeftChat: string;
+		userLeftChat: string;
+		mailSent: string;
+		mailNotSent: string;
+	}
+
+	const municipioChatLocale: MunicipioChatLocale;
 
 	interface WpApiSettings {
 		root: string;
 		nonce?: string;
+		refreshNonce?: (nonce?: string) => Promise<string | null>;
 	}
 
 	const wpApiSettings: WpApiSettings;
+
+	type AvailableAssistants = {
+		[key: string]: string;
+	}
 
 	type ChatRole = "user" | "assistant";
 
@@ -24,22 +42,6 @@ declare global {
 		clearSessionForAssistant(assistantId: string): void;
 	}
 
-	interface ChatUtilsApi {
-		unsafeGetElement<T extends HTMLElement = HTMLElement>(id: string): T | null;
-		safeGetElement<T extends HTMLElement = HTMLElement>(id: string): T;
-		safeQueryElement<T extends Element = HTMLElement>(
-			selector: string,
-			parent?: Element | DocumentFragment | null,
-		): T;
-		appendMessageElement(
-			role: ChatRole,
-			parent: Element,
-			userTemplate: HTMLTemplateElement,
-			assistantTemplate: HTMLTemplateElement,
-		): Element;
-		renderMarkdown(text: string): string;
-	}
-
 	interface ChatSessionConfig {
 		assistantName: string | null;
 		apiRoot: string;
@@ -47,12 +49,21 @@ declare global {
 		fetchImpl?: typeof fetch;
 	}
 
-	interface ChatSessionFactory {
-		create(assistantName: string | null, persistSession?: boolean): ChatSession;
+	interface ChatIntegrationFactory {
+		async create(chat: any, uiManager: ChatUiManagerInterface, name: string, chatTemplate: HTMLTemplateElement | null): Promise<ChatIntegrationInterface|false>;
 	}
 
-	interface ChatUIDependencies {
-		utils: ChatUtilsApi;
-		sessionFactory: ChatSessionFactory;
+	interface ChatInitializerInterface {
+		init(name?: string|null): Promise<boolean>;
+		hasAvailableAssistant(): Promise<boolean>;
+	}
+
+	interface ChatIntegrationInterface {
+		init(): Promise<this|false>;
+		/**
+		 * A cheap check, run on page load, of whether the integration can start; init() runs when the
+		 * chat is opened. Integrations without it are counted as able to start.
+		 */
+		canStart?(): Promise<boolean>;
 	}
 }

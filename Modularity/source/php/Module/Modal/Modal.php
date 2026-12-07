@@ -47,15 +47,14 @@ class Modal extends \Modularity\Module
         $data['modalIsPanel'] = (bool) \intval($fields['modal']['is_panel']) ?? false;
         $data['modalSize'] = !empty($fields['modal']['size']) ? $fields['modal']['size'] : 'md';
         $data['modalPadding'] = !empty($fields['modal']['padding']) ? $fields['modal']['padding'] : 3;
-        $data['modalBorderRadius'] = $fields['modal']['border_radius'] = 'md';
+        $data['modalBorderRadius'] = $fields['modal']['border_radius'] ?? 'md';
 
         // Modal content
-        $modalContentPost = \Municipio\Helper\Post::preparePostObject($fields['modal']['content']);
-        $data['modalId'] = $modalContentPost->id ?? 0;
-        $data['modalContentTitle'] = $modalContentPost->postTitleFiltered ?? false;
-        $data['modalContent'] = $modalContentPost->postContentFiltered ?? false;
+        $modalContentPost = $fields['modal']['content'] ?? null;
 
-        return $data;
+        return array_merge($data, (new ModalContentViewData())->create(
+            $modalContentPost instanceof \WP_Post ? Post::convertWpPostToPostObject($modalContentPost) : null,
+        ));
     }
 
     public function registerPostType()

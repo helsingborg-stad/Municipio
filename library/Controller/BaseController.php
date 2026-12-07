@@ -3,6 +3,9 @@
 namespace Municipio\Controller;
 
 use AcfService\AcfService;
+use Municipio\Controller\Header\HeaderFactory;
+use Municipio\Controller\Header\Helper\LogoScrollShrinkSettings;
+use Municipio\Controller\Header\Helper\HeaderComponents;
 use Municipio\Controller\Navigation\Config\MenuConfig;
 use Municipio\Controller\Navigation\MenuBuilderInterface;
 use Municipio\Controller\Navigation\MenuDirector;
@@ -16,6 +19,7 @@ use Municipio\ImagePreload\Header\HeroImageModuleProvider;
 use Municipio\ImagePreload\Header\HeroImagePreloadResolver;
 use Municipio\ImagePreload\Header\HeroSidebarModuleProvider;
 use Municipio\ImagePreload\Header\HeroWidgetModuleProvider;
+use Municipio\PostObject\PostObjectInterface;
 use Municipio\Styleguide\Customize\ResolvePostTypeScope;
 use Municipio\Theme\Footer\FooterAreas;
 use WpService\WpService;
@@ -122,6 +126,7 @@ class BaseController
         $this->data['footerLogotype'] = $this->getLogotype($this->data['customizer']->footerLogotype ?? 'negative');
         $this->data['subfooterLogotype'] = $this->getSubfooterLogotype($this->data['customizer']->footerSubfooterLogotype ?? false);
         $this->data['footerBackgroundImageStyle'] = $this->getFooterBackgroundImageStyle();
+        $this->data['preFooterImageUrl'] = $this->getPreFooterImageUrl();
         $this->data['preFooterImageStyle'] = $this->getPreFooterImageStyle();
         $this->data['preFooterImageClassList'] = $this->getPreFooterImageClassList();
         $this->data['emblem'] = $this->getEmblem();
@@ -136,16 +141,24 @@ class BaseController
         $this->data['footerGridSize'] = floor(12 / $footerColumns);
         $this->data['footerAreas'] = $footerAreas;
 
-        // Header controllers
-        $headerClassName = '\\Municipio\\Controller\\Header\\Flexible';
-        if (class_exists($headerClassName)) {
-            $headerController = new $headerClassName(
-                $this->data['customizer'],
-                $this->wpService->isCustomizePreview()
-            );
-        }
+        // Header
+        $flexibleHeader = new \Municipio\Controller\Header\Flexible(
+            new HeaderFactory(
+                $this->data['customizer']
+            ),
+            new LogoScrollShrinkSettings($this->data['customizer'])
+        );
 
-        $this->data['headerData'] = isset($headerController) ? $headerController->getHeaderData() : [];
+        $this->data['headerData'] = $flexibleHeader->getHeaderData();
+
+        $logoScrollShrinkSettings = $flexibleHeader->getLogoScrollShrinkSettings($this->wpService->isCustomizePreview());
+        $this->data['logoScrollShrinkEnabled'] = $logoScrollShrinkSettings['enabled'];
+        $this->data['logoScrollShrinkOverlapMultiplier'] = $logoScrollShrinkSettings['overlapMultiplier'];
+        $this->data['logoScrollShrinkAspectRatio'] = $logoScrollShrinkSettings['aspectRatio'];
+
+        $this->data['hasSeparateBrandText'] = $this->getHeaderComponents()->has('brand-text');
+        $this->data['hasMegaMenu'] = $this->getHeaderComponents()->has('mega-menu');
+        $this->data['hasSearchModal'] = $this->getHeaderComponents()->has('search-modal');
 
         $this->menuDirector->setBuilder($this->menuBuilder);
 
@@ -421,6 +434,10 @@ class BaseController
         );
 
         $this->data['labels'] = (array) $this->data['lang'];
+
+        //Drawer "You are here" badge
+        $this->data['drawerCurrentBadgeClass'] = $this->isDrawerCurrentBadgeEnabled() ? 's-drawer-menu--current-badge' : '';
+        $this->data['drawerCurrentBadgeStyle'] = $this->getDrawerCurrentBadgeStyle();
 
         add_filter(
             'ComponentLibrary/Component/Lang',
@@ -822,7 +839,7 @@ class BaseController
             return false;
         }
 
-        return $this->headerContainsComponent('primary');
+        return $this->getHeaderComponents()->has('primary');
     }
 
     /**
@@ -831,23 +848,15 @@ class BaseController
     protected function hasDrawerMenu(): bool
     {
         return !empty($this->data['mobileMenu']['items'])
-            && $this->headerContainsComponent('drawer');
+            && $this->getHeaderComponents()->has('drawer');
     }
 
     /**
-     * Check if a component is rendered in the header.
+     * Get the components placed in the rendered headers.
      */
-    protected function headerContainsComponent(string $component): bool
+    protected function getHeaderComponents(): HeaderComponents
     {
-        foreach (['upperItems', 'lowerItems'] as $section) {
-            foreach (['left', 'center', 'right'] as $alignment) {
-                if (isset($this->data['headerData'][$section][$alignment][$component])) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return new HeaderComponents($this->data['headerData'] ?? []);
     }
 
     /**
@@ -856,7 +865,7 @@ class BaseController
     protected function anyPostHasImage(array $posts)
     {
         foreach ($posts as $post) {
-            if (!empty($post->images['thumbnail16:9']['src'])) {
+            if ($post instanceof PostObjectInterface && $post->getImage() !== null) {
                 return true;
             }
         }
@@ -1194,9 +1203,9 @@ class BaseController
     }
 
     /**
-     * Get the inline pre footer image style, or an empty string when no image is set.
+     * Get the escaped pre footer image url, or an empty string when no image is set.
      */
-    public function getPreFooterImageStyle(): string
+    public function getPreFooterImageUrl(): string
     {
         $preFooterImage = $this->data['customizer']->footerPreFooterImage ?? '';
 
@@ -1204,13 +1213,19 @@ class BaseController
             return '';
         }
 
-        $style = "background-image: url('" . esc_url($preFooterImage) . "');";
+        return esc_url($preFooterImage);
+    }
 
-        if ($this->isPreFooterImageTallerOnMobile()) {
-            $style .= ' --municipio-pre-footer-image-mobile-height: ' . $this->getPreFooterImageMobileHeight() . 'px;';
+    /**
+     * Get the inline pre footer image style (custom mobile height), or an empty string.
+     */
+    public function getPreFooterImageStyle(): string
+    {
+        if (!$this->isPreFooterImageTallerOnMobile()) {
+            return '';
         }
 
-        return $style;
+        return '--municipio-pre-footer-image-mobile-height: ' . $this->getPreFooterImageMobileHeight() . 'px;';
     }
 
     /**
@@ -1249,6 +1264,54 @@ class BaseController
         }
 
         return (int) max(100, min(400, (float) $height));
+    }
+
+    /**
+     * Whether the "You are here" badge should be shown in the drawer menu.
+     */
+    private function isDrawerCurrentBadgeEnabled(): bool
+    {
+        return (bool) ($this->data['customizer']->drawerCurrentBadge ?? false);
+    }
+
+    /**
+     * Get the inline style holding the drawer badge label, or an empty string when disabled.
+     */
+    public function getDrawerCurrentBadgeStyle(): string
+    {
+        if (!$this->isDrawerCurrentBadgeEnabled()) {
+            return '';
+        }
+
+        $label = $this->data['lang']->youAreHere ?? __('You are here', 'municipio');
+        $style = "--drawer-current-badge-label: '" . addcslashes((string) $label, "'\\") . "';";
+
+        $background = $this->sanitizeCssColor($this->data['customizer']->drawerCurrentBadgeColor ?? '');
+        if ($background !== '') {
+            $style .= ' --drawer-current-badge-background: ' . $background . ';';
+        }
+
+        $color = $this->sanitizeCssColor($this->data['customizer']->drawerCurrentBadgeTextColor ?? '');
+        if ($background !== '' && $color !== '') {
+            $style .= ' --drawer-current-badge-color: ' . $color . ';';
+        }
+
+        return $style;
+    }
+
+    /**
+     * Return the value if it is a hex, rgb(a) or CSS variable color, otherwise an empty string.
+     */
+    private function sanitizeCssColor(mixed $value): string
+    {
+        if (!is_string($value)) {
+            return '';
+        }
+
+        $value = trim($value);
+        $pattern = '/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[0-9.,%\s]+\)|var\(--[a-zA-Z0-9-]+\))$/';
+
+        return preg_match($pattern, $value) === 1 ? $value : '';
     }
 
     /**
