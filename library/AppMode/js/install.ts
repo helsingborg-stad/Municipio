@@ -35,9 +35,11 @@ const init = (): void => {
 	document.head.appendChild(link);
 
 	// An installed app always runs in app mode. iOS opens the page the app was added from (which may even have
-	// ?app=0), so an installed app outside app mode continues on the same page with ?app=1.
+	// ?app=0), so an installed app outside app mode reloads the same page with ?app=1. The address is changed with
+	// the History API, which only accepts the page's own origin, so the reload can never leave the site.
 	if (isInstalled() && !document.body.classList.contains("is-app-mode")) {
-		window.location.replace(appModeUrl(window.location.href));
+		window.history.replaceState(window.history.state, "", appModeUrl(window.location.href));
+		window.location.reload();
 	}
 };
 

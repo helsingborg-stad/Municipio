@@ -117,21 +117,10 @@ class AppMode implements Hookable
      */
     public function isActive(): bool
     {
-        if ($this->isActive !== null) {
-            return $this->isActive;
-        }
+        $this->isActive ??= $this->isEnabled()
+            && ($this->getRequestedChoice() ?? ($this->isAppUserAgent() || $this->hasCookie()));
 
-        if (!$this->isEnabled()) {
-            return $this->isActive = false;
-        }
-
-        $requested = $this->getRequestedChoice();
-
-        if ($requested !== null) {
-            return $this->isActive = $requested;
-        }
-
-        return $this->isActive = $this->isAppUserAgent() || $this->hasCookie();
+        return $this->isActive;
     }
 
     /**
