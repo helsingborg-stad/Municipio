@@ -14,6 +14,7 @@
                     'text' => $filter['label'],
                     'icon' => 'expand_all',
                     'size' => 'sm',
+                    'style' => 'basic',
                     'attributeList' => [
                         'data-js-posts-list-taxonomy-filter-button' => $filter['name'],
                         'popovertarget' => 'archive-filter-popover'

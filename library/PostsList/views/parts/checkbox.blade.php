@@ -1,8 +1,23 @@
-<fieldset class="c-field s-archive-filter__fieldset">
-    <legend class="c-field__label">{{ $filter['label'] }}</legend>
-    <div class="s-archive-filter__checkboxes">
-        @foreach ($filter['checkboxes'] as $checkbox)
-            @option($checkbox)@endoption
-        @endforeach
-    </div>
-</fieldset>
+@element([
+    'componentElement' => 'fieldset',
+    'classList' => [
+        'c-field',
+        's-archive-filter__fieldset'
+    ],
+    'attributeList' => [
+        'aria-labelledby' => $filter['id']
+    ]
+])
+    @include('parts.heading', ['itemCount' => count($filter['checkboxes'])])
+    @card([])
+        @card__body([
+            'classList' => [
+                's-archive-filter__checkboxes'
+            ]
+        ])
+            @foreach ($filter['checkboxes'] as $checkbox)
+                @option($checkbox)@endoption
+            @endforeach
+        @endcard__body
+    @endcard
+@endelement
