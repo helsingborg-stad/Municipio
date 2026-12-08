@@ -91,63 +91,16 @@
 }
     
 
-// A posts list (PostsList/views/posts-list) with events is a container, so that the events can adapt to the width
-// of the list: on a phone, and also in a narrow column on a larger screen. Only lists with events: other posts
-// lists and their cards are not affected.
-.s-posts-list:has(.s-posts-list-event) {
-    container: posts-list / inline-size;
+// A posts list (PostsList/views/posts-list) is a container for compressed cards (styleguide segment): on a phone,
+// and in a narrow column on a larger screen.
+.s-posts-list {
+    container: compressed-posts-list / inline-size;
 }
 
-// Events in a narrow posts list (PostsList/views/post/schema/Event): a compact row instead of a card, so that
-// more events fit on the screen. A small square image with the date badge on top, and the title (at most two
-// lines), place and time beside it. In a wider list, the card as usual.
-@container posts-list (width < #{map.get(var_default.$container-breakpoints-map, sm)}) {
-    .c-segment.c-segment--card.s-posts-list-event {
-        --s-posts-list-event--image: #{tokens.getCalculatedValue("", "space", 14)};
-
-        flex-direction: row;
-        align-items: flex-start;
-        gap: tokens.getCalculatedValue("", "space", 2);
-        min-height: 0;
-
-        .c-segment__image {
-            flex: 0 0 var(--s-posts-list-event--image);
-            width: var(--s-posts-list-event--image);
-            aspect-ratio: 1;
-        }
-
-        .c-segment__floating {
-            top: tokens.getCalculatedValue("", "space", 0.5);
-            right: auto;
-            left: tokens.getCalculatedValue("", "space", 0.5);
-        }
-
-        .c-segment__content {
-            flex: 1 1 0;
-            min-width: 0;
-            margin: 0;
-        }
-
-        .c-segment__content-card,
-        .c-segment__content-card.c-card.c-card--flat {
-            border: 0;
-            background: none;
-            box-shadow: none;
-        }
-
-        .c-segment__content-card .c-card__paint-container {
-            padding: 0;
-        }
-
-        // The base line height, so that the third line's accents (Å) do not show below the second.
-        h2 {
-            line-height: tokens.getRawValue("", "line-height-base");
-            display: -webkit-box;
-            overflow: hidden;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-        }
-    }
+// Events in a posts list (PostsList/views/post/schema/Event) are compressed cards in a narrow list: a small image
+// with the date badge, and the title, place and time beside it. Other cards in posts lists are not affected.
+.s-posts-list-event {
+    --c-segment--compressed: 1;
 }
 
 // The title on a single event (partials/schema/event/title-area), beside the date badge: one size step smaller
