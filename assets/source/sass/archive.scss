@@ -5,7 +5,9 @@
 }
 
 .s-archive-filter__popover {
-    min-width: min(100%, calc(tokens.getCalculatedValue("", "base", 50)));
+    min-width: min(100%, calc(tokens.getCalculatedValue("", "base", 60)));
+    max-height: 100%;
+    overflow-y: auto;
 }
 
 .s-archive-filter__popover-content {
