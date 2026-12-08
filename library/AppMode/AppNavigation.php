@@ -52,22 +52,23 @@ class AppNavigation
     public function getBar(): array
     {
         $activeIndex = $this->getActiveIndex();
-        $active      = $activeIndex === null ? null : array_values($this->items)[$activeIndex];
 
-        $title = $active !== null
-            ? (trim((string) ($active['description'] ?? '')) ?: (string) ($active['label'] ?? ''))
-            : $this->fallbackTitle;
-
-        if ($active === null) {
+        if ($activeIndex === null) {
             // A page outside the tabs (e.g. a link from content): go back home.
-            return ['title' => $title, 'backUrl' => $this->homeUrl];
+            return ['title' => $this->fallbackTitle, 'backUrl' => $this->homeUrl];
         }
 
-        $isTabRoot = $this->normalizePath((string) $active['href']) === $this->getCurrentPath();
+        $active   = array_values($this->items)[$activeIndex];
+        $tabTitle = trim((string) ($active['description'] ?? '')) ?: (string) ($active['label'] ?? '');
 
+        if ($this->normalizePath((string) $active['href']) === $this->getCurrentPath()) {
+            return ['title' => $tabTitle, 'backUrl' => null];
+        }
+
+        // A page below a tab: its own title, and back to the tab.
         return [
-            'title'   => $isTabRoot ? $title : (trim($this->fallbackTitle) ?: $title),
-            'backUrl' => $isTabRoot ? null : (string) $active['href'],
+            'title'   => trim($this->fallbackTitle) ?: $tabTitle,
+            'backUrl' => (string) $active['href'],
         ];
     }
 

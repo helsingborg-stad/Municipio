@@ -97,15 +97,7 @@ class AppMode implements Hookable
      */
     public function isActive(): bool
     {
-        if ($this->isActive !== null) {
-            return $this->isActive;
-        }
-
-        if (!$this->isEnabled()) {
-            return $this->isActive = false;
-        }
-
-        return $this->isActive = ($this->query[self::QUERY_ARG] ?? null) === '1';
+        return $this->isActive ??= $this->isEnabled() && ($this->query[self::QUERY_ARG] ?? null) === '1';
     }
 
     /**
