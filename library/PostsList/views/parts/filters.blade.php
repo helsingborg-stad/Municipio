@@ -29,7 +29,8 @@
     @popover([
         'id' => 'archive-filter-popover',
         'horizontalPlacement' => 'center',
-        'verticalPlacement' => 'center'
+        'verticalPlacement' => 'center',
+        'classList' => ['s-archive-filter__popover']
     ])
         @card([
             'classList' => ['s-archive-filter__popover-content']
