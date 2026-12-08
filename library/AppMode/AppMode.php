@@ -190,8 +190,6 @@ class AppMode implements Hookable
 
         $data['appConfig'] = [
             'pages'          => $this->settings->limitsPages() ? $this->getAppPages($startUrl) : null,
-            // The browser script shows the preview bar only outside the app (no token, not installed).
-            'userAgentToken' => $this->getUserAgentToken(),
         ];
 
         // Archive filters are collapsed behind a button in the app bar.

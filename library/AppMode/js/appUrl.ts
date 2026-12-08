@@ -10,17 +10,3 @@ export const withoutAppArg = (href: string): string => {
 	url.searchParams.delete(APP_QUERY_ARG);
 	return url.toString();
 };
-
-/** The same page on the website (?app=0 turns app mode off). */
-export const websiteUrl = (href: string): string => {
-	const url = new URL(href);
-	url.searchParams.set(APP_QUERY_ARG, "0");
-	return url.toString();
-};
-
-/**
- * Whether app mode is a preview in a regular browser: not the app (its user agent has the token)
- * and not installed on the home screen.
- */
-export const isPreview = (userAgent: string, token: string, isInstalled: boolean): boolean =>
-	!isInstalled && (token === "" || !userAgent.toLowerCase().includes(token.toLowerCase()));

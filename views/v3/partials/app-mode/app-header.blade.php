@@ -1,15 +1,4 @@
 {{-- App header: shown instead of the site header in app mode (component: @appHeader) --}}
-{{-- Preview in a regular browser (?app=1): shown by the script, never in the app or an installed web app --}}
-<div data-js-app-preview hidden>
-    @notice([
-        'type' => 'info',
-        'stretch' => true,
-        'icon' => ['icon' => 'smartphone', 'size' => 'md'],
-        'message' => ['text' => __('Preview of the app', 'municipio')],
-        'action' => ['text' => __('Show the website', 'municipio'), 'url' => '?app=0'],
-    ])
-    @endnotice
-</div>
 @appHeader([
     'id' => 'app-header',
     'title' => $appBar['title'] ?? '',

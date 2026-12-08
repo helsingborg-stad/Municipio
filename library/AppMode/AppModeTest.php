@@ -141,12 +141,6 @@ class AppModeTest extends TestCase
         $this->assertSame($items, $this->createSut()->removePrintItem($items));
     }
 
-    #[TestDox('passes the app identifier to the browser script')]
-    public function testUserAgentTokenInConfig(): void
-    {
-        $this->assertSame('MunicipioApp', $this->createSut(['app' => '1'])->addViewData([])['appConfig']['userAgentToken']);
-    }
-
     #[TestDox('adds the share button on single posts, unless turned off in the settings')]
     public function testShare(): void
     {

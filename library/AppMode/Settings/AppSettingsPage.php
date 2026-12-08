@@ -75,7 +75,7 @@ class AppSettingsPage implements Hookable
         $field['message'] = '<p>' . $this->wpService->escHtml($this->wpService->__('Give this link to the developer of the app. The app opens it to display the app view.', 'municipio')) . '</p>'
             . '<p><code>' . $url . '</code></p>'
             . '<p><a class="button" href="' . $url . '" target="_blank" rel="noopener">' . $this->wpService->escHtml($this->wpService->__('Preview the app', 'municipio')) . '</a></p>'
-            . '<p class="description">' . $this->wpService->escHtml($this->wpService->__('Opens the app view in a new tab. Choose "Show the website" to return to the website.', 'municipio')) . '</p>';
+            . '<p class="description">' . $this->wpService->escHtml($this->wpService->__('Opens the app view in a new tab.', 'municipio')) . '</p>';
 
         return $field;
     }

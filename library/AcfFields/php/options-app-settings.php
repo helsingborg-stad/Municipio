@@ -49,14 +49,6 @@ if (function_exists('acf_add_local_field_group')) {
                 'multiple' => 0,
             ],
             [
-                'key' => 'field_6b0a7a0000006',
-                'label' => __('App identifier', 'municipio'),
-                'name' => 'app_user_agent_token',
-                'type' => 'text',
-                'instructions' => __('The text the native app adds to its user agent, so the app preview notice can be hidden. Only change this together with the app.', 'municipio'),
-                'placeholder' => 'MunicipioApp',
-            ],
-            [
                 'key' => 'field_6b0a7a0000008',
                 'label' => __('Link for the app', 'municipio'),
                 'name' => '',

@@ -36,10 +36,10 @@ $_: kulturkortet;
 // App mode: the heading row is centered between the app header and the card (the same space as the
 // wrapper's gap above it).
 .is-app-mode .kulturkortet__content-wrapper {
-    padding-top: calc(var(--base, 8px) * 4);
+    padding-top: calc(var(--space, 1) * var(--base, 8px) * 4);
 }
 
 // App mode: a little less space inside the card, so that it fits on a phone.
 .is-app-mode .kulturkortet-ticket {
-    --kulturkortet-ticket--padding: calc(var(--base, 8px) * 2);
+    --kulturkortet-ticket--padding: calc(var(--space, 1) * var(--base, 8px) * 2);
 }

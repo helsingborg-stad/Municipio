@@ -1,7 +1,7 @@
 import { isInApp, type AppPages } from "./appPages";
-import { isPreview, websiteUrl, withoutAppArg } from "./appUrl";
+import { withoutAppArg } from "./appUrl";
 
-type AppConfig = { pages?: AppPages | null; userAgentToken?: string };
+type AppConfig = { pages?: AppPages | null };
 
 const getConfig = (): AppConfig => {
 	try {
@@ -10,10 +10,6 @@ const getConfig = (): AppConfig => {
 		return {};
 	}
 };
-
-const isInstalled = (): boolean =>
-	window.matchMedia?.("(display-mode: standalone)").matches === true ||
-	(window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
 /**
  * Set aria-pressed from our own state. The styleguide's AriaPressedToggler also flips aria-pressed
@@ -150,27 +146,10 @@ export const initForms = (config: AppConfig): void => {
     });
 };
 
-/**
- * Preview in a regular browser (?app=1): show a bar with a link back to the website.
- * Never shown in the app or in an installed web app.
- */
-const initPreviewBar = (config: AppConfig): void => {
-	const bar = document.querySelector<HTMLElement>("[data-js-app-preview]");
-	const link = bar?.querySelector<HTMLAnchorElement>("a");
-
-	if (!bar || !link || !isPreview(window.navigator.userAgent, config.userAgentToken ?? "", isInstalled())) {
-		return;
-	}
-
-	link.href = websiteUrl(window.location.href);
-	bar.hidden = false;
-};
-
 const init = (): void => {
 	const config = getConfig();
 
 	initForms(config);
-	initPreviewBar(config);
 	initExternalLinks(config);
 	initShareButtons();
 	initFiltersToggle();
