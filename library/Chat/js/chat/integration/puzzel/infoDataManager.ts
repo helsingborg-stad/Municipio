@@ -1,33 +1,46 @@
 import { getLocalizedString } from "../../helper/translations";
-
-/** Builds the localized info text added to the chat when participants join or leave. */
 class InfoDataManager implements InfoDataManagerInterface {
     public getWaitingForAgentInfoContent(): string {
         return getLocalizedString("waitingForAgent", "Waiting for an agent");
     }
 
-    public getAgentJoinedInfoContent(): string {
-        return getLocalizedString("agentJoinedChat", "Agent has joined the chat");
+    public getAgentJoinedInfoContent(agentName?: unknown): string {
+        return this.withAgentName(getLocalizedString("agentJoinedChat", "%s has joined the chat"), agentName);
     }
 
-    public getAgentLeftInfoContent(): string {
-        return getLocalizedString("agentLeftChat", "Agent has left the chat");
+    public getAgentLeftInfoContent(agentName?: unknown): string {
+        return this.withAgentName(getLocalizedString("agentLeftChat", "%s has left the chat"), agentName);
     }
 
     public getUserLeftInfoContent(): string {
         return getLocalizedString("userLeftChat", "User has left the chat");
     }
 
-    /** Returns the info text for a Puzzel event, or null if the event shows no info. */
-    public getInfoContentFromType(type: string, senderRole: string = "agent"): string | null {
+    public getMailSentInfoContent(): string {
+        return getLocalizedString("mailSent", "The conversation has been sent to your email");
+    }
+
+    public getMailNotSentInfoContent(): string {
+        return getLocalizedString("mailNotSent", "The conversation could not be sent to your email, please try again");
+    }
+
+    public getInfoContentFromType(type: string, senderRole: string = "agent", senderName?: unknown): string | null {
         switch (type) {
             case "participantJoinEvent":
-                return senderRole === "agent" ? this.getAgentJoinedInfoContent() : null;
+                return senderRole === "agent" ? this.getAgentJoinedInfoContent(senderName) : null;
             case "participantLeaveEvent":
-                return senderRole === "agent" ? this.getAgentLeftInfoContent() : this.getUserLeftInfoContent();
+                return senderRole === "agent" ? this.getAgentLeftInfoContent(senderName) : this.getUserLeftInfoContent();
             default:
                 return null;
         }
+    }
+
+    private withAgentName(text: string, agentName: unknown): string {
+        const name = typeof agentName === "string" && agentName.trim() !== ""
+            ? agentName.trim()
+            : getLocalizedString("agent", "Agent");
+
+        return text.replace("%s", () => name);
     }
 }
 

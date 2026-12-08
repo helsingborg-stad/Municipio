@@ -20,6 +20,12 @@ interface PuzzelIncomingMessageHandlerInterface {
 	handleConversationEvent(data: PuzzelConversationEvent): void;
 }
 
+interface PuzzelTitleHandlerInterface {
+	setAgentName(name: unknown): void;
+	clearAgentName(): void;
+	showTitle(): void;
+}
+
 interface PuzzelChatHistoryHandlerInterface {
 	load(conversationEvents: PuzzelConversationEvent[], metaDataEvents: PuzzelMetaDataEvent[]): void;
 }
@@ -41,8 +47,11 @@ interface ChatHandlerInterface {
 	isSessionEnded(): boolean;
 	onSessionEnded(listener: () => void): void;
 	startNewSession(): void;
-	addPendingMessage(): any;
-	deleteMessage(message: any): void;
+	setFooterContent(content: Node, reserveSpace?: boolean): void;
+	clearFooterContent(): void;
+	displayFooter(show: boolean): void;
+	showTypingIndicator(): void;
+	hideTypingIndicator(): void;
 	onBeforeMessageAdded(listener: (message: any) => void): void;
 	onTyping(listener: () => void): void;
 	markMessageFailed(message: any): void;
@@ -50,4 +59,5 @@ interface ChatHandlerInterface {
 	clearMessages(): void;
 	close(): void;
 	onElementClick(selector: string, listener: (event: Event) => void): void;
+	onFormSubmit(selector: string, listener: (form: HTMLFormElement) => void): void;
 }

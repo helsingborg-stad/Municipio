@@ -1,4 +1,7 @@
 import Puzzel from "./puzzel";
+import { downloadFile } from "../../helper/downloadFile";
+
+jest.mock("../../helper/downloadFile", () => ({ downloadFile: jest.fn() }));
 
 type Stored = { conversationData?: unknown; authenticationData?: unknown } | null;
 
@@ -16,6 +19,8 @@ const createPuzzel = ({
 } = {}) => {
 	let storage: Stored = stored;
 	const waitingInfo = { delete: jest.fn() };
+	const chatEndedActions = document.createElement("div");
+	const mailForm = createMailForm();
 	let sessionEnded = false;
 	const sessionEndedListeners: Array<() => void> = [];
 
@@ -29,11 +34,13 @@ const createPuzzel = ({
 			startConversation: jest.fn().mockResolvedValue({ conversationId: "new-conversation" }),
 			sendUserJoinEventToConversation: jest.fn().mockResolvedValue(undefined),
 			sendUserLeaveEvent: jest.fn().mockResolvedValue(undefined),
+			sendEmail: jest.fn().mockResolvedValue(undefined),
 			listenForMetaData: jest.fn().mockResolvedValue(undefined),
 			listenForConversation: jest.fn().mockResolvedValue(undefined),
 			listenForConversationStatus: jest.fn().mockResolvedValue(undefined),
 			stopListeningForConversationStatus: jest.fn(),
 			resetConversationId: jest.fn(),
+			downloadPdf: jest.fn().mockResolvedValue(new Blob(["pdf"], { type: "application/pdf" })),
 			getConversationStatus,
 		},
 		conversationStorageManager: {
@@ -53,6 +60,7 @@ const createPuzzel = ({
 		agentLeftHandler: { handleMetaDataEvent: jest.fn() },
 		agentJoinedHandler: { handleMetaDataEvent: jest.fn() },
 		chatHistoryHandler: { load: jest.fn() },
+		titleHandler: { setAgentName: jest.fn(), clearAgentName: jest.fn(), showTitle: jest.fn() },
 		chatStatusHandler: {
 			getStatus: jest.fn((statuses) => (statuses?.length ? statuses[statuses.length - 1] : null)),
 			getCurrentStatus: jest.fn(),
@@ -78,6 +86,10 @@ const createPuzzel = ({
 			clearMessages: jest.fn(),
 			close: jest.fn(),
 			onElementClick: jest.fn(),
+			onFormSubmit: jest.fn(),
+			setFooterContent: jest.fn(),
+			clearFooterContent: jest.fn(),
+			displayFooter: jest.fn(),
 		},
 		uiManager: {
 			setTitle: jest.fn(),
@@ -98,19 +110,25 @@ const createPuzzel = ({
 			getChatClosedBannerContent: jest.fn().mockReturnValue("Closed"),
 			getUserLeftContent: jest.fn().mockReturnValue("User left banner"),
 		},
+		footerDataManager: {
+			getChatEndedContent: jest.fn().mockReturnValue(chatEndedActions),
+			getMailFormContent: jest.fn().mockReturnValue(mailForm),
+		},
 		cachedAvailability: { isAvailable: isAvailableCached },
 		infoDataManager: {
 			getWaitingForAgentInfoContent: jest.fn().mockReturnValue("Waiting for an agent"),
 			getAgentJoinedInfoContent: jest.fn(),
 			getAgentLeftInfoContent: jest.fn(),
 			getUserLeftInfoContent: jest.fn().mockReturnValue("User left"),
+			getMailSentInfoContent: jest.fn().mockReturnValue("Mail sent"),
+			getMailNotSentInfoContent: jest.fn().mockReturnValue("Mail not sent"),
 			getInfoContentFromType: jest.fn(),
 		},
 	};
 
 	const puzzel = new Puzzel(deps as any);
 
-	return { puzzel, ...deps, waitingInfo, getStorage: () => storage };
+	return { puzzel, ...deps, waitingInfo, chatEndedActions, mailForm, getStorage: () => storage };
 };
 
 describe("Puzzel", () => {
@@ -124,7 +142,7 @@ describe("Puzzel", () => {
 
 	describe("check on page load", () => {
 		it.each([true, false])("uses the cached availability (%p) and starts nothing", async (available) => {
-			const { puzzel, cachedAvailability, puzzelAvailabilityManager, puzzelAuthenticator, uiManager, outgoingChatHandler } =
+			const { puzzel, cachedAvailability, puzzelAvailabilityManager, puzzelAuthenticator, titleHandler, outgoingChatHandler } =
 				createPuzzel({ isAvailableCached: jest.fn().mockResolvedValue(available) });
 
 			const canStart = await puzzel.canStart();
@@ -133,7 +151,7 @@ describe("Puzzel", () => {
 			expect(cachedAvailability.isAvailable).toHaveBeenCalledTimes(1);
 			expect(puzzelAvailabilityManager.isAvailable).not.toHaveBeenCalled();
 			expect(puzzelAuthenticator.authenticate).not.toHaveBeenCalled();
-			expect(uiManager.setTitle).not.toHaveBeenCalled();
+			expect(titleHandler.showTitle).not.toHaveBeenCalled();
 			expect(outgoingChatHandler.register).not.toHaveBeenCalled();
 		});
 
@@ -166,7 +184,7 @@ describe("Puzzel", () => {
 
 	describe("without an ongoing conversation", () => {
 		it("sets up the chat without starting a conversation when Puzzel is available", async () => {
-			const { puzzel, uiManager, puzzelAvailabilityManager, puzzelConversationManager, outgoingChatHandler, getStorage } = createPuzzel();
+			const { puzzel, uiManager, titleHandler, puzzelAvailabilityManager, puzzelConversationManager, outgoingChatHandler, getStorage } = createPuzzel();
 
 			const initialized = await puzzel.init();
 
@@ -176,7 +194,7 @@ describe("Puzzel", () => {
 			expect(puzzelConversationManager.listenForConversation).not.toHaveBeenCalled();
 			expect(getStorage()).toBeNull();
 			expect(outgoingChatHandler.register).toHaveBeenCalledTimes(1);
-			expect(uiManager.setTitle).toHaveBeenCalledWith("Puzzel Assistant");
+			expect(titleHandler.showTitle).toHaveBeenCalledTimes(1);
 			expect(uiManager.setAvatar).toHaveBeenCalledWith("https://example.com/puzzel.png");
 			expect(uiManager.clearActions).toHaveBeenCalledTimes(1);
 			expect(uiManager.addMinimizeAction).toHaveBeenCalledTimes(1);
@@ -313,6 +331,16 @@ describe("Puzzel", () => {
 	});
 
 	describe("with an ongoing conversation", () => {
+		it("shows the title after loading the history, so the agent named in it is kept", async () => {
+			const { puzzel, chatHistoryHandler, titleHandler } = createPuzzel({ stored: storedConversation });
+
+			await puzzel.init();
+
+			expect(titleHandler.showTitle).toHaveBeenCalledTimes(1);
+			expect(chatHistoryHandler.load.mock.invocationCallOrder[0])
+				.toBeLessThan(titleHandler.showTitle.mock.invocationCallOrder[0]);
+		});
+
 		it("resumes it and loads the history without starting a new conversation", async () => {
 			const { puzzel, puzzelAuthenticator, puzzelConversationManager, chatHistoryHandler, chatStatusHandler, conversationStorageManager, outgoingChatHandler } =
 				createPuzzel({ stored: storedConversation });
@@ -518,7 +546,7 @@ describe("Puzzel", () => {
 
 	describe("clear chat", () => {
 		it("clears the stored conversation, the visitor token and the messages, then closes the chat, when the clear chat button is clicked", async () => {
-			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, puzzelAuthenticator, getStorage } = createPuzzel({
+			const { puzzel, chatHandler, puzzelConversationManager, typingIndicatorHandler, conversationStorageManager, puzzelAuthenticator, titleHandler, getStorage } = createPuzzel({
 				stored: storedConversation,
 			});
 
@@ -540,6 +568,7 @@ describe("Puzzel", () => {
 			expect(puzzelAuthenticator.clearAuthentication).toHaveBeenCalledTimes(1);
 			expect(chatHandler.clearMessages).toHaveBeenCalledTimes(1);
 			expect(chatHandler.close).toHaveBeenCalledTimes(1);
+			expect(titleHandler.clearAgentName).toHaveBeenCalledTimes(1);
 			expect(getStorage()).toBeNull();
 		});
 
@@ -559,7 +588,7 @@ describe("Puzzel", () => {
 
 	describe("new chat", () => {
 		it("empties the chat and starts the new conversation with the user's next message", async () => {
-			const { puzzel, chatHandler, outgoingChatHandler, puzzelConversationManager, puzzelAuthenticator, conversationStorageManager, getStorage } =
+			const { puzzel, chatHandler, outgoingChatHandler, puzzelConversationManager, puzzelAuthenticator, conversationStorageManager, titleHandler, getStorage } =
 				createPuzzel({ stored: storedConversation });
 			await puzzel.init();
 
@@ -572,6 +601,7 @@ describe("Puzzel", () => {
 			expect(chatHandler.enable).toHaveBeenCalledTimes(1);
 			expect(conversationStorageManager.clearChatBubbleOpenState).not.toHaveBeenCalled();
 			expect(chatHandler.close).not.toHaveBeenCalled();
+			expect(titleHandler.clearAgentName).toHaveBeenCalledTimes(1);
 			expect(puzzelConversationManager.startConversation).not.toHaveBeenCalled();
 			expect(getStorage()).toBeNull();
 
@@ -591,6 +621,226 @@ describe("Puzzel", () => {
 				.toBeLessThan(puzzelConversationManager.resetConversationId.mock.invocationCallOrder[0]);
 		});
 	});
+	describe("chat ended footer", () => {
+		it("shows the PDF and mail buttons when the conversation ends", async () => {
+			const { puzzel, chatHandler, chatEndedActions } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+
+			chatHandler.endSession();
+
+			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(chatEndedActions, true);
+			expect(chatHandler.displayFooter).toHaveBeenCalledWith(true);
+		});
+
+		it("shows the buttons for a conversation that had already ended, e.g. reloaded after the agent left", async () => {
+			const { puzzel, chatHandler, chatHistoryHandler } = createPuzzel({ stored: storedConversation });
+			chatHistoryHandler.load.mockImplementation(() => chatHandler.endSession());
+
+			await puzzel.init();
+
+			expect(chatHandler.setFooterContent).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not show the buttons when the chat is closed before a conversation started", async () => {
+			const isAvailable = jest.fn().mockResolvedValueOnce(true).mockResolvedValue(false);
+			const { puzzel, outgoingChatHandler, chatHandler } = createPuzzel({ isAvailable });
+			await puzzel.init();
+
+			await getConversationStarter(outgoingChatHandler).ensureConversation();
+
+			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
+			expect(chatHandler.setFooterContent).not.toHaveBeenCalled();
+		});
+
+		it("does not show anything when the template has no buttons", async () => {
+			const { puzzel, chatHandler, footerDataManager } = createPuzzel({ stored: storedConversation });
+			footerDataManager.getChatEndedContent.mockReturnValue(null);
+			await puzzel.init();
+
+			chatHandler.endSession();
+
+			expect(chatHandler.setFooterContent).not.toHaveBeenCalled();
+		});
+
+		it.each([["New chat", "[data-js-new-chat]"], ["Clear chat", "[data-js-clear-chat]"]])(
+			"removes the buttons on %s",
+			async (_label, selector) => {
+				const { puzzel, chatHandler } = createPuzzel({ stored: storedConversation });
+				await puzzel.init();
+				chatHandler.endSession();
+
+				getClickListener(chatHandler, selector)(new Event("click"));
+
+				expect(chatHandler.clearFooterContent).toHaveBeenCalledTimes(1);
+				expect(chatHandler.displayFooter).toHaveBeenLastCalledWith(false);
+			},
+		);
+	});
+
+	describe("get PDF", () => {
+		beforeEach(() => {
+			jest.useFakeTimers({ now: new Date(2026, 11, 7, 14, 30) });
+			(downloadFile as jest.Mock).mockClear();
+		});
+
+		afterEach(() => {
+			jest.useRealTimers();
+		});
+
+		it("downloads the conversation's transcript as a PDF named after today's date", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			const pdf = new Blob(["transcript"], { type: "application/pdf" });
+			puzzelConversationManager.downloadPdf.mockResolvedValue(pdf);
+
+			getClickListener(chatHandler, "[data-js-get-pdf]")(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(puzzelConversationManager.downloadPdf).toHaveBeenCalledTimes(1);
+			expect(downloadFile).toHaveBeenCalledWith(pdf, "chat-2026-12-07.pdf");
+		});
+
+		it("downloads it only once when clicked again while it is being fetched", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			const listener = getClickListener(chatHandler, "[data-js-get-pdf]");
+
+			listener(new Event("click"));
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(puzzelConversationManager.downloadPdf).toHaveBeenCalledTimes(2);
+			expect(downloadFile).toHaveBeenCalledTimes(2);
+		});
+
+		it("does nothing without a conversation, e.g. after it was cleared", async () => {
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel();
+			await puzzel.init();
+
+			getClickListener(chatHandler, "[data-js-get-pdf]")(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(puzzelConversationManager.downloadPdf).not.toHaveBeenCalled();
+			expect(downloadFile).not.toHaveBeenCalled();
+		});
+
+		it("logs the error and allows a new try when the PDF could not be fetched", async () => {
+			const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+			const { puzzel, chatHandler, puzzelConversationManager } = createPuzzel({ stored: storedConversation });
+			await puzzel.init();
+			puzzelConversationManager.downloadPdf.mockRejectedValueOnce(new Error("400 Bad Request"));
+			const listener = getClickListener(chatHandler, "[data-js-get-pdf]");
+
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(downloadFile).not.toHaveBeenCalled();
+			expect(consoleError).toHaveBeenCalledWith("Failed to download the conversation as PDF.", expect.any(Error));
+
+			listener(new Event("click"));
+			await jest.runAllTimersAsync();
+
+			expect(downloadFile).toHaveBeenCalledTimes(1);
+			consoleError.mockRestore();
+		});
+	});
+
+	describe("mail me", () => {
+		const endConversation = async () => {
+			const created = createPuzzel({ stored: storedConversation });
+			await created.puzzel.init();
+			created.chatHandler.endSession();
+			created.chatHandler.setFooterContent.mockClear();
+
+			return created;
+		};
+
+		const submitMailForm = async (
+			{ chatHandler, mailForm }: { chatHandler: { onFormSubmit: jest.Mock }; mailForm: HTMLFormElement },
+			email = "visitor@example.com",
+		) => {
+			(mailForm.querySelector('input[name="email"]') as HTMLInputElement).value = email;
+			const call = chatHandler.onFormSubmit.mock.calls.find(([selector]) => selector === "[data-js-mail-form]");
+			await call![1](mailForm);
+		};
+
+		it("replaces the chat ended buttons with the mail form", async () => {
+			const { chatHandler, mailForm } = await endConversation();
+
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(mailForm, true);
+			expect(chatHandler.displayFooter).toHaveBeenLastCalledWith(true);
+		});
+
+		it("does not show the form without a conversation, e.g. after it was cleared", async () => {
+			const { chatHandler } = await endConversation();
+			getClickListener(chatHandler, "[data-js-clear-chat]")(new Event("click"));
+
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			expect(chatHandler.setFooterContent).not.toHaveBeenCalled();
+		});
+
+		it("shows the chat ended buttons again when the form is cancelled", async () => {
+			const { chatHandler, chatEndedActions } = await endConversation();
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			getClickListener(chatHandler, "[data-js-mail-cancel]")(new Event("click"));
+
+			expect(chatHandler.setFooterContent).toHaveBeenLastCalledWith(chatEndedActions, true);
+		});
+
+		it("emails the conversation to the given address, tells the user, and shows the chat ended buttons again", async () => {
+			const created = await endConversation();
+			const { chatHandler, puzzelConversationManager, chatEndedActions } = created;
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			await submitMailForm(created, "  visitor@example.com ");
+
+			expect(puzzelConversationManager.sendEmail).toHaveBeenCalledWith("visitor@example.com");
+			expect(chatHandler.addInfo).toHaveBeenLastCalledWith("Mail sent");
+			expect(chatHandler.setFooterContent).toHaveBeenLastCalledWith(chatEndedActions, true);
+		});
+
+		it("keeps the form and tells the user when the email could not be sent", async () => {
+			const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+			const created = await endConversation();
+			const { chatHandler, puzzelConversationManager, mailForm } = created;
+			puzzelConversationManager.sendEmail.mockRejectedValueOnce(new Error("400 Bad Request"));
+			getClickListener(chatHandler, "[data-js-mail-me]")(new Event("click"));
+
+			await submitMailForm(created);
+
+			expect(chatHandler.addInfo).toHaveBeenLastCalledWith("Mail not sent");
+			expect(chatHandler.setFooterContent).toHaveBeenLastCalledWith(mailForm, true);
+			expect(consoleError).toHaveBeenCalledWith("Failed to email the conversation.", expect.any(Error));
+			consoleError.mockRestore();
+		});
+
+		it("sends it only once when submitted again while it is being sent", async () => {
+			const created = await endConversation();
+			let resolveSend: () => void = () => {};
+			created.puzzelConversationManager.sendEmail.mockImplementationOnce(() => new Promise<void>((resolve) => { resolveSend = resolve; }));
+
+			const first = submitMailForm(created);
+			await submitMailForm(created);
+			resolveSend();
+			await first;
+
+			expect(created.puzzelConversationManager.sendEmail).toHaveBeenCalledTimes(1);
+		});
+
+		it("does not send anything without an address", async () => {
+			const created = await endConversation();
+
+			await submitMailForm(created, "   ");
+
+			expect(created.puzzelConversationManager.sendEmail).not.toHaveBeenCalled();
+		});
+	});
 });
 
 function getClickListener(chatHandler: { onElementClick: jest.Mock }, selector: string): (event: Event) => void {
@@ -605,4 +855,11 @@ function getClickListener(chatHandler: { onElementClick: jest.Mock }, selector: 
 
 function getConversationStarter(outgoingChatHandler: { register: jest.Mock }): PuzzelConversationStarterInterface {
 	return outgoingChatHandler.register.mock.calls[0][0];
+}
+
+function createMailForm(): HTMLFormElement {
+	const form = document.createElement("form");
+	form.setAttribute("data-js-mail-form", "");
+	form.innerHTML = '<input type="email" name="email">';
+	return form;
 }

@@ -10735,6 +10735,26 @@ msgstr "Expanderbar lista"
 
 #: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:50
 msgctxt "design-builder-component-data"
+msgid "AppFooter"
+msgstr "Appsidfot"
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:51
+msgctxt "design-builder-component-data"
+msgid "AppHeader"
+msgstr "Appsidhuvud"
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:52
+msgctxt "design-builder-component-data"
+msgid "The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item."
+msgstr "AppFooter-komponenten är flikfältet längst ner på en webbplats som visas som en app: en vågrät navigering med en ikon och en etikett per menyalternativ."
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:53
+msgctxt "design-builder-component-data"
+msgid "The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite."
+msgstr "AppHeader-komponenten är fältet högst upp på en webbplats som visas som en app: en titel, en valfri bakåtknapp och plats för åtgärder som att dela eller favoritmarkera."
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:50
+msgctxt "design-builder-component-data"
 msgid "Avatar"
 msgstr "Avatar"
 

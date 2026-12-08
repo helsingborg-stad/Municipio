@@ -20,12 +20,19 @@ interface BannerDataManagerInterface {
     getClearChatButton(): Node;
 }
 
+interface FooterDataManagerInterface {
+    getChatEndedContent(): Node | null;
+    getMailFormContent(): Node | null;
+}
+
 interface InfoDataManagerInterface {
     getWaitingForAgentInfoContent(): string;
-    getAgentJoinedInfoContent(): string;
-    getAgentLeftInfoContent(): string;
+    getAgentJoinedInfoContent(agentName?: unknown): string;
+    getAgentLeftInfoContent(agentName?: unknown): string;
     getUserLeftInfoContent(): string;
-    getInfoContentFromType(type: string, senderRole?: string): string | null;
+    getMailSentInfoContent(): string;
+    getMailNotSentInfoContent(): string;
+    getInfoContentFromType(type: string, senderRole?: string, senderName?: unknown): string | null;
 }
 
 interface PuzzelConversationManagerInterface {
@@ -46,6 +53,8 @@ interface PuzzelConversationManagerInterface {
     getCurrentConversation(): Promise<PuzzelConversationEvent[]>;
     getCurrentMetaData(): Promise<PuzzelMetaDataEvent[]>;
     getConversationStatus(): Promise<PuzzelConversationStatusResponse[]>;
+    downloadPdf(): Promise<Blob>;
+    sendEmail(to: string): Promise<void>;
 }
 
 interface PuzzelAvailabilityManagerInterface {
@@ -163,10 +172,12 @@ type PuzzelDependencies = {
     agentLeftHandler: MetaDataHandler;
     agentJoinedHandler: MetaDataHandler;
     chatHistoryHandler: PuzzelChatHistoryHandlerInterface;
+    titleHandler: PuzzelTitleHandlerInterface;
     chatStatusHandler: PuzzelChatStatusHandlerInterface;
     chatHandler: ChatHandlerInterface;
     uiManager: ChatUiManagerInterface;
     puzzelConfig: PuzzelConfigInterface;
     bannerDataManager: BannerDataManagerInterface;
+    footerDataManager: FooterDataManagerInterface;
     infoDataManager: InfoDataManagerInterface;
 };

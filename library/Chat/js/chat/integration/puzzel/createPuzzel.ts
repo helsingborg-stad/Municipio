@@ -1,15 +1,18 @@
+import DownloadPdf from "./api/downloadPdf";
 import GetConversation from "./api/getConversation";
 import GetChatOpen from "./api/getChatOpen";
 import GetQueueInfo from "./api/getQueueInfo";
 import GetConversationStatus from "./api/getConversationStatus";
 import GetMetaData from "./api/getMetaData";
 import SendMetadata from "./api/sendMetadata";
+import SendEmail from "./api/sendEmail";
 import SendUserMessage from "./api/sendUserMessage";
 import StartConversation from "./api/startConversation";
 import ConversationStorageManager from "./authentication/conversationStorageManager";
 import PuzzelAuthenticator from "./authentication/puzzelAuthenticator";
 import ChatHandler from "./handler/chatHandler";
 import PuzzelAgentJoinedHandler from "./handler/puzzelAgentJoinedHandler";
+import PuzzelTitleHandler from "./handler/puzzelTitleHandler";
 import PuzzelAgentLeftHandler from "./handler/puzzelAgentLeftHandler";
 import PuzzelChatHistoryHandler from "./handler/puzzelChatHistoryHandler";
 import PuzzelChatStatusHandler from "./handler/puzzelChatStatusHandler";
@@ -22,6 +25,7 @@ import CachedPuzzelAvailability from "./cachedPuzzelAvailability";
 import { SESSION_ID_KEY } from "../../enums";
 import PuzzelConversationManager from "./puzzelConversationManager";
 import BannerDataManager from "./bannerDataManager";
+import FooterDataManager from "./footerDataManager";
 import InfoDataManager from "./infoDataManager";
 
 export function createPuzzel(
@@ -51,13 +55,17 @@ export function createPuzzel(
         new GetConversation(puzzelConfig, puzzelAuthenticator),
         new SendUserMessage(puzzelConfig, puzzelAuthenticator),
         new GetConversationStatus(puzzelConfig, puzzelAuthenticator),
+        new DownloadPdf(puzzelConfig, puzzelAuthenticator),
+        new SendEmail(puzzelConfig, puzzelAuthenticator),
         conversationStorageManager,
     );
 
     const bannerDataManager = new BannerDataManager(chatTemplate);
+    const footerDataManager = new FooterDataManager(chatTemplate);
     const infoDataManager = new InfoDataManager();
     const chatHandler = new ChatHandler(chat);
     const puzzelTypingIndicatorHandler = new PuzzelTypingIndicatorHandler(chatHandler);
+    const titleHandler = new PuzzelTitleHandler(uiManager, puzzelConfig);
 
     return new Puzzel({
         puzzelAuthenticator,
@@ -69,13 +77,15 @@ export function createPuzzel(
         incomingMessageHandler: new PuzzelIncomingMessageHandler(chatHandler, puzzelTypingIndicatorHandler),
         outgoingChatHandler: new PuzzelOutgoingChatHandler(chatHandler, puzzelConversationManager),
         agentLeftHandler: new PuzzelAgentLeftHandler(chatHandler, bannerDataManager, infoDataManager),
-        agentJoinedHandler: new PuzzelAgentJoinedHandler(chatHandler, infoDataManager),
-        chatHistoryHandler: new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager),
+        agentJoinedHandler: new PuzzelAgentJoinedHandler(chatHandler, infoDataManager, titleHandler),
+        chatHistoryHandler: new PuzzelChatHistoryHandler(chatHandler, infoDataManager, bannerDataManager, titleHandler),
+        titleHandler,
         chatStatusHandler: new PuzzelChatStatusHandler(chatHandler, puzzelConversationManager, bannerDataManager),
         chatHandler,
         uiManager,
         puzzelConfig,
         bannerDataManager,
+        footerDataManager,
         infoDataManager,
     });
 }

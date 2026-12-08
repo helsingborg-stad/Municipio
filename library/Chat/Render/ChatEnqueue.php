@@ -55,8 +55,12 @@ class ChatEnqueue implements Hookable
                     'Waiting for an agent',
                     'municipio',
                 ),
+                'agent' => $this->wpService->__(
+                    'Agent',
+                    'municipio',
+                ),
                 'agentJoinedChat' => $this->wpService->__(
-                    'Agent has joined the chat',
+                    '%s has joined the chat',
                     'municipio',
                 ),
                 'userLeftChat' => $this->wpService->__(
@@ -64,9 +68,17 @@ class ChatEnqueue implements Hookable
                     'municipio',
                 ),
                 'agentLeftChat' => $this->wpService->__(
-                    'Agent has left the chat',
+                    '%s has left the chat',
                     'municipio',
-                )
+                ),
+                'mailSent' => $this->wpService->__(
+                    'The conversation has been sent to your email',
+                    'municipio',
+                ),
+                'mailNotSent' => $this->wpService->__(
+                    'The conversation could not be sent to your email, please try again',
+                    'municipio',
+                ),
             ]);
 
         $this->enqueue->add('css/chat.css');

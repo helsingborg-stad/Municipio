@@ -64,12 +64,26 @@ class ChatHandler implements ChatHandlerInterface {
 		}
 	}
 
-	public addPendingMessage(): any {
-		return this.chat.addPendingMessage();
+	public displayFooter(show: boolean): void {
+		show ? this.chat.showFooter() : this.chat.hideFooter();
 	}
 
-	public deleteMessage(message: any): void {
-		this.chat.deleteMessage(message);
+	/** Replaces everything in the footer. Pass a single element, not a DocumentFragment. */
+	public setFooterContent(content: Node, reserveSpace: boolean = false): void {
+		this.chat.setFooterContent(content, { reserveSpace });
+	}
+
+	/** Hiding the footer keeps its content, and the typing indicator shows the footer again, so clear it too. */
+	public clearFooterContent(): void {
+		this.chat.clearFooterContent();
+	}
+
+	public showTypingIndicator(): void {
+		this.chat.showTypingIndicator();
+	}
+
+	public hideTypingIndicator(): void {
+		this.chat.hideTypingIndicator();
 	}
 
 	public onBeforeMessageAdded(listener: (message: any) => void): void {
@@ -119,6 +133,16 @@ class ChatHandler implements ChatHandlerInterface {
 		this.chat.getElement().addEventListener("click", (event: Event) => {
 			if (event.target instanceof Element && event.target.closest(selector)) {
 				listener(event);
+			}
+		});
+	}
+
+	/** Delegated like onElementClick. The form is never sent to its action, the listener handles it instead. */
+	public onFormSubmit(selector: string, listener: (form: HTMLFormElement) => void): void {
+		this.chat.getElement().addEventListener("submit", (event: Event) => {
+			if (event.target instanceof HTMLFormElement && event.target.matches(selector)) {
+				event.preventDefault();
+				listener(event.target);
 			}
 		});
 	}

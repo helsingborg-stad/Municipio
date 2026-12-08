@@ -21,6 +21,7 @@ class ChatEndpoint extends RestApiEndpoint
         private PIIRedactorFactoryInterface $piiRedactorFactory,
         private ChatAssistantIntegrationInterface $integration,
         private RegisterRestRoute $wpService,
+        private \Psr\Log\LoggerInterface $logger,
     ) {}
 
     public function handleRegisterRestRoute(): bool
@@ -126,7 +127,7 @@ class ChatEndpoint extends RestApiEndpoint
 
     private function logRedactionError(\Throwable $error): void
     {
-        error_log(
+        $this->logger->error(
             sprintf(
                 '[ChatEndpoint] PII redaction failed: %s',
                 $error->getMessage(),

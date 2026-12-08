@@ -134,4 +134,85 @@
         ]
     ])
     @endbutton
+
+    {{-- Shown in the chat footer once a chat has ended. The footer takes a single element, so the buttons are wrapped. --}}
+    @element([
+        'classList' => [
+            'u-display--flex'
+        ],
+        'attributeList' => [
+            'data-js-chat-ended-actions' => true,
+            'style' => 'gap: var(--base, 8px)'
+        ]
+    ])
+        @button([
+            'attributeList' => [
+                'data-js-get-pdf' => true
+            ],
+            'icon' => 'picture_as_pdf',
+            'text' => $lang['getPdf']
+        ])
+        @endbutton
+        @button([
+            'attributeList' => [
+                'data-js-mail-me' => true
+            ],
+            'icon' => 'mail',
+            'text' => $lang['mailMe']
+        ])
+        @endbutton
+    @endelement
+
+    @form([
+        'validation' => false,
+        'classList' => [
+            'u-display--flex',
+            'u-flex-direction--column'
+        ],
+        'attributeList' => [
+            'data-js-mail-form' => true,
+            'style' => 'gap: var(--base, 8px)',
+        ]
+    ])
+        @field([
+            'type' => 'email',
+            'name' => 'email',
+            'label' => $lang['email'],
+            'placeholder' => $lang['emailPlaceholder'],
+            'required' => true,
+            'fieldAttributeList' => [
+                'autocomplete' => 'email'
+            ]
+        ])
+        @endfield
+        @element([
+            'classList' => [
+                'u-display--flex',
+                'u-justify-content--end'
+            ],
+            'attributeList' => [
+                'style' => 'gap: var(--base, 8px)'
+            ]
+        ])
+            @button([
+                'type' => 'button',
+                'icon' => 'arrow_back',
+                'text' => $lang['cancel'],
+                'style' => 'outlined',
+                'color' => 'primary',
+                'reversePositions' => true,
+                'attributeList' => [
+                    'data-js-mail-cancel' => true
+                ]
+            ])
+            @endbutton
+            @button([
+                'type' => 'submit',
+                'icon' => 'send',
+                'text' => $lang['send'],
+                'color' => 'primary'
+            ])
+            @endbutton
+        @endelement
+    @endelement
 @endelement

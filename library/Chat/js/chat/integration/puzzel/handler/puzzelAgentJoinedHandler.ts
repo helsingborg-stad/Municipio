@@ -2,6 +2,7 @@ class PuzzelAgentJoinedHandler implements MetaDataHandler {
 	public constructor(
 		private chatHandler: ChatHandlerInterface,
 		private infoDataManager: InfoDataManagerInterface,
+		private titleHandler: PuzzelTitleHandlerInterface,
 	) {
 	}
 
@@ -10,8 +11,9 @@ class PuzzelAgentJoinedHandler implements MetaDataHandler {
             return false;
         }
 
+		this.titleHandler.setAgentName(data.senderName);
 		this.chatHandler.displayBanner(false);
-		this.chatHandler.addInfo(this.infoDataManager.getAgentJoinedInfoContent());
+		this.chatHandler.addInfo(this.infoDataManager.getAgentJoinedInfoContent(data.senderName));
 		this.chatHandler.enable();
         return true;
 	}
