@@ -5,6 +5,7 @@
 ])
     @typography([
         'element' => 'h2',
+        'id' => $filter['id'],
         'attributeList' => [
             'style' => 'line-height: unset;'
         ]
