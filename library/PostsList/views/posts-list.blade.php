@@ -43,5 +43,10 @@
             @include('parts.pagination')
         @endelement
     @endif
+    @if($archiveLinkEnabled() && !empty($getArchiveLinkArguments()))
+        @element(['classList' => ['o-layout-grid--col-span-12']])
+            @include('parts.archive-link')
+        @endelement
+    @endif
     @endelement
 @endelement

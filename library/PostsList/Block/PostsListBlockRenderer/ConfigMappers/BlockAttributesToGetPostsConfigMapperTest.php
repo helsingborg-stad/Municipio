@@ -29,6 +29,7 @@ class BlockAttributesToGetPostsConfigMapperTest extends TestCase
         static::assertSame(['custom_post'], $config->getPostTypes());
         static::assertSame(5, $config->getPostsPerPage());
         static::assertFalse($config->paginationEnabled());
+        static::assertFalse($config->archiveLinkEnabled());
         static::assertSame('date', $config->getOrderBy());
         static::assertSame(OrderDirection::DESC, $config->getOrder());
         static::assertNotEmpty($config->getTerms());
@@ -95,6 +96,23 @@ class BlockAttributesToGetPostsConfigMapperTest extends TestCase
         $config = (new BlockAttributesToGetPostsConfigMapper($wpService))->map($attributes);
 
         static::assertTrue($config->isFacettingTaxonomyQueryEnabled());
+    }
+
+    #[TestDox('maps the archive link attribute to the get posts config')]
+    public function testMapWithArchiveLinkEnabled(): void
+    {
+        $wpService = new class implements GetTerms {
+            public function getTerms(array|string $args = [], array|string $deprecated = ''): array|string|\WP_Error
+            {
+                return [];
+            }
+        };
+        $attributes = static::getDefaultAttributes();
+        $attributes['archiveLinkEnabled'] = true;
+
+        $config = (new BlockAttributesToGetPostsConfigMapper($wpService))->map($attributes);
+
+        static::assertTrue($config->archiveLinkEnabled());
     }
 
     private static function getDefaultAttributes(): array

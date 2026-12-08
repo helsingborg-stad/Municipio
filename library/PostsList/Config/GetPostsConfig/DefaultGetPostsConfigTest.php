@@ -35,6 +35,13 @@ class DefaultGetPostsConfigTest extends TestCase
         $this->assertTrue($config->paginationEnabled());
     }
 
+    #[TestDox('archiveLinkEnabled returns false by default')]
+    public function testArchiveLinkEnabled(): void
+    {
+        $config = new DefaultGetPostsConfig();
+        $this->assertFalse($config->archiveLinkEnabled());
+    }
+
     #[TestDox('isFacettingTaxonomyQueryEnabled returns false by default')]
     public function testIsFacettingTaxonomyQueryEnabled(): void
     {

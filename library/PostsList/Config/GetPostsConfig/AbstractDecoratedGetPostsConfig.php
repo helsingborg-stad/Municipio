@@ -44,6 +44,14 @@ abstract class AbstractDecoratedGetPostsConfig implements GetPostsConfigInterfac
     /**
      * @inheritDoc
      */
+    public function archiveLinkEnabled(): bool
+    {
+        return $this->innerConfig->archiveLinkEnabled();
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function isFacettingTaxonomyQueryEnabled(): bool
     {
         return $this->innerConfig->isFacettingTaxonomyQueryEnabled();

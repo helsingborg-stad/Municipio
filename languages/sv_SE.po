@@ -4862,6 +4862,12 @@ msgstr "Arkivmoduler"
 msgid "Archive"
 msgstr "Arkiv"
 
+#. translators: %s: post type name. In Swedish, use "%ssarkivet" so "Evenemang" becomes "Evenemangsarkivet".
+#: library/PostsList/ViewCallableProviders/ArchiveLink/GetArchiveLinkArguments.php:81
+#, php-format
+msgid "%s archive"
+msgstr "%ssarkivet"
+
 #: Modularity/source/php/Options/ArchivesList.php:20
 msgid "There's no archives to display"
 msgstr "Det finns inga arkiv att visa"
@@ -31446,6 +31452,10 @@ msgstr ""
 #: assets/dist/blocks/js/blocks.js:1
 msgid "Enable Pagination"
 msgstr ""
+
+#: assets/dist/blocks/js/blocks.js:1
+msgid "Enable archive link"
+msgstr "Aktivera arkivlänk"
 
 #: assets/dist/blocks/js/blocks.js:1
 msgid "Date From"
