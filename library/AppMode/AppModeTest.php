@@ -51,6 +51,8 @@ class AppModeTest extends TestCase
         $wpService = $this->wpService = new FakeWpService([...[
             'addAction'          => true,
             'addFilter'          => true,
+            'addQueryArg'        => fn($key, $value, $url) => $url . (str_contains($url, '?') ? '&' : '?') . $key . '=' . $value,
+            'removeQueryArg'     => fn($key, $url) => $url,
             'applyFilters'       => fn($hook, $value) => $value,
             'homeUrl'            => fn($path = '') => 'https://kulturkortet.se' . $path,
             'isSingular'         => false,
@@ -59,42 +61,16 @@ class AppModeTest extends TestCase
             'getBloginfo'        => 'Kulturkortet',
         ], ...$wp]);
 
-        return new AppMode($wpService, $this->createMock(EnqueueManagerInterface::class), $this->createSettings($settings), $query, $cookies, $userAgent, $requestUri);
+        return new AppMode($wpService, $this->createMock(EnqueueManagerInterface::class), $this->createSettings($settings), $query, $requestUri);
     }
 
-    #[TestDox('is active in the app (user agent token), with ?app=1 or the app mode cookie')]
-    public function testIsActive(): void
+    public function testModeIsSelectedOnlyByQueryString(): void
     {
-        $this->assertTrue($this->createSut([], [], [], self::APP)->isActive());
         $this->assertTrue($this->createSut(['app' => '1'])->isActive());
-        $this->assertTrue($this->createSut([], [AppMode::COOKIE_NAME => '1'])->isActive());
-    }
-
-    #[TestDox('regular visitors always see the website')]
-    public function testRegularVisitorsSeeTheWebsite(): void
-    {
         $this->assertFalse($this->createSut()->isActive());
-        $this->assertFalse($this->createSut([], ['municipio_app_mode' => '1'])->isActive(), 'Old one-year cookie is ignored');
-    }
-
-    #[TestDox('?app=0 turns app mode off, even in the app')]
-    public function testQueryTurnsOff(): void
-    {
-        $this->assertFalse($this->createSut(['app' => '0'], [AppMode::COOKIE_NAME => '1'])->isActive());
+        $this->assertFalse($this->createSut([], ['municipio_app' => '1'], [], self::APP)->isActive());
         $this->assertFalse($this->createSut(['app' => '0'], [], [], self::APP)->isActive());
-    }
-
-    #[TestDox('is never active when app mode is turned off in the settings')]
-    public function testRequiresEnabledSetting(): void
-    {
-        $this->assertFalse($this->createSut(['app' => '1'], [], ['isEnabled' => false], self::APP)->isActive());
-    }
-
-    #[TestDox('uses the app identifier from the settings')]
-    public function testCustomUserAgentToken(): void
-    {
-        $this->assertTrue($this->createSut([], [], ['getUserAgentToken' => 'KulturkortetApp'], 'Mozilla KulturkortetApp/2')->isActive());
-        $this->assertFalse($this->createSut([], [], ['getUserAgentToken' => 'KulturkortetApp'], self::APP)->isActive());
+        $this->assertFalse($this->createSut(['app' => '1'], settings: ['isEnabled' => false])->isActive());
     }
 
     #[TestDox('adds body classes for app mode and its appearance')]
@@ -144,6 +120,18 @@ class AppModeTest extends TestCase
         );
     }
 
+    public function testAppPermalinks(): void
+    {
+        $settings = ['limitsPages' => true, 'getPageUrls' => ['https://kulturkortet.se/info/'], 'includesSubPages' => false];
+        $sut = $this->createSut(['app' => '1'], settings: $settings);
+        $this->assertSame('https://kulturkortet.se/info/?app=1', $sut->addAppToPermalink('https://kulturkortet.se/info/'));
+        $this->assertSame('https://kulturkortet.se/kalender/event/?app=1', $sut->addAppToPermalink('https://kulturkortet.se/kalender/event/'));
+        $this->assertSame('https://kulturkortet.se/info/child/', $sut->addAppToPermalink('https://kulturkortet.se/info/child/'));
+        $this->assertSame('https://other.example/info/', $sut->addAppToPermalink('https://other.example/info/'));
+        $this->assertSame('https://kulturkortet.se/info/', $this->createSut(settings: $settings)->addAppToPermalink('https://kulturkortet.se/info/'));
+        $this->assertSame('https://kulturkortet.se/hem/?app=1', $sut->addViewData([])['appTabMenu'][0]['href']);
+    }
+
     #[TestDox('removes the print button in app mode only')]
     public function testRemovePrintItem(): void
     {
@@ -151,33 +139,6 @@ class AppModeTest extends TestCase
 
         $this->assertSame(['listen' => ['icon' => 'volume_up']], $this->createSut(['app' => '1'])->removePrintItem($items));
         $this->assertSame($items, $this->createSut()->removePrintItem($items));
-    }
-
-    public function testRegistersAppCookieWithLiteSpeed(): void
-    {
-        $sut = $this->createSut();
-        $this->assertSame(['other', AppMode::COOKIE_NAME], $sut->registerCacheVaryCookie(['other']));
-        $this->assertSame([AppMode::COOKIE_NAME], $sut->registerCacheVaryCookie([AppMode::COOKIE_NAME]));
-        $this->assertSame(['other'], $this->createSut(settings: ['isEnabled' => false])->registerCacheVaryCookie(['other']));
-    }
-
-    public function testVaryHeaders(): void
-    {
-        $sut = $this->createSut();
-        $this->assertSame(['Vary' => 'Accept-Encoding, Cookie, User-Agent'], $sut->addVaryHeaders(['Vary' => 'Accept-Encoding']));
-        $this->assertSame(['vary' => 'cookie, USER-AGENT'], $sut->addVaryHeaders(['vary' => 'cookie, USER-AGENT']));
-        $this->assertSame(['Vary' => '*'], $sut->addVaryHeaders(['Vary' => '*']));
-        $this->assertSame([], $this->createSut(settings: ['isEnabled' => false])->addVaryHeaders([]));
-    }
-
-    #[TestDox('adds app mode to the LiteSpeed Cache vary in app mode only, so app pages are cached separately')]
-    public function testCacheVary(): void
-    {
-        $this->assertSame(['role' => 'x', AppMode::COOKIE_NAME => 1], $this->createSut(['app' => '1'])->addCacheVary(['role' => 'x']));
-        $this->assertSame([AppMode::COOKIE_NAME => 1], $this->createSut([], [], [], self::APP)->addCacheVary([]));
-        $this->assertSame([AppMode::COOKIE_NAME => 1], $this->createSut([], [AppMode::COOKIE_NAME => '1'])->addCacheVary([]));
-        $this->assertSame([], $this->createSut()->addCacheVary([]));
-        $this->assertSame([], $this->createSut([], [AppMode::COOKIE_NAME => '1'], ['isEnabled' => false])->addCacheVary([]));
     }
 
     #[TestDox('passes the app identifier to the browser script')]

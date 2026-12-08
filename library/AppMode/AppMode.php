@@ -8,6 +8,8 @@ use Municipio\AppMode\Settings\AppSettingsInterface;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\AddFilter;
+use WpService\Contracts\AddQueryArg;
+use WpService\Contracts\RemoveQueryArg;
 use WpService\Contracts\ApplyFilters;
 use WpService\Contracts\GetBloginfo;
 use WpService\Contracts\GetPermalink;
@@ -18,51 +20,32 @@ use WpService\Contracts\HomeUrl;
 use WpService\Contracts\IsArchive;
 use WpService\Contracts\IsPostTypeArchive;
 use WpService\Contracts\IsSingular;
-use WpService\Contracts\IsSsl;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * App mode renders the site without header, footer and sidebars, with an app bar on top
  * and a tab bar at the bottom. It is meant for sites shown inside a mobile app (WebView).
  *
- * Editors manage it in Settings → App (see Settings\AppSettings). It only applies inside the app,
- * so the website looks as usual for everyone else:
- *
- * - The app's WebView adds a token to its user agent ("MunicipioApp" by default, set in the
- *   settings), e.g. with react-native-webview: applicationNameForUserAgent="MunicipioApp/1.0".
- *   Requests with the token are in app mode.
- * - The app should open its start url with ?app=1. This sets a cookie, so that app mode follows
- *   between pages. The WebView has its own cookie store, separate from the phone's browser.
- * - In a regular browser, ?app=1 is a preview for testing, turned off with ?app=0. The preview shows a
- *   link back to the website, and ?app=1 is removed from the address so that it is not passed on when
- *   the address is copied or shared.
- * - LiteSpeed Cache caches app mode pages separately: app mode is added to its vary (filter
- *   litespeed_vary, cookie _lscache_vary), which the server varies on. A request whose vary changes
- *   (the app's first request, ?app=0) is not cached by the plugin.
+ * The manifest and native app open URLs with ?app=1. The query string selects the view
+ * and gives LiteSpeed a distinct cache key without relying on cookies or user agents.
+
  */
 class AppMode implements Hookable
 {
     public const QUERY_ARG = 'app';
 
-    public const COOKIE_NAME = 'municipio_app';
-
-    /**
-     * As long as LiteSpeed Cache keeps a guest's vary cookie, so that both end together.
-     */
-    public const COOKIE_LIFETIME = 2 * 24 * 60 * 60;
-
     private ?bool $isActive = null;
+
+    private bool $resolvingAppPermalink = false;
 
     /**
      * Constructor.
      */
     public function __construct(
-        private AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        private AddAction&AddFilter&AddQueryArg&RemoveQueryArg&ApplyFilters&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         private EnqueueManagerInterface $enqueue,
         private AppSettingsInterface $settings,
         private array $query = [],
-        private array $cookies = [],
-        private string $userAgent = '',
         private string $requestUri = '/',
     ) {
     }
@@ -71,7 +54,7 @@ class AppMode implements Hookable
      * Create an instance from the current request.
      */
     public static function createFromGlobals(
-        AddAction&AddFilter&ApplyFilters&IsSsl&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
+        AddAction&AddFilter&AddQueryArg&RemoveQueryArg&ApplyFilters&IsSingular&IsArchive&IsPostTypeArchive&GetPermalink&GetTheTitle&GetTheArchiveTitle&GetQueriedObjectId&GetBloginfo&HomeUrl $wpService,
         EnqueueManagerInterface $enqueue,
         AppSettingsInterface $settings,
     ): self {
@@ -80,8 +63,6 @@ class AppMode implements Hookable
             $enqueue,
             $settings,
             $_GET,
-            $_COOKIE,
-            (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
             (string) ($_SERVER['REQUEST_URI'] ?? '/'),
         );
     }
@@ -91,7 +72,6 @@ class AppMode implements Hookable
      */
     public function addHooks(): void
     {
-        $this->wpService->addAction('template_redirect', [$this, 'persistChoice'], 1);
         $this->wpService->addAction('wp_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->wpService->addFilter('Municipio/AppMode/isActive', [$this, 'isActive']);
         $this->wpService->addFilter('Municipio/bodyClass', [$this, 'addBodyClass']);
@@ -99,9 +79,9 @@ class AppMode implements Hookable
         $this->wpService->addFilter('Modularity/Display/viewData', [$this, 'addViewMode']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('Municipio/Partials/Navigation/HelperNavBeforeContent', [$this, 'hideHelperNavigation']);
-        $this->wpService->addFilter('litespeed_vary', [$this, 'addCacheVary']);
-        $this->wpService->addFilter('litespeed_vary_cookies', [$this, 'registerCacheVaryCookie']);
-        $this->wpService->addFilter('wp_headers', [$this, 'addVaryHeaders']);
+        foreach (['post_link', 'page_link', 'post_type_link'] as $hook) {
+            $this->wpService->addFilter($hook, [$this, 'addAppToPermalink']);
+        }
     }
 
     /**
@@ -125,23 +105,7 @@ class AppMode implements Hookable
             return $this->isActive = false;
         }
 
-        $requested = $this->getRequestedChoice();
-
-        if ($requested !== null) {
-            return $this->isActive = $requested;
-        }
-
-        return $this->isActive = $this->isAppUserAgent() || $this->hasCookie();
-    }
-
-    /**
-     * Whether the request comes from the app (its WebView adds a token to the user agent).
-     */
-    public function isAppUserAgent(): bool
-    {
-        $token = $this->getUserAgentToken();
-
-        return $token !== '' && stripos($this->userAgent, $token) !== false;
+        return $this->isActive = ($this->query[self::QUERY_ARG] ?? null) === '1';
     }
 
     /**
@@ -150,33 +114,6 @@ class AppMode implements Hookable
     public function getUserAgentToken(): string
     {
         return trim((string) $this->wpService->applyFilters('Municipio/AppMode/userAgentToken', $this->settings->getUserAgentToken()));
-    }
-
-    /**
-     * Remember app mode in a cookie, so that it follows the visitor between pages. Set by ?app=1 or the
-     * app's user agent, removed by ?app=0.
-     */
-    public function persistChoice(): void
-    {
-        if (!$this->isEnabled() || headers_sent()) {
-            return;
-        }
-
-        $requested = $this->getRequestedChoice();
-        $enable    = $requested ?? ($this->isAppUserAgent() ? true : null);
-
-        if ($enable === null || $enable === $this->hasCookie()) {
-            return;
-        }
-
-        setcookie(self::COOKIE_NAME, $enable ? '1' : '', [
-            'expires'  => $enable ? time() + self::COOKIE_LIFETIME : time() - 3600,
-            'path'     => COOKIEPATH ?: '/',
-            'domain'   => COOKIE_DOMAIN ?: '',
-            'secure'   => $this->wpService->isSsl(),
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
     }
 
     /**
@@ -241,8 +178,14 @@ class AppMode implements Hookable
             $data['breadcrumbMenu']['items'] = [];
         }
 
-        $data['appTabMenu']    = $navigation->getTabs();
-        $data['appBar']        = $navigation->getBar();
+        $data['appTabMenu'] = array_map(function (array $tab): array {
+            $tab['href'] = $this->addAppToPermalink($tab['href']);
+            return $tab;
+        }, $navigation->getTabs());
+        $data['appBar'] = $navigation->getBar();
+        if (!empty($data['appBar']['backUrl'])) {
+            $data['appBar']['backUrl'] = $this->addAppToPermalink($data['appBar']['backUrl']);
+        }
         $data['appAppearance'] = [
             'barColor'       => $this->settings->getBarColor(),
             'activeTabColor' => $this->settings->getActiveTabColor(),
@@ -280,6 +223,47 @@ class AppMode implements Hookable
         return $data;
     }
 
+    /** Add the app query argument to app-page permalinks while rendering the app. */
+    public function addAppToPermalink(string $url): string
+    {
+        // ACF may itself resolve permalinks while reading the settings used below.
+        if ($this->resolvingAppPermalink) {
+            return $url;
+        }
+
+        $this->resolvingAppPermalink = true;
+        try {
+            if (!$this->isActive()) {
+                return $url;
+            }
+
+            $home = $this->wpService->homeUrl('/');
+            $host = parse_url($url, PHP_URL_HOST);
+            if ($host !== null && strcasecmp((string) $host, (string) parse_url($home, PHP_URL_HOST)) !== 0) {
+                return $url;
+            }
+            $scheme = parse_url($url, PHP_URL_SCHEME);
+            if ($scheme !== null && !in_array(strtolower($scheme), ['http', 'https'], true)) {
+                return $url;
+            }
+
+            if (!$this->settings->limitsPages()) {
+                return $this->wpService->addQueryArg(self::QUERY_ARG, '1', $url);
+            }
+
+            $pages = $this->getAppPages($this->settings->getStartUrl() ?: $home);
+            $path = $this->getPath($url);
+            $matches = in_array($path, $pages['exact'], true);
+            foreach ($pages['prefix'] as $prefix) {
+                $matches = $matches || str_starts_with($path, $prefix);
+            }
+
+            return $matches ? $this->wpService->addQueryArg(self::QUERY_ARG, '1', $url) : $url;
+        } finally {
+            $this->resolvingAppPermalink = false;
+        }
+    }
+
     /**
      * No helper navigation (breadcrumbs, accessibility items) above the content: the app has a back button in
      * the app header.
@@ -305,66 +289,6 @@ class AppMode implements Hookable
         }
 
         return $items;
-    }
-
-    /**
-     * Cache app mode pages separately in LiteSpeed Cache: app mode is part of its vary for this request.
-     *
-     * @param array $vary LiteSpeed Cache vary values.
-     */
-    public function addCacheVary($vary): array
-    {
-        $vary = is_array($vary) ? $vary : [];
-
-        if ($this->isActive()) {
-            $vary[self::COOKIE_NAME] = 1;
-        }
-
-        return $vary;
-    }
-
-    /** Register the app cookie in LiteSpeed's site-wide cache vary rules. */
-    public function registerCacheVaryCookie(array $cookies): array
-    {
-        if ($this->isEnabled() && !in_array(self::COOKIE_NAME, $cookies, true)) {
-            $cookies[] = self::COOKIE_NAME;
-        }
-
-        return $cookies;
-    }
-
-    /**
-     * Preserve existing Vary values while distinguishing the request headers used for view selection.
-     * The query string is already part of the URL cache key.
-     */
-    public function addVaryHeaders(array $headers): array
-    {
-        if (!$this->isEnabled()) {
-            return $headers;
-        }
-
-        $key = 'Vary';
-        foreach ($headers as $name => $value) {
-            if (strcasecmp((string) $name, 'Vary') === 0) {
-                $key = $name;
-                break;
-            }
-        }
-
-        $values = array_filter(array_map('trim', explode(',', (string) ($headers[$key] ?? ''))));
-        $existing = array_map('strtolower', $values);
-        if (in_array('*', $existing, true)) {
-            return $headers;
-        }
-
-        foreach (['Cookie', 'User-Agent'] as $name) {
-            if (!in_array(strtolower($name), $existing, true)) {
-                $values[] = $name;
-            }
-        }
-        $headers[$key] = implode(', ', $values);
-
-        return $headers;
     }
 
     /**
@@ -405,7 +329,7 @@ class AppMode implements Hookable
             $postId           = $this->wpService->getQueriedObjectId();
             $data['appShare'] = [
                 'title' => html_entity_decode($this->wpService->getTheTitle($postId), ENT_QUOTES),
-                'url'   => $this->wpService->getPermalink($postId),
+                'url'   => $this->wpService->removeQueryArg(self::QUERY_ARG, $this->wpService->getPermalink($postId)),
             ];
         }
 
@@ -438,22 +362,4 @@ class AppMode implements Hookable
         return rtrim((string) (parse_url($url, PHP_URL_PATH) ?? ''), '/') . '/';
     }
 
-    private function hasCookie(): bool
-    {
-        return ($this->cookies[self::COOKIE_NAME] ?? '') === '1';
-    }
-
-    /**
-     * The choice in the query string: true for ?app=1, false for ?app=0, null when not set.
-     */
-    private function getRequestedChoice(): ?bool
-    {
-        $value = $this->query[self::QUERY_ARG] ?? null;
-
-        return match (is_string($value) ? $value : null) {
-            '1'     => true,
-            '0'     => false,
-            default => null,
-        };
-    }
 }

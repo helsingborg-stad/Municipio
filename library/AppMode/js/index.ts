@@ -110,23 +110,44 @@ const initExternalLinks = (config: AppConfig): void => {
 			return;
 		}
 
-		if (!isInApp(new URL(link.href), window.location, config.pages ?? null)) {
+		const url = new URL(link.href);
+		if (!isInApp(url, window.location, config.pages ?? null)) {
 			link.target = "_blank";
 			link.rel = "noopener";
+		} else if (url.searchParams.get("app") !== "0" && !link.getAttribute("href")?.startsWith("#")) {
+			url.searchParams.set("app", "1");
+			link.href = url.toString();
 		}
 	});
 };
 
-/**
- * ?app=1 is removed from the address once app mode is on (it follows in a cookie), so it is
- * not passed on when someone copies the address and sends it to someone else.
- */
-const removeAppArgFromAddress = (): void => {
-	const clean = withoutAppArg(window.location.href);
-
-	if (clean !== window.location.href) {
-		window.history.replaceState(window.history.state, "", clean);
-	}
+/** Preserve app mode in forms targeting the app. GET submissions replace the action query string. */
+export const initForms = (config: AppConfig): void => {
+    document.addEventListener("submit", (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) return;
+        form.querySelector('input[data-app-mode-field]')?.remove();
+        const submitter = (event as SubmitEvent).submitter;
+        const button = submitter instanceof HTMLButtonElement || submitter instanceof HTMLInputElement ? submitter : null;
+        const action = new URL(button?.getAttribute("formaction") ?? form.action, window.location.href);
+        if (!isInApp(action, window.location, config.pages ?? null)) return;
+        const method = (button?.getAttribute("formmethod") ?? form.method).toLowerCase();
+        if (method === "get") {
+            let input = form.querySelector<HTMLInputElement>('input[data-app-mode-field]');
+            if (!input) {
+                input = document.createElement("input");
+                input.type = "hidden";
+                input.name = "app";
+                input.dataset.appModeField = "";
+                form.appendChild(input);
+            }
+            input.value = "1";
+        } else if (method === "post") {
+            action.searchParams.set("app", "1");
+            if (button?.hasAttribute("formaction")) button.setAttribute("formaction", action.toString());
+            else form.action = action.toString();
+        }
+    });
 };
 
 /**
@@ -148,7 +169,7 @@ const initPreviewBar = (config: AppConfig): void => {
 const init = (): void => {
 	const config = getConfig();
 
-	removeAppArgFromAddress();
+	initForms(config);
 	initPreviewBar(config);
 	initExternalLinks(config);
 	initShareButtons();

@@ -3,7 +3,7 @@ export const APP_QUERY_ARG = "app";
 
 /**
  * The address without ?app=1 / ?app=0, so it is not passed on when copied or shared:
- * app mode follows in a cookie once it is on.
+ * This is used for sharing a website URL.
  */
 export const withoutAppArg = (href: string): string => {
 	const url = new URL(href);

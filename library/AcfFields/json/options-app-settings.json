@@ -52,7 +52,7 @@
                 "label": "App identifier",
                 "name": "app_user_agent_token",
                 "type": "text",
-                "instructions": "The text the app adds to its user agent, so the site knows it is shown in the app. Only change this together with the app.",
+                "instructions": "The text the native app adds to its user agent, so the app preview notice can be hidden. Only change this together with the app.",
                 "placeholder": "MunicipioApp"
             },
             {

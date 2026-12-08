@@ -72,10 +72,10 @@ class AppSettingsPage implements Hookable
         $appLink = $this->wpService->addQueryArg(AppMode::QUERY_ARG, '1', $this->settings->getStartUrl() ?: $this->wpService->homeUrl('/'));
         $url     = $this->wpService->escUrl($appLink);
 
-        $field['message'] = '<p>' . $this->wpService->escHtml($this->wpService->__('Give this link to the developer of the app. The app opens it, and adds its identifier to its user agent.', 'municipio')) . '</p>'
+        $field['message'] = '<p>' . $this->wpService->escHtml($this->wpService->__('Give this link to the developer of the app. The app opens it to display the app view.', 'municipio')) . '</p>'
             . '<p><code>' . $url . '</code></p>'
             . '<p><a class="button" href="' . $url . '" target="_blank" rel="noopener">' . $this->wpService->escHtml($this->wpService->__('Preview the app', 'municipio')) . '</a></p>'
-            . '<p class="description">' . $this->wpService->escHtml($this->wpService->__('Opens the site as the app in a new tab. This browser stays in app mode until you choose "Show the website" in the bar at the top.', 'municipio')) . '</p>';
+            . '<p class="description">' . $this->wpService->escHtml($this->wpService->__('Opens the app view in a new tab. Choose "Show the website" to return to the website.', 'municipio')) . '</p>';
 
         return $field;
     }
