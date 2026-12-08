@@ -114,18 +114,21 @@ class GetTaxonomyFiltersSelectComponentArguments implements ViewCallableProvider
 
             $label = $this->wpService->applyFilters('Municipio/Archive/TaxonomyFilter/Label', $taxonomyConfig->getTaxonomy()->label, $taxonomyConfig->getTaxonomy());
             $name  = $this->queryVarNamePrefix . $taxonomyName;
+            $id    = $name . '-filter';
 
             if ($taxonomyConfig->getFilterType() === TaxonomyFilterType::CHECKBOX) {
                 $allSelectArguments[] = [
+                    'id'         => $id,
                     'label'      => $label,
                     'name'       => $name,
-                    'checkboxes' =>$this->buildCheckboxes($terms, $name, $preselected),
+                    'checkboxes' => $this->buildCheckboxes($terms, $name, $preselected),
                 ];
                 continue;
             }
 
             $options         = $this->buildOptions($terms);
             $selectArguments = [
+                'id'          => $id,
                 'label'       => $label,
                 'name'        => $name,
                 'required'    => false,

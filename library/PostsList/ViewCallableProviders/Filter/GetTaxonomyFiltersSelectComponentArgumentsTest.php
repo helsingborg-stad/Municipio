@@ -35,6 +35,7 @@ class GetTaxonomyFiltersSelectComponentArgumentsTest extends TestCase
 
         $this->assertEquals([
             [
+                'id'          => 'queryVarNamePrefix_category-filter',
                 'label'       => 'Category',
                 'name'        => 'queryVarNamePrefix_category',
                 'required'    => false,
@@ -66,6 +67,7 @@ class GetTaxonomyFiltersSelectComponentArgumentsTest extends TestCase
 
         $this->assertEquals([
             [
+                'id'          => 'queryVarNamePrefix_category-filter',
                 'label'       => 'Category',
                 'name'        => 'queryVarNamePrefix_category',
                 'required'    => false,
@@ -94,6 +96,7 @@ class GetTaxonomyFiltersSelectComponentArgumentsTest extends TestCase
 
         $this->assertEquals([
             [
+                'id'         => 'queryVarNamePrefix_category-filter',
                 'label'      => 'Category',
                 'name'       => 'queryVarNamePrefix_category',
                 'checkboxes' => [
