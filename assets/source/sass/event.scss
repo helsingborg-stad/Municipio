@@ -94,7 +94,7 @@
 // A posts list (PostsList/views/posts-list) is a container for compressed cards (styleguide segment): on a phone,
 // and in a narrow column on a larger screen.
 .s-posts-list {
-    container: compressed-posts-list / inline-size;
+    container: compressed-list / inline-size;
 }
 
 // Events in a posts list (PostsList/views/post/schema/Event) are compressed cards in a narrow list: a small image
