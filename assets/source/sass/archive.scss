@@ -1,7 +1,19 @@
+@use "../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/tokens" as tokens;
+
 #filter {
     scroll-margin-top: 100px;
 }
-// Checkbox taxonomy filters are grouped in a fieldset; drop its browser default box.
+
+.s-archive-filter__popover {
+    min-width: min(100%, calc(tokens.getCalculatedValue("", "base", 60)));
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+.s-archive-filter__popover-content {
+    container-type: unset;
+}
+
 .s-archive-filter__fieldset {
     border: 0;
     margin: 0;
@@ -13,12 +25,10 @@
     }
 }
 
-// Taxonomy filters are wrapped so they can be replaced after async filtering; keep them as direct grid items.
 .s-archive-filter__taxonomies {
     display: contents;
 }
 
-// Checkbox taxonomy filters: center the options against the height of the select fields beside them.
 .s-archive-filter__checkboxes {
     display: flex;
     flex-direction: column;
