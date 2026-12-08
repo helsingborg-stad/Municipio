@@ -91,9 +91,10 @@
 }
     
 
-// A posts list (PostsList/views/posts-list) is a container, so that its posts can adapt to the width of the list:
-// on a phone, and also in a narrow column on a larger screen.
-.s-posts-list {
+// A posts list (PostsList/views/posts-list) with events is a container, so that the events can adapt to the width
+// of the list: on a phone, and also in a narrow column on a larger screen. Only lists with events: other posts
+// lists and their cards are not affected.
+.s-posts-list:has(.s-posts-list-event) {
     container: posts-list / inline-size;
 }
 
