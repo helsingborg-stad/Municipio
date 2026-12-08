@@ -79,6 +79,16 @@ class AppMode implements Hookable
         $this->wpService->addFilter('Modularity/Display/viewData', [$this, 'addViewMode']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('Municipio/Partials/Navigation/HelperNavBeforeContent', [$this, 'hideHelperNavigation']);
+        $this->wpService->addAction('template_redirect', [$this, 'addPermalinkFilters']);
+    }
+
+    /**
+     * Add the app query argument to permalinks once the request is routed. Not earlier: plugins build
+     * rewrite slugs from page permalinks while registering post types (e.g. wp-page-for-post-type), and
+     * ?app=1 in a slug breaks the permalinks of every post of that type.
+     */
+    public function addPermalinkFilters(): void
+    {
         foreach (['post_link', 'page_link', 'post_type_link'] as $hook) {
             $this->wpService->addFilter($hook, [$this, 'addAppToPermalink']);
         }

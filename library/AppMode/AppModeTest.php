@@ -120,6 +120,23 @@ class AppModeTest extends TestCase
         );
     }
 
+    #[TestDox('adds the app query argument to permalinks only after routing, not while post types are registered')]
+    public function testPermalinkFiltersAfterRouting(): void
+    {
+        $sut = $this->createSut(['app' => '1']);
+        $filtered = fn(): array => array_values(array_filter(
+            array_column($this->wpService->methodCalls['addFilter'] ?? [], 0),
+            fn(string $hook): bool => str_ends_with($hook, '_link'),
+        ));
+
+        $sut->addHooks();
+        $this->assertSame([], $filtered());
+        $this->assertContains(['template_redirect', [$sut, 'addPermalinkFilters']], $this->wpService->methodCalls['addAction']);
+
+        $sut->addPermalinkFilters();
+        $this->assertSame(['post_link', 'page_link', 'post_type_link'], $filtered());
+    }
+
     public function testAppPermalinks(): void
     {
         $settings = ['limitsPages' => true, 'getPageUrls' => ['https://kulturkortet.se/info/'], 'includesSubPages' => false];
