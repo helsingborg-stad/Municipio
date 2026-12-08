@@ -115,11 +115,18 @@ class AppModeTest extends TestCase
         $data = $this->createSut(['app' => '1'], [], ['getAppName' => 'Kulturkortet'])->addViewData([]);
 
         $this->assertTrue($data['isAppMode']);
+        $this->assertTrue($data['viewMode']('app'));
+        $this->assertFalse($data['viewMode']('default'));
+        $this->assertTrue($data['viewMode'](ViewMode::App));
+        $this->assertFalse($data['viewMode']('unknown'));
         $this->assertSame([true, false], array_column($data['appTabMenu'], 'active'));
         $this->assertSame('Kulturkortet', $data['appBar']['title']);
         $this->assertNull($data['appConfig']['pages']);
 
-        $this->assertSame(['isAppMode' => false], $this->createSut()->addViewData([]));
+        $default = $this->createSut()->addViewData([]);
+        $this->assertTrue($default['viewMode']('default'));
+        $this->assertFalse($default['viewMode']('app'));
+        $this->assertFalse($default['isAppMode']);
     }
 
     #[TestDox('lists the pages in the app when only selected pages are part of it')]
@@ -144,6 +151,23 @@ class AppModeTest extends TestCase
 
         $this->assertSame(['listen' => ['icon' => 'volume_up']], $this->createSut(['app' => '1'])->removePrintItem($items));
         $this->assertSame($items, $this->createSut()->removePrintItem($items));
+    }
+
+    public function testRegistersAppCookieWithLiteSpeed(): void
+    {
+        $sut = $this->createSut();
+        $this->assertSame(['other', AppMode::COOKIE_NAME], $sut->registerCacheVaryCookie(['other']));
+        $this->assertSame([AppMode::COOKIE_NAME], $sut->registerCacheVaryCookie([AppMode::COOKIE_NAME]));
+        $this->assertSame(['other'], $this->createSut(settings: ['isEnabled' => false])->registerCacheVaryCookie(['other']));
+    }
+
+    public function testVaryHeaders(): void
+    {
+        $sut = $this->createSut();
+        $this->assertSame(['Vary' => 'Accept-Encoding, Cookie, User-Agent'], $sut->addVaryHeaders(['Vary' => 'Accept-Encoding']));
+        $this->assertSame(['vary' => 'cookie, USER-AGENT'], $sut->addVaryHeaders(['vary' => 'cookie, USER-AGENT']));
+        $this->assertSame(['Vary' => '*'], $sut->addVaryHeaders(['Vary' => '*']));
+        $this->assertSame([], $this->createSut(settings: ['isEnabled' => false])->addVaryHeaders([]));
     }
 
     #[TestDox('adds app mode to the LiteSpeed Cache vary in app mode only, so app pages are cached separately')]

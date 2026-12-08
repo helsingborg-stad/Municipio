@@ -7,7 +7,7 @@
         {{-- Banner Notices --}}
         @include('templates.sections.banner-notices')
 
-        @if (!empty($isAppMode))
+        @if (($viewMode ?? \Municipio\AppMode\ViewMode::Default)('app'))
             {{-- App bar (app mode) --}}
             @include('partials.app-mode.app-header')
         @else
@@ -41,13 +41,13 @@
         {{-- After page layout --}}
         @yield('after-layout')
         
-        @if (empty($isAppMode))
+        @if (($viewMode ?? \Municipio\AppMode\ViewMode::Default)('default'))
             {{-- Bottom sidebar --}}
             @include('templates.sections.bottom-sidebar')
         @endif
     </div>
 
-    @if (!empty($isAppMode))
+    @if (($viewMode ?? \Municipio\AppMode\ViewMode::Default)('app'))
         {{-- Tab bar (app mode) --}}
         @include('partials.app-mode.app-footer')
     @else

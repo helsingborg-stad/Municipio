@@ -11,7 +11,7 @@
         'classes' => []
     ])
 
-    @if (!empty($isAppMode))
+    @if (($viewMode ?? \Municipio\AppMode\ViewMode::Default)('app'))
         {{-- App bar (app mode) --}}
         @include('partials.app-mode.app-header')
     @else
@@ -35,7 +35,7 @@
     {{-- Layout --}}
     @include('templates.sections.grid.layout', $layoutData ?? [])
 
-    @if (!empty($isAppMode))
+    @if (($viewMode ?? \Municipio\AppMode\ViewMode::Default)('app'))
         {{-- Tab bar (app mode) --}}
         @include('partials.app-mode.app-footer')
     @else

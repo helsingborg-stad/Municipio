@@ -96,9 +96,12 @@ class AppMode implements Hookable
         $this->wpService->addFilter('Municipio/AppMode/isActive', [$this, 'isActive']);
         $this->wpService->addFilter('Municipio/bodyClass', [$this, 'addBodyClass']);
         $this->wpService->addFilter('Municipio/Template/viewData', [$this, 'addViewData']);
+        $this->wpService->addFilter('Modularity/Display/viewData', [$this, 'addViewMode']);
         $this->wpService->addFilter('Municipio/Accessibility/Items', [$this, 'removePrintItem']);
         $this->wpService->addFilter('Municipio/Partials/Navigation/HelperNavBeforeContent', [$this, 'hideHelperNavigation']);
         $this->wpService->addFilter('litespeed_vary', [$this, 'addCacheVary']);
+        $this->wpService->addFilter('litespeed_vary_cookies', [$this, 'registerCacheVaryCookie']);
+        $this->wpService->addFilter('wp_headers', [$this, 'addVaryHeaders']);
     }
 
     /**
@@ -216,9 +219,10 @@ class AppMode implements Hookable
      */
     public function addViewData($data): array
     {
-        $data = is_array($data) ? $data : [];
+        $data = $this->addViewMode($data);
 
-        $data['isAppMode'] = $this->isActive();
+        // Retain the boolean for integrations that already consume it.
+        $data['isAppMode'] = $data['viewMode'](ViewMode::App);
 
         if (!$data['isAppMode']) {
             return $data;
@@ -267,6 +271,15 @@ class AppMode implements Hookable
         return $this->addShareViewData($data);
     }
 
+    /** Add the current view mode to independently rendered module views as well. */
+    public function addViewMode($data): array
+    {
+        $data = is_array($data) ? $data : [];
+        $data['viewMode'] = $this->isActive() ? ViewMode::App : ViewMode::Default;
+
+        return $data;
+    }
+
     /**
      * No helper navigation (breadcrumbs, accessibility items) above the content: the app has a back button in
      * the app header.
@@ -308,6 +321,50 @@ class AppMode implements Hookable
         }
 
         return $vary;
+    }
+
+    /** Register the app cookie in LiteSpeed's site-wide cache vary rules. */
+    public function registerCacheVaryCookie(array $cookies): array
+    {
+        if ($this->isEnabled() && !in_array(self::COOKIE_NAME, $cookies, true)) {
+            $cookies[] = self::COOKIE_NAME;
+        }
+
+        return $cookies;
+    }
+
+    /**
+     * Preserve existing Vary values while distinguishing the request headers used for view selection.
+     * The query string is already part of the URL cache key.
+     */
+    public function addVaryHeaders(array $headers): array
+    {
+        if (!$this->isEnabled()) {
+            return $headers;
+        }
+
+        $key = 'Vary';
+        foreach ($headers as $name => $value) {
+            if (strcasecmp((string) $name, 'Vary') === 0) {
+                $key = $name;
+                break;
+            }
+        }
+
+        $values = array_filter(array_map('trim', explode(',', (string) ($headers[$key] ?? ''))));
+        $existing = array_map('strtolower', $values);
+        if (in_array('*', $existing, true)) {
+            return $headers;
+        }
+
+        foreach (['Cookie', 'User-Agent'] as $name) {
+            if (!in_array(strtolower($name), $existing, true)) {
+                $values[] = $name;
+            }
+        }
+        $headers[$key] = implode(', ', $values);
+
+        return $headers;
     }
 
     /**
