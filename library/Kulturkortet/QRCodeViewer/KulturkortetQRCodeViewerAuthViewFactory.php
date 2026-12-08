@@ -92,6 +92,7 @@ class KulturkortetQRCodeViewerAuthViewFactory implements MunicipioAuthViewFactor
                 'actionLabel' => $this->wpService->__('Log in', 'municipio'),
             ],
             'url' => $loginUrl,
+            'isLogin' => true,
         ]);
     }
 

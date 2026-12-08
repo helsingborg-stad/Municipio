@@ -105,6 +105,11 @@ const entries = {
 	"backdrop-banner-editor":
 		"./library/BackdropBanner/js/Editor/backdrop-banner.scss",
 
+	/* App mode */
+	"js/app-mode": "./library/AppMode/js/index.ts",
+	"js/app-install": "./library/AppMode/js/install.ts",
+	"app-mode": "./library/AppMode/css/index.scss",
+
 	/* Kulturkortet */
 	"js/kulturkortetQR": "./library/Kulturkortet/QRCodeViewer/js/index.ts",
 	"kulturkortetQR": "./library/Kulturkortet/QRCodeViewer/css/index.scss",
