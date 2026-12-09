@@ -36,13 +36,12 @@
 
     <div class="o-grid u-align-content--end">
 
-        @php($taxonomyFilters = $getTaxonomyFilterSelectComponentArguments())
-        @if (!empty($taxonomyFilters))
+        @if ($hasTaxonomyFilters)
         {{-- A column with its own grid, so that the filters are grid columns. The grid's content is replaced after each
              async filtering, so that term counts follow the selected filters. --}}
         <div class="o-grid-12 o-grid-auto@md">
         <div class="o-grid" data-js-posts-list-taxonomy-filters>
-        @foreach ($taxonomyFilters as $selectArguments)
+        @foreach ($getTaxonomyFilterSelectComponentArguments() as $selectArguments)
             <div class="o-grid-12@xs o-grid-6@sm o-grid-auto@md u-level-4">
                 @if (isset($selectArguments['checkboxes']))
                     <fieldset class="c-field s-archive-filter__fieldset">
