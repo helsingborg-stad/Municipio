@@ -36,8 +36,11 @@
 
     <div class="o-grid u-align-content--end">
 
-        {{-- Replaced after each async filtering, so that term counts follow the selected filters. --}}
-        <div class="s-archive-filter__taxonomies" data-js-posts-list-taxonomy-filters>
+        @if ($hasTaxonomyFilters)
+        {{-- A column with its own grid, so that the filters are grid columns. The grid's content is replaced after each
+             async filtering, so that term counts follow the selected filters. --}}
+        <div class="o-grid-12 o-grid-auto@md">
+        <div class="o-grid" data-js-posts-list-taxonomy-filters>
         @foreach ($getTaxonomyFilterSelectComponentArguments() as $selectArguments)
             <div class="o-grid-12@xs o-grid-6@sm o-grid-auto@md u-level-4">
                 @if (isset($selectArguments['checkboxes']))
@@ -55,12 +58,14 @@
             </div>
         @endforeach
         </div>
+        </div>
+        @endif
 
         <div class="o-grid-fit@xs o-grid-fit@sm o-grid-fit@md u-display--flex u-align-items--end">
             @button([
                 ...$getFilterFormSubmitButtonArguments(),
                 'color' => 'primary',
-                'classList' => ['u-display--block@xs', 'u-width--100@xs'],
+                'classList' => ['u-width--100@xs'],
             ])
             @endbutton
         </div>
@@ -69,7 +74,7 @@
             <div class="o-grid-fit@xs o-grid-fit@sm o-grid-fit@md u-display--flex u-align-items--end">
                 @button([
                     ...$getFilterFormResetButtonArguments(),
-                    'classList' => ['u-display--block@xs', 'u-width--100@xs'],
+                    'classList' => ['u-width--100@xs'],
                 ])
                 @endbutton
             </div>
