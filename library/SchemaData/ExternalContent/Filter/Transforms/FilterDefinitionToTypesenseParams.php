@@ -83,6 +83,8 @@ class FilterDefinitionToTypesenseParams implements FilterDefinitionToString
         return match ($operator) {
             Operator::EQUALS => '=',
             Operator::NOT_EQUALS => '!=',
+            Operator::CONTAINS => '',
+            Operator::NOT_CONTAINS => '!',
         };
     }
 }

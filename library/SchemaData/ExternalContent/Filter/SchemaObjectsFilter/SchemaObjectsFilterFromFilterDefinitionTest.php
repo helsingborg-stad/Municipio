@@ -8,6 +8,7 @@ use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\FilterDefinition;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Rule;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\RuleSet;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
@@ -74,5 +75,100 @@ class SchemaObjectsFilterFromFilterDefinitionTest extends TestCase
             ],
             $schemaObjectsFilter->filter($schemaObjects),
         );
+    }
+
+    /**
+     * @param Operator $operator The operator to test.
+     * @param string $query The search words.
+     * @param mixed $value The property value.
+     * @param bool $expected Whether the object matches.
+     */
+    #[DataProvider('wordMatchingCases')]
+    public function testWordOperatorsMatchWholeWords(Operator $operator, string $query, mixed $value, bool $expected): void
+    {
+        $object = Schema::thing()->setProperty('name', $value);
+        $filter = new SchemaObjectsFilterFromFilterDefinition(
+            new FilterDefinition([new RuleSet([new Rule('name', $query, $operator)])])
+        );
+
+        $result = $filter->filter([$object]);
+
+        $this->assertSame($expected ? [$object] : [], $result);
+    }
+
+    /**
+     * @return array<string, array{Operator, string, mixed, bool}> Word matching cases.
+     */
+    public static function wordMatchingCases(): array
+    {
+        return [
+            'case insensitive word' => [Operator::CONTAINS, 'art', 'Modern ART!', true],
+            'unicode case insensitive' => [Operator::CONTAINS, 'ÄPPLE', 'Ett äpple', true],
+            'not substring' => [Operator::CONTAINS, 'art', 'party', false],
+            'all words in any order' => [Operator::CONTAINS, 'art modern', 'Modern art museum', true],
+            'missing query word' => [Operator::CONTAINS, 'art modern', 'Modern museum', false],
+            'array element match' => [Operator::CONTAINS, 'art', ['music', 'Modern art'], true],
+            'array elements do not combine' => [Operator::CONTAINS, 'modern art', ['modern', 'art'], false],
+            'negative match' => [Operator::NOT_CONTAINS, 'art', 'Modern art', false],
+            'negative substring' => [Operator::NOT_CONTAINS, 'art', 'party', true],
+            'negative array' => [Operator::NOT_CONTAINS, 'art', ['music', 'art'], false],
+            'non-string value' => [Operator::CONTAINS, 'art', 42, false],
+            'empty query' => [Operator::CONTAINS, '', 'art', false],
+        ];
+    }
+
+    public function testWordOperatorsWorkWithAndAndOrRelations(): void
+    {
+        $objects = [
+            Schema::thing()->name('Modern art')->description('Open'),
+            Schema::thing()->name('Modern art')->description('Closed'),
+            Schema::thing()->name('Music')->description('Open'),
+        ];
+        $filter = new SchemaObjectsFilterFromFilterDefinition(new FilterDefinition([
+            new RuleSet([
+                new Rule('name', 'art', Operator::CONTAINS),
+                new Rule('description', 'closed', Operator::NOT_CONTAINS),
+            ], Relation::AND),
+            new RuleSet([new Rule('name', 'Music', Operator::EQUALS)], Relation::OR),
+        ]));
+
+        $result = $filter->filter($objects);
+
+        $this->assertSame([$objects[0], $objects[2]], $result);
+    }
+
+    public function testNotEqualsMatchesDifferentValues(): void
+    {
+        $objects = [Schema::thing()->name('Foo'), Schema::thing()->name('Bar')];
+        $filter = new SchemaObjectsFilterFromFilterDefinition(
+            new FilterDefinition([new RuleSet([new Rule('name', 'Foo', Operator::NOT_EQUALS)])])
+        );
+
+        $result = $filter->filter($objects);
+
+        $this->assertSame([$objects[1]], $result);
+    }
+
+    public function testWordOperatorsHandleMissingProperties(): void
+    {
+        $object = Schema::thing()->name('Music');
+        $filter = new SchemaObjectsFilterFromFilterDefinition(
+            new FilterDefinition([new RuleSet([new Rule('description', 'art', Operator::NOT_CONTAINS)])])
+        );
+
+        $result = $filter->filter([$object]);
+
+        $this->assertSame([$object], $result);
+    }
+
+    public function testWordOperatorsRejectInvalidUtf8(): void
+    {
+        $object = Schema::thing()->name('Art');
+        $filter = new SchemaObjectsFilterFromFilterDefinition(
+            new FilterDefinition([new RuleSet([new Rule('name', "\xff", Operator::CONTAINS)])])
+        );
+
+        $this->expectException(\InvalidArgumentException::class);
+        $filter->filter([$object]);
     }
 }

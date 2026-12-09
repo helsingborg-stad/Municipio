@@ -143,6 +143,59 @@ class SourceConfigFactoryTest extends TestCase
         $this->assertEquals('test_schema_type', $sourceConfigs[0]->getSchemaType());
     }
 
+    public function testWordOperatorsAreAvailableInSettingsAndMappedToRules(): void
+    {
+        $factory = new SourceConfigFactory($this->getSchemaDataConfig(), new FakeWpService());
+        $choices = $this->getAcfFields()[0]['fields'][0]['sub_fields'];
+        $rules = array_values(array_filter($choices, fn($field) => $field['name'] === 'rules'))[0];
+        $operatorField = array_values(array_filter($rules['sub_fields'], fn($field) => $field['name'] === 'operator'))[0];
+
+        foreach (['CONTAINS' => Operator::CONTAINS, 'NOT_CONTAINS' => Operator::NOT_CONTAINS] as $name => $operator) {
+            $definition = $factory->getFilterDefinitionFromNamedSettings([
+                ['property_path' => 'name', 'value' => 'art', 'operator' => $name],
+            ], 'OR');
+
+            $this->assertArrayHasKey($name, $operatorField['choices']);
+            $this->assertSame($operator, $definition->getRuleSets()[0]->getRules()[0]->getOperator());
+        }
+    }
+
+    public function testPhpAndJsonOperatorFieldsHaveMatchingChoicesAndInstructions(): void
+    {
+        $script = <<<'PHP'
+            function __($text, $domain = '') { return $text; }
+            function acf_add_local_field_group($group) { $GLOBALS['fieldGroup'] = $group; }
+            require $argv[1];
+            echo json_encode($GLOBALS['fieldGroup'], JSON_THROW_ON_ERROR);
+            PHP;
+        $process = proc_open(
+            [PHP_BINARY, '-r', $script, __DIR__ . '/../../../AcfFields/php/external-content-settings.php'],
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
+            $pipes
+        );
+        $this->assertIsResource($process);
+        fclose($pipes[0]);
+        $output = stream_get_contents($pipes[1]);
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        $exitCode = proc_close($process);
+
+        $this->assertSame(0, $exitCode, $errors);
+        $phpGroup = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
+        $jsonGroup = $this->getAcfFields()[0];
+        $getOperatorField = static function (array $group): array {
+            $sourceFields = $group['fields'][0]['sub_fields'];
+            $rules = array_values(array_filter($sourceFields, fn($field) => $field['name'] === 'rules'))[0];
+            return array_values(array_filter($rules['sub_fields'], fn($field) => $field['name'] === 'operator'))[0];
+        };
+        $phpOperator = $getOperatorField($phpGroup);
+        $jsonOperator = $getOperatorField($jsonGroup);
+
+        $this->assertSame($jsonOperator['choices'], $phpOperator['choices']);
+        $this->assertSame($jsonOperator['instructions'], $phpOperator['instructions']);
+    }
+
     private function getSchemaDataConfig(): SchemaDataConfigInterface
     {
         return new class implements SchemaDataConfigInterface {

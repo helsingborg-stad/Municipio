@@ -2,7 +2,7 @@
 
 namespace Municipio\SchemaData\ExternalContent\Filter\SchemaObjectsFilter;
 
-use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Operator;
+use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\FilterDefinition;
 use Municipio\SchemaData\ExternalContent\Filter\GetValueByPathFromArray\GetValueByPathFromArray;
 
@@ -26,6 +26,7 @@ class SchemaObjectsFilterFromFilterDefinition implements SchemaObjectsFilterInte
     public function filter(array $schemaObjects): array
     {
         $getValueByPathFromArray = new GetValueByPathFromArray();
+        $ruleMatcher = new RuleMatcher();
         $results = [];
         foreach ($this->filterDefinition->getRuleSets() as $ruleSet) {
             $relation = method_exists($ruleSet, 'getRelation') ? $ruleSet->getRelation() : null;
@@ -33,26 +34,15 @@ class SchemaObjectsFilterFromFilterDefinition implements SchemaObjectsFilterInte
             if (empty($rules)) {
                 continue;
             }
-            $filtered = array_filter($schemaObjects, function ($schemaObject) use ($rules, $relation, $getValueByPathFromArray) {
-                if ($relation === null || $relation === \Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation::OR) {
-                    // OR: match if any rule matches
-                    foreach ($rules as $rule) {
-                        $value = $getValueByPathFromArray->getValueByPath($schemaObject->toArray(), $rule->getPropertyPath());
-                        if ($rule->getOperator() === Operator::EQUALS && $value === $rule->getValue()) {
-                            return true;
-                        }
+            $filtered = array_filter($schemaObjects, static function ($schemaObject) use ($rules, $relation, $getValueByPathFromArray, $ruleMatcher) {
+                $isOr = $relation === null || $relation === Relation::OR;
+                foreach ($rules as $rule) {
+                    $value = $getValueByPathFromArray->getValueByPath($schemaObject->toArray(), $rule->getPropertyPath());
+                    if ($ruleMatcher->matches($value, $rule) === $isOr) {
+                        return $isOr;
                     }
-                    return false;
-                } else {
-                    // AND: match if all rules match
-                    foreach ($rules as $rule) {
-                        $value = $getValueByPathFromArray->getValueByPath($schemaObject->toArray(), $rule->getPropertyPath());
-                        if (!($rule->getOperator() === Operator::EQUALS && $value === $rule->getValue())) {
-                            return false;
-                        }
-                    }
-                    return true;
                 }
+                return !$isOr;
             });
             foreach ($filtered as $obj) {
                 $results[spl_object_hash($obj)] = $obj;

@@ -51,6 +51,21 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
         $this->assertEquals('filter_by=propertyName:!=propertyValue', $filterDefinitionToTypesenseParams->transform($filterDefinition));
     }
 
+    public function testTransformAppliesWordMatchFilters(): void
+    {
+        $definition = new FilterDefinition([
+            new RuleSet([
+                new Rule('name', 'art', Operator::CONTAINS),
+                new Rule('description', 'closed', Operator::NOT_CONTAINS),
+            ], Relation::AND),
+        ]);
+        $transformer = new FilterDefinitionToTypesenseParams();
+
+        $result = $transformer->transform($definition);
+
+        $this->assertSame('filter_by=name:art&&description:!closed', $result);
+    }
+
     #[TestDox('transform applies multiple exact match filters and separates them with "&&" when relation is AND')]
     public function testTransformAppliesMultipleExactMatchFiltersAndSeparatesThemWithAnd()
     {
