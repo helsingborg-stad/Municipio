@@ -161,6 +161,18 @@ class SchemaObjectsFilterFromFilterDefinitionTest extends TestCase
         $this->assertSame([$object], $result);
     }
 
+    public function testWordOperatorsDoNotMatchInsideNestedObjects(): void
+    {
+        $object = Schema::thing()->setProperty('location', Schema::place()->name('Art museum'));
+        $filterBy = fn(string $path, string $query) => (new SchemaObjectsFilterFromFilterDefinition(
+            new FilterDefinition([new RuleSet([new Rule($path, $query, Operator::CONTAINS)])])
+        ))->filter([$object]);
+
+        $this->assertSame([], $filterBy('location', 'Place'));
+        $this->assertSame([], $filterBy('location', 'art'));
+        $this->assertSame([$object], $filterBy('location.name', 'art'));
+    }
+
     public function testWordOperatorsRejectInvalidUtf8(): void
     {
         $object = Schema::thing()->name('Art');
