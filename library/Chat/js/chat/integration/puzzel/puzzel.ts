@@ -359,12 +359,14 @@ class Puzzel implements ChatIntegrationInterface {
         this.deps.uiManager.setAvatar(this.deps.puzzelConfig.getAvatar());
         this.deps.uiManager.clearActions();
         this.deps.uiManager.addMinimizeAction();
-        this.deps.uiManager.addCloseAction().addListener(() => {
-            // Before the first message there is no conversation to leave; the chat just closes.
-            if (!this.hasConversation()) {
+        this.deps.uiManager.addCloseAction().addListener((event) => {
+            // Before the first message, or once the conversation has ended, there is nothing to leave; the chat just closes.
+            if (!this.hasConversation() || this.deps.chatHandler.isSessionEnded()) {
                 return;
             }
 
+            // The chat stays open, so the user sees that the conversation ended and can save it as a PDF or email it.
+            event.preventDefault();
             this.deps.chatHandler.setBannerContent(this.deps.bannerDataManager.getUserLeftContent());
             this.deps.chatHandler.displayBanner(true);
             this.deps.chatHandler.endSession();
