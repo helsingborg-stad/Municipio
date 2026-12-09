@@ -4,7 +4,8 @@
         'o-layout-grid',
         'o-layout-grid--cols-12',
         'o-layout-grid--gap-4',
-        'o-layout-grid--order-0'
+        'o-layout-grid--order-0',
+        's-event-title'
     ],
 ])
     @element([

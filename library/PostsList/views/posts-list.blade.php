@@ -12,7 +12,7 @@
             @include('parts.filters')
         @endelement
     @endif
-    @element(['classList' => ['js-async-posts', 'o-layout-grid', 'o-layout-grid--cols-12', 'o-layout-grid--col-span-12', 'o-layout-grid--gap-6']])
+    @element(['classList' => ['js-async-posts', 's-posts-list', 'o-layout-grid', 'o-layout-grid--cols-12', 'o-layout-grid--col-span-12', 'o-layout-grid--gap-6']])
 
     @if(empty($posts))
         @element(['classList' => ['o-layout-grid--col-span-12']])
