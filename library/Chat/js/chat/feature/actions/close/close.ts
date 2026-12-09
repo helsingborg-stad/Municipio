@@ -60,7 +60,12 @@ class Close implements ChatAction {
 			return;
 		}
 
-		this.listeners.forEach(listener => listener(new Event("click")));
+		const event = new Event("click", { cancelable: true });
+		this.listeners.forEach(listener => listener(event));
+
+		if (event.defaultPrevented) {
+			return;
+		}
 
 		const popoverTargetId =
 			this.closeButtonElement.getAttribute("popovertarget") ??
@@ -76,6 +81,7 @@ class Close implements ChatAction {
 		}
 	};
 
+	/** Called when the close is confirmed. A listener can keep the chat open by calling event.preventDefault(). */
 	public addListener(listener: (event: Event) => void): void {
 		this.listeners.push(listener);
 	}
