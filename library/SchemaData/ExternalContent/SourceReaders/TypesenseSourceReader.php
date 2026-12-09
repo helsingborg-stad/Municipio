@@ -34,7 +34,7 @@ class TypesenseSourceReader implements SourceReaderInterface
         $page = 1;
 
         while ($dataFromApi = $this->fetchPageData($page)) {
-            $data[] = array_push($data, ...$dataFromApi);
+            array_push($data, ...$dataFromApi);
             $page++;
         }
 

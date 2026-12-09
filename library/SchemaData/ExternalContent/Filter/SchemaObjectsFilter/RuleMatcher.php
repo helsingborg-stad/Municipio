@@ -6,12 +6,22 @@ namespace Municipio\SchemaData\ExternalContent\Filter\SchemaObjectsFilter;
 
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Operator;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Rule;
+use Municipio\SchemaData\ExternalContent\Filter\WordTokenizer\WordTokenizer;
 
 /**
  * Evaluates filter rules against schema property values.
  */
 class RuleMatcher
 {
+    /**
+     * Constructor.
+     *
+     * @param WordTokenizer $wordTokenizer Splits queries into words.
+     */
+    public function __construct(
+        private WordTokenizer $wordTokenizer = new WordTokenizer(),
+    ) {}
+
     /**
      * Evaluates a rule against a property value.
      *
@@ -31,7 +41,9 @@ class RuleMatcher
     }
 
     /**
-     * Matches all query words against one string or an element of an array.
+     * Matches all query words against one string or an element of a list.
+     * Associative arrays (nested objects) never match, so that words in
+     * nested properties such as @type or @id are not matched.
      *
      * @param mixed $value The property value.
      * @param string $query The words to match.
@@ -40,7 +52,7 @@ class RuleMatcher
      */
     private function containsWords(mixed $value, string $query): bool
     {
-        if (is_array($value)) {
+        if (is_array($value) && array_is_list($value)) {
             foreach ($value as $element) {
                 if ($this->containsWords($element, $query)) {
                     return true;
@@ -53,16 +65,14 @@ class RuleMatcher
             return false;
         }
 
-        $result = preg_match_all('/[\p{L}\p{N}\p{M}]+/u', $query, $matches);
-        if ($result === false) {
-            throw new \InvalidArgumentException('Filter query must be valid UTF-8.');
-        }
-        if ($result === 0) {
+        $words = $this->wordTokenizer->tokenize($query);
+        if ($words === []) {
             return false;
         }
 
-        foreach ($matches[0] as $word) {
-            $pattern = '/(?<![\p{L}\p{N}\p{M}])' . preg_quote($word, '/') . '(?![\p{L}\p{N}\p{M}])/iu';
+        $wordCharacters = WordTokenizer::WORD_CHARACTERS;
+        foreach ($words as $word) {
+            $pattern = '/(?<![' . $wordCharacters . '])' . preg_quote($word, '/') . '(?![' . $wordCharacters . '])/iu';
             $matched = preg_match($pattern, $value);
             if ($matched === false) {
                 throw new \InvalidArgumentException('Filter property must be valid UTF-8.');

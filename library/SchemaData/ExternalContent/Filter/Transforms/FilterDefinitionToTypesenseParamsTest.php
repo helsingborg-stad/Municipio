@@ -37,7 +37,7 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
 
         $filterDefinitionToTypesenseParams = new FilterDefinitionToTypesenseParams();
 
-        $this->assertEquals('filter_by=propertyName:=propertyValue', $filterDefinitionToTypesenseParams->transform($filterDefinition));
+        $this->assertSame('propertyName:=`propertyValue`', $this->decode($filterDefinitionToTypesenseParams->transform($filterDefinition)));
     }
 
     #[TestDox('transform applies not equals filter')]
@@ -48,7 +48,7 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
         $filterDefinition = new FilterDefinition([$ruleSet]);
 
         $filterDefinitionToTypesenseParams = new FilterDefinitionToTypesenseParams();
-        $this->assertEquals('filter_by=propertyName:!=propertyValue', $filterDefinitionToTypesenseParams->transform($filterDefinition));
+        $this->assertSame('propertyName:!=`propertyValue`', $this->decode($filterDefinitionToTypesenseParams->transform($filterDefinition)));
     }
 
     public function testTransformAppliesWordMatchFilters(): void
@@ -63,7 +63,7 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
 
         $result = $transformer->transform($definition);
 
-        $this->assertSame('filter_by=name:art&&description:!closed', $result);
+        $this->assertSame('(name:art&&description:!closed)', $this->decode($result));
     }
 
     #[TestDox('transform applies multiple exact match filters and separates them with "&&" when relation is AND')]
@@ -77,7 +77,7 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
         $filterDefinitionToTypesenseParams = new FilterDefinitionToTypesenseParams();
         $transformed = $filterDefinitionToTypesenseParams->transform($filterDefinition);
 
-        $this->assertEquals('filter_by=propertyName1:=propertyValue1&&propertyName2:=propertyValue2', $transformed);
+        $this->assertSame('(propertyName1:=`propertyValue1`&&propertyName2:=`propertyValue2`)', $this->decode($transformed));
     }
 
     #[TestDox('transform applies || match filters to separate ruleSets')]
@@ -92,7 +92,7 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
         $filterDefinitionToTypesenseParams = new FilterDefinitionToTypesenseParams();
         $transformed = $filterDefinitionToTypesenseParams->transform($filterDefinition);
 
-        $this->assertEquals('filter_by=(propertyName1:=propertyValue1)||(propertyName2:=propertyValue2)', $transformed);
+        $this->assertSame('(propertyName1:=`propertyValue1`||propertyName2:=`propertyValue2`)', $this->decode($transformed));
     }
 
     #[TestDox('transform applies || match filters when ruleSet relation is OR')]
@@ -108,7 +108,99 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
         $filterDefinitionToTypesenseParams = new FilterDefinitionToTypesenseParams();
         $transformed = $filterDefinitionToTypesenseParams->transform($filterDefinition);
 
-        $this->assertEquals('filter_by=propertyName1:=propertyValue1||propertyName2:=propertyValue2', $transformed);
+        $this->assertSame('(propertyName1:=`propertyValue1`||propertyName2:=`propertyValue2`)', $this->decode($transformed));
+    }
+
+    #[TestDox('transform URL-encodes the filter so that && does not split the query string')]
+    public function testTransformResultParsesAsSingleFilterByParameter(): void
+    {
+        $definition = new FilterDefinition([
+            new RuleSet([
+                new Rule('name', 'art', Operator::CONTAINS),
+                new Rule('description', 'closed', Operator::NOT_CONTAINS),
+                new Rule('category', 'A & B, C', Operator::EQUALS),
+            ], Relation::AND),
+        ]);
+
+        $result = (new FilterDefinitionToTypesenseParams())->transform($definition);
+        parse_str($result . '&page=1&q=*', $params);
+
+        $this->assertSame(['filter_by', 'page', 'q'], array_keys($params));
+        $this->assertSame('(name:art&&description:!closed&&category:=`A & B, C`)', $params['filter_by']);
+    }
+
+    #[TestDox('transform requires all words for CONTAINS and any missing word for NOT_CONTAINS')]
+    public function testTransformExpandsMultipleWords(): void
+    {
+        $transformer = new FilterDefinitionToTypesenseParams();
+
+        $contains = $transformer->transform(new FilterDefinition([
+            new RuleSet([new Rule('name', 'Modern, art!', Operator::CONTAINS)]),
+        ]));
+        $notContains = $transformer->transform(new FilterDefinition([
+            new RuleSet([new Rule('name', 'modern art', Operator::NOT_CONTAINS)]),
+        ]));
+
+        $this->assertSame('(name:Modern&&name:art)', $this->decode($contains));
+        $this->assertSame('(name:!modern||name:!art)', $this->decode($notContains));
+    }
+
+    #[TestDox('transform removes backticks from quoted values')]
+    public function testTransformRemovesBackticksFromValues(): void
+    {
+        $result = (new FilterDefinitionToTypesenseParams())->transform(new FilterDefinition([
+            new RuleSet([new Rule('name', 'a`b', Operator::EQUALS)]),
+        ]));
+
+        $this->assertSame('name:=`ab`', $this->decode($result));
+    }
+
+    #[TestDox('word rules without words are folded: CONTAINS matches nothing, NOT_CONTAINS matches everything')]
+    public function testTransformFoldsWordRulesWithoutWords(): void
+    {
+        $transformer = new FilterDefinitionToTypesenseParams();
+
+        $andWithNotContains = $transformer->transform(new FilterDefinition([
+            new RuleSet([
+                new Rule('name', 'art', Operator::CONTAINS),
+                new Rule('description', '!!!', Operator::NOT_CONTAINS),
+            ], Relation::AND),
+        ]));
+        $orWithContains = $transformer->transform(new FilterDefinition([
+            new RuleSet([
+                new Rule('name', 'art', Operator::CONTAINS),
+                new Rule('description', '!!!', Operator::CONTAINS),
+            ], Relation::OR),
+        ]));
+        $orWithNotContains = $transformer->transform(new FilterDefinition([
+            new RuleSet([
+                new Rule('name', 'art', Operator::CONTAINS),
+                new Rule('description', '!!!', Operator::NOT_CONTAINS),
+            ], Relation::OR),
+        ]));
+
+        $this->assertSame('name:art', $this->decode($andWithNotContains));
+        $this->assertSame('name:art', $this->decode($orWithContains));
+        $this->assertSame('', $orWithNotContains);
+    }
+
+    #[TestDox('transform throws when the filter can never match')]
+    public function testTransformThrowsWhenFilterNeverMatches(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        (new FilterDefinitionToTypesenseParams())->transform(new FilterDefinition([
+            new RuleSet([new Rule('name', '!!!', Operator::CONTAINS)]),
+        ]));
+    }
+
+    /**
+     * Decodes the filter_by value of a transform result.
+     */
+    private function decode(string $result): string
+    {
+        $this->assertStringStartsWith('filter_by=', $result);
+        return rawurldecode(substr($result, strlen('filter_by=')));
     }
 
     private function getFilterDefinitionMock(): FilterDefinitionInterface|MockObject
