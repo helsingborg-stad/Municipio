@@ -6675,6 +6675,12 @@ msgstr ""
 msgid "%s search results found."
 msgstr ""
 
+#. translators: %s: post type name. In Swedish, use "%ssarkivet" so "Evenemang" becomes "Evenemangsarkivet".
+#: library/PostsList/ViewCallableProviders/ArchiveLink/GetArchiveLinkArguments.php:81
+#, php-format
+msgid "%s archive"
+msgstr ""
+
 #: library/SearchIndex/SearchPage/SearchPageRenderer.php:37
 msgid "No filters are available for this search."
 msgstr ""
@@ -31283,6 +31289,10 @@ msgstr ""
 
 #: assets/dist/blocks/js/blocks.js:1
 msgid "Enable Pagination"
+msgstr ""
+
+#: assets/dist/blocks/js/blocks.js:1
+msgid "Enable archive link"
 msgstr ""
 
 #: assets/dist/blocks/js/blocks.js:1
