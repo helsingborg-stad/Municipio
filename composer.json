@@ -48,8 +48,8 @@
     "freshleafmedia/autofocus": "^1.0",
     "astrotomic/php-deepface": "0.5.0",
     "helsingborg-stad/wputilservice": "0.3.6",
-    "helsingborg-stad/styleguide": "4.0.1",
-    "firebase/php-jwt": "v7.2.3",
+    "helsingborg-stad/styleguide": "4.0.2",
+    "firebase/php-jwt": "v7.3.0",
     "algolia/algoliasearch-client-php": "4.55.1",
     "helsingborg-stad/psr-logger": "^0.2.9"
   },
