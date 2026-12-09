@@ -355,7 +355,7 @@
                             "name": "operator",
                             "aria-label": "",
                             "type": "select",
-                            "instructions": "",
+                            "instructions": "Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -365,7 +365,9 @@
                             },
                             "choices": {
                                 "EQUALS": "is equal to",
-                                "NOT_EQUALS": "is not equal to"
+                                "NOT_EQUALS": "is not equal to",
+                                "CONTAINS": "contains words",
+                                "NOT_CONTAINS": "does not contain words"
                             },
                             "default_value": "EQUALS",
                             "return_format": "value",

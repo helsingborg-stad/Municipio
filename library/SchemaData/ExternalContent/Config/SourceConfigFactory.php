@@ -92,7 +92,12 @@ class SourceConfigFactory
     public function getFilterDefinitionFromNamedSettings(array $namedSettings, string $rulesRelation): FilterDefinitionInterface
     {
         $rules = array_map(function ($rule) {
-            $operator = $rule['operator'] === 'NOT_EQUALS' ? Operator::NOT_EQUALS : Operator::EQUALS;
+            $operator = match ($rule['operator']) {
+                'NOT_EQUALS' => Operator::NOT_EQUALS,
+                'CONTAINS' => Operator::CONTAINS,
+                'NOT_CONTAINS' => Operator::NOT_CONTAINS,
+                default => Operator::EQUALS,
+            };
             return new Rule($rule['property_path'], $rule['value'], $operator);
         }, $namedSettings);
 

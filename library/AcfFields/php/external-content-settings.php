@@ -360,7 +360,7 @@
                             'name' => 'operator',
                             'aria-label' => '',
                             'type' => 'select',
-                            'instructions' => '',
+                            'instructions' => __('Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection\'s tokenization settings.', 'municipio'),
                             'required' => 0,
                             'conditional_logic' => 0,
                             'wrapper' => array(
@@ -371,6 +371,8 @@
                             'choices' => array(
                                 'EQUALS' => __('is equal to', 'municipio'),
                                 'NOT_EQUALS' => __('is not equal to', 'municipio'),
+                                'CONTAINS' => __('contains words', 'municipio'),
+                                'NOT_CONTAINS' => __('does not contain words', 'municipio'),
                             ),
                             'default_value' => 'EQUALS',
                             'return_format' => 'value',

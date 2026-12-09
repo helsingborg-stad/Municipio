@@ -6,4 +6,6 @@ enum Operator
 {
     case EQUALS;
     case NOT_EQUALS;
+    case CONTAINS;
+    case NOT_CONTAINS;
 }
