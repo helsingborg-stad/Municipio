@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "45c61136a3c666804fdce93f332c5ed4",
+    "content-hash": "0460e39560c59cdbc09b9ac16fcccdba",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -1452,16 +1452,16 @@
         },
         {
             "name": "helsingborg-stad/styleguide",
-            "version": "4.0.2",
+            "version": "4.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/styleguide.git",
-                "reference": "a422e8b379a615346383183718ac0233f967e360"
+                "reference": "664c107622d5cc26583eb29c5bee8c17f5a79392"
             },
             "dist": {
                 "type": "zip",
                 "url": "https://github.com/helsingborg-stad/styleguide/releases/download/%prettyVersion%/styleguide-%prettyVersion%.zip",
-                "reference": "a422e8b379a615346383183718ac0233f967e360"
+                "reference": "664c107622d5cc26583eb29c5bee8c17f5a79392"
             },
             "require": {
                 "erusev/parsedown": "^1.7",
@@ -1524,9 +1524,9 @@
             ],
             "support": {
                 "issues": "https://github.com/helsingborg-stad/styleguide/issues",
-                "source": "https://github.com/helsingborg-stad/styleguide/tree/4.0.2"
+                "source": "https://github.com/helsingborg-stad/styleguide/tree/4.1.4"
             },
-            "time": "2026-12-08T09:47:46+00:00"
+            "time": "2026-12-09T11:43:06+00:00"
         },
         {
             "name": "helsingborg-stad/wpservice",
