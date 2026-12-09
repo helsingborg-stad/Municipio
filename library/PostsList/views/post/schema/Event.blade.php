@@ -3,6 +3,7 @@
     'image'             => $post->getImage(),
     'link'              => $getSchemaEventPermalink($post),
     'containerAware'    => true,
+    'classList'         => ['s-posts-list-event'],
     'attributeList'     => ['data-js-posts-list-item' => true],
 ])
     @if(!empty($getSchemaEventDateBadgeDate($post)))
@@ -11,11 +12,12 @@
         @endslot
     @endif
     @slot('aboveContent')
-        @typography(['element' => 'h2', 'variant' => 'h6', 'classList' => ['u-margin__top--0']])
+        @typography(['element' => 'h2', 'variant' => 'h6', 'classList' => ['u-margin__top--0', 'u-margin__bottom--0']])
             {!!$post->getTitle()!!}
         @endtypography
     
-        @element(['classList' => ['u-margin__bottom--0', 'u-margin__top--2', 'u-display--flex', 'u-flex-direction--column', 'o-layout-grid--gap-1']])
+        {{-- The same space below the title as between the place and the time. --}}
+        @element(['classList' => ['u-margin__bottom--0', 'u-margin__top--05', 'u-display--flex', 'u-flex-direction--column', 'o-layout-grid--gap-1']])
             @if(!empty($getSchemaEventPlaceName($post)))
                 @typography(['variant' => 'meta', 'classList' => ['u-margin__top--0', 'u-margin__bottom--0', 'u-display--flex', 'o-layout-grid--gap-1']])
                     @icon(['icon' => 'location_on', 'size' => 'sm', 'attributeList' => ['style' => 'margin-top: 2px;']])@endicon
