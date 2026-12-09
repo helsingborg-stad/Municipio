@@ -1,57 +1,59 @@
 import type NavigationItem from "./navigation-item";
 
-class Slider {
-	private readonly noHoverClass = "no-hover";
+const SLIDER_READY_EVENT = "slider:ready";
+const SLIDER_CHANGE_EVENT = "slider:change";
+const SLIDER_SELECTOR = "[data-js-backdrop-banner-slider]";
+
+type StyleguideSlider = {
+	goTo(index: number, announce?: boolean): void;
+};
+
+type SliderEventDetail = {
+	sliderElement?: Element;
+	slider?: StyleguideSlider;
+	index?: number;
+};
+
+/**
+ * Keeps the lower content slider in sync with the upper navigation items.
+ */
+export default class BackdropBannerSlider {
+	private slider: StyleguideSlider | null = null;
+	private readonly sliderElement: HTMLElement | null;
 
 	constructor(
-		public sliderElement: HTMLElement,
-		public splide: any,
-		public navigationItems: { item: HTMLElement; instance: NavigationItem }[],
-		public backdropBanner: HTMLElement,
+		backdropBanner: HTMLElement,
+		private navigationItems: NavigationItem[],
 	) {
-		this.setListeners();
-	}
+		this.sliderElement = backdropBanner.querySelector<HTMLElement>(SLIDER_SELECTOR);
 
-	private setListeners() {
-		this.navigationItems.forEach((navigationItemsPair, index) => {
-			navigationItemsPair.item.addEventListener("mouseenter", () => {
-				// Removes hover for mobile
-				if (!this.allowHover()) {
-					return;
-				}
-
-				this.splide.go(index);
-			});
-		});
-
-		this.splide.on("move", (newIndex: number) => {
-			this.navigationItems[newIndex].instance.activate();
-		});
-	}
-
-	private allowHover(): boolean {
-		return !this.backdropBanner.classList.contains(this.noHoverClass);
-	}
-}
-
-export function initializeSlider(
-	navigationItems: { item: HTMLElement; instance: NavigationItem }[],
-	backdropBanner: HTMLElement,
-) {
-	document.addEventListener("slider:ready", (slider: any) => {
-		if (!slider.detail?.sliderElement || !slider.detail?.splide) {
+		if (!this.sliderElement) {
 			return;
 		}
 
-		if (!slider.detail.sliderElement.dataset.jsBackdropBannerSlider) {
+		document.addEventListener(SLIDER_READY_EVENT, (event) => this.handleReady(event as CustomEvent<SliderEventDetail>));
+		this.sliderElement.addEventListener(SLIDER_CHANGE_EVENT, (event) => this.handleChange(event as CustomEvent<SliderEventDetail>));
+	}
+
+	public goTo(index: number): void {
+		this.slider?.goTo(index);
+	}
+
+	private handleReady(event: CustomEvent<SliderEventDetail>): void {
+		if (event.detail?.sliderElement !== this.sliderElement || typeof event.detail.slider?.goTo !== "function") {
 			return;
 		}
 
-		new Slider(
-			slider.detail.sliderElement,
-			slider.detail.splide,
-			navigationItems,
-			backdropBanner,
-		);
-	});
+		this.slider = event.detail.slider;
+	}
+
+	private handleChange(event: CustomEvent<SliderEventDetail>): void {
+		const index = event.detail?.index;
+
+		if (typeof index !== "number") {
+			return;
+		}
+
+		this.navigationItems[index]?.activate();
+	}
 }
