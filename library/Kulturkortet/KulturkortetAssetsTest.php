@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Municipio\Kulturkortet;
 
 use AcfService\AcfService;
+use Municipio\Kulturkortet\MunicipioAuth\controller\secure\CookieStrategyInterface;
+use Municipio\Kulturkortet\PageCache\KulturkortetPageCache;
 use Municipio\Kulturkortet\ProfileEditor\KulturkortetProfileEditorFeature;
 use Municipio\Kulturkortet\QRCodeViewer\KulturkortetQRCodeViewerFeature;
 use PHPUnit\Framework\TestCase;
@@ -51,8 +53,8 @@ class KulturkortetAssetsTest extends TestCase
         });
 
         $feature = $qr
-            ? new KulturkortetQRCodeViewerFeature($wpService, $this->createMock(AcfService::class), $enqueue)
-            : new KulturkortetProfileEditorFeature($wpService, $this->createMock(AcfService::class), $enqueue);
+            ? new KulturkortetQRCodeViewerFeature($wpService, $this->createMock(AcfService::class), $enqueue, $this->createMock(CookieStrategyInterface::class), $this->createMock(KulturkortetPageCache::class))
+            : new KulturkortetProfileEditorFeature($wpService, $this->createMock(AcfService::class), $enqueue, $this->createMock(CookieStrategyInterface::class), $this->createMock(KulturkortetPageCache::class));
         $feature->addHooks();
 
         self::assertSame([], $enqueued);

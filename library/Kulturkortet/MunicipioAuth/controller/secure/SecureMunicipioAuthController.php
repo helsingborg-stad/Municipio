@@ -6,6 +6,7 @@ namespace Municipio\Kulturkortet\MunicipioAuth\controller\secure;
 
 use Municipio\Kulturkortet\MunicipioAuth\controller\MunicipioAuthControllerInterface;
 use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthNavigationInterface;
+use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthQueryVars;
 use Municipio\Kulturkortet\MunicipioAuth\user\MunicipioAuthenticatedUser;
 use Municipio\Kulturkortet\MunicipioAuth\user\MunicipioAuthenticatedUserInterface;
 use Municipio\Kulturkortet\MunicipioAuth\views\MunicipioAuthViewFactoryInterface;
@@ -73,11 +74,18 @@ class SecureMunicipioAuthController implements MunicipioAuthControllerInterface
             // from here on we rely on the decorated view factory to have set the cookie for us, so we can just try to get the user from the cookie JWT and validate it
             $user = $this->getAuthenticatedUser();
 
-            if ($navigation->getQueryParameter('action') === 'logout') {
+            $action = $navigation->getQueryParameter(MunicipioAuthQueryVars::ACTION);
+
+            if ($action === MunicipioAuthQueryVars::LOGOUT) {
                 if ($user) {
                     return $secureViewFactory->whenLogOut($user, $navigation, $this->getLoginUrl($navigation));
                 }
-                $navigation->redirect($navigation->getModifiedHomeUrl(removeQueryArgs: ['action']));
+                $navigation->redirect($navigation->getModifiedHomeUrl(removeQueryArgs: [MunicipioAuthQueryVars::ACTION]));
+            }
+
+            if ($user && $action === MunicipioAuthQueryVars::LOGIN) {
+                // already logged in, for example in another tab: no need for a new Visma session
+                $navigation->redirect($navigation->getModifiedHomeUrl(removeQueryArgs: [MunicipioAuthQueryVars::ACTION]));
             }
 
             if ($user) {

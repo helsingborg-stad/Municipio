@@ -11,11 +11,14 @@ use Municipio\AppleWallet\ApplePassGenerator;
 use Municipio\AppleWallet\ApplePassTemplateLoader;
 use Municipio\GoogleWallet\GoogleWalletLinkFactory;
 use Municipio\GoogleWallet\GoogleWalletObjectFactory;
+use Municipio\Kulturkortet\MunicipioAuth\controller\secure\CookieStrategyInterface;
 use Municipio\Kulturkortet\MunicipioAuth\controller\secure\SecureMunicipioAuthConfig;
 use Municipio\Kulturkortet\MunicipioAuth\controller\secure\SecureMunicipioAuthController;
 use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthNavigation;
+use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthQueryVars;
 use Municipio\Kulturkortet\MunicipioAuth\Visma\VismaAuthConfig;
 use Municipio\Kulturkortet\MunicipioAuth\Visma\VismaAuthController;
+use Municipio\Kulturkortet\PageCache\KulturkortetPageCache;
 use Municipio\Kulturkortet\Vitec\VitecConfig;
 use Municipio\Kulturkortet\Vitec\VitecService;
 use Municipio\Kulturkortet\Wallet\ApplePassCreateViewFactory;
@@ -45,6 +48,8 @@ class KulturkortetQRCodeViewerFeature implements Hookable
         private WpService $wpService,
         private AcfService $acfService,
         private EnqueueManagerInterface $enqueue,
+        private CookieStrategyInterface $cookieStrategy,
+        private KulturkortetPageCache $pageCache,
     ) {}
 
     /**
@@ -54,20 +59,28 @@ class KulturkortetQRCodeViewerFeature implements Hookable
     {
         $this->wpService->addAction('init', [$this, 'registerBlock']);
         $this->wpService->addAction('wp_enqueue_scripts', [$this, 'enqueueAssets']);
-        $this->wpService->addAction('litespeed_control_set_nocache', static fn() => 'cache disabled due to cookie usage');
-        $this->wpService->applyFilters('query_vars', ['ts_session_id', 'action']);
-        $this->wpService->addFilter(
-            'query_vars',
-            static fn(array $queryVars): array => array_values(array_unique([
-                ...$queryVars,
-                WalletService::APPLE_PASS_QUERY_VAR,
-                WalletService::APPLE_PASS_CREATE_QUERY_VAR,
-                WalletService::APPLE_PASS_EXPIRED_QUERY_VAR,
-                WalletService::APPLE_PASS_FAILED_QUERY_VAR,
-            ])),
-        );
+        $this->wpService->addFilter('query_vars', [$this, 'registerQueryVars']);
         $this->wpService->addAction('template_redirect', [$this, 'handleApplePassCreate']);
         $this->wpService->addAction('template_redirect', [$this, 'handleApplePassDownload']);
+    }
+
+    /**
+     * Registers the login flow's query parameters.
+     *
+     * @param array<int, string> $queryVars
+     * @return array<int, string>
+     */
+    public function registerQueryVars(array $queryVars): array
+    {
+        return array_values(array_unique([
+            ...$queryVars,
+            VismaAuthController::SESSION_QUERY_ARG,
+            MunicipioAuthQueryVars::ACTION,
+            WalletService::APPLE_PASS_QUERY_VAR,
+            WalletService::APPLE_PASS_CREATE_QUERY_VAR,
+            WalletService::APPLE_PASS_EXPIRED_QUERY_VAR,
+            WalletService::APPLE_PASS_FAILED_QUERY_VAR,
+        ]));
     }
 
     public function enqueueAssets(): void
@@ -114,6 +127,7 @@ class KulturkortetQRCodeViewerFeature implements Hookable
             $this->wpService,
             requestOnlyQueryArgs: [WalletService::APPLE_PASS_EXPIRED_QUERY_VAR, WalletService::APPLE_PASS_FAILED_QUERY_VAR],
         );
+        $this->pageCache->apply($navigation);
 
         $walletSettings = new WalletSettings($this->acfService);
         $walletService = new WalletService($walletSettings->getApplePassCardConfig(), $this->createApplePassDataStore());
@@ -213,9 +227,10 @@ class KulturkortetQRCodeViewerFeature implements Hookable
     {
         $vismaAuthController = VismaAuthController::createDefault($this->wpService, new VismaAuthConfig($this->acfService));
 
-        return SecureMunicipioAuthController::createDefault(
+        return new SecureMunicipioAuthController(
             $vismaAuthController,
             new SecureMunicipioAuthConfig(),
+            $this->cookieStrategy,
         );
     }
 }

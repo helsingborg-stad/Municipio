@@ -11,38 +11,47 @@ use PHPUnit\Framework\TestCase;
 
 class VismaAuthControllerTest extends TestCase
 {
-    #[TestDox('getLoginUrl returns null when remote API login throws exception')]
-    public function testGetLoginUrlReturnsNullOnException(): void
+    #[TestDox('getLoginUrl returns a local link that starts the login, without calling Visma')]
+    public function testGetLoginUrlReturnsLocalLink(): void
     {
-        $navigation = $this->createMock(MunicipioAuthNavigation::class);
-
         $api = $this->createMock(VismaApi::class);
-        $api->method('remoteApiLogin')->willThrowException(new \Exception('Login error'));
+        $api->expects($this->never())->method('remoteApiLogin');
 
         $controller = new VismaAuthController($api);
 
-        static::assertNull($controller->getLoginUrl($navigation));
+        static::assertSame('http://home.url/?action=login', $controller->getLoginUrl($this->createNavigation()));
     }
 
-    #[TestDox('renders anonymous view when no session and remote API login returns redirect URL')]
-    public function testRenderWhenNoSessionAndRemoteApiLoginReturnsRedirectUrl(): void
+    #[TestDox('renders anonymous view with the local login link when there is no session')]
+    public function testRenderWhenNoSessionShowsLocalLoginLink(): void
     {
-        // Fake navigation api
-        $navigation = $this->createMock(MunicipioAuthNavigation::class);
-        $navigation->method('getHomeUrl')->willReturn('http://home.url');
+        $navigation = $this->createNavigation();
 
-        // Fake Visma API
         $api = $this->createMock(VismaApi::class);
         $api->method('shouldRemoteGetApiSession')->willReturn(false);
-        $api->method('remoteApiLogin')->willReturn('http://redirect.url');
+        $api->expects($this->never())->method('remoteApiLogin');
 
-        // Fake viewfactory
         $viewFactory = $this->createMock(MunicipioAuthViewFactoryInterface::class);
-        $viewFactory->expects($this->once())->method('whenAnonymous')->with('http://redirect.url', $navigation)->willReturn('anonymous view');
+        $viewFactory->expects($this->once())->method('whenAnonymous')->with('http://home.url/?action=login', $navigation)->willReturn('anonymous view');
 
         $controller = new VismaAuthController($api);
-        $result = $controller->render($viewFactory, $navigation);
-        static::assertSame('anonymous view', $result);
+        static::assertSame('anonymous view', $controller->render($viewFactory, $navigation));
+    }
+
+    #[TestDox('a click on the login link creates the Visma session and redirects to Visma')]
+    public function testRenderLoginActionRedirectsToVisma(): void
+    {
+        $navigation = $this->createNavigation(['action' => 'login']);
+        $navigation->expects($this->once())->method('redirect')->with('http://redirect.url');
+
+        $api = $this->createMock(VismaApi::class);
+        $api->expects($this->once())->method('remoteApiLogin')->with($navigation)->willReturn('http://redirect.url');
+
+        $viewFactory = $this->createMock(MunicipioAuthViewFactoryInterface::class);
+        $viewFactory->expects($this->never())->method('whenAnonymous');
+
+        $controller = new VismaAuthController($api);
+        static::assertSame('', $controller->render($viewFactory, $navigation));
     }
 
     #[TestDox('renders authenticated view when can get session and remote API get session returns session')]
@@ -73,24 +82,34 @@ class VismaAuthControllerTest extends TestCase
         static::assertSame('authenticated view', $result);
     }
 
-    #[TestDox('renders error view when no session and remote API login throws exception')]
-    public function testRenderWhenNoSessionAndRemoteApiLoginThrowsException(): void
+    #[TestDox('renders error view with the login link when the Visma login fails')]
+    public function testRenderLoginActionShowsErrorWhenVismaFails(): void
     {
-        // Fake navigation api
-        $navigation = $this->createMock(MunicipioAuthNavigation::class);
-        $navigation->method('getHomeUrl')->willReturn('http://home.url');
+        $navigation = $this->createNavigation(['action' => 'login']);
+        $navigation->expects($this->never())->method('redirect');
 
-        // Fake API
         $api = $this->createMock(VismaApi::class);
-        $api->method('shouldRemoteGetApiSession')->willReturn(false);
         $api->method('remoteApiLogin')->willThrowException(new \Exception('Login error'));
 
-        // We expect the error view to be rendered with the exception message and home URL
         $viewFactory = $this->createMock(MunicipioAuthViewFactoryInterface::class);
-        $viewFactory->expects($this->once())->method('whenError')->with('Login error', $navigation, 'http://home.url')->willReturn('error view');
+        $viewFactory->expects($this->once())->method('whenError')->with('Login error', $navigation, 'http://home.url/?action=login')->willReturn('error view');
 
         $controller = new VismaAuthController($api);
-        $result = $controller->render($viewFactory, $navigation);
-        static::assertSame('error view', $result);
+        static::assertSame('error view', $controller->render($viewFactory, $navigation));
+    }
+
+    /** @param array<string, string> $query */
+    private function createNavigation(array $query = []): MunicipioAuthNavigation&\PHPUnit\Framework\MockObject\MockObject
+    {
+        $navigation = $this->createMock(MunicipioAuthNavigation::class);
+        $navigation->method('getHomeUrl')->willReturn('http://home.url');
+        $navigation->method('getQueryParameter')->willReturnCallback(static fn(string $name): ?string => $query[$name] ?? null);
+        $navigation
+            ->method('getModifiedHomeUrl')
+            ->willReturnCallback(
+                static fn(array $removeQueryArgs = [], array $addQueryArgs = []): string => 'http://home.url/' . ($addQueryArgs ? '?' . http_build_query($addQueryArgs) : ''),
+            );
+
+        return $navigation;
     }
 }
