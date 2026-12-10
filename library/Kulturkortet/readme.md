@@ -103,7 +103,7 @@ Attributes:
 ## Runtime behavior
 
 - Query vars used in auth flow: `ts_session_id`, `action`.
-- QR viewer adds no-cache handling for LiteSpeed hook (`litespeed_control_set_nocache`).
+- Page cache: the login link points to the page itself with `?action=login`, and the Visma session is created only when someone clicks it. The view for a visitor who is not logged in is therefore the same for everyone and may be cached. Views for a logged-in visitor, a returning login (`ts_session_id`) and the `action` links are not cached (`litespeed_control_set_nocache`). Logged-in visitors get their own LiteSpeed Cache group through the `litespeed_vary` filter (`kulturkortet`), so they never get the cached view for visitors who are not logged in. The blocks and the page cache share one `CookieStrategy`, so a login or logout in the same request sets the right group. The login and logout links have `rel="nofollow"`.
 - Profile editor sends no-cache headers in render callback.
 
 ---
