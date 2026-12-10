@@ -18,6 +18,7 @@ use Municipio\SchemaData\ExternalContent\UI\HideSyncedMediaFromAdminMediaLibrary
 use Municipio\SchemaData\ExternalContent\WpPostArgsFromSchemaObject\ThumbnailDecorator;
 use WpCronService\WpCronJobManager;
 use WpService\WpService;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * Enables the External Content feature in WordPress.
@@ -31,12 +32,14 @@ class ExternalContentFeature
      * @param AcfService $acfService The ACF service instance.
      * @param AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar The ACF field content modifier registrar.
      * @param SchemaDataConfigInterface $schemaDataConfig The schema data config.
+     * @param EnqueueManagerInterface $enqueue Enqueues theme assets.
      */
     public function __construct(
         private WpService $wpService,
         private AcfService $acfService,
         private AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar,
-        private SchemaDataConfigInterface $schemaDataConfig
+        private SchemaDataConfigInterface $schemaDataConfig,
+        private EnqueueManagerInterface $enqueue,
     ) {
     }
 
@@ -102,6 +105,8 @@ class ExternalContentFeature
             ),
             $this->wpService,
         ))->addHooks();
+
+        (new \Municipio\SchemaData\ExternalContent\UI\SettingsPage\SettingsPageAssets($this->wpService, $this->enqueue))->addHooks();
     }
 
     /**
