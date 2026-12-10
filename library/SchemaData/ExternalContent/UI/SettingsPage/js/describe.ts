@@ -60,9 +60,15 @@ export const describeSource = (settings: SourceSettings, labels: SourceLabels, t
 };
 
 /**
- * Format a number for display in the user's locale.
+ * Format a number for display in the admin's language, e.g. "1 637" in Swedish.
  */
-export const formatNumber = (value: number, locale?: string): string => value.toLocaleString(locale);
+export const formatNumber = (value: number, locale: string | undefined = document.documentElement.lang || undefined): string => {
+	try {
+		return value.toLocaleString(locale);
+	} catch {
+		return value.toLocaleString();
+	}
+};
 
 /**
  * A stable fingerprint of the settings, used to tell if a test result is out of date.

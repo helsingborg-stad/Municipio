@@ -8,11 +8,17 @@ const select = (options: Record<string, string>, selected: string) =>
 
 const text = (value: string) => `<input type="text" value="${value}">`;
 
+const cell = (name: string, control: string) =>
+	`<td class="acf-field" data-name="${name}"><div class="acf-input">${control}</div></td>`;
+
+/**
+ * A rule row as rendered by the rules repeater, which uses table layout: each field is a cell.
+ */
 const ruleRow = (path: string, operator: string, value: string, clone = false) =>
-	`<tr class="acf-row${clone ? ' acf-clone' : ''}"><td class="acf-row-handle"></td><td class="acf-fields">${field('property_path', text(path))}${field(
+	`<tr class="acf-row${clone ? ' acf-clone' : ''}"><td class="acf-row-handle order"></td>${cell('property_path', text(path))}${cell(
 		'operator',
 		select({ EQUALS: 'equals', NOT_EQUALS: 'not equals', CONTAINS: 'contains', NOT_CONTAINS: 'not contains' }, operator),
-	)}${field('value', text(value))}</td></tr>`;
+	)}${cell('value', text(value))}<td class="acf-row-handle remove"></td></tr>`;
 
 export interface RowFixture {
 	postType?: string;

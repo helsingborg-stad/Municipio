@@ -36,10 +36,16 @@ const selectedLabelOf = (scope: Element, name: string): string => {
 };
 
 /**
- * Get the fields container (td.acf-fields) of a repeater row.
+ * Get the fields container (td.acf-fields) of a repeater row in block or row layout.
+ * Rows in table layout have no container: their fields are the row's own cells.
  */
 export const getFieldsContainer = (row: Element): HTMLElement | null =>
-	Array.from(row.children).find((child) => child.classList.contains('acf-fields')) as HTMLElement | null;
+	(Array.from(row.children).find((child) => child.classList.contains('acf-fields')) as HTMLElement | undefined) ?? null;
+
+/**
+ * Get the element whose direct children are the fields of a repeater row, in any layout.
+ */
+const getFieldsScope = (row: Element): Element => getFieldsContainer(row) ?? row;
 
 /**
  * Read the rules of the nested rules repeater.
@@ -54,8 +60,7 @@ const readRules = (fields: Element): SourceRule[] => {
 	}
 
 	return Array.from(rulesField.querySelectorAll('.acf-row:not(.acf-clone)'))
-		.map((ruleRow) => getFieldsContainer(ruleRow))
-		.filter((ruleFields): ruleFields is HTMLElement => ruleFields !== null)
+		.map(getFieldsScope)
 		.map((ruleFields) => ({
 			property_path: valueOf(ruleFields, 'property_path'),
 			operator: valueOf(ruleFields, 'operator') || 'EQUALS',
@@ -68,7 +73,7 @@ const readRules = (fields: Element): SourceRule[] => {
  * Read the current, possibly unsaved, settings of a source row.
  */
 export const readSourceSettings = (row: Element): SourceSettings => {
-	const fields = getFieldsContainer(row) ?? row;
+	const fields = getFieldsScope(row);
 	const settings = Object.fromEntries(FIELD_NAMES.map((name) => [name, valueOf(fields, name)]));
 
 	return { ...settings, rules: readRules(fields) } as SourceSettings;
@@ -78,7 +83,7 @@ export const readSourceSettings = (row: Element): SourceSettings => {
  * Read the labels of the select fields, as shown to the user.
  */
 export const readSourceLabels = (row: Element): SourceLabels => {
-	const fields = getFieldsContainer(row) ?? row;
+	const fields = getFieldsScope(row);
 
 	return {
 		postType: selectedLabelOf(fields, 'post_type'),

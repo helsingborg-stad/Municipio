@@ -1,4 +1,7 @@
-import { createTranslate, describeLocation, describeRule, describeSource } from './describe';
+/**
+ * @jest-environment jsdom
+ */
+import { createTranslate, describeLocation, describeRule, describeSource, formatNumber } from './describe';
 import { SourceSettings } from './types';
 
 const t = createTranslate({
@@ -50,5 +53,12 @@ describe('describe', () => {
 		expect(
 			describeSource(settings({ rules: Array(3).fill({ property_path: 'a', operator: 'EQUALS', value: 'b' }) }), labels, t)[3],
 		).toBe('3 filter rules (match all)');
+	});
+
+	it('formats numbers in the language of the page', () => {
+		document.documentElement.lang = 'sv-SE';
+		expect(formatNumber(1637)).toBe((1637).toLocaleString('sv-SE'));
+		document.documentElement.lang = 'not a locale';
+		expect(formatNumber(1637)).toBe((1637).toLocaleString());
 	});
 });
