@@ -117,6 +117,14 @@ class TypesenseApi implements ApiGET
             {
                 return $this->response['headers'];
             }
+
+            /**
+             * @inheritDoc
+             */
+            public function getRawBody(): string
+            {
+                return (string) ($this->response['body'] ?? '');
+            }
         };
     }
 }

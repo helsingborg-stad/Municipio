@@ -85,6 +85,23 @@ class ExternalContentFeature
         $this->setupUIButtons($sourceConfigs);
         $this->setupSyncTriggers($sourceConfigs, $postTypeSyncInProgress);
         $this->setupMediaHiding();
+        $this->setupSourcePreview();
+    }
+
+    /**
+     * Setup the endpoint that dry runs a source from the settings page.
+     */
+    private function setupSourcePreview(): void
+    {
+        (new \Municipio\SchemaData\ExternalContent\Rest\AjaxPreviewSource(
+            new \Municipio\SchemaData\ExternalContent\Preview\SourcePreviewFactory($this->wpService),
+            new \Municipio\SchemaData\ExternalContent\Preview\SourceSettingsValidator($this->schemaDataConfig, $this->wpService),
+            new \Municipio\SchemaData\ExternalContent\Preview\SourceConfigFromSettings(
+                new ConfigSourceConfigFactory($this->schemaDataConfig, $this->wpService),
+                $this->schemaDataConfig,
+            ),
+            $this->wpService,
+        ))->addHooks();
     }
 
     /**
