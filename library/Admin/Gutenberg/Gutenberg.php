@@ -68,7 +68,13 @@ class Gutenberg
                 ['one-page.blade.php']
             );
 
-            if (in_array($template, $templatesToInclude)) {
+            // Templates created in the editor are stored as wp_template posts,
+            // not as Blade files. They also require the block editor.
+            $blockTemplate = is_string($template) && $template !== '' && $template !== 'default'
+                ? get_block_template(get_stylesheet() . '//' . $template)
+                : null;
+
+            if (in_array($template, $templatesToInclude, true) || $blockTemplate !== null) {
                 $useBlockEditor = true;
             } else {
                 $useBlockEditor = false;
