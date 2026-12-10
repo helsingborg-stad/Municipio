@@ -81,6 +81,7 @@ class SourceSettingsValidator
 
         foreach ($rules as $index => $rule) {
             if ($rule['property_path'] === '') {
+                // translators: %d: position of the filter rule, starting at 1.
                 $errors[] = sprintf($this->wpService->__('Rule %d is missing a property path.', 'municipio'), $index + 1);
             }
         }
