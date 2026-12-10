@@ -31,6 +31,40 @@ class SchemaObjectsFilterFromFilterDefinitionTest extends TestCase
         $this->assertEquals([Schema::thing()->name('Foo')], $schemaObjectsFilter->filter($schemaObjects));
     }
 
+    #[TestDox('a filter definition without any rules keeps every schema object')]
+    #[DataProvider('filterDefinitionsWithoutRules')]
+    public function testFilterDefinitionWithoutRulesKeepsEverySchemaObject(FilterDefinition $filterDefinition): void
+    {
+        $schemaObjects = [Schema::thing()->name('Foo'), Schema::thing()->name('Bar')];
+        $schemaObjectsFilter = new SchemaObjectsFilterFromFilterDefinition($filterDefinition);
+
+        $this->assertSame($schemaObjects, $schemaObjectsFilter->filter($schemaObjects));
+    }
+
+    /**
+     * @return array<string, array{FilterDefinition}> Filter definitions that have no rules.
+     */
+    public static function filterDefinitionsWithoutRules(): array
+    {
+        return [
+            'no rule sets' => [new FilterDefinition([])],
+            'rule set without rules (OR)' => [new FilterDefinition([new RuleSet([], Relation::OR)])],
+            'rule set without rules (AND)' => [new FilterDefinition([new RuleSet([], Relation::AND)])],
+        ];
+    }
+
+    #[TestDox('rule sets without rules are ignored when other rule sets have rules')]
+    public function testRuleSetsWithoutRulesAreIgnoredWhenOtherRuleSetsHaveRules(): void
+    {
+        $schemaObjects = [Schema::thing()->name('Foo'), Schema::thing()->name('Bar')];
+        $schemaObjectsFilter = new SchemaObjectsFilterFromFilterDefinition(new FilterDefinition([
+            new RuleSet([]),
+            new RuleSet([new Rule('name', 'Foo', Operator::EQUALS)]),
+        ]));
+
+        $this->assertSame([$schemaObjects[0]], $schemaObjectsFilter->filter($schemaObjects));
+    }
+
     #[TestDox('filter definition with multiple rules in a ruleset respects the provided ruleset operator (OR)')]
     public function testDefaultFilterBehaviorIsToUseDisjunctionBetweenRulesets()
     {
