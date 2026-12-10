@@ -25,15 +25,22 @@ class SchemaObjectsFilterFromFilterDefinition implements SchemaObjectsFilterInte
      */
     public function filter(array $schemaObjects): array
     {
+        $ruleSets = array_filter(
+            $this->filterDefinition->getRuleSets(),
+            static fn($ruleSet) => $ruleSet->getRules() !== [],
+        );
+
+        // Without any rules there is nothing to filter by, so every object matches.
+        if ($ruleSets === []) {
+            return array_values($schemaObjects);
+        }
+
         $getValueByPathFromArray = new GetValueByPathFromArray();
         $ruleMatcher = new RuleMatcher();
         $results = [];
-        foreach ($this->filterDefinition->getRuleSets() as $ruleSet) {
+        foreach ($ruleSets as $ruleSet) {
             $relation = method_exists($ruleSet, 'getRelation') ? $ruleSet->getRelation() : null;
             $rules = $ruleSet->getRules();
-            if (empty($rules)) {
-                continue;
-            }
             $filtered = array_filter($schemaObjects, static function ($schemaObject) use ($rules, $relation, $getValueByPathFromArray, $ruleMatcher) {
                 $isOr = $relation === null || $relation === Relation::OR;
                 foreach ($rules as $rule) {
