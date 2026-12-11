@@ -22,6 +22,53 @@
 				"step": 2,
 				"prepend": "",
 				"append": ""
+			},
+			{
+				"key": "field_mod_negative_margin_has_mobile_amount",
+				"label": "Different amount on mobile",
+				"name": "negative_margin_has_mobile_amount",
+				"type": "true_false",
+				"instructions": "Use a different negative margin on small screens.",
+				"required": 0,
+				"conditional_logic": 0,
+				"wrapper": {
+					"width": "",
+					"class": "",
+					"id": ""
+				},
+				"message": "",
+				"default_value": 0,
+				"ui_on_text": "",
+				"ui_off_text": "",
+				"ui": 1
+			},
+			{
+				"key": "field_mod_negative_margin_mobile_amount",
+				"label": "Amount of negative margin on mobile",
+				"name": "negative_margin_mobile_amount",
+				"type": "range",
+				"instructions": "Used on small screens, below 896 pixels. Set to 0 to place the following content below instead of overlapping.",
+				"required": 0,
+				"conditional_logic": [
+					[
+						{
+							"field": "field_mod_negative_margin_has_mobile_amount",
+							"operator": "==",
+							"value": "1"
+						}
+					]
+				],
+				"wrapper": {
+					"width": "",
+					"class": "",
+					"id": ""
+				},
+				"default_value": 0,
+				"min": 0,
+				"max": 24,
+				"step": 2,
+				"prepend": "",
+				"append": ""
 			}
 		],
 		"location": [

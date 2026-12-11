@@ -9,14 +9,14 @@ use PHPUnit\Framework\TestCase;
 
 class ListingTest extends TestCase
 {
-    #[DataProvider('provideWrapperClasses')]
-    public function testDecorateBuildsSmarterLargeBreakpointColumnClasses(
+    #[DataProvider('provideSlidesPerPage')]
+    public function testDecorateSetsSlidesPerPageFromAmountOfItems(
         int $amountOfItems,
-        string $expectedMediumBreakpointClass,
-        string $expectedLargeBreakpointClass
+        bool $spaced,
+        int $expectedSlidesPerPage
     ): void
     {
-        $listing = new Listing([], null);
+        $listing = new Listing($spaced ? ['mod_menu_spaced' => true] : [], null);
 
         $result = $listing->decorate([
             'menu' => [
@@ -24,23 +24,29 @@ class ListingTest extends TestCase
             ],
         ]);
 
-        $this->assertSame([
-            'o-layout-grid--cols-1',
-            $expectedMediumBreakpointClass,
-            $expectedLargeBreakpointClass,
-        ], $result['wrapperClasses']);
+        $this->assertSame($expectedSlidesPerPage, $result['slidesPerPage']);
     }
 
-    public static function provideWrapperClasses(): array
+    public static function provideSlidesPerPage(): array
     {
         return [
-            'single item' => [1, 'o-layout-grid--cols-1@md', 'o-layout-grid--cols-1@lg'],
-            'two items' => [2, 'o-layout-grid--cols-2@md', 'o-layout-grid--cols-2@lg'],
-            'three items' => [3, 'o-layout-grid--cols-2@md', 'o-layout-grid--cols-3@lg'],
-            'four items' => [4, 'o-layout-grid--cols-2@md', 'o-layout-grid--cols-4@lg'],
-            'six items prefers three columns' => [6, 'o-layout-grid--cols-2@md', 'o-layout-grid--cols-3@lg'],
-            'eight items keeps four columns' => [8, 'o-layout-grid--cols-2@md', 'o-layout-grid--cols-4@lg'],
+            'single item' => [1, false, 1],
+            'two items' => [2, false, 2],
+            'three items' => [3, false, 3],
+            'four items' => [4, false, 4],
+            'six items prefers three columns' => [6, false, 3],
+            'eight items keeps four columns' => [8, false, 4],
+            'spaced caps at three columns' => [8, true, 3],
         ];
+    }
+
+    public function testDecorateAddsShadowToWrappedListingWithoutSpacing(): void
+    {
+        $listing = new Listing(['mod_menu_wrapped' => true], null);
+
+        $result = $listing->decorate(['menu' => ['items' => [['id' => 1]]]]);
+
+        $this->assertSame(['mod-menu__wrapper', 'mod-menu__slider', 'u-shadow--1'], $result['wrapperClasses']);
     }
 
     #[DataProvider('provideVisibleChildren')]

@@ -6,7 +6,8 @@
     'attributeList' => [
         'data-js-toggle-item' => 'mod-menu-item-' . $menuItem['id'] . '-' . $index . '-' . $menuIndex,
         'data-js-toggle-class' => "is-expanded",
-        'data-js-mod-menu-item' => '1'
+        'data-js-mod-menu-item' => '1',
+        'data-js-slider-slide' => '1'
     ]
 ])
         @element([

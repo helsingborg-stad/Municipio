@@ -4,14 +4,20 @@
         'o-layout-grid--cq'
     ], $classList)
 ])
-    @element([
-        'classList' => array_merge([
-            'mod-menu__wrapper',
-            'o-layout-grid'
-        ], $wrapperClasses)
+    @slider([
+        'narrowOnly' => true,
+        'autoSlide' => false,
+        'repeatSlide' => false,
+        'peekSlides' => true,
+        'shadow' => false,
+        'showNavigation' => false,
+        'navigationHover' => false,
+        'compactNavigation' => false,
+        'slidesPerPage' => $slidesPerPage,
+        'classList' => $wrapperClasses
     ])
         @foreach ($menu['items'] as $index => $menuItem)
             @include('menus.listing.components.menuItem')
         @endforeach
-    @endelement
+    @endslider
 @endelement

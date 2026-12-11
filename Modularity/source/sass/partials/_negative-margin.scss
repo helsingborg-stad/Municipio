@@ -1,3 +1,5 @@
+@use "../../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/mq";
+
 .modularity-mod-negative-margin {
   height: 0;
   min-height: 0;
@@ -9,6 +11,15 @@
     margin-block-start: calc(-1 * var(--base, 8px) * #{$amount}) !important;
     position: relative;
     z-index: 1;
+  }
+}
+
+// Optional amount for small screens, overriding the amount above.
+@include mq.mq($until: md) {
+  @for $amount from 0 through 24 {
+    body:not(.wp-admin) .modularity-negative-margin--mobile-#{$amount} + * {
+      margin-block-start: calc(-1 * var(--base, 8px) * #{$amount}) !important;
+    }
   }
 }
 
