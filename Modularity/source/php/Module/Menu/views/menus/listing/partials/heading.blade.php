@@ -7,7 +7,7 @@
     ])
         @typography([
             'element' => 'h2',
-            'variant' => 'h5',
+            'variant' => 'h3',
             'classList' => [
                 'mod-menu__heading-label',
                 'u-margin__y--0',
