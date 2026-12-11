@@ -5,7 +5,6 @@
     <div class="c-card__header">
         @include('partials.post-title', 
         [
-            'variant' => 'h6',
             'titleIcon' => $titleIcon ?? null
         ])
     </div>

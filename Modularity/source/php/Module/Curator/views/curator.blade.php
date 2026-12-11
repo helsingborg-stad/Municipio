@@ -4,6 +4,7 @@
     @typography([
         'id' => 'mod-curator-' . $ID . '-label',
         'element' => 'h2',
+        'variant' => 'h2',
         'classList' => ['module-title']
     ])
         {!! $postTitle !!}
