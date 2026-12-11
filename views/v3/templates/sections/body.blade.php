@@ -1,6 +1,6 @@
 @element([
     'componentElement' => 'body',
-    'classList' => $classes ?? explode(' ', $bodyClass),
+    'classList' => array_merge($classes ?? explode(' ', $bodyClass), ['o-type-viewport']),
     'attributeList' => array_merge(
         [
             'data-js-page-id' => $pageID,
