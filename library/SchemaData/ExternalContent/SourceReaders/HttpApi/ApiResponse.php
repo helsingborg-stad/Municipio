@@ -24,4 +24,11 @@ interface ApiResponse
      * @return array An associative array of headers.
      */
     public function getHeaders(): array;
+
+    /**
+     * Retrieves the raw, undecoded body of the API response.
+     *
+     * @return string The raw response body.
+     */
+    public function getRawBody(): string;
 }

@@ -85,6 +85,26 @@ class ExternalContentFeature
         $this->setupUIButtons($sourceConfigs);
         $this->setupSyncTriggers($sourceConfigs, $postTypeSyncInProgress);
         $this->setupMediaHiding();
+        $this->setupSourceTesting($sourceConfigs);
+    }
+
+    /**
+     * Setup the source summaries and test buttons on the settings page.
+     */
+    private function setupSourceTesting(array $sourceConfigs): void
+    {
+        (new \Municipio\SchemaData\ExternalContent\Rest\AjaxTestSource(
+            $sourceConfigs,
+            new \Municipio\SchemaData\ExternalContent\Preview\SourcePreviewFactory($this->wpService),
+            new \Municipio\ProgressReporter\SseProgressReporterService(new HttpHeader(), new OutputBuffer()),
+            $this->wpService,
+        ))->addHooks();
+
+        (new \Municipio\SchemaData\ExternalContent\UI\SettingsPage\SourceSummaryField(
+            $sourceConfigs,
+            new AdminProgressActionButton($this->wpService),
+            $this->wpService,
+        ))->addHooks();
     }
 
     /**
