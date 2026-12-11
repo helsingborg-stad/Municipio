@@ -31661,3 +31661,19 @@ msgstr "Synliga underrubriker"
 #: Modularity/source/php/AcfFields/php/mod-menu.php
 msgid "Number of sub items shown under each heading. The rest are hidden behind a \"Show all\" button."
 msgstr "Antal underrubriker som visas under varje rubrik. Resten döljs bakom knappen \"Visa alla\"."
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Different amount on mobile"
+msgstr "Annan marginal i mobil"
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Use a different negative margin on small screens."
+msgstr "Använd en annan negativ marginal på små skärmar."
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Amount of negative margin on mobile"
+msgstr "Negativ marginal i mobil"
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Used on small screens, below 896 pixels. Set to 0 to place the following content below instead of overlapping."
+msgstr "Används på små skärmar, under 896 pixlar. Välj 0 för att lägga efterföljande innehåll nedanför i stället för att överlappa."

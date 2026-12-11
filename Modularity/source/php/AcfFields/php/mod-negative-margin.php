@@ -27,6 +27,53 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ],
+            1 => [
+                'key' => 'field_mod_negative_margin_has_mobile_amount',
+                'label' => __('Different amount on mobile', 'municipio'),
+                'name' => 'negative_margin_has_mobile_amount',
+                'type' => 'true_false',
+                'instructions' => __('Use a different negative margin on small screens.', 'municipio'),
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => [
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ],
+                'message' => '',
+                'default_value' => 0,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+                'ui' => 1,
+            ],
+            2 => [
+                'key' => 'field_mod_negative_margin_mobile_amount',
+                'label' => __('Amount of negative margin on mobile', 'municipio'),
+                'name' => 'negative_margin_mobile_amount',
+                'type' => 'range',
+                'instructions' => __('Used on small screens, below 896 pixels. Set to 0 to place the following content below instead of overlapping.', 'municipio'),
+                'required' => 0,
+                'conditional_logic' => [
+                    0 => [
+                        0 => [
+                            'field' => 'field_mod_negative_margin_has_mobile_amount',
+                            'operator' => '==',
+                            'value' => '1',
+                        ],
+                    ],
+                ],
+                'wrapper' => [
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ],
+                'default_value' => 0,
+                'min' => 0,
+                'max' => 24,
+                'step' => 2,
+                'prepend' => '',
+                'append' => '',
+            ],
         ],
         'location' => [
             0 => [
