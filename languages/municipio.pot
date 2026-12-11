@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T13:24:47+00:00\n"
+"POT-Creation-Date: 2026-12-11T08:20:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: municipio\n"
@@ -849,7 +849,7 @@ msgid "Alternate content"
 msgstr ""
 
 #: library/AcfFields/php/external-content-settings.php:8
-#: library/SchemaData/ExternalContent/ExternalContentFeature.php:218
+#: library/SchemaData/ExternalContent/ExternalContentFeature.php:216
 msgid "External Content"
 msgstr ""
 
@@ -857,111 +857,111 @@ msgstr ""
 msgid "Add Source"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:35
+#: library/AcfFields/php/external-content-settings.php:54
 #: library/AcfFields/php/post-type-schema-settings.php:35
 msgid "Post type"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:65
+#: library/AcfFields/php/external-content-settings.php:84
 msgid "Source type"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:78
+#: library/AcfFields/php/external-content-settings.php:97
 msgid "json"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:79
+#: library/AcfFields/php/external-content-settings.php:98
 msgid "typesense"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:97
+#: library/AcfFields/php/external-content-settings.php:116
 msgid "Automatic import schedule"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:127
+#: library/AcfFields/php/external-content-settings.php:146
 msgid "File path"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:156
+#: library/AcfFields/php/external-content-settings.php:175
 msgid "Protocol"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:177
+#: library/AcfFields/php/external-content-settings.php:196
 msgid "https"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:178
+#: library/AcfFields/php/external-content-settings.php:197
 msgid "http"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:196
+#: library/AcfFields/php/external-content-settings.php:215
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:226
+#: library/AcfFields/php/external-content-settings.php:245
 msgid "Port"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:256
+#: library/AcfFields/php/external-content-settings.php:275
 #: library/Customizer/Sections/Archive.php:460
 #: assets/dist/blocks/js/blocks.js:1
 msgid "Collection"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:286
+#: library/AcfFields/php/external-content-settings.php:305
 msgid "API key"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:316
+#: library/AcfFields/php/external-content-settings.php:335
 msgid "Filters rules"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:333
+#: library/AcfFields/php/external-content-settings.php:352
 msgid "Add filter rule"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:339
+#: library/AcfFields/php/external-content-settings.php:358
 msgid "Property path"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:361
+#: library/AcfFields/php/external-content-settings.php:380
 msgid "Operator"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:365
+#: library/AcfFields/php/external-content-settings.php:384
 msgid "Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:374
+#: library/AcfFields/php/external-content-settings.php:393
 msgid "is equal to"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:375
+#: library/AcfFields/php/external-content-settings.php:394
 msgid "is not equal to"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:376
+#: library/AcfFields/php/external-content-settings.php:395
 msgid "contains words"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:377
+#: library/AcfFields/php/external-content-settings.php:396
 msgid "does not contain words"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:395
+#: library/AcfFields/php/external-content-settings.php:414
 msgid "value"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:419
+#: library/AcfFields/php/external-content-settings.php:438
 msgid "Filters relation"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:439
+#: library/AcfFields/php/external-content-settings.php:458
 msgid "Objects must match ANY of the provided rules"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:440
+#: library/AcfFields/php/external-content-settings.php:459
 msgid "Objects must match ALL of the provided rules"
 msgstr ""
 
@@ -5509,7 +5509,8 @@ msgid "Select when the login/logout button should be visible"
 msgstr ""
 
 #: library/Customizer/Sections/Header/LoginLogout.php:21
-#: library/SchemaData/ExternalContent/ExternalContentFeature.php:243
+#: library/SchemaData/ExternalContent/ExternalContentFeature.php:241
+#: library/SchemaData/ExternalContent/UI/SettingsPage/SourceSummary.php:38
 msgid "Never"
 msgstr ""
 
@@ -6555,62 +6556,8 @@ msgstr ""
 msgid "privacy-policy"
 msgstr ""
 
-#: library/SchemaData/ExternalContent/ExternalContentFeature.php:217
+#: library/SchemaData/ExternalContent/ExternalContentFeature.php:215
 msgid "External Content Settings"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:43
-msgid "Choose a post type."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:47
-msgid "The post type has no schema type."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:59
-msgid "Enter a file path."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:61
-msgid "Enter a host name."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:62
-msgid "Enter a port."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:63
-msgid "Enter a collection."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:65
-msgid "Choose a source type."
-msgstr ""
-
-#. translators: %d: position of the filter rule, starting at 1.
-#: library/SchemaData/ExternalContent/Preview/SourceSettingsValidator.php:85
-#, php-format
-msgid "Rule %d is missing a property path."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Rest/AjaxPreviewSource.php:53
-msgid "The request could not be verified. Reload the page and try again."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Rest/AjaxPreviewSource.php:58
-msgid "You are not allowed to test external content sources."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Rest/AjaxPreviewSource.php:65
-msgid "Missing source settings."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Rest/AjaxPreviewSource.php:84
-msgid "The source settings are incomplete."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/Rest/AjaxPreviewSource.php:93
-msgid "The source could not be read."
 msgstr ""
 
 #: library/SchemaData/ExternalContent/Rest/AjaxSync.php:58
@@ -6631,6 +6578,34 @@ msgstr ""
 
 #: library/SchemaData/ExternalContent/Rest/AjaxSync.php:97
 msgid "Sync completed. Reload page to see changes."
+msgstr ""
+
+#: library/SchemaData/ExternalContent/Rest/AjaxTestSource.php:57
+msgid "You are not allowed to test external content sources."
+msgstr ""
+
+#: library/SchemaData/ExternalContent/Rest/AjaxTestSource.php:58
+msgid "The request could not be verified. Reload the page and try again."
+msgstr ""
+
+#. translators: %1$s: number of objects that match the filter, %2$s: total number of objects in the source.
+#: library/SchemaData/ExternalContent/Rest/AjaxTestSource.php:74
+#, php-format
+msgid "%1$s of %2$s objects in the source match the filter."
+msgstr ""
+
+#: library/SchemaData/ExternalContent/Rest/AjaxTestSource.php:80
+msgid "Check the filter rules."
+msgstr ""
+
+#. translators: %s: the Typesense filter_by query.
+#: library/SchemaData/ExternalContent/Rest/AjaxTestSource.php:85
+#, php-format
+msgid "Typesense filter: %s"
+msgstr ""
+
+#: library/SchemaData/ExternalContent/Rest/AjaxTestSource.php:105
+msgid "There is no saved source for this post type. Save the settings first."
 msgstr ""
 
 #: library/SchemaData/ExternalContent/SourceReaders/TrustworthySourceReader.php:45
@@ -6658,110 +6633,28 @@ msgstr ""
 msgid "Sync all posts from remote source"
 msgstr ""
 
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:70
+#: library/SchemaData/ExternalContent/UI/SettingsPage/SourceSummary.php:76
+msgid "No filter rules"
+msgstr ""
+
+#. translators: %s: list of filter rules.
+#: library/SchemaData/ExternalContent/UI/SettingsPage/SourceSummary.php:85
+#, php-format
+msgid "All of: %s"
+msgstr ""
+
+#. translators: %s: list of filter rules.
+#: library/SchemaData/ExternalContent/UI/SettingsPage/SourceSummary.php:87
+#, php-format
+msgid "Any of: %s"
+msgstr ""
+
+#: library/SchemaData/ExternalContent/UI/SettingsPage/SourceSummaryField.php:98
+msgid "Save the settings to test this source."
+msgstr ""
+
+#: library/SchemaData/ExternalContent/UI/SettingsPage/SourceSummaryField.php:104
 msgid "Test source"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:71
-msgid "Test all sources"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:72
-msgid "Expand all"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:73
-msgid "Collapse all"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:74
-msgid "New source"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:75
-msgid "no filter rules"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:76
-msgid "1 filter rule"
-msgstr ""
-
-#. translators: %d: number of filter rules.
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:78
-#, php-format
-msgid "%d filter rules"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:79
-msgid "match all"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:80
-msgid "match any"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:81
-msgid "All of:"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:82
-msgid "Any of:"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:83
-msgid "Not tested"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:84
-msgid "Testing…"
-msgstr ""
-
-#. translators: %s: number of objects that match the filter.
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:86
-#, php-format
-msgid "%s objects"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:87
-#: library/Theme/Icon.php:4380
-#: library/Theme/Icon.php:4381
-msgid "Error"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:88
-msgid "Changed since test"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:89
-msgid "Reading the source with the current settings. Nothing is saved or synced."
-msgstr ""
-
-#. translators: Shown after the number of matching objects. %s: total number of objects in the source.
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:91
-#, php-format
-msgid "of %s objects in the source match the filter."
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:92
-msgid "Typesense filter:"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:93
-msgid "No objects match. Check the filter rules."
-msgstr ""
-
-#. translators: %d: number of sample objects shown.
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:95
-#, php-format
-msgid "First %d matching objects"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:96
-msgid "(no name)"
-msgstr ""
-
-#: library/SchemaData/ExternalContent/UI/SettingsPage/SettingsPageAssets.php:97
-msgid "The source could not be tested."
 msgstr ""
 
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/EventFormFactory.php:42
@@ -27896,6 +27789,11 @@ msgstr ""
 #: library/Theme/Icon.php:4378
 #: library/Theme/Icon.php:4379
 msgid "Checked"
+msgstr ""
+
+#: library/Theme/Icon.php:4380
+#: library/Theme/Icon.php:4381
+msgid "Error"
 msgstr ""
 
 #: library/Theme/Icon.php:4382

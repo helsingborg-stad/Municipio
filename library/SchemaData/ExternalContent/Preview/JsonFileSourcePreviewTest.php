@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
 
 class JsonFileSourcePreviewTest extends TestCase
 {
-    #[TestDox('preview() returns total, matched count and samples of matching objects')]
-    public function testPreviewReturnsCountsAndSamples(): void
+    #[TestDox('preview() returns the total and matched count')]
+    public function testPreviewReturnsCounts(): void
     {
         $converter = $this->createMock(JsonToSchemaObjectsInterface::class);
         $converter->method('transform')->willReturn([
@@ -29,12 +29,10 @@ class JsonFileSourcePreviewTest extends TestCase
         ]);
 
         $filter = new FilterDefinition([new RuleSet([new Rule('name', 'Market', Operator::EQUALS)], Relation::AND)]);
-        $result = (new JsonFileSourcePreview($this->fileSystem(true, '[]'), $converter))->preview($this->config('/tmp/events.json', $filter))->toArray();
+        $result = (new JsonFileSourcePreview($this->fileSystem(true, '[]'), $converter))->preview($this->config('/tmp/events.json', $filter));
 
-        $this->assertSame(2, $result['total']);
-        $this->assertSame(1, $result['matched']);
-        $this->assertSame('Market', $result['samples'][0]['name']);
-        $this->assertSame('2', $result['samples'][0]['id']);
+        static::assertSame(2, $result->total);
+        static::assertSame(1, $result->matched);
     }
 
     #[TestDox('preview() throws when the file does not exist')]

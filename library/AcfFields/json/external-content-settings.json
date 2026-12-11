@@ -21,10 +21,29 @@
             "pagination": 0,
             "min": 0,
             "max": 0,
-            "collapsed": "",
+            "collapsed": "field_693a1c0e5b7f1",
             "button_label": "Add Source",
             "rows_per_page": 20,
             "sub_fields": [
+                {
+                    "key": "field_693a1c0e5b7f1",
+                    "label": "",
+                    "name": "summary",
+                    "aria-label": "",
+                    "type": "message",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "new_lines": "",
+                    "esc_html": 0,
+                    "parent_repeater": "field_66da923803552"
+                },
                 {
                     "key": "field_66da926c03553",
                     "label": "Post type",
@@ -467,4 +486,4 @@
     "show_in_rest": 0,
     "display_title": ""
 }]
-
+

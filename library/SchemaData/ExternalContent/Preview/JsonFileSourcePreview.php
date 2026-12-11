@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Municipio\SchemaData\ExternalContent\Preview;
 
-use Municipio\Schema\BaseType;
 use Municipio\SchemaData\ExternalContent\Config\SourceConfigInterface;
 use Municipio\SchemaData\ExternalContent\Exception\ExternalContentException;
 use Municipio\SchemaData\ExternalContent\Filter\SchemaObjectsFilter\SchemaObjectsFilterFromFilterDefinition;
@@ -22,12 +21,10 @@ class JsonFileSourcePreview implements SourcePreviewInterface
      *
      * @param FileExists&FileGetContents $fileSystem The file system.
      * @param JsonToSchemaObjectsInterface $jsonToSchemaObjects Converts the file content to schema objects.
-     * @param int $sampleSize Number of sample objects to return.
      */
     public function __construct(
         private FileExists&FileGetContents $fileSystem,
         private JsonToSchemaObjectsInterface $jsonToSchemaObjects,
-        private int $sampleSize = 5,
     ) {}
 
     /**
@@ -58,11 +55,6 @@ class JsonFileSourcePreview implements SourcePreviewInterface
             throw new ExternalContentException('Source file is not valid JSON: ' . $e->getMessage(), 0, $e);
         }
 
-        $samples = array_map(
-            static fn(BaseType $object) => SourcePreviewResult::createSample($object->toArray()),
-            array_slice(array_values($matched), 0, $this->sampleSize),
-        );
-
-        return new SourcePreviewResult(count($all), count($matched), $samples);
+        return new SourcePreviewResult(count($all), count($matched));
     }
 }

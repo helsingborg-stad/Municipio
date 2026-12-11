@@ -18,7 +18,6 @@ use Municipio\SchemaData\ExternalContent\UI\HideSyncedMediaFromAdminMediaLibrary
 use Municipio\SchemaData\ExternalContent\WpPostArgsFromSchemaObject\ThumbnailDecorator;
 use WpCronService\WpCronJobManager;
 use WpService\WpService;
-use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * Enables the External Content feature in WordPress.
@@ -32,14 +31,12 @@ class ExternalContentFeature
      * @param AcfService $acfService The ACF service instance.
      * @param AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar The ACF field content modifier registrar.
      * @param SchemaDataConfigInterface $schemaDataConfig The schema data config.
-     * @param EnqueueManagerInterface $enqueue Enqueues theme assets.
      */
     public function __construct(
         private WpService $wpService,
         private AcfService $acfService,
         private AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar,
-        private SchemaDataConfigInterface $schemaDataConfig,
-        private EnqueueManagerInterface $enqueue,
+        private SchemaDataConfigInterface $schemaDataConfig
     ) {
     }
 
@@ -88,25 +85,26 @@ class ExternalContentFeature
         $this->setupUIButtons($sourceConfigs);
         $this->setupSyncTriggers($sourceConfigs, $postTypeSyncInProgress);
         $this->setupMediaHiding();
-        $this->setupSourcePreview();
+        $this->setupSourceTesting($sourceConfigs);
     }
 
     /**
-     * Setup the endpoint that dry runs a source from the settings page.
+     * Setup the source summaries and test buttons on the settings page.
      */
-    private function setupSourcePreview(): void
+    private function setupSourceTesting(array $sourceConfigs): void
     {
-        (new \Municipio\SchemaData\ExternalContent\Rest\AjaxPreviewSource(
+        (new \Municipio\SchemaData\ExternalContent\Rest\AjaxTestSource(
+            $sourceConfigs,
             new \Municipio\SchemaData\ExternalContent\Preview\SourcePreviewFactory($this->wpService),
-            new \Municipio\SchemaData\ExternalContent\Preview\SourceSettingsValidator($this->schemaDataConfig, $this->wpService),
-            new \Municipio\SchemaData\ExternalContent\Preview\SourceConfigFromSettings(
-                new ConfigSourceConfigFactory($this->schemaDataConfig, $this->wpService),
-                $this->schemaDataConfig,
-            ),
+            new \Municipio\ProgressReporter\SseProgressReporterService(new HttpHeader(), new OutputBuffer()),
             $this->wpService,
         ))->addHooks();
 
-        (new \Municipio\SchemaData\ExternalContent\UI\SettingsPage\SettingsPageAssets($this->wpService, $this->enqueue))->addHooks();
+        (new \Municipio\SchemaData\ExternalContent\UI\SettingsPage\SourceSummaryField(
+            $sourceConfigs,
+            new AdminProgressActionButton($this->wpService),
+            $this->wpService,
+        ))->addHooks();
     }
 
     /**

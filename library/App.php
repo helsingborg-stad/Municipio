@@ -342,7 +342,6 @@ class App
             $this->schemaDataConfig,
             $this->wpdb,
             $postObjectFromWpPostFactory,
-            $this->wpUtilService->enqueue(__DIR__),
         ))->enable();
 
         /**

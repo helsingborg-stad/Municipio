@@ -87,8 +87,6 @@ const entries = {
 	"login": "./assets/source/sass/admin/login.scss",
 	"trash-page": "./assets/source/sass/admin/trash-page.scss",
 	"material-symbols": "./assets/source/sass/admin/material-symbols.scss",
-	"external-content-settings":
-		"./library/SchemaData/ExternalContent/UI/SettingsPage/settings-page.scss",
 
 	"js/a11y-warnings": "./assets/source/js/a11yWarnings.ts",
 	"js/municipio-shell": "./assets/source/js/frontend/shell.ts",
@@ -148,8 +146,6 @@ const entries = {
 	"js/blocks/columns": "./assets/source/js/admin/blocks/columns.jsx",
 	"js/admin-progress-action":
 		"./library/ProgressReporter/AdminProgressAction/js/index.ts",
-	"js/external-content-settings":
-		"./library/SchemaData/ExternalContent/UI/SettingsPage/js/index.ts",
 };
 
 export default defineConfig(({ mode }) => {

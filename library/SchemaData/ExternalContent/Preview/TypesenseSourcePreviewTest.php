@@ -25,12 +25,11 @@ class TypesenseSourcePreviewTest extends TestCase
 
         $result = (new TypesenseSourcePreview(new TypesenseSearch($api), $this->filterToParams('filter_by=' . rawurlencode('name:=A'))))->preview($this->config());
 
-        $this->assertSame(10, $result->toArray()['total']);
-        $this->assertSame(3, $result->toArray()['matched']);
-        $this->assertSame('name:=A', $result->toArray()['query']);
-        $this->assertSame([['name' => 'A', 'id' => 'a', 'data' => ['@id' => 'a', 'name' => 'A']]], $result->toArray()['samples']);
-        $this->assertStringContainsString('filter_by=', $api->endpoints[0]);
-        $this->assertStringNotContainsString('filter_by=', $api->endpoints[1]);
+        static::assertSame(10, $result->total);
+        static::assertSame(3, $result->matched);
+        static::assertSame('name:=A', $result->query);
+        static::assertStringContainsString('filter_by=', $api->endpoints[0]);
+        static::assertStringNotContainsString('filter_by=', $api->endpoints[1]);
     }
 
     #[TestDox('preview() makes a single request when there is no filter')]
@@ -39,9 +38,9 @@ class TypesenseSourcePreviewTest extends TestCase
         $api    = $this->createApi([$this->response(['found' => 7, 'hits' => []])]);
         $result = (new TypesenseSourcePreview(new TypesenseSearch($api), $this->filterToParams('filter_by=')))->preview($this->config());
 
-        $this->assertCount(1, $api->endpoints);
-        $this->assertSame(7, $result->toArray()['total']);
-        $this->assertSame(7, $result->toArray()['matched']);
+        static::assertCount(1, $api->endpoints);
+        static::assertSame(7, $result->total);
+        static::assertSame(7, $result->matched);
     }
 
     #[TestDox('preview() throws with the status and message when Typesense responds with an error')]
