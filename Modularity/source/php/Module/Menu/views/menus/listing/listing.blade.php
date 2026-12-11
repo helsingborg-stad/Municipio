@@ -5,7 +5,7 @@
     ], $classList)
 ])
     @slider([
-        'mobileOnly' => true,
+        'narrowOnly' => true,
         'autoSlide' => false,
         'repeatSlide' => false,
         'peekSlides' => true,
