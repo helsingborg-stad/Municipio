@@ -7,7 +7,7 @@
         ),
         'classList' => array_merge(
             (isset($centerContent) && $centerContent) ? ['u-margin__x--auto'] : [],
-            [ 'c-article', 'c-article--readable-width', 's-article', 'u-clearfix' ]
+            [ 'c-article', 'c-article--readable-width', 'o-type-container', 's-article', 'u-clearfix' ]
         ),
     ])
 
