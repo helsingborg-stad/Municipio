@@ -12,7 +12,7 @@
         @endslot
     @endif
     @slot('aboveContent')
-        @typography(['element' => 'h2', 'variant' => 'h6', 'classList' => ['u-margin__top--0', 'u-margin__bottom--0']])
+        @typography(['element' => 'h2', 'variant' => 'h4', 'classList' => ['u-margin__top--0', 'u-margin__bottom--0']])
             {!!$post->getTitle()!!}
         @endtypography
     
