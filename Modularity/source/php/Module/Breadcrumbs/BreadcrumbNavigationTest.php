@@ -1,16 +1,16 @@
 <?php
 
-namespace Municipio\Helper;
+namespace Modularity\Module\Breadcrumbs;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
-class NavigationTest extends TestCase
+class BreadcrumbNavigationTest extends TestCase
 {
     #[TestDox('resolveArchiveBreadcrumbLabel() prefers the current page title on archive pages')]
     public function testResolveArchiveBreadcrumbLabelPrefersCurrentPageTitleOnArchivePages(): void
     {
-        $navigation = new class () extends Navigation {
+        $navigation = new class () extends BreadcrumbNavigation {
             protected function isArchiveContext(): bool
             {
                 return true;
@@ -35,7 +35,7 @@ class NavigationTest extends TestCase
     #[TestDox('resolveArchiveBreadcrumbLabel() falls back to the archive object label outside archive pages')]
     public function testResolveArchiveBreadcrumbLabelFallsBackOutsideArchivePages(): void
     {
-        $navigation = new class () extends Navigation {
+        $navigation = new class () extends BreadcrumbNavigation {
             protected function isArchiveContext(): bool
             {
                 return false;

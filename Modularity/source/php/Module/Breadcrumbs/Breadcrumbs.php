@@ -54,10 +54,9 @@ class Breadcrumbs extends \Modularity\Module
 
         $theme = wp_get_theme('municipio');
         if ($theme->exists()) {
-            $breadcrumb = new \Municipio\Helper\Navigation('breadcrumb', 'modularity');
-            $data['breadcrumbItems'] = $breadcrumb->getBreadcrumbItems(PostHelper::getPageID());
-            $accessibility = new \Municipio\Helper\Navigation('accessibility', 'modularity');
-            $data['accessibilityItems'] = $accessibility->getAccessibilityItems();
+            $navigation = new BreadcrumbNavigation();
+            $data['breadcrumbItems'] = $navigation->getBreadcrumbItems(PostHelper::getPageID());
+            $data['accessibilityItems'] = $navigation->getAccessibilityItems();
         }
         return $data;
     }
