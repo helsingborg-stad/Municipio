@@ -40,25 +40,30 @@ class CleanupPostsNoLongerInSource
 
         $syncedIds = array_map(fn($object) => $object->getProperty('@id'), $syncedSchemaObjects);
 
-        foreach ($this->getPostsNotInSource($syncedIds) as $post) {
-            $this->wpService->wpDeletePost($post->ID, true);
+        foreach ($this->getPostIdsNotInSource($syncedIds) as $postId) {
+            $this->wpService->wpDeletePost($postId, true);
         }
     }
 
     /**
-     * Get posts that are no longer in the source.
+     * Get ids of posts that are no longer in the source.
+     *
+     * Includes every post status (e.g. 'future' when the source date is ahead of local time),
+     * not only 'publish' which is the get_posts() default.
      *
      * @param string[] $syncedIds
      *
-     * @return \WP_Post[]
+     * @return int[]
      */
-    private function getPostsNotInSource(array $syncedIds): array
+    private function getPostIdsNotInSource(array $syncedIds): array
     {
         return $this->wpService->getPosts([
             'meta_key'     => 'originId',
             'meta_value'   => $syncedIds,
             'meta_compare' => 'NOT IN',
             'post_type'    => $this->postType,
+            'post_status'  => 'any',
+            'fields'       => 'ids',
             'numberposts'  => -1
         ]);
     }
