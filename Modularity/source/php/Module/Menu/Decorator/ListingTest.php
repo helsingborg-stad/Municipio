@@ -42,4 +42,41 @@ class ListingTest extends TestCase
             'eight items keeps four columns' => [8, 'o-layout-grid--cols-2@md', 'o-layout-grid--cols-4@lg'],
         ];
     }
+
+    #[DataProvider('provideVisibleChildren')]
+    public function testDecorateSplitsChildrenIntoVisibleAndHidden(
+        mixed $fieldValue,
+        int $amountOfChildren,
+        int $expectedVisible,
+        int $expectedHidden
+    ): void
+    {
+        $fields = $fieldValue === null ? [] : ['mod_menu_visible_children' => $fieldValue];
+        $listing = new Listing($fields, null);
+
+        $result = $listing->decorate([
+            'menu' => [
+                'items' => [
+                    ['id' => 1, 'children' => array_fill(0, $amountOfChildren, ['id' => 2])],
+                ],
+            ],
+        ]);
+
+        $item = $result['menu']['items'][0];
+        $this->assertCount($expectedVisible, $item['visibleChildren']);
+        $this->assertCount($expectedHidden, $item['hiddenChildren']);
+    }
+
+    public static function provideVisibleChildren(): array
+    {
+        return [
+            'defaults to three when not set' => [null, 5, 3, 2],
+            'uses selected value' => ['4', 5, 4, 1],
+            'shows all when fewer than selected' => ['4', 4, 4, 0],
+            'clamps below minimum' => ['1', 5, 2, 3],
+            'clamps above maximum' => ['9', 7, 5, 2],
+            'falls back on invalid value' => ['abc', 5, 3, 2],
+            'handles items without children' => ['3', 0, 0, 0],
+        ];
+    }
 }

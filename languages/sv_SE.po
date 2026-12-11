@@ -31653,3 +31653,11 @@ msgstr "innehåller ord"
 #: library/AcfFields/php/external-content-settings.php:377
 msgid "does not contain words"
 msgstr "innehåller inte ord"
+
+#: Modularity/source/php/AcfFields/php/mod-menu.php
+msgid "Visible sub items"
+msgstr "Synliga underrubriker"
+
+#: Modularity/source/php/AcfFields/php/mod-menu.php
+msgid "Number of sub items shown under each heading. The rest are hidden behind a \"Show all\" button."
+msgstr "Antal underrubriker som visas under varje rubrik. Resten döljs bakom knappen \"Visa alla\"."

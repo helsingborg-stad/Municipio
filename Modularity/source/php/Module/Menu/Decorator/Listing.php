@@ -11,6 +11,10 @@ use WpService\Implementations\NativeWpService;
  */
 class Listing implements DataDecoratorInterface
 {
+    private const DEFAULT_VISIBLE_CHILDREN = 3;
+    private const MIN_VISIBLE_CHILDREN = 2;
+    private const MAX_VISIBLE_CHILDREN = 5;
+
     private static $index = 0;
 
     public function __construct(
@@ -70,6 +74,8 @@ class Listing implements DataDecoratorInterface
 
     private function structureMenu(array $menu): array
     {
+        $visibleChildren = $this->getVisibleChildrenCount();
+
         foreach ($menu['items'] as &$item) {
             if (!empty($item['label'])) {
                 [$item['label'], $item['lastWord']] = $this->splitLabel($item);
@@ -81,10 +87,30 @@ class Listing implements DataDecoratorInterface
                         [$child['label'], $child['lastWord']] = $this->splitLabel($child);
                     }
                 }
+                unset($child);
             }
+
+            $children = $item['children'] ?? [];
+            $item['visibleChildren'] = array_slice($children, 0, $visibleChildren);
+            $item['hiddenChildren'] = array_slice($children, $visibleChildren);
         }
+        unset($item);
 
         return $menu;
+    }
+
+    /**
+     * Number of sub items to show under each heading before the rest are hidden.
+     */
+    private function getVisibleChildrenCount(): int
+    {
+        $value = $this->fields['mod_menu_visible_children'] ?? null;
+
+        if (!is_numeric($value)) {
+            return self::DEFAULT_VISIBLE_CHILDREN;
+        }
+
+        return max(self::MIN_VISIBLE_CHILDREN, min(self::MAX_VISIBLE_CHILDREN, (int) $value));
     }
 
     private function splitLabel(array $item): array
