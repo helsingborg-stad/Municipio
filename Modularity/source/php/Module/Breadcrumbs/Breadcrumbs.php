@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modularity\Module\Breadcrumbs;
 
 use Modularity\Helper\Post as PostHelper;
+use Modularity\Helper\WpService;
+use Modularity\Module\Breadcrumbs\Navigation\NavigationFactory;
 
 class Breadcrumbs extends \Modularity\Module
 {
@@ -54,9 +56,9 @@ class Breadcrumbs extends \Modularity\Module
 
         $theme = wp_get_theme('municipio');
         if ($theme->exists()) {
-            $navigation = new BreadcrumbNavigation();
-            $data['breadcrumbItems'] = $navigation->getBreadcrumbItems(PostHelper::getPageID());
-            $data['accessibilityItems'] = $navigation->getAccessibilityItems();
+            $navigation = new NavigationFactory(WpService::get());
+            $data['breadcrumbItems'] = $navigation->createBreadcrumbItems()->get(PostHelper::getPageID());
+            $data['accessibilityItems'] = $navigation->createAccessibilityItems()->get();
         }
         return $data;
     }
