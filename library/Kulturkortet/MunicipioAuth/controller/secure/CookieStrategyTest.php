@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Municipio\Kulturkortet\MunicipioAuth\controller\secure;
 
-use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
@@ -13,19 +12,23 @@ class CookieStrategyTest extends TestCase
     #[TestDox('getCookie returns the request cookie when nothing has been set')]
     public function testGetCookieReadsRequestCookie(): void
     {
-        $_COOKIE['auth'] = 'from-browser';
+        $cookieStrategy = new CookieStrategy(['auth' => 'from-browser'], static fn(): bool => true);
 
-        static::assertSame('from-browser', (new CookieStrategy())->getCookie($this->createConfig()));
+        static::assertSame('from-browser', $cookieStrategy->getCookie($this->createConfig()));
+    }
 
-        unset($_COOKIE['auth']);
+    #[TestDox('getCookie returns null when the request has no cookie')]
+    public function testGetCookieReturnsNullWithoutRequestCookie(): void
+    {
+        $cookieStrategy = new CookieStrategy([], static fn(): bool => true);
+
+        static::assertNull($cookieStrategy->getCookie($this->createConfig()));
     }
 
     #[TestDox('getCookie returns the value set in this request, also when it is cleared')]
-    #[RunInSeparateProcess]
     public function testGetCookieReturnsValueSetInRequest(): void
     {
-        $_COOKIE['auth'] = 'from-browser';
-        $cookieStrategy = new CookieStrategy();
+        $cookieStrategy = new CookieStrategy(['auth' => 'from-browser'], static fn(): bool => true);
         $config = $this->createConfig();
 
         $cookieStrategy->setCookie('new-login', $config);
@@ -33,6 +36,26 @@ class CookieStrategyTest extends TestCase
 
         $cookieStrategy->setCookie('', $config);
         static::assertNull($cookieStrategy->getCookie($config));
+    }
+
+    #[TestDox('setCookie sends a secure, http-only cookie')]
+    public function testSetCookieSendsSecureCookie(): void
+    {
+        $sent = [];
+        $cookieStrategy = new CookieStrategy([], static function (string $name, string $value, array $options) use (
+            &$sent,
+        ): bool {
+            $sent = [$name, $value, $options];
+            return true;
+        });
+
+        $cookieStrategy->setCookie('new-login', $this->createConfig());
+
+        static::assertSame('auth', $sent[0]);
+        static::assertSame('new-login', $sent[1]);
+        static::assertTrue($sent[2]['secure']);
+        static::assertTrue($sent[2]['httponly']);
+        static::assertSame('Lax', $sent[2]['samesite']);
     }
 
     private function createConfig(): SecureMunicipioAuthConfigInterface

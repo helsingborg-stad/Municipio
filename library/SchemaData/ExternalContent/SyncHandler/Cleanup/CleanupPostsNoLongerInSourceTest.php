@@ -30,13 +30,22 @@ class CleanupPostsNoLongerInSourceTest extends TestCase
         $this->assertEquals(['1'], $wpService->methodCalls['getPosts'][0][0]['meta_value']);
     }
 
+    #[TestDox('queries posts of any status so that e.g. scheduled (future) posts are also cleaned up')]
+    public function testQueriesPostsOfAnyStatus()
+    {
+        $wpService = new FakeWpService(['getPosts' => []]);
+        $cleanup   = new CleanupPostsNoLongerInSource('test_post_type', $wpService);
+
+        $cleanup->cleanup([Schema::thing()->setProperty('@id', '1')]);
+
+        $this->assertEquals('any', $wpService->methodCalls['getPosts'][0][0]['post_status']);
+        $this->assertEquals('ids', $wpService->methodCalls['getPosts'][0][0]['fields']);
+    }
+
     #[TestDox('calls wpDeletePost for each post that is no longer in the source')]
     public function testCallsWpDeletePostForEachPostThatIsNoLongerInTheSource()
     {
-        $post             = new WP_Post([]);
-        $post->ID         = 2;
-        $postsToBeDeleted = [$post];
-        $wpService        = new FakeWpService(['getPosts' => $postsToBeDeleted, 'wpDeletePost' => new WP_Post([])]);
+        $wpService        = new FakeWpService(['getPosts' => [2], 'wpDeletePost' => new WP_Post([])]);
         $cleanup          = new CleanupPostsNoLongerInSource('post', $wpService);
 
         $cleanup->cleanup([Schema::thing()->setProperty('@id', '1')]);
@@ -59,10 +68,8 @@ class CleanupPostsNoLongerInSourceTest extends TestCase
     #[TestDox('will not attempt to delete posts if no synced schema objects are provided')]
     public function testWillNotAttemptToDeletePostsIfNoSyncedSchemaObjectsAreProvided()
     {
-        $postToBeDeleted     = new WP_Post([]);
-        $postToBeDeleted->ID = 2;
-        $wpService           = new FakeWpService(['getPosts' => [$postToBeDeleted]]);
-        $cleanup             = new CleanupPostsNoLongerInSource('post', $wpService);
+        $wpService = new FakeWpService(['getPosts' => [2]]);
+        $cleanup   = new CleanupPostsNoLongerInSource('post', $wpService);
 
         $cleanup->cleanup([]);
 
