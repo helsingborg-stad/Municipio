@@ -9,11 +9,11 @@
             'o-layout-grid--gap-3'
         ]
     ])
-        @foreach(array_slice($menuItem['children'], 0, 3) as $child)
+        @foreach(array_slice($menuItem['children'], 0, 4) as $child)
             @include('menus.listing.partials.child')
         @endforeach
     @endelement
-    @if(count($menuItem['children']) > 3)
+    @if(count($menuItem['children']) > 4)
         @element([
             'classList' => [
                 'mod-menu__expandable-wrapper'
@@ -33,7 +33,7 @@
                     'o-layout-grid--gap-3'
                 ]
             ])
-                @foreach(array_slice($menuItem['children'], 3) as $child)
+                @foreach(array_slice($menuItem['children'], 4) as $child)
                     @include('menus.listing.partials.child')
                 @endforeach
             @endelement
