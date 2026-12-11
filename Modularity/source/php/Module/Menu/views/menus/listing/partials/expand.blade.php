@@ -1,4 +1,4 @@
-@if(!empty($menuItem['hiddenChildren']))
+@if($menuItem['hasHiddenChildren'])
     @element([
         'classList' => [
             'mod-menu__expand',

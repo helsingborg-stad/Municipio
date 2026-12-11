@@ -13,7 +13,7 @@
             @include('menus.listing.partials.child')
         @endforeach
     @endelement
-    @if(!empty($menuItem['hiddenChildren']))
+    @if($menuItem['hasHiddenChildren'])
         @element([
             'classList' => [
                 'mod-menu__expandable-wrapper'

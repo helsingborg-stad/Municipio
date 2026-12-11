@@ -93,6 +93,7 @@ class Listing implements DataDecoratorInterface
             $children = $item['children'] ?? [];
             $item['visibleChildren'] = array_slice($children, 0, $visibleChildren);
             $item['hiddenChildren'] = array_slice($children, $visibleChildren);
+            $item['hasHiddenChildren'] = !empty($item['hiddenChildren']);
         }
         unset($item);
 

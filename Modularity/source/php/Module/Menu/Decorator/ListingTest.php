@@ -65,6 +65,7 @@ class ListingTest extends TestCase
         $item = $result['menu']['items'][0];
         $this->assertCount($expectedVisible, $item['visibleChildren']);
         $this->assertCount($expectedHidden, $item['hiddenChildren']);
+        $this->assertSame($expectedHidden > 0, $item['hasHiddenChildren']);
     }
 
     public static function provideVisibleChildren(): array

@@ -15,7 +15,7 @@
                 'o-layout-grid',
                 'o-layout-grid--cols-1',
                 'o-layout-grid--gap-3',
-                !empty($menuItem['hiddenChildren']) ? 'mod-menu__item-content--expandable' : ''
+                $menuItem['hasHiddenChildren'] ? 'mod-menu__item-content--expandable' : ''
             ],
         ])
             @include('menus.listing.partials.heading')
