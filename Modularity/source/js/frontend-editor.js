@@ -38,7 +38,8 @@
     }
 
     function button(label, action, icon = '') {
-        const node = el('button', icon || label);
+        const node = el('button');
+        node.append(icon || label);
         node.type = 'button';
         node.onclick = action;
         if (icon) {
@@ -145,9 +146,16 @@
         anchor = source;
         tip.hidePopover();
         searchController?.abort();
-        const header = el('div', '', 'mfe-row');
+        const header = el('div', '', 'mfe-row mfe-head');
         header.tabIndex = -1;
-        header.append(el('strong', config.areas[key].name),
+        const heading = el('div');
+        heading.append(el('strong', config.areas[key].name));
+        if (view === manage) {
+            const count = config.areas[key].items.length;
+            heading.append(el('small', count === 0 ? __('No modules', 'municipio')
+                : count + ' ' + (count === 1 ? __('module', 'municipio') : __('modules', 'municipio'))));
+        }
+        header.append(heading,
             button(__('Close', 'municipio'), () => panel.hidePopover(), '×'));
         panel.setAttribute('aria-label', config.areas[key].name);
         panel.replaceChildren(header);
@@ -197,6 +205,9 @@
         } catch (error) {
             panel.inert = false;
             busy = false;
+            for (const control of panel.querySelectorAll('[role=switch]')) {
+                control.setAttribute('aria-checked', control.dataset.saved);
+            }
             status.textContent = error.message;
         }
     }
@@ -217,14 +228,32 @@
         }
     }
 
+    function toggle(label, checked, onChange) {
+        const control = button(label, () => {
+            control.setAttribute('aria-checked', String(!checked));
+            onChange();
+        });
+        control.setAttribute('role', 'switch');
+        control.setAttribute('aria-checked', String(checked));
+        control.dataset.saved = String(checked);
+        return control;
+    }
+
+    function actionIcon(label, icon, action) {
+        const glyph = el('span', '', 'dashicons dashicons-' + icon);
+        glyph.setAttribute('aria-hidden', 'true');
+        return button(label, action, glyph);
+    }
+
     function manage() {
         const current = config.areas[area];
-        const actions = el('div', '', 'mfe-row');
-        actions.append(button(__('+ Add module', 'municipio'), () => show(area, anchor, create)),
-            button(__('Import', 'municipio'), () => show(area, anchor, imports)));
-        actions.firstChild.className = 'mfe-primary';
-        panel.append(actions, el('small', __('Layout changes save immediately.', 'municipio')));
-        if (!current.items.length) panel.append(el('p', __('No modules in this area yet.', 'municipio')));
+        const header = panel.querySelector('.mfe-head');
+        const actions = el('div', '', 'mfe-tools');
+        const add = actionIcon(__('Add module', 'municipio'), 'plus-alt2', () => show(area, anchor, create));
+        add.classList.add('mfe-primary');
+        actions.append(add, actionIcon(__('Import', 'municipio'), 'download', () => show(area, anchor, imports)));
+        header.lastElementChild.before(actions);
+
         current.items.forEach((item, index) => {
             const type = config.types[item.type];
             const card = el('div', '', 'mfe-item');
@@ -232,49 +261,75 @@
             const title = item.title || type?.label || '#' + item.id;
             const name = item.edit ? button(title, () => edit(item.type, item.id)) : el('span', title);
             name.className = 'mfe-name';
-            const up = button(__('Move up', 'municipio'), () => change('up', index), '↑');
-            const down = button(__('Move down', 'municipio'), () => change('down', index), '↓');
+            const info = el('div', '', 'mfe-info');
+            info.append(name, el('small', [type?.label || item.type, item.hidden ? __('Hidden', 'municipio') : '',
+                config.widths[item.width]].filter(Boolean).join(' · ')));
+            const tools = el('div', '', 'mfe-tools');
+            tools.setAttribute('role', 'group');
+            tools.setAttribute('aria-label', title);
+            const settings = el('div', '', 'mfe-setting');
+            settings.id = 'mfe-setting-' + index;
+            settings.hidden = true;
+
+            function option(label, icon, input) {
+                const trigger = actionIcon(label, icon, () => {
+                    const opening = trigger.getAttribute('aria-expanded') !== 'true';
+                    for (const other of panel.querySelectorAll('.mfe-tools [aria-expanded=true]')) {
+                        other.setAttribute('aria-expanded', 'false');
+                        document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+                    }
+                    if (!opening) return;
+                    trigger.setAttribute('aria-expanded', 'true');
+                    settings.replaceChildren(el('span', label), input);
+                    settings.hidden = false;
+                    position(panel, anchor);
+                    input.focus({preventScroll: true});
+                    settings.scrollIntoView({block: 'nearest'});
+                });
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.setAttribute('aria-controls', settings.id);
+                return trigger;
+            }
+
+            const up = actionIcon(__('Move up', 'municipio'), 'arrow-up-alt2', () => change('up', index));
+            const down = actionIcon(__('Move down', 'municipio'), 'arrow-down-alt2', () => change('down', index));
             up.disabled = index === 0;
             down.disabled = index === current.items.length - 1;
-            row.append(name, up, down);
-            const details = el('details');
-            const summary = el('summary', [type?.label || item.type, item.hidden ? __('Hidden', 'municipio') : '',
-                config.widths[item.width]].filter(Boolean).join(' · ') || __('Placement', 'municipio'));
-            const settings = el('div', '', 'mfe-row');
-            settings.append(button(item.hidden ? __('Show', 'municipio') : __('Hide', 'municipio'),
-                () => change('visibility', index)),
-                select(__('Width', 'municipio'), [['', __('Auto width', 'municipio')], ...Object.entries(config.widths)],
-                    item.width, value => change('width', index, value)));
+            const editItem = actionIcon(__('Edit', 'municipio'), 'edit', () => edit(item.type, item.id));
+            editItem.disabled = !item.edit;
+            const visibility = actionIcon(item.hidden ? __('Show module', 'municipio') : __('Hide module', 'municipio'),
+                item.hidden ? 'hidden' : 'visibility', () => change('visibility', index));
+            const width = __('Width', 'municipio');
+            tools.append(editItem, visibility, option(width, 'editor-expand',
+                select(width, [['', __('Auto width', 'municipio')], ...Object.entries(config.widths)],
+                    item.width, value => change('width', index, value))));
             const targets = areas.filter(([key]) => key !== area && type && !type.exclude.includes(key));
-            if (targets.length) settings.append(select(__('Move to area', 'municipio'),
+            const move = __('Move to area', 'municipio');
+            if (targets.length) tools.append(option(move, 'migrate', select(move,
                 [['', __('Move to…', 'municipio')], ...targets.map(([key, data]) => [key, data.name])],
-                '', value => value && change('move', index, value)));
-            const remove = button(__('Remove', 'municipio'), () => {
+                '', value => value && change('move', index, value))));
+            const remove = actionIcon(__('Remove', 'municipio'), 'trash', () => {
                 if (confirm(__('Remove this placement? The module will remain in the library.', 'municipio'))) {
                     change('remove', index);
                 }
             });
-            remove.className = 'mfe-remove';
-            settings.append(remove);
-            details.append(summary, settings);
-            card.append(row, details);
+            remove.classList.add('mfe-remove');
+            tools.append(up, down, remove);
+            row.append(info, tools);
+            card.append(row, settings);
             panel.append(card);
         });
-        const options = el('details');
-        options.append(el('summary', __('Area settings', 'municipio')));
-        for (const [key, label, checked] of [
-            ['hook', __('Place modules before widgets', 'municipio'), current.before],
-            ['hide_widgets', __('Hide global widgets', 'municipio'), current.hideWidgets]
-        ]) {
-            const line = el('label', label);
-            const input = el('input');
-            input.type = 'checkbox';
-            input.checked = checked;
-            input.onchange = () => change('widgets', '', key);
-            line.prepend(input);
-            options.append(line);
-        }
-        panel.append(options);
+        const options = el('div', '', 'mfe-options');
+        options.setAttribute('role', 'group');
+        options.setAttribute('aria-label', __('Area settings', 'municipio'));
+        options.append(
+            el('strong', __('Area settings', 'municipio')),
+            toggle(__('Place modules before widgets', 'municipio'), current.before === true,
+                () => change('widgets', '', 'hook')),
+            toggle(__('Hide global widgets', 'municipio'), current.hideWidgets === true,
+                () => change('widgets', '', 'hide_widgets'))
+        );
+        panel.append(options, el('small', __('Changes save automatically', 'municipio'), 'mfe-save-note'));
     }
 
     function picker(placeholder) {
@@ -336,17 +391,22 @@
         search();
     }
 
-    for (const [key, data] of areas) {
+    function tool(label, path, action) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const shape = document.createElementNS(svg.namespaceURI, 'path');
+        shape.setAttribute('d', path);
+        svg.append(shape);
+        return button(label, action, svg);
+    }
+
+    for (const [key] of areas) {
         const sidebar = document.getElementById('sidebar-' + key);
         if (!sidebar) continue;
         sidebar.classList.add('mfe-area');
         sidebar.dataset.mfeArea = key;
-        const bar = el('div', '', 'mfe mfe-bar');
-        slots.set(key, bar);
-        const open = button(data.name, () => show(key, open));
-        const add = button(__('Add module', 'municipio'), () => show(key, add, create), '+');
-        bar.append(open, add);
-        sidebar.append(bar);
+        slots.set(key, sidebar);
     }
     // Reuse the renderer's permission-checked edit links, including shared modules.
     for (const link of document.querySelectorAll('.modularity-edit-module a[data-module-name]')) {
@@ -355,17 +415,21 @@
         const slot = wrapper.closest('[data-mfe-area]');
         const name = link.dataset.moduleName;
         const url = link.href;
-        const editButton = button(__('Edit', 'municipio') + ' ' + name, () => {
-            window.Modularity.Editor.Thickbox.postAction = 'edit-inline-not-saved';
-            window.Modularity.Prompt.Modal.open(url, name);
-        });
+        const editButton = tool(__('Edit', 'municipio') + ' ' + name,
+            'M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1z M14 6l4 4', () => {
+                window.Modularity.Editor.Thickbox.postAction = 'edit-inline-not-saved';
+                window.Modularity.Prompt.Modal.open(url, name);
+            });
         wrapper.classList.add('mfe-module');
         bar.className = 'mfe mfe-inline';
         bar.replaceChildren(editButton);
         if (slot) {
-            const manageArea = button(__('Manage area', 'municipio'),
-                () => show(slot.dataset.mfeArea, manageArea), '⋯');
-            bar.append(manageArea);
+            const add = tool(__('Add module', 'municipio'), 'M5 12h14 M12 5v14',
+                () => show(slot.dataset.mfeArea, add, create));
+            const more = tool(__('More', 'municipio'), 'M5 12h.1 M12 12h.1 M19 12h.1',
+                () => show(slot.dataset.mfeArea, more));
+            more.classList.add('mfe-more');
+            bar.append(add, more);
         }
     }
 
@@ -374,14 +438,15 @@
         clearSelection();
         const slot = slots.get(key);
         area = key;
-        selectedSidebar = slot?.parentElement || revealEmpty(key);
+        selectedSidebar = slot || revealEmpty(key);
         selectedSidebar?.classList.add('mfe-selected');
-        (slot || selectedSidebar)?.scrollIntoView({block: 'center', behavior: 'instant'});
-        show(key, slot?.querySelector('button') || selectedSidebar || chooser);
+        selectedSidebar?.scrollIntoView({block: 'center', behavior: 'instant'});
+        show(key, selectedSidebar || chooser);
     }
     const map = el('section', '', 'mfe mfe-map');
     map.popover = 'auto';
     map.id = 'mfe-map';
+    map.tabIndex = -1;
     map.setAttribute('aria-label', __('Module areas', 'municipio'));
     document.body.append(map);
     const chooser = button(__('Module areas', 'municipio'), () => {
@@ -390,7 +455,7 @@
         clearSelection();
         drawMap();
         map.showPopover({source: chooser});
-        map.querySelector('[data-area]').focus({preventScroll: true});
+        map.focus({preventScroll: true});
     });
     chooser.setAttribute('aria-controls', map.id);
     chooser.setAttribute('aria-expanded', 'false');
@@ -422,7 +487,7 @@
         const sorted = [...areas].sort(([a], [b]) => order(a) - order(b));
         const precedes = (a, b) => !!(a?.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
         for (const [key, data] of sorted) {
-            const sidebar = slots.get(key)?.parentElement;
+            const sidebar = slots.get(key);
             const tile = button(data.name, () => {
                 map.hidePopover();
                 visit(key);
@@ -457,7 +522,7 @@
             }
             const group = region || center;
             const next = sidebar && [...group.children].find(child => {
-                const other = slots.get(child.dataset.area)?.parentElement;
+                const other = slots.get(child.dataset.area);
                 return other && precedes(sidebar, other);
             });
             group.insertBefore(tile, next || null);
@@ -467,7 +532,7 @@
         if (right.childElementCount) columns.append(right);
         map.replaceChildren(heading, before, columns, after);
         if (map.querySelector('.mfe-map-empty')) {
-            map.append(el('small', __('Dashed areas are empty. Select an area to edit it.', 'municipio')));
+            map.append(el('small', __('Dashed areas are empty', 'municipio')));
         }
     }
 

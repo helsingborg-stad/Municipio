@@ -68,9 +68,9 @@ final class FrontendEditor
             $handle = 'modularity-frontend-editor';
             $css = 'source/css/frontend-editor.css';
             $js = 'source/js/frontend-editor.js';
-            wp_enqueue_style($handle, MODULARITY_URL . $css, [], filemtime(MODULARITY_PATH . $css));
+            wp_enqueue_style($handle, MODULARITY_URL . $css, ['dashicons'], filemtime(MODULARITY_PATH . $css));
             wp_enqueue_script($handle, MODULARITY_URL . $js, ['wp-i18n'], filemtime(MODULARITY_PATH . $js), true);
-            wp_set_script_translations($handle, 'municipio');
+            wp_set_script_translations($handle, 'municipio', get_template_directory() . '/languages');
             wp_localize_script($handle, 'modularityFrontend', $this->config($id, $areas));
         }, 960);
     }
