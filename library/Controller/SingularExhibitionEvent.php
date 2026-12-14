@@ -135,11 +135,15 @@ class SingularExhibitionEvent extends Singular
         }
 
         if (!$endDate) {
-            $start = $this->wpService->dateI18n('j M Y', $startDate->getTimestamp());
+            $start = $this->wpService->wpDate('j M Y', $startDate->getTimestamp());
             $end = $this->wpService->_x('until further notice', 'ExhibitionEvent', 'municipio');
         } else {
-            $start = $this->wpService->dateI18n('j M Y', $startDate->getTimestamp());
-            $end = $this->wpService->dateI18n('j M Y', $endDate->getTimestamp());
+            $start = $this->wpService->wpDate('j M Y', $startDate->getTimestamp());
+            $end = $this->wpService->wpDate('j M Y', $endDate->getTimestamp());
+        }
+
+        if ($start === false || $end === false) {
+            throw new \UnexpectedValueException('Unable to format the exhibition event date.');
         }
 
         return "{$start} - {$end}";

@@ -46,7 +46,7 @@ class SingularEvent extends \Municipio\Controller\Singular
         $this->data['onlineAttendance'] = (new SingularEvent\Mappers\MapOnlineAttendance($this->wpService))->map($event);
         $this->data['occasions'] = (new SingularEvent\Mappers\MapOccasions($this->post->getPermalink(), $this->tryGetCurrentDateFromGetParam()))->map($event);
         $this->data['currentOccasion'] = (new SingularEvent\Mappers\MapCurrentOccasion(...$this->data['occasions']))->map($event);
-        $this->data['icsUrl'] = (new SingularEvent\Mappers\MapIcsUrlFromOccasion($this->data['currentOccasion']))->map($event);
+        $this->data['icsUrl'] = (new SingularEvent\Mappers\MapIcsUrlFromOccasion($this->data['currentOccasion'], $this->wpService))->map($event);
         $this->data['bookingLink'] = (new SingularEvent\Mappers\MapBookingLink($this->tryGetCurrentDateFromGetParam()))->map($event);
         $this->data['relatedEventsBlock'] = $this->getPostsListData();
 
@@ -160,7 +160,11 @@ class SingularEvent extends \Municipio\Controller\Singular
             return null;
         }
 
-        return DateTime::createFromFormat(self::CURRENT_OCCASION_DATE_FORMAT, $startDateParam) ?: null;
+        return DateTime::createFromFormat(
+            self::CURRENT_OCCASION_DATE_FORMAT,
+            $startDateParam,
+            $this->wpService->wpTimezone(),
+        ) ?: null;
     }
 
     private function getWpDb(): \wpdb
