@@ -111,7 +111,7 @@ if (!parent.Modularity) {
 			e.preventDefault();
 
 			Modularity.Editor.Thickbox.postAction = "edit-inline-not-saved";
-			Modularity.Prompt.Modal.open($(e.target).closest("a").attr("href"));
+			Modularity.Prompt.Modal.open(e.currentTarget.href, e.currentTarget.dataset.moduleName);
 		});
 	});
 }

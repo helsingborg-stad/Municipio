@@ -1,5 +1,5 @@
-declare const modularityLang: { close: string; modules: string };
-declare const modularityFrontLanguage: { close: string; modules: string };
+declare const modularityLang: { close: string; modules: string; editModule: string };
+declare const modularityFrontLanguage: { close: string; modules: string; editModule: string };
 
 class Modal {
 	modalContainer: HTMLDialogElement | null = null;
@@ -10,7 +10,7 @@ class Modal {
 
 	constructor(private readonly onSave: (id: number) => void) {}
 
-	public open(url: string) {
+	public open(url: string, moduleName?: string) {
 		this.close();
 		const labels = typeof modularityLang !== "undefined" ? modularityLang :
 			typeof modularityFrontLanguage !== "undefined" ? modularityFrontLanguage : null;
@@ -29,7 +29,9 @@ class Modal {
 				<iframe class="modularity-modal-iframe"></iframe>
 			</div>`;
 		const frame = dialog.querySelector("iframe")!;
-		frame.title = labels?.modules ?? "Modularity";
+		frame.title = moduleName
+			? (labels?.editModule ?? "Edit %s").replace("%s", () => moduleName)
+			: labels?.modules ?? "Modularity";
 		dialog.querySelector("strong")!.textContent = frame.title;
 		frame.addEventListener("load", () => {
 			dialog.querySelector(".modularity-modal-spinner-container")?.remove();

@@ -737,6 +737,7 @@ class Display
             'is_inline' => 'true',
         ];
 
+        $moduleName = $module->data['post_type_name'];
         if (isset($options['show-modules-usage-in-frontend']) && $options['show-modules-usage-in-frontend'] == 'on') {
             $usage = sizeof(ModuleManager::getModuleUsage($module->ID));
             if ($usage > 1) {
@@ -746,7 +747,7 @@ class Display
 
         return '
             <div class="modularity-edit-module">
-                <a href="' . admin_url('post.php?' . http_build_query($linkParameters)) . '">
+                <a data-module-name="' . esc_attr($moduleName) . '" href="' . admin_url('post.php?' . http_build_query($linkParameters)) . '">
                     ' . __('Edit module', 'municipio') . ': ' . $module->data['post_type_name'] . '
                 </a>
             </div>

@@ -28,3 +28,14 @@ html:has(body.modularity-embedded-editor) {
 body.modularity-embedded-editor .interface-interface-skeleton {
     inset: 0;
 }
+
+.modularity-embedded-editor .editor-header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modularity-embedded-editor .editor-header__back-button,
+.modularity-embedded-editor .editor-header__toolbar,
+.modularity-embedded-editor .editor-header__center {
+    display: none;
+}

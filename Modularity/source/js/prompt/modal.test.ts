@@ -34,3 +34,17 @@ test("only the current module can finish the dialog, once", () => {
 	expect(saved).toHaveBeenCalledWith(42);
 	expect(modal.isOpen).toBe(false);
 });
+
+test("shows the Swedish edit title before the iframe loads", () => {
+	Object.assign(window, { modularityLang: { modules: "Moduler", editModule: "Redigera %s" } });
+	const modal = new Modal(jest.fn());
+	modal.open("about:blank", "Bild");
+	const frame = document.querySelector("iframe")!;
+	expect(document.querySelector("#modularity-modal-title")!.textContent).toBe("Redigera Bild");
+	expect(frame.title).toBe("Redigera Bild");
+	modal.close();
+	modal.open("about:blank");
+	expect(document.querySelector("#modularity-modal-title")!.textContent).toBe("Moduler");
+	modal.close();
+	Reflect.deleteProperty(window, "modularityLang");
+});

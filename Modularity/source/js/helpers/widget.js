@@ -43,9 +43,10 @@ export default function Widget(Modularity) {
 						Modularity.Editor.Thickbox.postAction = "edit";
 					}
 
-					editingModule = $(e.target).closest("li");
+					editingWidget = el.closest(".widget-inside");
 
-					Modularity.Prompt.Modal.open($(e.target).closest("a").attr("href"));
+					const name = editingWidget.find(".modularity-widget-module-type option:selected").text().trim();
+					Modularity.Prompt.Modal.open(el.attr("href"), name);
 				}.bind(this),
 			);
 		}.bind(this),

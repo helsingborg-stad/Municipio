@@ -351,6 +351,7 @@ class App
     {
         return [
             'langvisibility' => __('Toggle visibility', 'municipio'),
+            'editModule' => __('Edit %s', 'municipio'),
             'langedit' => __('Edit', 'municipio'),
             'langimport' => __('Import', 'municipio'),
             'langremove' => __('Remove', 'municipio'),

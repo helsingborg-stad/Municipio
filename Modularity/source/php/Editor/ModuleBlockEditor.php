@@ -174,6 +174,13 @@ final class ModuleBlockEditor
             $settings['canLockBlocks'] = false;
             $settings['codeEditingEnabled'] = false;
             $settings['templateLock'] = 'all';
+            // Gutenberg may render the preview in its own document.
+            $settings['styles'][] = [
+                'css' => '.is-root-container.block-editor-block-list__layout {
+                    box-sizing: border-box;
+                    padding: clamp(16px, 4vw, 40px);
+                }',
+            ];
         }
         return $settings;
     }
