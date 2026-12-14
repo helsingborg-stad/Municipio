@@ -212,7 +212,7 @@ final class ModuleBlockEditor
                 add_filter('admin_body_class', static fn($classes) => $classes . ' modularity-embedded-editor ');
             }
             wp_enqueue_script('modularity-module-editor', MODULARITY_URL . 'source/js/module-block-editor.js',
-                ['wp-dom-ready', 'wp-data', 'wp-edit-post', 'wp-hooks'], filemtime(MODULARITY_PATH . 'source/js/module-block-editor.js'), true);
+                ['wp-dom-ready', 'wp-data', 'wp-edit-post', 'wp-hooks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n'], filemtime(MODULARITY_PATH . 'source/js/module-block-editor.js'), true);
         }
     }
 }

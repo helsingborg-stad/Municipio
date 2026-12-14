@@ -42,7 +42,8 @@ final class ModuleEditors
         $parent = 'modularity_editor';
         $nodes = [[
             'id' => $parent,
-            'title' => __('Edit Modules', 'municipio'),
+            'title' => '<span class="ab-icon dashicons dashicons-grid-view" aria-hidden="true"></span>'
+                . __('Edit Modules', 'municipio'),
             'href' => count($links) === 1 ? reset($links) : false,
             'meta' => ['class' => 'modularity-editor-icon'],
         ]];

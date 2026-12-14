@@ -479,7 +479,11 @@ class BlockManager
             $module->data['hideTitle'] = $module->data['postTitle'] ? false : true;
 
             if ($block['name'] === 'acf/' . $module->moduleSlug) {
-                $module->data['postTitle'] = $ownerId ? get_post_field('post_title', $ownerId) : '';
+                $module->data['postTitle'] = $ownerId && get_post_status($ownerId) !== 'auto-draft'
+                    ? get_post_field('post_title', $ownerId) : '';
+                if ($isPreview && isset($block['modularityPreviewTitle'])) {
+                    $module->data['postTitle'] = sanitize_text_field($block['modularityPreviewTitle']);
+                }
                 if ($block['name'] === 'acf/mod-text') {
                     $module->data['postContent'] = '<InnerBlocks templateLock="false" template="' . esc_attr(wp_json_encode([['core/paragraph']])) . '" />';
                 }

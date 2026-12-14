@@ -3,10 +3,10 @@ const click = text => byText(text).click();
 
 function chooseEmptyArea() {
     expect(document.getElementById('sidebar-slider-area')).toBeNull();
-    expect(document.querySelectorAll('.mfe-bar')).toHaveLength(0);
+    expect(document.querySelectorAll('.modularity-frontend-editor-bar')).toHaveLength(0);
     click('Module areas');
     document.querySelector('[data-area="slider-area"]').click();
-    expect(document.querySelector('.mfe-panel').getAttribute('aria-label')).toBe('Hero');
+    expect(document.querySelector('.modularity-frontend-editor-panel').getAttribute('aria-label')).toBe('Hero');
 }
 
 beforeEach(() => {
@@ -44,26 +44,46 @@ beforeEach(() => {
 
 afterEach(() => jest.restoreAllMocks());
 
-test('empty areas allow compatible types and create placements only on save', () => {
+test('empty areas allow compatible types and create placements only on save', async () => {
     chooseEmptyArea();
-    document.querySelector('.mfe-head [aria-label="Add module"]').click();
+    document.querySelector('.modularity-frontend-editor-head [aria-label="Add module"]').click();
     expect(byText('Gallery')).toBeUndefined();
     const modalContainer = document.createElement('dialog');
-    const frame = modalContainer.appendChild(document.createElement('iframe'));
+    modalContainer.innerHTML = '<div class="modularity-modal-header"><strong>Title</strong><button class="modularity-modal-close"></button></div>';
+    document.body.append(modalContainer);
     const open = jest.fn();
     window.Modularity = {Editor: {Thickbox: {}}, Prompt: {Modal: {open, modalContainer}}};
     click('Text');
-    expect(open).toHaveBeenCalledWith(expect.stringContaining('post-new.php?'), 'Text');
+    expect(open).toHaveBeenCalledWith(expect.stringContaining('post-new.php?'), 'Text', expect.any(Function));
     expect(fetch).not.toHaveBeenCalled();
-    frame.dispatchEvent(new CustomEvent('modularity:saved', {detail: 78}));
+    expect(modalContainer.querySelector('.modularity-modal-header').lastElementChild.className).toBe('modularity-modal-close');
+    const publish = open.mock.calls[0][2];
+    publish(78);
+    publish(78);
+    expect(fetch).toHaveBeenCalledTimes(1);
     expect(Object.fromEntries(fetch.mock.calls[0][1].body)).toMatchObject({
         area: 'slider-area', nonce: 'top-key', op: 'add', value: '78'
     });
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(modalContainer.querySelector('[role=status]').textContent).toBe('Reload');
+
+    const close = jest.fn();
+    window.Modularity.Prompt.Modal.close = close;
+    fetch.mockResolvedValueOnce({json: async () => ({success: true})});
+    // jsdom reports an unsupported navigation when the editor reloads the page.
+    const errors = jest.spyOn(console, 'error').mockImplementation(() => {});
+    publish(78);
+    expect(close).not.toHaveBeenCalled();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(sessionStorage.getItem('modularity-frontend-editor-5220')).toBe('slider-area');
+    sessionStorage.clear();
+    errors.mockRestore();
 });
 
 test('visibility changes apply only to the selected placement and report conflicts', async () => {
-    document.querySelector('.mfe-inline [aria-label="More"]').click();
-    document.querySelector('.mfe-item [aria-label="Hide module"]').click();
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="More"]').click();
+    document.querySelector('.modularity-frontend-editor-item [aria-label="Hide module"]').click();
     expect(Object.fromEntries(fetch.mock.calls[0][1].body)).toMatchObject({
         area: 'main', index: '1', version: 'v1', op: 'visibility'
     });
@@ -72,7 +92,7 @@ test('visibility changes apply only to the selected placement and report conflic
 });
 
 test('moving an item sends authorization for both areas', () => {
-    document.querySelector('.mfe-inline [aria-label="More"]').click();
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="More"]').click();
     document.querySelector('button[aria-label="Move to area"]').click();
     const target = document.querySelector('select[aria-label="Move to area"]');
     target.value = 'slider-area';
@@ -87,9 +107,9 @@ test('import links an existing module without opening a new editor', async () =>
         success: true, data: {items: [{id: 44, title: 'Existing', type: 'text'}], pages: 1}
     })});
     chooseEmptyArea();
-    document.querySelector('.mfe-head [aria-label="Import module"]').click();
+    document.querySelector('.modularity-frontend-editor-head [aria-label="Import module"]').click();
     await new Promise(resolve => setTimeout(resolve, 0));
-    document.querySelector('.mfe-list button').click();
+    document.querySelector('.modularity-frontend-editor-list button').click();
     expect(Object.fromEntries(fetch.mock.calls[1][1].body)).toMatchObject({
         area: 'slider-area', op: 'add', value: '44'
     });
@@ -99,30 +119,30 @@ test('the existing edit link becomes an inline toolbar for its module and area',
     const open = jest.fn();
     window.Modularity = {Editor: {Thickbox: {}}, Prompt: {Modal: {open}}};
     expect(document.querySelector('.modularity-edit-module')).toBeNull();
-    document.querySelector('.mfe-inline [aria-label="Edit Text"]').click();
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="Edit Text"]').click();
     expect(open).toHaveBeenCalledWith('https://example.org/wp-admin/post.php?post=42', 'Text');
     expect(window.Modularity.Editor.Thickbox.postAction).toBe('edit-inline-not-saved');
-    document.querySelector('.mfe-inline [aria-label="More"]').click();
-    expect(document.querySelector('.mfe-panel').getAttribute('aria-label')).toBe('Main');
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="More"]').click();
+    expect(document.querySelector('.modularity-frontend-editor-panel').getAttribute('aria-label')).toBe('Main');
     expect(byText('Shared')).toBeDefined();
 });
 
 test('the picker reveals only the selected area and restores the grid on dismissal', () => {
     const column = document.querySelector('main > article');
-    const panel = document.querySelector('.mfe-panel');
-    expect(document.querySelector('.mfe-placeholder')).toBeNull();
+    const panel = document.querySelector('.modularity-frontend-editor-panel');
+    expect(document.querySelector('.modularity-frontend-editor-placeholder')).toBeNull();
     chooseEmptyArea();
-    expect(document.querySelector('.mfe-placeholder').textContent).toBe('Hero');
+    expect(document.querySelector('.modularity-frontend-editor-placeholder').textContent).toBe('Hero');
     click('Module areas');
     document.querySelector('[data-area="left-sidebar"]').click();
-    expect(document.querySelectorAll('.mfe-placeholder')).toHaveLength(1);
+    expect(document.querySelectorAll('.modularity-frontend-editor-placeholder')).toHaveLength(1);
     expect(column.previousElementSibling.textContent).toBe('Left');
     expect(column.classList.contains('o-layout-grid--col-span-8@md')).toBe(true);
-    document.querySelector('.mfe-head [aria-label="Add module"]').click();
-    expect(document.querySelector('.mfe-placeholder')).toBeTruthy();
+    document.querySelector('.modularity-frontend-editor-head [aria-label="Add module"]').click();
+    expect(document.querySelector('.modularity-frontend-editor-placeholder')).toBeTruthy();
     panel.hidePopover();
     panel.dispatchEvent(new Event('toggle'));
-    expect(document.querySelector('.mfe-placeholder')).toBeNull();
+    expect(document.querySelector('.modularity-frontend-editor-placeholder')).toBeNull();
     expect(column.classList.contains('o-layout-grid--col-span-12@md')).toBe(true);
 });
 
@@ -131,33 +151,33 @@ test('the map follows the page and distinguishes empty areas from existing modul
     title.textContent = 'Current page';
     document.querySelector('main > article').prepend(title);
     click('Module areas');
-    const map = document.querySelector('.mfe-map');
-    expect(map.querySelector('.mfe-map-page').textContent).toBe('Current page');
-    expect(map.querySelector('.mfe-map-side button').dataset.area).toBe('left-sidebar');
-    expect(map.querySelector('.mfe-map-stack .mfe-map-empty').dataset.area).toBe('slider-area');
-    expect(map.querySelector('.mfe-map-center button span').textContent).toBe('2');
-    expect(document.querySelector('.mfe-placeholder')).toBeNull();
+    const map = document.querySelector('.modularity-frontend-editor-map');
+    expect(map.querySelector('.modularity-frontend-editor-map-page').textContent).toBe('Current page');
+    expect(map.querySelector('.modularity-frontend-editor-map-side button').dataset.area).toBe('left-sidebar');
+    expect(map.querySelector('.modularity-frontend-editor-map-stack .modularity-frontend-editor-map-empty').dataset.area).toBe('slider-area');
+    expect(map.querySelector('.modularity-frontend-editor-map-center button span').textContent).toBe('2');
+    expect(document.querySelector('.modularity-frontend-editor-placeholder')).toBeNull();
     title.textContent = 'Updated';
     map.hidePopover();
     click('Module areas');
-    expect(map.querySelector('.mfe-map-page').textContent).toBe('Updated');
+    expect(map.querySelector('.modularity-frontend-editor-map-page').textContent).toBe('Updated');
 });
 
 test('widget switches expose saved state and restore it if saving fails', async () => {
     window.modularityFrontend.areas.main.before = true;
-    document.querySelector('.mfe-inline [aria-label="More"]').click();
-    const trigger = document.querySelector('.mfe-head [aria-label="Area settings"]');
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="More"]').click();
+    const trigger = document.querySelector('.modularity-frontend-editor-head [aria-label="Area settings"]');
     const options = document.getElementById(trigger.getAttribute('aria-controls'));
     expect(options.hidden).toBe(true);
     trigger.click();
     expect(options.hidden).toBe(false);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    expect(options.previousElementSibling.classList.contains('mfe-head')).toBe(true);
+    expect(options.previousElementSibling.classList.contains('modularity-frontend-editor-head')).toBe(true);
     trigger.click();
     expect(options.hidden).toBe(true);
     expect(fetch).not.toHaveBeenCalled();
     trigger.click();
-    const switches = document.querySelectorAll('.mfe-options [role=switch]');
+    const switches = document.querySelectorAll('.modularity-frontend-editor-options [role=switch]');
     expect(switches[0].getAttribute('aria-checked')).toBe('true');
     expect(switches[1].getAttribute('aria-checked')).toBe('false');
     switches[1].click();
@@ -170,7 +190,7 @@ test('widget switches expose saved state and restore it if saving fails', async 
 });
 
 test('one inline icon toolbar exposes tooltips and opens creation in its own area', () => {
-    const tools = [...document.querySelectorAll('.mfe-inline button')];
+    const tools = [...document.querySelectorAll('.modularity-frontend-editor-inline button')];
     expect(tools.map(node => node.getAttribute('aria-label'))).toEqual(['Edit Text', 'Add module', 'More']);
     for (const node of tools) {
         expect(node.textContent).toBe('');
@@ -179,13 +199,13 @@ test('one inline icon toolbar exposes tooltips and opens creation in its own are
         node.onmouseleave();
     }
     tools[1].click();
-    expect(document.querySelector('.mfe-panel').getAttribute('aria-label')).toBe('Main');
+    expect(document.querySelector('.modularity-frontend-editor-panel').getAttribute('aria-label')).toBe('Main');
     expect(byText('Text')).toBeDefined();
 });
 
 test('module toolbar shows one inline setting at a time without saving on open', () => {
-    document.querySelector('.mfe-inline [aria-label="More"]').click();
-    const [first, second] = document.querySelectorAll('.mfe-item');
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="More"]').click();
+    const [first, second] = document.querySelectorAll('.modularity-frontend-editor-item');
     const width = first.querySelector('button[aria-label="Width"]');
     width.onmouseenter();
     expect(document.querySelector('[role=tooltip]').textContent).toBe('Width');
@@ -194,10 +214,24 @@ test('module toolbar shows one inline setting at a time without saving on open',
     expect(document.activeElement).toBe(first.querySelector('select'));
     const move = second.querySelector('button[aria-label="Move to area"]');
     move.click();
-    expect(first.querySelector('.mfe-setting').hidden).toBe(true);
+    expect(first.querySelector('.modularity-frontend-editor-setting').hidden).toBe(true);
     expect(width.getAttribute('aria-expanded')).toBe('false');
-    expect(second.querySelector('.mfe-setting').hidden).toBe(false);
+    expect(second.querySelector('.modularity-frontend-editor-setting').hidden).toBe(false);
     move.click();
-    expect(second.querySelector('.mfe-setting').hidden).toBe(true);
+    expect(second.querySelector('.modularity-frontend-editor-setting').hidden).toBe(true);
     expect(fetch).not.toHaveBeenCalled();
+});
+
+test('module picker keeps decorative SVGs and fallback icons when filtering', () => {
+    const svg = 'data:image/svg+xml;base64,PHN2Zy8+';
+    window.modularityFrontend.types.text.icon = svg;
+    document.querySelector('.modularity-frontend-editor-inline [aria-label="Add module"]').click();
+    expect(byText('Gallery').querySelector('.dashicons-grid-view')).toBeTruthy();
+    const search = document.querySelector('.modularity-frontend-editor-panel input[type=search]');
+    search.value = 'tex';
+    search.oninput();
+    expect(byText('Gallery')).toBeUndefined();
+    const icon = byText('Text').querySelector('.modularity-frontend-editor-type-icon');
+    expect(icon.style.maskImage).toContain(svg);
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
 });

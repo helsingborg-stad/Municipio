@@ -1,3 +1,32 @@
+wp.hooks.addFilter('editor.BlockEdit', 'modularity/module-title', BlockEdit => {
+    const {createElement: create, Fragment, useMemo} = wp.element;
+
+    function ModuleEdit(props) {
+        const title = wp.data.useSelect(select => select('core/editor').getEditedPostAttribute('title') ?? '', []);
+        // Pass unsaved changes to ACF's preview without storing a second title in block data.
+        const attributes = useMemo(() => ({...props.attributes, modularityPreviewTitle: title}), [props.attributes, title]);
+
+        return create(Fragment, null,
+            create(wp.blockEditor.InspectorControls, null,
+                create(wp.components.PanelBody, null,
+                    create(wp.components.TextControl, {
+                        label: wp.i18n.__('Title'),
+                        value: title,
+                        onChange: title => wp.data.dispatch('core/editor').editPost({title}),
+                        __next40pxDefaultSize: true,
+                        __nextHasNoMarginBottom: true,
+                    })
+                )
+            ),
+            create(BlockEdit, {...props, attributes})
+        );
+    }
+
+    return props => props.name === 'acf/' + wp.data.select('core/editor').getCurrentPostType()
+        ? create(ModuleEdit, props)
+        : create(BlockEdit, props);
+});
+
 wp.domReady(() => {
     const { select, dispatch, subscribe } = wp.data;
 
@@ -14,17 +43,25 @@ wp.domReady(() => {
     selectModule();
 });
 
-if (window.frameElement?.closest('#modularity-modal')) {
-    // Gutenberg fires this action after the REST request succeeds, before save
-    // bookkeeping finishes. Let the editor finish before removing its iframe.
-    wp.hooks.addAction('editor.savePost', 'modularity/close-editor', ({ id, type }, options = {}) => {
-        if (options.isAutosave || options.isPreview || type !== wp.data.select('core/editor').getCurrentPostType()) {
+if (window.parent !== window && new URLSearchParams(location.search).get('is_thickbox') === 'true') {
+    // Wait for Gutenberg to finish the manual save, including its first publish.
+    let savingId;
+    wp.data.subscribe(() => {
+        const editor = wp.data.select('core/editor');
+        if (editor.isSavingPost()) {
+            savingId = editor.isAutosavingPost() || editor.isPreviewingPost() ? null : editor.getCurrentPostId();
             return;
         }
+        if (!savingId) return;
+        const id = savingId;
+        savingId = null;
+        if (editor.getCurrentPostId() !== id || !editor.didPostSaveRequestSucceed()) return;
 
-        const frame = window.frameElement;
-        window.setTimeout(() => {
-            frame?.dispatchEvent(new CustomEvent('modularity:saved', { detail: id }));
-        }, 0);
-    }, 100);
+        // The frontend and admin documents can be isolated even on the same host.
+        window.parent.postMessage({
+            type: 'modularity:saved',
+            id: Number(id),
+            status: editor.getCurrentPostAttribute('status'),
+        }, location.origin);
+    }, 'core/editor');
 }

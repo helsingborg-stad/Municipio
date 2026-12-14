@@ -28,7 +28,9 @@ test("only the current module can finish the dialog, once", () => {
 	modal.open("about:blank");
 	const current = document.querySelector("iframe")!;
 	for (const frame of [previous, current, current]) {
-		frame.dispatchEvent(new CustomEvent("modularity:saved", { detail: 42 }));
+		window.dispatchEvent(new MessageEvent("message", {
+			source: frame.contentWindow, origin: "null", data: {type: "modularity:saved", id: 42},
+		}));
 	}
 	expect(saved).toHaveBeenCalledTimes(1);
 	expect(saved).toHaveBeenCalledWith(42);
@@ -47,4 +49,25 @@ test("shows the Swedish edit title before the iframe loads", () => {
 	expect(document.querySelector("#modularity-modal-title")!.textContent).toBe("Moduler");
 	modal.close();
 	Reflect.deleteProperty(window, "modularityLang");
+});
+
+test("placement accepts only a published module from this editor and origin", () => {
+	const publish = jest.fn();
+	const modal = new Modal(jest.fn());
+	const origin = "https://example.org";
+	modal.open(origin + "/post-new.php", "Notice", publish);
+	const source = document.querySelector("iframe")!.contentWindow;
+	const data = {type: "modularity:saved", id: 12, status: "publish"};
+	for (const change of [
+		{source: window}, {origin: "https://other.example"}, {data: {...data, status: "draft"}},
+		{data: {...data, id: -1}}, {data: {...data, type: "other"}},
+	]) {
+		window.dispatchEvent(new MessageEvent("message", {origin, source, data, ...change}));
+	}
+	expect(publish).not.toHaveBeenCalled();
+	window.dispatchEvent(new MessageEvent("message", {origin, source, data}));
+	expect(publish).toHaveBeenCalledWith(12);
+	modal.close();
+	window.dispatchEvent(new MessageEvent("message", {origin, source, data}));
+	expect(publish).toHaveBeenCalledTimes(1);
 });

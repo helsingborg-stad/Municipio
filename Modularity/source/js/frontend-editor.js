@@ -13,15 +13,15 @@
         return node;
     }
 
-    const tip = el('div', '', 'mfe-tip');
-    tip.id = 'mfe-tip';
+    const tip = el('div', '', 'modularity-frontend-editor-tip');
+    tip.id = 'modularity-frontend-editor-tip';
     tip.popover = 'hint';
     if (tip.popover !== 'hint') tip.popover = 'manual';
     tip.setAttribute('role', 'tooltip');
-    const panel = el('section', '', 'mfe mfe-panel');
+    const panel = el('section', '', 'modularity-frontend-editor modularity-frontend-editor-panel');
     panel.popover = 'auto';
-    panel.id = 'mfe-panel';
-    const dock = el('nav', '', 'mfe mfe-dock');
+    panel.id = 'modularity-frontend-editor-panel';
+    const dock = el('nav', '', 'modularity-frontend-editor modularity-frontend-editor-dock');
     dock.setAttribute('aria-label', __('Module editing', 'municipio'));
     const status = el('span');
     status.setAttribute('role', 'status');
@@ -44,7 +44,7 @@
         node.onclick = action;
         if (icon) {
             node.setAttribute('aria-label', label);
-            node.className = 'mfe-icon';
+            node.className = 'modularity-frontend-editor-icon';
             const show = () => {
                 if (!node.isConnected) return;
                 tip.textContent = label;
@@ -78,10 +78,10 @@
     }
     function clearSelection() {
         if (!selectedSidebar) return;
-        if (selectedSidebar.classList.contains('mfe-placeholder')) {
+        if (selectedSidebar.classList.contains('modularity-frontend-editor-placeholder')) {
             selectedSidebar.remove();
         } else {
-            selectedSidebar.classList.remove('mfe-selected');
+            selectedSidebar.classList.remove('modularity-frontend-editor-selected');
         }
         for (const [column, {original, temporary}] of resizedColumns) {
             column.classList.replace(temporary, original);
@@ -99,7 +99,7 @@
         const column = grid ? main.querySelector(':scope > article')
             : main.querySelector('.o-grid > .u-flex-direction--column');
         const row = column?.parentElement || main;
-        const placeholder = el('div', config.areas[key].name, 'mfe-placeholder');
+        const placeholder = el('div', config.areas[key].name, 'modularity-frontend-editor-placeholder');
         const side = key.match(/^(left|right)-sidebar(-bottom)?$/);
         if (side && column) {
             const left = side[1] === 'left';
@@ -146,7 +146,7 @@
         anchor = source;
         tip.hidePopover();
         searchController?.abort();
-        const header = el('div', '', 'mfe-row mfe-head');
+        const header = el('div', '', 'modularity-frontend-editor-row modularity-frontend-editor-head');
         header.tabIndex = -1;
         const heading = el('div');
         heading.append(el('strong', config.areas[key].name));
@@ -190,7 +190,7 @@
     }
 
     function reload(key) {
-        sessionStorage.setItem('mfe-' + config.page, key);
+        sessionStorage.setItem('modularity-frontend-editor-' + config.page, key);
         location.reload();
     }
 
@@ -220,12 +220,26 @@
         url.search = new URLSearchParams({
             is_thickbox: true, is_inline: true, ...(id ? {post: id, action: 'edit'} : {post_type: type})
         });
-        Prompt.Modal.open(url.href, config.types[type]?.label || type);
-        if (!id) {
-            // Capture before the shared dialog closes and removes its iframe.
-            Prompt.Modal.modalContainer.querySelector('iframe').addEventListener('modularity:saved',
-                event => change('add', '', event.detail), {capture: true, once: true});
-        }
+        const label = config.types[type]?.label || type;
+        if (id) return Prompt.Modal.open(url.href, label);
+
+        const feedback = el('span');
+        feedback.setAttribute('role', 'status');
+        Prompt.Modal.open(url.href, label, async moduleId => {
+            if (busy) return;
+            busy = true;
+            feedback.textContent = __('Saving…', 'municipio');
+            try {
+                await request('add', {value: moduleId});
+                if (Prompt.Modal.modalContainer === dialog) Prompt.Modal.close();
+                reload(area);
+            } catch (error) {
+                busy = false;
+                feedback.textContent = error.message;
+            }
+        });
+        const dialog = Prompt.Modal.modalContainer;
+        dialog.querySelector('.modularity-modal-close').before(feedback);
     }
 
     function toggle(label, checked, onChange) {
@@ -249,7 +263,7 @@
         section.hidden = true;
         const trigger = actionIcon(label, icon, () => {
             const opening = trigger.getAttribute('aria-expanded') !== 'true';
-            for (const other of panel.querySelectorAll('.mfe-tools [aria-expanded=true]')) {
+            for (const other of panel.querySelectorAll('.modularity-frontend-editor-tools [aria-expanded=true]')) {
                 other.setAttribute('aria-expanded', 'false');
                 document.getElementById(other.getAttribute('aria-controls')).hidden = true;
             }
@@ -271,12 +285,12 @@
 
     function manage() {
         const current = config.areas[area];
-        const header = panel.querySelector('.mfe-head');
-        const actions = el('div', '', 'mfe-tools');
+        const header = panel.querySelector('.modularity-frontend-editor-head');
+        const actions = el('div', '', 'modularity-frontend-editor-tools');
         const add = actionIcon(__('Add module', 'municipio'), 'plus-alt2', () => show(area, anchor, create));
-        add.classList.add('mfe-primary');
+        add.classList.add('modularity-frontend-editor-primary');
         actions.append(add, actionIcon(__('Import module', 'municipio'), 'download', () => show(area, anchor, imports)));
-        const options = el('div', '', 'mfe-options');
+        const options = el('div', '', 'modularity-frontend-editor-options');
         options.setAttribute('role', 'group');
         options.setAttribute('aria-label', __('Area settings', 'municipio'));
         options.append(
@@ -286,26 +300,26 @@
             toggle(__('Hide global widgets', 'municipio'), current.hideWidgets === true,
                 () => change('widgets', '', 'hide_widgets'))
         );
-        options.id = 'mfe-area-settings';
+        options.id = 'modularity-frontend-editor-area-settings';
         actions.append(disclosure(__('Area settings', 'municipio'), 'ellipsis', options));
         header.lastElementChild.before(actions);
         header.after(options);
 
         current.items.forEach((item, index) => {
             const type = config.types[item.type];
-            const card = el('div', '', 'mfe-item');
-            const row = el('div', '', 'mfe-row');
+            const card = el('div', '', 'modularity-frontend-editor-item');
+            const row = el('div', '', 'modularity-frontend-editor-row');
             const title = item.title || type?.label || '#' + item.id;
             const name = item.edit ? button(title, () => edit(item.type, item.id)) : el('span', title);
-            name.className = 'mfe-name';
-            const info = el('div', '', 'mfe-info');
+            name.className = 'modularity-frontend-editor-name';
+            const info = el('div', '', 'modularity-frontend-editor-info');
             info.append(name, el('small', [type?.label || item.type, item.hidden ? __('Hidden', 'municipio') : '',
                 config.widths[item.width]].filter(Boolean).join(' · ')));
-            const tools = el('div', '', 'mfe-tools');
+            const tools = el('div', '', 'modularity-frontend-editor-tools');
             tools.setAttribute('role', 'group');
             tools.setAttribute('aria-label', title);
-            const settings = el('div', '', 'mfe-setting');
-            settings.id = 'mfe-setting-' + index;
+            const settings = el('div', '', 'modularity-frontend-editor-setting');
+            settings.id = 'modularity-frontend-editor-setting-' + index;
 
             function option(label, icon, input) {
                 return disclosure(label, icon, settings, input);
@@ -333,13 +347,13 @@
                     change('remove', index);
                 }
             });
-            remove.classList.add('mfe-remove');
+            remove.classList.add('modularity-frontend-editor-remove');
             tools.append(up, down, remove);
             row.append(info, tools);
             card.append(row, settings);
             panel.append(card);
         });
-        panel.append(el('small', __('Changes save automatically', 'municipio'), 'mfe-save-note'));
+        panel.append(el('small', __('Changes save automatically', 'municipio'), 'modularity-frontend-editor-save-note'));
     }
 
     function picker(placeholder) {
@@ -347,7 +361,7 @@
         input.type = 'search';
         input.placeholder = placeholder;
         input.setAttribute('aria-label', placeholder);
-        const results = el('div', '', 'mfe-list');
+        const results = el('div', '', 'modularity-frontend-editor-list');
         panel.append(button(__('← Back', 'municipio'), () => show(area, anchor)), input, results);
         return {input, results};
     }
@@ -359,7 +373,13 @@
             for (const [key, type] of types) {
                 if (type.create && !type.exclude.includes(area)
                     && type.label.toLowerCase().includes(input.value.toLowerCase())) {
-                    results.append(button(type.label, () => edit(key)));
+                    const entry = button(type.label, () => edit(key));
+                    entry.className = 'modularity-frontend-editor-type';
+                    const icon = el('span', '', type.icon ? 'modularity-frontend-editor-type-icon' : 'dashicons dashicons-grid-view');
+                    icon.setAttribute('aria-hidden', 'true');
+                    if (type.icon) icon.style.maskImage = 'url("' + type.icon + '")';
+                    entry.prepend(icon);
+                    results.append(entry);
                 }
             }
             if (!results.childElementCount) results.append(el('p', __('No matching module types.', 'municipio')));
@@ -414,15 +434,15 @@
     for (const [key] of areas) {
         const sidebar = document.getElementById('sidebar-' + key);
         if (!sidebar) continue;
-        sidebar.classList.add('mfe-area');
-        sidebar.dataset.mfeArea = key;
+        sidebar.classList.add('modularity-frontend-editor-area');
+        sidebar.dataset.modularityFrontendEditorArea = key;
         slots.set(key, sidebar);
     }
     // Reuse the renderer's permission-checked edit links, including shared modules.
     for (const link of document.querySelectorAll('.modularity-edit-module a[data-module-name]')) {
         const bar = link.parentElement;
         const wrapper = bar.parentElement;
-        const slot = wrapper.closest('[data-mfe-area]');
+        const slot = wrapper.closest('[data-modularity-frontend-editor-area]');
         const name = link.dataset.moduleName;
         const url = link.href;
         const editButton = tool(__('Edit', 'municipio') + ' ' + name,
@@ -430,15 +450,15 @@
                 window.Modularity.Editor.Thickbox.postAction = 'edit-inline-not-saved';
                 window.Modularity.Prompt.Modal.open(url, name);
             });
-        wrapper.classList.add('mfe-module');
-        bar.className = 'mfe mfe-inline';
+        wrapper.classList.add('modularity-frontend-editor-module');
+        bar.className = 'modularity-frontend-editor modularity-frontend-editor-inline';
         bar.replaceChildren(editButton);
         if (slot) {
             const add = tool(__('Add module', 'municipio'), 'M5 12h14 M12 5v14',
-                () => show(slot.dataset.mfeArea, add, create));
+                () => show(slot.dataset.modularityFrontendEditorArea, add, create));
             const more = tool(__('More', 'municipio'), 'M5 12h.1 M12 12h.1 M19 12h.1',
-                () => show(slot.dataset.mfeArea, more));
-            more.classList.add('mfe-more');
+                () => show(slot.dataset.modularityFrontendEditorArea, more));
+            more.classList.add('modularity-frontend-editor-more');
             bar.append(add, more);
         }
     }
@@ -449,13 +469,13 @@
         const slot = slots.get(key);
         area = key;
         selectedSidebar = slot || revealEmpty(key);
-        selectedSidebar?.classList.add('mfe-selected');
+        selectedSidebar?.classList.add('modularity-frontend-editor-selected');
         selectedSidebar?.scrollIntoView({block: 'center', behavior: 'instant'});
         show(key, selectedSidebar || chooser);
     }
-    const map = el('section', '', 'mfe mfe-map');
+    const map = el('section', '', 'modularity-frontend-editor modularity-frontend-editor-map');
     map.popover = 'auto';
-    map.id = 'mfe-map';
+    map.id = 'modularity-frontend-editor-map';
     map.tabIndex = -1;
     map.setAttribute('aria-label', __('Module areas', 'municipio'));
     document.body.append(map);
@@ -479,16 +499,16 @@
         const main = document.getElementById('main-content');
         const article = main?.querySelector('#article, :scope > article, .c-article');
         const title = main?.querySelector('h1')?.textContent.trim() || __('Page content', 'municipio');
-        const heading = el('div', '', 'mfe-row');
+        const heading = el('div', '', 'modularity-frontend-editor-row');
         heading.append(el('strong', __('Module areas', 'municipio')),
             button(__('Close', 'municipio'), () => map.hidePopover(), '×'));
-        const columns = el('div', '', 'mfe-map-columns');
-        const left = el('div', '', 'mfe-map-side');
-        const center = el('div', '', 'mfe-map-center');
-        const right = el('div', '', 'mfe-map-side');
-        const page = el('div', title, 'mfe-map-page');
-        const before = el('div', '', 'mfe-map-stack');
-        const after = el('div', '', 'mfe-map-stack');
+        const columns = el('div', '', 'modularity-frontend-editor-map-columns');
+        const left = el('div', '', 'modularity-frontend-editor-map-side');
+        const center = el('div', '', 'modularity-frontend-editor-map-center');
+        const right = el('div', '', 'modularity-frontend-editor-map-side');
+        const page = el('div', title, 'modularity-frontend-editor-map-page');
+        const before = el('div', '', 'modularity-frontend-editor-map-stack');
+        const after = el('div', '', 'modularity-frontend-editor-map-stack');
         center.append(page);
         const plan = ['header-area-site-banner', 'slider-area', 'top-sidebar', 'above-columns-sidebar',
             'left-sidebar', 'left-sidebar-bottom', 'content-area-top', 'content-area', 'right-sidebar',
@@ -503,13 +523,13 @@
                 visit(key);
             });
             tile.dataset.area = key;
-            tile.className = 'mfe-map-tile';
+            tile.className = 'modularity-frontend-editor-map-tile';
             const count = data.items.length;
             if (count) {
                 tile.append(el('span', String(count)));
                 tile.setAttribute('aria-label', data.name + ' · ' + __('Modules', 'municipio') + ' ' + count);
             } else if (!sidebar) {
-                tile.classList.add('mfe-map-empty');
+                tile.classList.add('modularity-frontend-editor-map-empty');
                 tile.setAttribute('aria-label', data.name + ' · ' + __('Empty', 'municipio'));
             }
 
@@ -541,7 +561,7 @@
         columns.append(center);
         if (right.childElementCount) columns.append(right);
         map.replaceChildren(heading, before, columns, after);
-        if (map.querySelector('.mfe-map-empty')) {
+        if (map.querySelector('.modularity-frontend-editor-map-empty')) {
             map.append(el('small', __('Dashed areas are empty', 'municipio')));
         }
     }
@@ -549,7 +569,7 @@
     const exit = el('a', __('Exit editing', 'municipio'));
     exit.href = config.exit;
     dock.append(status, areas.length ? chooser : el('span', __('No enabled areas', 'municipio')), exit);
-    const last = sessionStorage.getItem('mfe-' + config.page);
-    sessionStorage.removeItem('mfe-' + config.page);
+    const last = sessionStorage.getItem('modularity-frontend-editor-' + config.page);
+    sessionStorage.removeItem('modularity-frontend-editor-' + config.page);
     if (config.areas[last]) visit(last);
 })();

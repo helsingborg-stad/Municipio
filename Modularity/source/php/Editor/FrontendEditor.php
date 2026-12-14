@@ -135,13 +135,24 @@ final class FrontendEditor
                 'hideWidgets' => ($options[$key]['hide_widgets'] ?? '') === 'true',
             ];
         }
+        $types = $this->types();
+        foreach ($types as $key => $type) {
+            $icon = ModuleManager::$available[$key]['menu_icon'] ?? '';
+            if (str_starts_with($icon, '<svg')) {
+                $icon = 'data:image/svg+xml;base64,' . base64_encode($icon);
+            }
+            if (str_starts_with($icon, 'data:image/svg+xml;base64,')) {
+                $types[$key]['icon'] = $icon;
+            }
+        }
+
         return [
             'page' => $id,
             'action' => self::ACTION,
             'admin' => admin_url(),
             'exit' => get_permalink($id),
             'areas' => $sidebars,
-            'types' => $this->types(),
+            'types' => $types,
             'widths' => Editor::widthOptions(),
             'version' => hash('sha256', serialize([$modules, $options])),
         ];

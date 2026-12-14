@@ -10,7 +10,7 @@ class Modal {
 
 	constructor(private readonly onSave: (id: number) => void) {}
 
-	public open(url: string, moduleName?: string) {
+	public open(url: string, moduleName?: string, onPublish?: (id: number) => void) {
 		this.close();
 		const labels = typeof modularityLang !== "undefined" ? modularityLang :
 			typeof modularityFrontLanguage !== "undefined" ? modularityFrontLanguage : null;
@@ -36,11 +36,20 @@ class Modal {
 		frame.addEventListener("load", () => {
 			dialog.querySelector(".modularity-modal-spinner-container")?.remove();
 		}, { once: true });
-		frame.addEventListener("modularity:saved", (event) => {
-			if (this.modalContainer === dialog) {
-				this.onSave((event as CustomEvent<number>).detail);
+		const origin = new URL(url, document.baseURI).origin;
+		const receiveSave = (event: MessageEvent) => {
+			if (this.modalContainer !== dialog || event.source !== frame.contentWindow || event.origin !== origin) return;
+			const message = event.data;
+			if (message?.type !== "modularity:saved" || !Number.isSafeInteger(message.id) || message.id <= 0) return;
+			if (onPublish) {
+				if (["publish", "private"].includes(message.status)) onPublish(message.id);
+			} else {
+				window.removeEventListener("message", receiveSave);
+				this.onSave(message.id);
 			}
-		}, { once: true });
+		};
+		window.addEventListener("message", receiveSave);
+		dialog.addEventListener("close", () => window.removeEventListener("message", receiveSave), { once: true });
 		frame.src = url;
 
 		const button = dialog.querySelector("button")!;
