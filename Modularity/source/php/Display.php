@@ -6,7 +6,6 @@ namespace Modularity;
 
 use Modularity\Helper\Cache;
 use Modularity\Helper\File as FileHelper;
-use Modularity\Helper\FragmentCache\FragmentCacheRequestPolicy;
 use Modularity\Helper\FragmentCache\FragmentStoreInterface;
 use Modularity\Helper\ModuleInstanceId;
 use Modularity\Helper\Wp;
@@ -275,10 +274,13 @@ class Display
             $this->options = get_option('modularity_' . $wp_query->query['modularity_template'] . '_sidebar-options');
         } elseif ($archiveSlug) {
             $this->modules = \Modularity\Editor::getPostModules($archiveSlug);
-            $this->options = get_option('modularity_' . $archiveSlug . '_sidebar-options');
+            $owner = Editor::pageForPostTypeTranscribe($archiveSlug);
+            $this->options = is_numeric($owner)
+                ? get_post_meta($owner, 'modularity-sidebar-options', true)
+                : get_option('modularity_' . $archiveSlug . '_sidebar-options');
         } elseif ($realPostID) {
             $this->modules = \Modularity\Editor::getPostModules($realPostID);
-            $this->options = get_option('modularity-sidebar-options');
+            $this->options = get_post_meta($realPostID, 'modularity-sidebar-options', true) ?: get_option('modularity-sidebar-options');
 
             $postTypeModules = $this->setupModulesForSingle();
 
@@ -484,7 +486,7 @@ class Display
         if (!$echo) {
             $args['modularity_instance_id'] = wp_unique_id($instanceId->getPrefix());
             $class = \Modularity\ModuleManager::$classes[$module->post_type];
-            $module = new $class($module, $args);
+            $module = new $class($module, $args, $this->wpUtilService);
 
             return $this->getModuleMarkup($module, $args);
         }
@@ -534,33 +536,12 @@ class Display
      */
     private function createFragmentCache(\WP_Post $module, string $placementId, array $moduleSettings): Cache
     {
-        return new Cache(
+        return Cache::forRender(
             $module->ID,
             [$module, $placementId],
-            $this->getFragmentCacheTtl($module, $moduleSettings),
-            null,
-            \Municipio\Styleguide\ComponentAssets\WordPressAssetEnqueuer::instance(),
+            get_post_status($module) === 'private' ? 0 : (int) ($moduleSettings['cache_ttl'] ?? 0),
             $this->fragmentStore,
         );
-    }
-
-    /**
-     * Gets the fragment cache TTL for a module.
-     *
-     * Private modules are never cached, and neither are requests with parameters that may
-     * change the markup, see FragmentCacheRequestPolicy.
-     *
-     * @param \WP_Post $module          The module post
-     * @param array    $moduleSettings  The module configuration
-     * @return int
-     */
-    private function getFragmentCacheTtl(\WP_Post $module, array $moduleSettings): int
-    {
-        if (get_post_status($module) === 'private' || !FragmentCacheRequestPolicy::fromCurrentRequest()->allowsCaching()) {
-            return 0;
-        }
-
-        return (int) ($moduleSettings['cache_ttl'] ?? 0);
     }
 
     /**
@@ -573,13 +554,11 @@ class Display
      */
     public function getModuleMarkup($module, $args)
     {
-        $templatePath = $module->template();
-
-        if (!$templatePath) {
-            return false;
+        if (!isset($module->data['hideTitle'])) {
+            $hidden = get_post_meta($module->ID, 'modularity-module-hide-title', true);
+            $module->data['hideTitle'] = $hidden === '' ? $module->hideTitle : (bool) $hidden;
         }
-
-        $moduleMarkup = $this->loadBladeTemplate($templatePath, $module, $args);
+        $moduleMarkup = (new ModulePlacement($this, $module))->render();
 
         if (empty($moduleMarkup)) {
             return;
@@ -697,7 +676,7 @@ class Display
      */
     private function displayEditModule($module, $args)
     {
-        if (isset($args['edit_module']) && $args['edit_module'] !== false) {
+        if (($args['edit_module'] ?? true) === false) {
             return false;
         }
 
@@ -737,43 +716,22 @@ class Display
             'is_inline' => 'true',
         ];
 
-        $moduleName = $module->data['post_type_name'];
+        $moduleName = $module->data['post_type_name'] ?? $module->nameSingular;
+        $label = $moduleName;
         if (isset($options['show-modules-usage-in-frontend']) && $options['show-modules-usage-in-frontend'] == 'on') {
             $usage = sizeof(ModuleManager::getModuleUsage($module->ID));
             if ($usage > 1) {
-                $module->data['post_type_name'] .= ' (' . $usage . ')';
+                $label .= ' (' . $usage . ')';
             }
         }
 
         return '
             <div class="modularity-edit-module">
                 <a data-module-name="' . esc_attr($moduleName) . '" href="' . admin_url('post.php?' . http_build_query($linkParameters)) . '">
-                    ' . __('Edit module', 'municipio') . ': ' . $module->data['post_type_name'] . '
+                    ' . __('Edit module', 'municipio') . ': ' . esc_html($label) . '
                 </a>
             </div>
         ';
-    }
-
-    /**
-     * Check if template exists and render the template
-     * @param string|false $view View file
-     * @param class $module Module class
-     * @return string         Template markup
-     * @throws \Exception
-     */
-    public function loadBladeTemplate($view, $module, array $args = [])
-    {
-        if (!$module->templateDir) {
-            throw new \LogicException('Class ' . get_class($module) . ' must have property $templateDir');
-        }
-
-        $viewName = \Modularity\Helper\Template::getModuleTemplate($view, $module, true);
-
-        if (!$viewName) {
-            throw new \LogicException('Template ' . $view . ' not found for module ' . get_class($module));
-        }
-
-        return $this->renderView($viewName, $module->data);
     }
 
     /**
@@ -815,8 +773,6 @@ class Display
             return;
         }
 
-        $moduleMarkup = apply_filters('Modularity/Display/Markup', $moduleMarkup, $module);
-        $moduleMarkup = apply_filters('Modularity/Display/' . $module->post_type . '/Markup', $moduleMarkup, $module);
         $moduleMarkup = '<div class="' . esc_attr($module->post_type) . '" data-scope="s-' . esc_attr($module->post_type) . ';">' . $moduleMarkup . '</div>';
 
         self::$renderedShortcodeModules[$args['id']] = $moduleMarkup;

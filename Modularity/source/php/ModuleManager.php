@@ -439,7 +439,8 @@ class ModuleManager
             return;
         }
 
-        if (get_post_type_object($post->post_type)?->rest_controller_class === Editor\ModuleRestController::class) {
+        if (get_post_type_object($post->post_type)?->rest_controller_class === Editor\ModuleRestController::class
+            && ModuleBlockContent::upgrade($post->post_type, $post->post_content) !== null) {
             return;
         }
 

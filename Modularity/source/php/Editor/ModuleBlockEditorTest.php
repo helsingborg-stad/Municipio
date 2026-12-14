@@ -4,26 +4,54 @@ declare(strict_types=1);
 
 namespace Modularity\Editor;
 
+use Modularity\ModuleBlockContent;
 use PHPUnit\Framework\TestCase;
+
+function acf_get_data(string $key): bool
+{
+    return $key === 'block_initial_loaded_meta_values';
+}
+
+function acf_get_store(string $name): object
+{
+    return ModuleBlockEditorTest::$store;
+}
 
 final class ModuleBlockEditorTest extends TestCase
 {
+    public static object $store;
+
+    public function testInitialPreviewRestoresExpandedRowsWithoutReplacingEdits(): void
+    {
+        self::$store = new class {
+            public array $values = [];
+            public function set(string $key, mixed $value): void
+            {
+                $this->values[$key] = $value;
+            }
+        };
+        $rows = [['field_title' => 'First'], ['field_title' => 'Second']];
+        $data = ['manual_inputs' => $rows, '_manual_inputs' => 'field_rows', 'extra' => 'ignored'];
+        ModuleBlockEditor::restorePreviewValues(['id' => 'block_initial', 'data' => $data]);
+        ModuleBlockEditor::restorePreviewValues(['id' => 'block_edited', 'data' => $data]);
+        self::assertSame(['block_initial:manual_inputs' => $rows], self::$store->values);
+    }
+
     public function testOnlyOneMatchingBlockCanBeSaved(): void
     {
-        $editor = new ModuleBlockEditor('mod-image');
         $block = [
             'blockName' => 'acf/mod-image',
             'innerHTML' => '',
             'innerBlocks' => [],
             'attrs' => ['data' => ['field_image' => 123]],
         ];
-        self::assertTrue($editor->isValidTemplate([$block]));
-        self::assertFalse($editor->isValidTemplate([]));
-        self::assertFalse($editor->isValidTemplate([$block, $block]));
-        self::assertFalse($editor->isValidTemplate([['blockName' => 'acf/mod-text'] + $block]));
-        self::assertFalse($editor->isValidTemplate([['innerBlocks' => [$block]] + $block]));
-        self::assertFalse($editor->isValidTemplate([['innerHTML' => 'extra'] + $block]));
-        self::assertFalse($editor->isValidTemplate([['attrs' => []] + $block]));
+        self::assertTrue(ModuleBlockContent::matches('mod-image', [$block]));
+        self::assertFalse(ModuleBlockContent::matches('mod-image', []));
+        self::assertFalse(ModuleBlockContent::matches('mod-image', [$block, $block]));
+        self::assertFalse(ModuleBlockContent::matches('mod-image', [['blockName' => 'acf/mod-text'] + $block]));
+        self::assertFalse(ModuleBlockContent::matches('mod-image', [['innerBlocks' => [$block]] + $block]));
+        self::assertFalse(ModuleBlockContent::matches('mod-image', [['innerHTML' => 'extra'] + $block]));
+        self::assertTrue(ModuleBlockContent::matches('mod-image', [['attrs' => []] + $block]));
     }
 
     public function testOnlyTheMatchingEditorIsLocked(): void
@@ -37,6 +65,25 @@ final class ModuleBlockEditorTest extends TestCase
         self::assertSame(['acf/mod-image'], $settings['allowedBlockTypes']);
         self::assertFalse($settings['canLockBlocks']);
         self::assertFalse($settings['codeEditingEnabled']);
+    }
+
+    public function testTextAllowsRichTextWithinOneLockedRoot(): void
+    {
+        $editor = new ModuleBlockEditor('mod-text');
+        $settings = $editor->settings([], (object) ['post' => (object) ['post_type' => 'mod-text']]);
+        self::assertSame('insert', $settings['templateLock']);
+        self::assertContains('core/paragraph', $settings['allowedBlockTypes']);
+        self::assertNotContains('acf/mod-image', $settings['allowedBlockTypes']);
+
+        $item = ['blockName' => 'core/list-item', 'innerBlocks' => []];
+        $text = ['blockName' => 'acf/mod-text', 'innerHTML' => '', 'innerBlocks' => [
+            ['blockName' => 'core/heading', 'innerBlocks' => []],
+            ['blockName' => 'core/list', 'innerBlocks' => [$item]],
+        ]];
+        self::assertTrue(ModuleBlockContent::matches('mod-text', [$text]));
+        self::assertFalse(ModuleBlockContent::matches('mod-text', [$text, $text]));
+        $text['innerBlocks'][1]['innerBlocks'][] = ['blockName' => 'acf/mod-image', 'innerBlocks' => []];
+        self::assertFalse(ModuleBlockContent::matches('mod-text', [$text]));
     }
 
     public function testPostFieldsAreSharedWithTheMatchingEditorBlock(): void

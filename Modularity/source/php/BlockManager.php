@@ -6,7 +6,6 @@ namespace Modularity;
 
 use Modularity\Helper\Cache;
 use Modularity\Helper\FragmentCache\BlockFragmentInput;
-use Modularity\Helper\FragmentCache\FragmentCacheRequestPolicy;
 use Modularity\Helper\FragmentCache\FragmentStoreInterface;
 use WpUtilService\WpUtilServiceInterface;
 
@@ -131,7 +130,11 @@ class BlockManager
         $metaLang = get_post_meta(get_the_ID() ?: 0, 'lang', true);
         $siteLanguage = strtolower(get_bloginfo('language'));
         $pageLanguage = is_string($metaLang) ? strtolower($metaLang) : $siteLanguage;
-        $blockLanguage = !empty($block['attrs']['data']['lang']) ? strtolower($block['attrs']['data']['lang']) : $pageLanguage;
+        $placement = $block['modularityPlacement'] ?? null;
+        $language = $placement instanceof ModulePlacement
+            ? $placement->language()
+            : ($block['attrs']['data']['lang'] ?? '');
+        $blockLanguage = $language ? strtolower($language) : $pageLanguage;
 
         if (!in_array($blockLanguage, [$siteLanguage, $pageLanguage]) && $blockLanguage != 'auto') {
             $blockContent = '<div lang="' . htmlspecialchars($blockLanguage, ENT_QUOTES, 'UTF-8') . '">' . $blockContent . '</div>';
@@ -226,15 +229,10 @@ class BlockManager
      */
     private function createFragmentCache(?int $postId, array $block, object $module): Cache
     {
-        return new Cache(
+        return Cache::forRender(
             $postId,
-            [
-                BlockFragmentInput::fromBlock($block),
-                $module->ID,
-            ],
-            FragmentCacheRequestPolicy::fromCurrentRequest()->allowsCaching() ? $module->cacheTtl ?? 0 : 0,
-            null,
-            \Municipio\Styleguide\ComponentAssets\WordPressAssetEnqueuer::instance(),
+            [BlockFragmentInput::fromBlock($block), $module->ID],
+            (int) ($module->cacheTtl ?? 0),
             $this->fragmentStore,
         );
     }
@@ -447,13 +445,27 @@ class BlockManager
      * The callback used by registerBlocks to render either a block or a notice if validation failed
      * @return void
      */
-    public function renderBlock($block)
+    public function renderBlock($block, $content = '', $isPreview = false, $postId = 0, $wpBlock = null)
     {
         global $post;
 
-        $module = $this->classes[$block['moduleName']];
+        // Display caches the entire placement, including the sidebar wrapper.
+        $placement = $wpBlock->parsed_block['modularityPlacement'] ?? null;
+        if ($placement instanceof ModulePlacement) {
+            echo $placement->renderView($content);
+            return;
+        }
 
-        $cache = $this->createFragmentCache($post->ID ?? null, $block, $module);
+        $module = clone $this->classes[$block['moduleName']];
+
+        if ($isPreview) {
+            $module->cacheTtl = 0;
+            if ($block['name'] === 'acf/' . $module->moduleSlug) {
+                Editor\ModuleBlockEditor::restorePreviewValues($block);
+            }
+        }
+        $ownerId = is_numeric($postId) && $postId > 0 ? (int) $postId : ($post->ID ?? null);
+        $cache = $this->createFragmentCache($ownerId, $block, $module);
 
         if ($cache->start()) { //Start cache
             //Append module data, set default values
@@ -467,7 +479,10 @@ class BlockManager
             $module->data['hideTitle'] = $module->data['postTitle'] ? false : true;
 
             if ($block['name'] === 'acf/' . $module->moduleSlug) {
-                $module->data['postTitle'] = $post->post_title ?? '';
+                $module->data['postTitle'] = $ownerId ? get_post_field('post_title', $ownerId) : '';
+                if ($block['name'] === 'acf/mod-text') {
+                    $module->data['postContent'] = '<InnerBlocks templateLock="false" template="' . esc_attr(wp_json_encode([['core/paragraph']])) . '" />';
+                }
                 $module->data['hideTitle'] = (bool) get_field('modularity-module-hide-title');
             }
 
@@ -507,7 +522,7 @@ class BlockManager
             $viewData = apply_filters('Modularity/Block/' . $name . '/Data', $viewData, $block, $module);
 
             if ($this->validateFields($viewData)) {
-                $display = new Display($this->wpUtilService);
+                $display = App::$display ?? new Display($this->wpUtilService);
                 $renderedView = (string) $display->renderView($view, $viewData);
 
                 //If result is empty, display error for admins

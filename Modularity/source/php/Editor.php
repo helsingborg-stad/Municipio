@@ -325,7 +325,7 @@ class Editor extends \Modularity\Options
             }
         }
 
-        if (self::$isEditing['title'] == 'archive-post') {
+        if ((self::$isEditing['title'] ?? '') === 'archive-post') {
             $home = \Modularity\Helper\Wp::findCoreTemplates([
                 'home',
             ]);

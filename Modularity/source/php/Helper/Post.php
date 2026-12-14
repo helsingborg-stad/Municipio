@@ -12,6 +12,10 @@ class Post
      */
     public static function getPostTemplate($id = null, $trim = false)
     {
+        if ($id && ($owner = get_post($id))) {
+            return self::templateForPost($owner, $trim);
+        }
+
         if ($archive = self::isArchive()) {
             return $archive;
         }
@@ -31,7 +35,11 @@ class Post
             return isset($_GET['id']) && !empty($_GET['id']) ? $_GET['id'] : $archive;
         }
 
-        // If post is set, fetch the template
+        return self::templateForPost($post, $trim);
+    }
+
+    private static function templateForPost($post, $trim)
+    {
         $template = get_page_template_slug($post->ID);
 
         // If this is the front page and the template is set to page.php or page.blade.php default to just "page"

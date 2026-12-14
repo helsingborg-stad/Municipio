@@ -41,6 +41,7 @@ class FragmentCacheRequestPolicyTest extends TestCase
     public static function uncacheableRequestProvider(): array
     {
         return [
+            'the frontend editor' => [['frontend-edit' => 'true']],
             'a module pagination parameter' => [['mod-posts-12-page' => '2']],
             'a mod-* parameter no module uses' => [['mod-text-123-unused' => 'random']],
             'a mod-* parameter in upper case' => [['MOD-posts-12-page' => '2']],

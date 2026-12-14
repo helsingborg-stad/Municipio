@@ -22,6 +22,8 @@ class Notice extends \Modularity\Module
     public function data(): array
     {
         $data = $this->getFields();
+        $data['notice_type'] ??= 'success';
+        $data['notice_text'] ??= '';
         $data['icon'] = $this->iconData($data['notice_type']);
         $data['linkTarget'] = $data['link']['target'] ?? '_self';
 
@@ -38,7 +40,7 @@ class Notice extends \Modularity\Module
         ];
 
         return [
-            'icon' => $icons[$icon],
+            'icon' => $icons[$icon] ?? $icons['info'],
         ];
     }
 

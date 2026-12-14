@@ -468,17 +468,8 @@ This endpoint returns the markup for a specific module.
 * Response: The html markup of the module.
 
 ## Upgrade
-In some updates, database migrations might need to be run (will be in the release docs). To run the upgrade action on all sites in a multisite network, run the following command in the document root of your site. 
 
-```
-wp site list --field=url --public=1 --archived=0 --deleted=0 --allow-root | xargs -n1 -I % wp modularity upgrade --url=% --allow-root
-```
-
-Or for a single site installation: 
-
-```
-wp modularity upgrade
-```
+Municipio manages module upgrades per site. Version 75 converts up to 100 modules per frontend request and preserves ACF metadata. Reusable modules render exclusively through their registered metadata-backed blocks. Pending modules are converted in memory until their batch runs. The upgrade logs unrecognized content for review and leaves it untouched. These modules produce no frontend output.
 
 ## Constants
 

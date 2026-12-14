@@ -49,9 +49,6 @@ class App
         new Ajax();
         new Options\General();
 
-        $upgradeInstance = new Upgrade();
-        new WpCli($upgradeInstance);
-
         $archivesAdminPage = new Options\ArchivesAdminPage();
         $archivesAdminPage->addHooks();
         $optionsForSingleViews = new Options\SingleAdminPage();
@@ -64,6 +61,7 @@ class App
         self::$moduleManager = new ModuleManager($this->wpUtilService);
 
         $this->editor = new Editor($this->wpEnqueue);
+        new Editor\FrontendEditor($this->editor);
         $fragmentStore = (new FragmentStoreFactory(WpService::get(), WpService::get()))->create();
         self::$display = new Display($this->wpUtilService, $fragmentStore);
 
