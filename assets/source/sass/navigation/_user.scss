@@ -2,7 +2,6 @@
 
 // General settings
 .user {
-    display: flex;
     align-items: center;
     gap: tokens.getCalculatedValue("", "space", 2);
 
