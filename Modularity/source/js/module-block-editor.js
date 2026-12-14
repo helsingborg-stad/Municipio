@@ -1,35 +1,30 @@
 wp.domReady(() => {
     const { select, dispatch, subscribe } = wp.data;
-    const popup = window.parent !== window && new URLSearchParams(location.search).get('is_thickbox') === 'true';
-    let selected = false;
-    let saving = false;
 
-    function syncEditor() {
-        const editor = select('core/editor');
+    function selectModule() {
         const block = select('core/block-editor').getBlocks()[0];
-        if (!selected && block?.name === 'acf/' + editor.getCurrentPostType()) {
-            selected = true;
-            dispatch('core/block-editor').selectBlock(block.clientId);
-            dispatch('core/edit-post').openGeneralSidebar('edit-post/block');
-        }
+        if (block?.name !== 'acf/' + select('core/editor').getCurrentPostType()) return;
 
-        if (!popup) return;
-        if (editor.isSavingPost()) {
-            saving = !editor.isAutosavingPost();
-            return;
-        }
-        if (!saving) return;
-        saving = false;
-        if (!editor.didPostSaveRequestSucceed()) return;
-
-        const dialog = window.parent.Modularity?.Editor?.Thickbox;
-        if (dialog?.postAction === 'edit-inline-not-saved') {
-            window.parent.location.reload();
-        } else if (['add', 'edit'].includes(dialog?.postAction)) {
-            dialog.modulePostCreated(editor.getCurrentPostId());
-        }
+        unsubscribe();
+        dispatch('core/block-editor').selectBlock(block.clientId);
+        dispatch('core/edit-post').openGeneralSidebar('edit-post/block');
     }
 
-    subscribe(syncEditor);
-    syncEditor();
+    const unsubscribe = subscribe(selectModule);
+    selectModule();
 });
+
+if (window.frameElement?.closest('#modularity-modal')) {
+    // Gutenberg fires this action after the REST request succeeds, before save
+    // bookkeeping finishes. Let the editor finish before removing its iframe.
+    wp.hooks.addAction('editor.savePost', 'modularity/close-editor', ({ id, type }, options = {}) => {
+        if (options.isAutosave || options.isPreview || type !== wp.data.select('core/editor').getCurrentPostType()) {
+            return;
+        }
+
+        const frame = window.frameElement;
+        window.setTimeout(() => {
+            frame?.dispatchEvent(new CustomEvent('modularity:saved', { detail: id }));
+        }, 0);
+    }, 100);
+}

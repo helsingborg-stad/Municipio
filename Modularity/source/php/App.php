@@ -357,6 +357,7 @@ class App
             'langhide' => __('Hide module', 'municipio'),
             'actionRemove' => __('Are you sure you want to remove this module?', 'municipio'),
             'isSaving' => __('Saving…', 'municipio'),
+            'modules' => __('Modules', 'municipio'),
             'close' => __('Close', 'municipio'),
             'width' => __('Width', 'municipio'),
             'widthOptions' => $this->editor->getWidthOptions(),

@@ -1,0 +1,30 @@
+@media (min-width: 782px) {
+    .interface-interface-skeleton__sidebar:has(.editor-sidebar) {
+        width: 50%;
+    }
+
+    /* Gutenberg sets inline pixel widths on both layers during transitions. */
+    .interface-interface-skeleton__sidebar .interface-complementary-area__fill:has(.editor-sidebar),
+    .interface-interface-skeleton__sidebar .interface-complementary-area.editor-sidebar {
+        width: 100% !important;
+    }
+}
+
+html:has(body.modularity-embedded-editor) {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.modularity-embedded-editor #wpadminbar,
+.modularity-embedded-editor #adminmenumain,
+.modularity-embedded-editor #wpfooter {
+    display: none;
+}
+
+.modularity-embedded-editor #wpcontent {
+    margin-inline-start: 0;
+}
+
+body.modularity-embedded-editor .interface-interface-skeleton {
+    inset: 0;
+}

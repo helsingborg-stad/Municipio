@@ -193,8 +193,13 @@ final class ModuleBlockEditor
     public function enqueue(): void
     {
         if (get_current_screen()->post_type === $this->type) {
+            wp_enqueue_style('modularity-module-editor', MODULARITY_URL . 'source/css/module-block-editor.css',
+                ['wp-edit-post'], filemtime(MODULARITY_PATH . 'source/css/module-block-editor.css'));
+            if (isset($_GET['is_thickbox']) && $_GET['is_thickbox'] === 'true') {
+                add_filter('admin_body_class', static fn($classes) => $classes . ' modularity-embedded-editor ');
+            }
             wp_enqueue_script('modularity-module-editor', MODULARITY_URL . 'source/js/module-block-editor.js',
-                ['wp-dom-ready', 'wp-data', 'wp-edit-post'], filemtime(MODULARITY_PATH . 'source/js/module-block-editor.js'), true);
+                ['wp-dom-ready', 'wp-data', 'wp-edit-post', 'wp-hooks'], filemtime(MODULARITY_PATH . 'source/js/module-block-editor.js'), true);
         }
     }
 }
