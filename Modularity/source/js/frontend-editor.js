@@ -245,14 +245,51 @@
         return button(label, action, glyph);
     }
 
+    function disclosure(label, icon, section, input) {
+        section.hidden = true;
+        const trigger = actionIcon(label, icon, () => {
+            const opening = trigger.getAttribute('aria-expanded') !== 'true';
+            for (const other of panel.querySelectorAll('.mfe-tools [aria-expanded=true]')) {
+                other.setAttribute('aria-expanded', 'false');
+                document.getElementById(other.getAttribute('aria-controls')).hidden = true;
+            }
+            if (opening) {
+                trigger.setAttribute('aria-expanded', 'true');
+                if (input) section.replaceChildren(el('span', label), input);
+                section.hidden = false;
+            }
+            position(panel, anchor);
+            if (opening && input) {
+                input.focus({preventScroll: true});
+                section.scrollIntoView({block: 'nearest'});
+            }
+        });
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-controls', section.id);
+        return trigger;
+    }
+
     function manage() {
         const current = config.areas[area];
         const header = panel.querySelector('.mfe-head');
         const actions = el('div', '', 'mfe-tools');
         const add = actionIcon(__('Add module', 'municipio'), 'plus-alt2', () => show(area, anchor, create));
         add.classList.add('mfe-primary');
-        actions.append(add, actionIcon(__('Import', 'municipio'), 'download', () => show(area, anchor, imports)));
+        actions.append(add, actionIcon(__('Import module', 'municipio'), 'download', () => show(area, anchor, imports)));
+        const options = el('div', '', 'mfe-options');
+        options.setAttribute('role', 'group');
+        options.setAttribute('aria-label', __('Area settings', 'municipio'));
+        options.append(
+            el('strong', __('Area settings', 'municipio')),
+            toggle(__('Place modules before widgets', 'municipio'), current.before === true,
+                () => change('widgets', '', 'hook')),
+            toggle(__('Hide global widgets', 'municipio'), current.hideWidgets === true,
+                () => change('widgets', '', 'hide_widgets'))
+        );
+        options.id = 'mfe-area-settings';
+        actions.append(disclosure(__('Area settings', 'municipio'), 'ellipsis', options));
         header.lastElementChild.before(actions);
+        header.after(options);
 
         current.items.forEach((item, index) => {
             const type = config.types[item.type];
@@ -269,26 +306,9 @@
             tools.setAttribute('aria-label', title);
             const settings = el('div', '', 'mfe-setting');
             settings.id = 'mfe-setting-' + index;
-            settings.hidden = true;
 
             function option(label, icon, input) {
-                const trigger = actionIcon(label, icon, () => {
-                    const opening = trigger.getAttribute('aria-expanded') !== 'true';
-                    for (const other of panel.querySelectorAll('.mfe-tools [aria-expanded=true]')) {
-                        other.setAttribute('aria-expanded', 'false');
-                        document.getElementById(other.getAttribute('aria-controls')).hidden = true;
-                    }
-                    if (!opening) return;
-                    trigger.setAttribute('aria-expanded', 'true');
-                    settings.replaceChildren(el('span', label), input);
-                    settings.hidden = false;
-                    position(panel, anchor);
-                    input.focus({preventScroll: true});
-                    settings.scrollIntoView({block: 'nearest'});
-                });
-                trigger.setAttribute('aria-expanded', 'false');
-                trigger.setAttribute('aria-controls', settings.id);
-                return trigger;
+                return disclosure(label, icon, settings, input);
             }
 
             const up = actionIcon(__('Move up', 'municipio'), 'arrow-up-alt2', () => change('up', index));
@@ -319,17 +339,7 @@
             card.append(row, settings);
             panel.append(card);
         });
-        const options = el('div', '', 'mfe-options');
-        options.setAttribute('role', 'group');
-        options.setAttribute('aria-label', __('Area settings', 'municipio'));
-        options.append(
-            el('strong', __('Area settings', 'municipio')),
-            toggle(__('Place modules before widgets', 'municipio'), current.before === true,
-                () => change('widgets', '', 'hook')),
-            toggle(__('Hide global widgets', 'municipio'), current.hideWidgets === true,
-                () => change('widgets', '', 'hide_widgets'))
-        );
-        panel.append(options, el('small', __('Changes save automatically', 'municipio'), 'mfe-save-note'));
+        panel.append(el('small', __('Changes save automatically', 'municipio'), 'mfe-save-note'));
     }
 
     function picker(placeholder) {

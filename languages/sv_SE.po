@@ -31653,3 +31653,15 @@ msgstr "innehåller ord"
 #: library/AcfFields/php/external-content-settings.php:377
 msgid "does not contain words"
 msgstr "innehåller inte ord"
+
+#: Modularity/templates/options/partials/modularity-core-options.php
+msgid "Module editors"
+msgstr "Modulredigerare"
+
+#: Modularity/source/php/Editor/ModuleEditors.php
+msgid "Classic editor"
+msgstr "Klassisk redigerare"
+
+#: Modularity/source/php/Editor/ModuleEditors.php
+msgid "Frontend editor"
+msgstr "Frontendredigerare"

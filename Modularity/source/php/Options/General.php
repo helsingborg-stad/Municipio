@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modularity\Options;
 
+use Modularity\Editor\ModuleEditors;
+
 class General extends \Modularity\Options
 {
     public function __construct()
@@ -19,7 +21,7 @@ class General extends \Modularity\Options
 
         // Add search page modules link to Moduliarty
         add_action('admin_menu', static function () {
-            if (function_exists('add_submenu_page')) {
+            if (ModuleEditors::enabled(ModuleEditors::CLASSIC)) {
                 add_submenu_page(
                     'modularity',
                     __('Search page modules', 'modularity'),

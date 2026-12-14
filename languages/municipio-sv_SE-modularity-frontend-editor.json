@@ -42,8 +42,8 @@
       "Hide global widgets": [
         "Dölj globala widgetar"
       ],
-      "Import": [
-        "Importera"
+      "Import module": [
+        "Importera modul"
       ],
       "Imported modules are shared. Edits appear everywhere they are used.": [
         "Importerade moduler delas. Ändringar visas på alla sidor där modulen används."

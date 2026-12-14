@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modularity;
 
+use Modularity\Editor\ModuleEditors;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 class Editor extends \Modularity\Options
@@ -21,15 +22,16 @@ class Editor extends \Modularity\Options
         // Prepare Thickbox
         new \Modularity\Editor\Thickbox($this->wpEnqueue);
 
-        $this->adminBar();
-
         add_action('admin_head', [$this, 'registerTabs']);
         add_action('init', [$this, 'registerScopeOption']);
 
-        add_action('wp_ajax_save_modules', [$this, 'save']);
         add_action('wp_insert_post_data', [$this, 'avoidDuplicatePostName'], 10, 2);
 
-        $this->registerEditorPage();
+        if (ModuleEditors::enabled(ModuleEditors::CLASSIC)) {
+            $this->adminBar();
+            add_action('wp_ajax_save_modules', [$this, 'save']);
+            $this->registerEditorPage();
+        }
     }
 
     /**
@@ -132,9 +134,13 @@ class Editor extends \Modularity\Options
             $modulesEditorId = 'archive-' . $postType . '&page_for=' . $post->ID;
         }
 
+        $url = ModuleEditors::preferredUrl($modulesEditorId);
+        if (!$url) {
+            return;
+        }
         $tabs = new \Modularity\Editor\Tabs();
         $tabs->add(__('Content', 'municipio'), admin_url('post.php?post=' . $thePostId . '&action=edit'));
-        $tabs->add(__('Modules', 'municipio'), admin_url('options.php?page=modularity-editor&id=' . $modulesEditorId));
+        $tabs->add(__('Modules', 'municipio'), $url);
     }
 
     /**

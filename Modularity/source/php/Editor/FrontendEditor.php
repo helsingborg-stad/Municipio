@@ -29,21 +29,36 @@ final class FrontendEditor
             && current_user_can('edit_post', $id);
     }
 
-    public function preview(): void
+    public static function url(int $id): ?string
     {
-        global $wp_registered_sidebars, $wp_query;
+        if (!ModuleEditors::enabled(ModuleEditors::FRONTEND) || !self::canEdit($id)) {
+            return null;
+        }
+        $url = get_permalink($id);
+        return $url ? add_query_arg('frontend-edit', 'true', $url) : null;
+    }
+
+    public static function ownerId(): int
+    {
+        global $wp_query;
         if (is_feed() || !empty($wp_query->query['modularity_template'])) {
-            return;
+            return 0;
         }
 
         // A page can supply the content and placements of a post type archive.
         $owner = is_post_type_archive() || is_home()
             ? Editor::pageForPostTypeTranscribe(Wp::getArchiveSlug())
             : (is_singular() ? get_queried_object_id() : 0);
-        if (!is_numeric($owner) || !$owner || post_password_required((int) $owner)) {
+        return is_numeric($owner) && $owner && !post_password_required((int) $owner) ? (int) $owner : 0;
+    }
+
+    public function preview(): void
+    {
+        global $wp_registered_sidebars;
+        $id = self::ownerId();
+        if (!$id) {
             return;
         }
-        $id = (int) $owner;
         nocache_headers();
         if (!self::canEdit($id)) {
             add_action('wp_footer', static function () use ($id) {

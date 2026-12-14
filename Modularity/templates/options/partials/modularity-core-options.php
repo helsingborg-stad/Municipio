@@ -1,4 +1,24 @@
-<?php global $modularityOptions; ?>
+<?php
+use Modularity\Editor\ModuleEditors;
+
+global $modularityOptions;
+?>
+<fieldset class="modularity-form-group">
+    <legend>
+        <span class="dashicons dashicons-grid-view" aria-hidden="true"></span>
+        <strong><?php esc_html_e('Module editors', 'municipio'); ?></strong>
+    </legend>
+    <?php foreach (ModuleEditors::labels() as $key => $label) : ?>
+        <p>
+            <input type="hidden" name="<?php echo esc_attr($this->getFieldName($key)); ?>" value="off">
+            <label>
+                <input type="checkbox" name="<?php echo esc_attr($this->getFieldName($key)); ?>" value="on"
+                    <?php checked(ModuleEditors::enabled($key)); ?>>
+                <?php echo esc_html($label); ?>
+            </label>
+        </p>
+    <?php endforeach; ?>
+</fieldset>
 <div class="modularity-form-group">
     <ul>
         <li>

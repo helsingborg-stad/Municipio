@@ -9,7 +9,9 @@ class Ajax
     public function __construct()
     {
         add_action('wp_ajax_get_post', [$this, 'getPost']);
-        add_action('wp_ajax_get_post_modules', [$this, 'getPostModules']);
+        if (Editor\ModuleEditors::enabled(Editor\ModuleEditors::CLASSIC)) {
+            add_action('wp_ajax_get_post_modules', [$this, 'getPostModules']);
+        }
     }
 
     /**

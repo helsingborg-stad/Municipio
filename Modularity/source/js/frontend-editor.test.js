@@ -87,7 +87,7 @@ test('import links an existing module without opening a new editor', async () =>
         success: true, data: {items: [{id: 44, title: 'Existing', type: 'text'}], pages: 1}
     })});
     chooseEmptyArea();
-    document.querySelector('.mfe-head [aria-label="Import"]').click();
+    document.querySelector('.mfe-head [aria-label="Import module"]').click();
     await new Promise(resolve => setTimeout(resolve, 0));
     document.querySelector('.mfe-list button').click();
     expect(Object.fromEntries(fetch.mock.calls[1][1].body)).toMatchObject({
@@ -146,6 +146,17 @@ test('the map follows the page and distinguishes empty areas from existing modul
 test('widget switches expose saved state and restore it if saving fails', async () => {
     window.modularityFrontend.areas.main.before = true;
     document.querySelector('.mfe-inline [aria-label="More"]').click();
+    const trigger = document.querySelector('.mfe-head [aria-label="Area settings"]');
+    const options = document.getElementById(trigger.getAttribute('aria-controls'));
+    expect(options.hidden).toBe(true);
+    trigger.click();
+    expect(options.hidden).toBe(false);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(options.previousElementSibling.classList.contains('mfe-head')).toBe(true);
+    trigger.click();
+    expect(options.hidden).toBe(true);
+    expect(fetch).not.toHaveBeenCalled();
+    trigger.click();
     const switches = document.querySelectorAll('.mfe-options [role=switch]');
     expect(switches[0].getAttribute('aria-checked')).toBe('true');
     expect(switches[1].getAttribute('aria-checked')).toBe('false');

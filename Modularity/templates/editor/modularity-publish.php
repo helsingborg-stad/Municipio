@@ -1,7 +1,8 @@
 <?php
 $pageId = (int) (\Modularity\Editor::$isEditing['id'] ?? 0);
-if ($pageId && \Modularity\Editor\FrontendEditor::canEdit($pageId) && get_permalink($pageId)) : ?>
-    <p><a class="button" href="<?php echo esc_url(add_query_arg('frontend-edit', 'true', get_permalink($pageId))); ?>">
+$frontendUrl = \Modularity\Editor\FrontendEditor::url($pageId);
+if ($frontendUrl) : ?>
+    <p><a class="button" href="<?php echo esc_url($frontendUrl); ?>">
         <?php esc_html_e('The new editing experience', 'municipio'); ?>
     </a><br><small><?php esc_html_e('Layout changes save immediately.', 'municipio'); ?></small></p>
 <?php endif; ?>
