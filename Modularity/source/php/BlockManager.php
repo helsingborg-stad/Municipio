@@ -26,6 +26,7 @@ class BlockManager
         private ?FragmentStoreInterface $fragmentStore = null,
     ) {
         add_filter('block_categories_all', [$this, 'filterCategories'], 10, 2);
+        add_filter('acf/load_field_group', [Editor\ModuleBlockEditor::class, 'addLocations'], 11);
         add_filter('acf/load_field_group', [$this, 'addLocationRule']);
 
         add_action('init', [$this, 'addBlockFieldGroup']);
@@ -247,8 +248,9 @@ class BlockManager
         $enabledModules = \Modularity\ModuleManager::$enabled;
 
         if (function_exists('acf_register_block_type')) {
+            Editor\ModuleBlockEditor::registerFields();
             foreach ($this->classes as $class) {
-                if (!($class->isBlockCompatible && in_array($class->moduleSlug, $enabledModules))) {
+                if (!isset($class->moduleSlug) || !in_array($class->moduleSlug, $enabledModules)) {
                     continue;
                 }
 
@@ -271,7 +273,11 @@ class BlockManager
 
                 $blockSettings = apply_filters('Modularity/Block/Settings', $blockSettings, $class->slug);
 
-                if (!acf_register_block_type($blockSettings)) {
+                if (get_post_type_object($class->moduleSlug)?->rest_controller_class === Editor\ModuleRestController::class) {
+                    Editor\ModuleBlockEditor::registerBlock($class->moduleSlug, $blockSettings);
+                }
+
+                if ($class->isBlockCompatible && !acf_register_block_type($blockSettings)) {
                     error_log('Could not create block for with the id of ' . $class->moduleSlug);
                 }
             }
@@ -307,7 +313,7 @@ class BlockManager
      */
     public function customBlockData(array $viewData, array $block, object $module)
     {
-        if ('script' === $module->slug) {
+        if ('script' === $module->slug && $block['name'] !== 'acf/mod-script') {
             $viewData['embedContent'] = $block['data']['embed_code'];
         }
         return $viewData;
@@ -460,6 +466,11 @@ class BlockManager
             );
             $module->data['hideTitle'] = $module->data['postTitle'] ? false : true;
 
+            if ($block['name'] === 'acf/' . $module->moduleSlug) {
+                $module->data['postTitle'] = $post->post_title ?? '';
+                $module->data['hideTitle'] = (bool) get_field('modularity-module-hide-title');
+            }
+
             //Set anchor
             if (!empty($block['anchor'])) {
                 $block['data']['anchor'] = $block['anchor'];
@@ -492,7 +503,8 @@ class BlockManager
 
             //Filter view data
             $viewData = apply_filters('Modularity/Block/Data', $viewData, $block, $module);
-            $viewData = apply_filters('Modularity/Block/' . $block['name'] . '/Data', $viewData, $block, $module);
+            $name = $block['name'] === 'acf/' . $module->moduleSlug ? 'acf/' . $module->slug : $block['name'];
+            $viewData = apply_filters('Modularity/Block/' . $name . '/Data', $viewData, $block, $module);
 
             if ($this->validateFields($viewData)) {
                 $display = new Display($this->wpUtilService);
@@ -633,6 +645,9 @@ class BlockManager
      */
     public function blockTypeArgs($args)
     {
+        if (str_starts_with($args['name'], 'acf/mod-')) {
+            return $args;
+        }
         $args['supports'] = array_merge($args['supports'], [
             'anchor' => true,
         ]);

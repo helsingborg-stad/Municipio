@@ -19,12 +19,12 @@ class Rss extends \Modularity\Module
 
     public function data(): array
     {
-        $fields = json_decode(json_encode(get_fields($this->ID)));
+        $fields = (object) $this->getFields();
         $show_fields = isset($fields->fields) && !empty($fields->fields) ? $fields->fields : [];
         $data['summary'] = (int) in_array('summary', $show_fields);
         $data['author'] = (int) in_array('author', $show_fields);
         $data['date'] = (int) in_array('date', $show_fields);
-        $data['items'] = $this->getFeedContents($fields->rss_url, $fields->items, $fields->sort_order);
+        $data['items'] = $this->getFeedContents($fields->rss_url ?? '', $fields->items ?? 10, $fields->sort_order ?? '');
         $data['classes'] = implode(' ', apply_filters(
             'Modularity/Module/Classes',
             ['box', 'box-panel'],

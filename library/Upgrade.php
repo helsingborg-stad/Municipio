@@ -415,7 +415,7 @@ class Upgrade
         if ($previousSetting) {
             update_option('gutenberg_editor_mode', 'all');
         } else {
-            update_option('gutenberg_editor_mode', 'disabled');
+            update_option('gutenberg_editor_mode', 'template');
         }
 
         delete_option('activate_gutenberg_editor');
@@ -431,7 +431,7 @@ class Upgrade
         if ($previousSetting) {
             update_option('gutenberg_editor_mode', 'all');
         } else {
-            update_option('gutenberg_editor_mode', 'disabled');
+            update_option('gutenberg_editor_mode', 'template');
         }
 
         delete_option('options_activate_gutenberg_editor');

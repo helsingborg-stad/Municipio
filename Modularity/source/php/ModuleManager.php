@@ -247,6 +247,11 @@ class ModuleManager
 
         // Register the post type if module is enabled
         if (in_array($postTypeSlug, self::$enabled)) {
+            $bundled = str_starts_with($path, MODULARITY_MODULE_PATH);
+            if ($bundled || $class->isBlockCompatible) {
+                $editor = new Editor\ModuleBlockEditor($postTypeSlug);
+                $args = $editor->configure($args);
+            }
             register_post_type($postTypeSlug, $args);
             $this->setupListTableField($postTypeSlug);
 
@@ -431,6 +436,10 @@ class ModuleManager
     public function saveHideTitleCheckbox($postId, $post)
     {
         if (substr($post->post_type, 0, 4) != 'mod-') {
+            return;
+        }
+
+        if (get_post_type_object($post->post_type)?->rest_controller_class === Editor\ModuleRestController::class) {
             return;
         }
 
