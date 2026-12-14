@@ -9,7 +9,7 @@ use Municipio\Schema\BaseType;
 use Municipio\Schema\Schema;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
-use WpService\Contracts\DateI18n;
+use WpService\Contracts\WpDate;
 
 class GetDateTest extends TestCase
 {
@@ -47,7 +47,7 @@ class GetDateTest extends TestCase
         $getDate = new GetDate(self::createWpService());
         $result = $getDate->getCallable()($post);
 
-        $expected = $date->format('Y-m-d H:i - H:i');
+        $expected = $date->setTimezone(new \DateTimeZone('Europe/Stockholm'))->format('Y-m-d H:i - H:i');
 
         $this->assertEquals($expected, $result);
     }
@@ -71,7 +71,7 @@ class GetDateTest extends TestCase
         $getDate = new GetDate(self::createWpService());
         $result = $getDate->getCallable()($post);
 
-        $expected = $passedDate->format('Y-m-d H:i - H:i');
+        $expected = $passedDate->setTimezone(new \DateTimeZone('Europe/Stockholm'))->format('Y-m-d H:i - H:i');
 
         $this->assertEquals($expected, $result);
     }
@@ -95,17 +95,68 @@ class GetDateTest extends TestCase
 
         $getDate = new GetDate(self::createWpService(), $upcomingDate->format('Y-m-d H:i'));
         $result = $getDate->getCallable()($post);
-        $expected = $upcomingDate->format('Y-m-d H:i - H:i');
+        $expected = $upcomingDate->setTimezone(new \DateTimeZone('Europe/Stockholm'))->format('Y-m-d H:i - H:i');
 
         static::assertSame($expected, $result);
     }
 
-    private static function createWpService(): DateI18n
+    /**
+     * Verifies that event timestamps are formatted in the site timezone.
+     */
+    public function testDisplaysUtcEventTimesInSiteTimezone(): void
     {
-        return new class implements DateI18n {
-            public function dateI18n(string $format, int|bool $timestampWithOffset = false, bool $gmt = false): string
+        $post = new class extends \Municipio\PostObject\NullPostObject {
+            public function getSchema(): BaseType
             {
-                return date($format, $timestampWithOffset);
+                $schedule = Schema::schedule()
+                    ->startDate(new DateTimeImmutable('2027-02-27T18:30:00Z'))
+                    ->endDate(new DateTimeImmutable('2027-02-27T19:30:00Z'));
+                return Schema::event()->eventSchedule([$schedule]);
+            }
+        };
+        $getDate = new GetDate(self::createWpService(), '2027-01-01');
+
+        $result = $getDate->getCallable()($post);
+
+        $this->assertSame('2027-02-27 19:30 - 20:30', $result);
+    }
+
+    /**
+     * Verifies formatting failures are not displayed as valid event dates.
+     */
+    public function testThrowsWhenDateFormattingFails(): void
+    {
+        $post = new class extends \Municipio\PostObject\NullPostObject {
+            public function getSchema(): BaseType
+            {
+                return Schema::event()->eventSchedule([
+                    Schema::schedule()->startDate(new DateTimeImmutable('2027-02-27T18:30:00Z')),
+                ]);
+            }
+        };
+        $wpService = new class implements WpDate {
+            public function wpDate(string $format, ?int $timestamp = null, ?\DateTimeZone $timezone = null): string|false
+            {
+                return false;
+            }
+        };
+        $getDate = new GetDate($wpService, '2027-01-01');
+
+        $this->expectException(\UnexpectedValueException::class);
+        $getDate->getCallable()($post);
+    }
+
+    /**
+     * Creates a WordPress date formatter using the Stockholm site timezone.
+     */
+    private static function createWpService(): WpDate
+    {
+        return new class implements WpDate {
+            public function wpDate(string $format, ?int $timestamp = null, ?\DateTimeZone $timezone = null): string|false
+            {
+                return (new DateTimeImmutable('@' . $timestamp))
+                    ->setTimezone($timezone ?? new \DateTimeZone('Europe/Stockholm'))
+                    ->format($format);
             }
         };
     }

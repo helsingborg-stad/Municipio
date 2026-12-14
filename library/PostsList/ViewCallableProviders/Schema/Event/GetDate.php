@@ -9,7 +9,7 @@ use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostsList\ViewCallableProviders\ViewCallableProviderInterface;
 use Municipio\Schema\Event;
 use Municipio\Schema\Schedule;
-use WpService\Contracts\DateI18n;
+use WpService\Contracts\WpDate;
 
 /**
  * Class GetDate
@@ -19,7 +19,7 @@ use WpService\Contracts\DateI18n;
 class GetDate implements ViewCallableProviderInterface
 {
     public function __construct(
-        private DateI18n $wpService,
+        private WpDate $wpService,
         private ?string $dateFrom = 'now',
     ) {}
 
@@ -38,6 +38,7 @@ class GetDate implements ViewCallableProviderInterface
      *
      * @param Event $event The event object.
      * @return string|null The formatted date string or null if no upcoming event.
+     * @throws \UnexpectedValueException If a date cannot be formatted.
      */
     private function getDate(Event $event): ?string
     {
@@ -48,14 +49,14 @@ class GetDate implements ViewCallableProviderInterface
             return null;
         }
 
-        $date = $this->wpService->dateI18n(
+        $date = $this->formatDate(
             DateFormat::getDateFormat('date-time'),
             $schedule->getProperty('startDate')->getTimestamp(),
         );
 
         // Append end time if available
         if ($schedule->getProperty('endDate') instanceof DateTimeInterface) {
-            $endTime = $this->wpService->dateI18n(
+            $endTime = $this->formatDate(
                 DateFormat::getDateFormat('time'),
                 $schedule->getProperty('endDate')->getTimestamp(),
             );
@@ -63,6 +64,24 @@ class GetDate implements ViewCallableProviderInterface
         }
 
         return $date;
+    }
+
+    /**
+     * Formats an event timestamp in the site timezone.
+     *
+     * @param string $format The date format.
+     * @param int $timestamp The Unix timestamp.
+     * @return string The localized date.
+     * @throws \UnexpectedValueException If the timestamp cannot be formatted.
+     */
+    private function formatDate(string $format, int $timestamp): string
+    {
+        $formatted = $this->wpService->wpDate($format, $timestamp);
+        if ($formatted === false) {
+            throw new \UnexpectedValueException('Unable to format the event date.');
+        }
+
+        return $formatted;
     }
 
     /**
