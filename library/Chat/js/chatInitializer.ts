@@ -89,11 +89,11 @@ class ChatInitializer implements ChatInitializerInterface {
 	}
 
 	/**
-	 * Chats without a header (e.g. the chat block) have no actions area or templates,
-	 * so they get a UI manager that ignores title, avatar and action calls.
+	 * Only the chat bubble has a header with actions. Other chats (e.g. the chat block) get
+	 * a UI manager that ignores title, avatar and action calls.
 	 */
 	private createUiManager(): ChatUiManagerInterface {
-		if (!this.actionsContainer || !this.chatTemplate) {
+		if (!this.isBubble() || !this.actionsContainer || !this.chatTemplate) {
 			return new NullChatUiManager();
 		}
 
@@ -106,6 +106,10 @@ class ChatInitializer implements ChatInitializerInterface {
 			this.chatTemplate,
 			this.chatHeadingAreaElement,
 		);
+	}
+
+	private isBubble(): boolean {
+		return this.chat.getElement().hasAttribute('data-js-municipio-chat-bubble');
 	}
 
 	private async initializeAssistant(
