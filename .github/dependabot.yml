@@ -1,8 +1,0 @@
-version: 2
-updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    # Keep the existing security-update-only behavior.
-    open-pull-requests-limit: 0
