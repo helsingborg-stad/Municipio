@@ -34,7 +34,7 @@ function updateUploadedFontLabel(fileElement: Element): void {
 	const filename = getFilenameFromPath(rawText);
 
 	if (iconElement) {
-		fileElement.innerHTML = `${iconElement.outerHTML} ${filename}`;
+		fileElement.replaceChildren(iconElement, document.createTextNode(` ${filename}`));
 		return;
 	}
 
