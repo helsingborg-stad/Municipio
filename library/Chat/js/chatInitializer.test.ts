@@ -41,6 +41,7 @@ describe("ChatInitializer", () => {
 	const createChat = (assistants: Record<string, string>) => {
 		const chatElement = document.createElement("div");
 		chatElement.dataset.jsChatAssistants = JSON.stringify(assistants);
+		chatElement.setAttribute("data-js-municipio-chat-bubble", "1");
 
 		const chatTemplate = document.createElement("template");
 		chatTemplate.setAttribute("data-js-municipio-chat-template", "");
@@ -195,6 +196,23 @@ describe("ChatInitializer", () => {
 
 			return { getElement: jest.fn().mockReturnValue(chatElement), ...chatBannerMethods() };
 		};
+
+		it("does not add actions to the chat input's actions bar", async () => {
+			// Arrange
+			const chat = createHeadlessChat({ fallback: "null" });
+			const inputActions = document.createElement("div");
+			inputActions.setAttribute("data-js-chat-actions", "");
+			const template = document.createElement("template");
+			template.setAttribute("data-js-municipio-chat-template", "");
+			chat.getElement().append(inputActions, template);
+			const initializer = new ChatInitializer(chat as any);
+
+			// Act
+			await initializer.init();
+
+			// Assert
+			expect(ActionFactory).not.toHaveBeenCalled();
+		});
 
 		it("still initializes an integration instead of giving up", async () => {
 			// Arrange
