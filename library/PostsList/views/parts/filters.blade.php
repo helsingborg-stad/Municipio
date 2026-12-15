@@ -17,7 +17,7 @@
                     'style' => 'basic',
                     'attributeList' => [
                         'data-js-posts-list-taxonomy-filter-button' => $filter['name'],
-                        'popovertarget' => 'archive-filter-popover'
+                        'data-js-popover-target' => 'archive-filter-popover'
                     ]
                 ])
                 @endbutton
@@ -29,6 +29,7 @@
 
     @popover([
         'id' => 'archive-filter-popover',
+        'type' => 'manual',
         'horizontalPlacement' => 'center',
         'verticalPlacement' => 'center',
         'classList' => ['s-archive-filter__popover']
