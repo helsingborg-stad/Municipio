@@ -58,6 +58,7 @@ abstract class Options
                     $this,
                     'optionPageTemplate',
                 ],
+                $position,
             );
 
             // Set the slug
