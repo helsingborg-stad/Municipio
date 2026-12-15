@@ -60,12 +60,17 @@ class ScheduleDates
             return $timezone === null ? $date : $date->setTimezone($timezone);
         }
 
-        if (!is_string($value) || trim($value) === '') {
-            return null;
-        }
+        return is_string($value) ? self::parseDateString(trim($value), $timezone) : null;
+    }
 
+    /**
+     * Parse a date string in the formats the schema may hold, in the given timezone.
+     */
+    private static function parseDateString(string $value, ?DateTimeZone $timezone): ?DateTimeImmutable
+    {
         foreach (['Y-m-d H:i:s', 'Y-m-d H:i', 'Y-m-d\TH:i:sP', 'Y-m-d\TH:i:s', 'Y-m-d'] as $format) {
-            $date = DateTimeImmutable::createFromFormat('!' . $format, $value, $timezone);
+            $date = $value === '' ? false : DateTimeImmutable::createFromFormat('!' . $format, $value, $timezone);
+
             if ($date !== false) {
                 return $date;
             }
