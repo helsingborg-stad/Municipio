@@ -68,7 +68,7 @@ class SingularEvent extends \Municipio\Controller\Singular
             return null;
         }
 
-        $eventsBlockRenderer = new PostsListEventsBlockRender($this->wpService, new SchemaToPostTypeResolver($this->acfService, $this->wpService));
+        $eventsBlockRenderer = new PostsListEventsBlockRender($this->wpService, new SchemaToPostTypeResolver(\Municipio\Helper\PostTypeSettings::get(), $this->wpService));
 
         return $eventsBlockRenderer->render([
             'includedPostIds' => $relatedEventIds,

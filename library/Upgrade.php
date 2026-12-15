@@ -8,6 +8,7 @@ use Municipio\Customizer\Applicators\Types\NullApplicator;
 use Municipio\Helper\AcfService;
 use Municipio\Helper\WpService;
 use Municipio\SchemaData\Config\SchemaDataConfigService;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepository;
 use Municipio\Upgrade\V43\Version43 as UpgradeVersion43;
 use Municipio\Upgrade\V44\Version44 as UpgradeVersion44;
 use Municipio\Upgrade\V45\Version45 as UpgradeVersion45;
@@ -37,6 +38,7 @@ use Municipio\Upgrade\V71\Version71;
 use Municipio\Upgrade\V73\Version73;
 use Municipio\Upgrade\V74\Version74;
 use Municipio\Upgrade\V75\Version75;
+use Municipio\Upgrade\V76\Version76;
 use Municipio\Upgrade\Palette\PopulateUsedColors;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
@@ -53,7 +55,7 @@ use WpService\Contracts\UpdateOption;
  */
 class Upgrade
 {
-    private $dbVersion = 75; //The db version we want to achive
+    private $dbVersion = 76; //The db version we want to achive
     private $dbVersionKey = 'municipio_db_version';
     private $db;
 
@@ -771,7 +773,7 @@ class Upgrade
     public function v_38(): bool
     {
         global $wpdb;
-        $version = new \Municipio\Upgrade\V38\Version38($wpdb, new SchemaDataConfigService(WpService::get()), WpService::get());
+        $version = new \Municipio\Upgrade\V38\Version38($wpdb, new SchemaDataConfigService(new PostTypeSettingsRepository($wpdb, WpService::get())), WpService::get());
 
         try {
             $version->upgradeToVersion();
@@ -1357,6 +1359,18 @@ class Upgrade
     {
         try {
             (new Version75(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves the schema types and external content sources to the settings of each post type. */
+    public function v_76(): bool
+    {
+        try {
+            (new Version76(WpService::get()))->upgradeToVersion();
         } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             return false;

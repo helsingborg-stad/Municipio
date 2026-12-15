@@ -10,37 +10,22 @@ use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Filte
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\FilterDefinition;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Rule;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\RuleSet;
-use WpService\Contracts\GetOption;
-use WpService\Contracts\GetOptions;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 
 /**
  * Factory class for creating SourceConfig instances.
  */
 class SourceConfigFactory
 {
-    private array $subFieldNames = [
-        'post_type',
-        'automatic_import_schedule',
-        'source_type',
-        'source_json_file_path',
-        'source_typesense_api_key',
-        'source_typesense_protocol',
-        'source_typesense_host',
-        'source_typesense_port',
-        'source_typesense_collection',
-        'filters',
-    ];
-
-
     /**
      * SourceConfigFactory constructor.
      *
      * @param SchemaDataConfigInterface $schemaDataConfig
-     * @param GetOption&GetOptions $wpService
+     * @param PostTypeSettingsRepositoryInterface $postTypeSettings
      */
     public function __construct(
         private SchemaDataConfigInterface $schemaDataConfig,
-        private GetOption&GetOptions $wpService,
+        private PostTypeSettingsRepositoryInterface $postTypeSettings,
     ) {}
 
     /**
@@ -50,7 +35,7 @@ class SourceConfigFactory
      */
     public function create(): array
     {
-        return array_map([$this, 'createSourceConfigsFromNamedSettings'], $this->getNamedSettingsArray());
+        return array_map([$this, 'createSourceConfigsFromNamedSettings'], $this->postTypeSettings->getSourceSettings());
     }
 
     /**
@@ -113,103 +98,5 @@ class SourceConfigFactory
         };
 
         return new Rule($rule['property_path'] ?? '', $rule['value'] ?? '', $operator);
-    }
-
-    /**
-     * Get named settings array.
-     *
-     * @return array The named settings array.
-     */
-    private function getNamedSettingsArray(): array
-    {
-        $groupName = 'options_external_content_sources';
-        $nbrOfRows = $this->getNumberOfRows($groupName);
-
-        if ($nbrOfRows === 0) {
-            return [];
-        }
-
-        $settings = $this->fetchOptions($groupName, $nbrOfRows, $this->subFieldNames);
-
-        return $this->buildNamedSettings($groupName, $nbrOfRows, $settings);
-    }
-
-    /**
-     * Get the number of rows for a group.
-     *
-     * @param string $groupName The group name.
-     * @return int The number of rows.
-     */
-    private function getNumberOfRows(string $groupName): int
-    {
-        $nbrOfRows = $this->wpService->getOption($groupName, null);
-        return intval($nbrOfRows);
-    }
-
-    /**
-     * Fetch options from the database.
-     *
-     * @param string $groupName The group name.
-     * @param int $nbrOfRows The number of rows.
-     * @param array $subFieldNames The sub field names.
-     * @return array The fetched options.
-     */
-    private function fetchOptions(string $groupName, int $nbrOfRows, array $subFieldNames): array
-    {
-        $optionNames = [];
-
-        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
-            foreach ($subFieldNames as $subFieldName) {
-                $optionNames[] = "{$groupName}_{$rowIndex}_{$subFieldName}";
-            }
-        }
-
-        return $this->wpService->getOptions($optionNames);
-    }
-
-    /**
-     * Build named settings.
-     *
-     * @param string $groupName The group name.
-     * @param int $nbrOfRows The number of rows.
-     * @param array $settings The settings.
-     * @return array The named settings.
-     */
-    private function buildNamedSettings(string $groupName, int $nbrOfRows, array $settings): array
-    {
-        $namedSettings = [];
-
-        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
-            $namedSettings[] = $this->buildRowSettings($groupName, $rowIndex, $settings);
-        }
-
-        return $namedSettings;
-    }
-
-    /**
-     * Build row settings.
-     *
-     * @param string $groupName The group name.
-     * @param int $rowIndex The row index.
-     * @param array $settings The settings.
-     * @return array The row settings.
-     */
-    private function buildRowSettings(string $groupName, int $rowIndex, array $settings): array
-    {
-        $rowSettings = [];
-
-        foreach ($this->subFieldNames as $subFieldName) {
-            if (isset($settings["{$groupName}_{$rowIndex}_{$subFieldName}"])) {
-                $rowSettings[$subFieldName] = $settings["{$groupName}_{$rowIndex}_{$subFieldName}"];
-            }
-        }
-
-        // Until the V75 upgrade has run, the filter rules are only stored in the legacy format.
-        if (($rowSettings['filters'] ?? false) === false) {
-            $rowSettings['filters'] = (new LegacyFilterRules($this->wpService))
-                ->getFilterGroups("{$groupName}_{$rowIndex}") ?? [];
-        }
-
-        return $rowSettings;
     }
 }

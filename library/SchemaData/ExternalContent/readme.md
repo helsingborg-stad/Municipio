@@ -5,6 +5,7 @@ The `ExternalContent` feature in the Municipio theme allows for syncing external
 ### Prerequisites
 - This feature requires the `SchemaData` feature to be enabled in the theme.
 - To be able to set up source type for a post type, you need to connect the post type with a schema type. This can be done by using the `SchemaData` feature.
+- Sources are set up on the `External content` tab of the post type's `Settings` page, in the post type's own admin menu. The tab is shown once the post type has a schema type.
 
 ### Available Source types
 - **Local json file** containing schema.org objects.

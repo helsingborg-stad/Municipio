@@ -53,7 +53,8 @@ require_once MUNICIPIO_PATH . 'Modularity/modularity.php';
 /**
  * Dependencies.
  */
-$schemaDataConfigService = new \Municipio\SchemaData\Config\SchemaDataConfigService($wpService);
+$postTypeSettings = new \Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepository($GLOBALS['wpdb'], $wpService);
+$schemaDataConfigService = new \Municipio\SchemaData\Config\SchemaDataConfigService($postTypeSettings);
 $schemaObjectFromPost = (new SchemaObjectFromPostFactory(
     $schemaDataConfigService,
     $wpService,
@@ -68,7 +69,8 @@ $schemaObjectFromPost = (new SchemaObjectFromPostFactory(
 \Municipio\Helper\WpService::set($wpService);
 \Municipio\Helper\Wpdb::set($GLOBALS['wpdb']);
 \Municipio\Helper\Post::setDependencies(new CreatePostObjectFromWpPost($wpService, $acfService, $schemaObjectFromPost));
-\Municipio\SchemaData\Helper\GetSchemaType::setAcfService($acfService);
+\Municipio\Helper\PostTypeSettings::set($postTypeSettings);
+\Municipio\SchemaData\Helper\GetSchemaType::setPostTypeSettings($postTypeSettings);
 
 /**
  * Acf auto import and export

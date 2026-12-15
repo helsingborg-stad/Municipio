@@ -167,7 +167,7 @@ class App
         new \Municipio\Theme\FileUploads();
         new \Municipio\Theme\Archive();
         new \Municipio\Theme\CustomTemplates();
-        new \Municipio\Theme\Navigation(new SchemaTypesInUse($this->wpdb));
+        new \Municipio\Theme\Navigation(new SchemaTypesInUse(\Municipio\Helper\PostTypeSettings::get()));
         new \Municipio\Theme\Icon();
         new \Municipio\Theme\Forms();
 
@@ -343,6 +343,7 @@ class App
             $this->wpdb,
             $postObjectFromWpPostFactory,
             $this->wpUtilService->enqueue(__DIR__),
+            \Municipio\Helper\PostTypeSettings::get(),
         ))->enable();
 
         /**

@@ -2,7 +2,7 @@
 
 namespace Municipio\SchemaData\Utils\SchemaToPostTypesResolver;
 
-use AcfService\Contracts\GetField;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 use WpService\Contracts\PostTypeExists;
 
 /**
@@ -14,10 +14,10 @@ class SchemaToPostTypeResolver implements SchemaToPostTypeResolverInterface
     /**
      * SchemaToPostTypeResolver constructor.
      *
-     * @param GetField $acfService The service to get ACF fields.
+     * @param PostTypeSettingsRepositoryInterface $postTypeSettings The schema types of the post types.
      * @param PostTypeExists $wpService The service to check if a post type exists.
      */
-    public function __construct(private GetField $acfService, private PostTypeExists $wpService)
+    public function __construct(private PostTypeSettingsRepositoryInterface $postTypeSettings, private PostTypeExists $wpService)
     {
     }
 
@@ -28,7 +28,8 @@ class SchemaToPostTypeResolver implements SchemaToPostTypeResolverInterface
     {
         $postTypes = [];
 
-        foreach ($this->acfService->getField('post_type_schema_types', 'option') ?: [] as $row) {
+        foreach ($this->postTypeSettings->getSchemaTypes() as $postType => $rowSchemaType) {
+            $row = ['post_type' => $postType, 'schema_type' => $rowSchemaType];
             if ($this->tryGetSchemaTypeFromRow($row) === $schemaType) {
                 $postTypes[] = $row['post_type'];
             }
