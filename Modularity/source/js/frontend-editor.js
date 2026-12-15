@@ -116,8 +116,10 @@
                         opposite ? 'o-layout-grid--col-span-3@md' : 'o-layout-grid--col-span-4@md',
                         left ? 'o-layout-grid--order-1@md' : 'o-layout-grid--order-3');
                 } else {
+                    // Match the master template. Flex order utilities require a breakpoint.
+                    const order = left ? 1 : 3;
                     placeholder.classList.add('o-grid-12', 'o-grid-4@lg', 'o-grid-4@xl',
-                        left ? 'o-order-1@lg' : 'o-order-3');
+                        'o-order-' + order + '@lg', 'o-order-' + order + '@xl');
                 }
                 if (left) column.before(placeholder);
                 else column.after(placeholder);

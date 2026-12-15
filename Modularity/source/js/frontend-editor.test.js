@@ -24,6 +24,7 @@ beforeEach(() => {
         },
         widths: {'grid-md-6': '50%'},
         areas: {
+            'right-sidebar': {name: 'Right', items: []},
             'left-sidebar': {name: 'Left', items: []},
             'slider-area': {name: 'Hero', nonce: 'top-key', items: []},
             main: {name: 'Main', nonce: 'main-key', items: [
@@ -144,6 +145,17 @@ test('the picker reveals only the selected area and restores the grid on dismiss
     panel.dispatchEvent(new Event('toggle'));
     expect(document.querySelector('.modularity-frontend-editor-placeholder')).toBeNull();
     expect(column.classList.contains('o-layout-grid--col-span-12@md')).toBe(true);
+});
+
+test('the right sidebar follows the content at both desktop flex breakpoints', () => {
+    const main = document.querySelector('main');
+    main.classList.remove('o-layout-grid');
+    main.innerHTML = '<div class="o-grid"><div class="u-flex-direction--column o-order-2@lg o-order-2@xl"></div></div>';
+    click('Module areas');
+    document.querySelector('[data-area="right-sidebar"]').click();
+    const right = main.querySelector('.u-flex-direction--column').nextElementSibling;
+    expect(right.textContent).toBe('Right');
+    expect([...right.classList]).toEqual(expect.arrayContaining(['o-order-3@lg', 'o-order-3@xl']));
 });
 
 test('the map follows the page and distinguishes empty areas from existing modules', () => {
