@@ -4,14 +4,24 @@ declare(strict_types=1);
 
 namespace Modularity;
 
-/** The persisted block tree. Field values belong to the module post's metadata. */
+/** The persisted block tree for reusable modules. */
 final class ModuleBlockContent
 {
     public const TEXT_BLOCKS = ['core/paragraph', 'core/heading', 'core/list', 'core/list-item', 'core/freeform'];
 
+    public static function blockName(string $type): string
+    {
+        return $type === 'mod-posts-list' ? 'municipio/posts-list-block' : 'acf/' . $type;
+    }
+
+    public static function usesAcf(string $type): bool
+    {
+        return str_starts_with(self::blockName($type), 'acf/');
+    }
+
     public static function matches(string $type, array $blocks): bool
     {
-        if (count($blocks) !== 1 || $blocks[0]['blockName'] !== 'acf/' . $type || trim($blocks[0]['innerHTML']) !== '') {
+        if (count($blocks) !== 1 || $blocks[0]['blockName'] !== self::blockName($type) || trim($blocks[0]['innerHTML']) !== '') {
             return false;
         }
 
@@ -47,7 +57,7 @@ final class ModuleBlockContent
      */
     public static function upgrade(string $type, string $content): ?string
     {
-        $name = 'acf/' . $type;
+        $name = self::blockName($type);
         $body = trim($content);
         if ($body !== '' && has_blocks($body)) {
             $blocks = parse_blocks($body);
@@ -67,7 +77,8 @@ final class ModuleBlockContent
             $body = self::classicText($content);
         }
 
-        return get_comment_delimited_block_content($name, ['name' => $name, 'mode' => 'preview'], $body);
+        $attributes = self::usesAcf($type) ? ['name' => $name, 'mode' => 'preview'] : [];
+        return get_comment_delimited_block_content($name, $attributes, $body);
     }
 
     private static function classicText(string $content): string

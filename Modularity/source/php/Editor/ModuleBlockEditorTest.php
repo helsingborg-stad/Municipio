@@ -80,6 +80,19 @@ final class ModuleBlockEditorTest extends TestCase
         self::assertSame([], $editor->settings([], $context));
     }
 
+    public function testPostsListUsesOnlyTheNativeBlock(): void
+    {
+        $type = 'mod-posts-list';
+        $settings = (new ModuleBlockEditor($type))->settings([], (object) ['post' => (object) ['post_type' => $type]]);
+        self::assertSame(['municipio/posts-list-block'], $settings['allowedBlockTypes']);
+        self::assertSame('all', $settings['templateLock']);
+        self::assertFalse(ModuleBlockContent::usesAcf($type));
+        $block = ['blockName' => 'municipio/posts-list-block', 'innerBlocks' => [], 'innerHTML' => ''];
+        self::assertTrue(ModuleBlockContent::matches($type, [$block]));
+        self::assertFalse(ModuleBlockContent::matches($type, [$block, $block]));
+        self::assertFalse(ModuleBlockContent::matches('mod-posts', [$block]));
+    }
+
     public function testTextAllowsRichTextWithinOneLockedRoot(): void
     {
         $editor = new ModuleBlockEditor('mod-text');

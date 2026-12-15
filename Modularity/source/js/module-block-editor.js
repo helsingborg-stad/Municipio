@@ -4,7 +4,9 @@ wp.hooks.addFilter('editor.BlockEdit', 'modularity/module-title', BlockEdit => {
     function ModuleEdit(props) {
         const title = wp.data.useSelect(select => select('core/editor').getEditedPostAttribute('title') ?? '', []);
         // Pass unsaved changes to ACF's preview without storing a second title in block data.
-        const attributes = useMemo(() => ({...props.attributes, modularityPreviewTitle: title}), [props.attributes, title]);
+        const attributes = useMemo(() => props.name.startsWith('acf/')
+            ? {...props.attributes, modularityPreviewTitle: title}
+            : props.attributes, [props.name, props.attributes, title]);
 
         return create(Fragment, null,
             create(wp.blockEditor.InspectorControls, null,
@@ -22,7 +24,7 @@ wp.hooks.addFilter('editor.BlockEdit', 'modularity/module-title', BlockEdit => {
         );
     }
 
-    return props => props.name === 'acf/' + wp.data.select('core/editor').getCurrentPostType()
+    return props => props.name === wp.data.select('core/editor').getEditorSettings().modularityBlockName
         ? create(ModuleEdit, props)
         : create(BlockEdit, props);
 });
@@ -32,7 +34,7 @@ wp.domReady(() => {
 
     function selectModule() {
         const block = select('core/block-editor').getBlocks()[0];
-        if (block?.name !== 'acf/' + select('core/editor').getCurrentPostType()) return;
+        if (!block || block.name !== select('core/editor').getEditorSettings().modularityBlockName) return;
 
         unsubscribe();
         // Let Gutenberg finish restoring its initial selection before opening the inspector.

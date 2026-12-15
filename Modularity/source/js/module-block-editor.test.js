@@ -46,7 +46,7 @@ test('first publish notifies the dialog once, ignoring autosaves, previews, and 
 test('sidebar and preview use the Gutenberg title without editing the saved block attributes', () => {
     let title = 'Notice';
     const editor = {
-        getCurrentPostType: () => 'mod-notice',
+        getEditorSettings: () => ({modularityBlockName: 'acf/mod-notice'}),
         getEditedPostAttribute: () => title,
         editPost: edits => { title = edits.title; },
     };

@@ -21,6 +21,8 @@ $classic = "<figure><img src=\"photo.jpg\"></figure>\r\n[caption]Å &amp; B[/cap
 $heading = '<!-- wp:heading --><h2 class="wp-block-heading">Title</h2><!-- /wp:heading -->';
 foreach ([
     ['mod-image', '', []],
+    ['mod-posts-list', '', []],
+    ['mod-posts-list', '<!-- wp:municipio/posts-list-block {"postType":"page","postsPerPage":4,"paginationEnabled":false,"terms":[12,34]} /-->', []],
     ['mod-text', 'Plain text', ['core/paragraph']],
     ['mod-text', "<p>First</p>\r\n\r\n<strong>Second</strong>", ['core/paragraph', 'core/paragraph']],
     ['mod-text', $classic, ['core/freeform']],

@@ -20,12 +20,14 @@ final class ModulePlacement
     public function render(): string
     {
         $type = $this->module->post_type;
-        if (!acf_block_uses_post_meta(['name' => 'acf/' . $type])) {
-            return '';
-        }
-
         $block = ModuleBlockContent::forRender($type, $this->module->data['post_content'] ?? '');
         if ($block === null) {
+            return '';
+        }
+        if (!ModuleBlockContent::usesAcf($type)) {
+            return render_block($block);
+        }
+        if (!acf_block_uses_post_meta(['name' => $block['blockName']])) {
             return '';
         }
         $block['modularityPlacement'] = $this;

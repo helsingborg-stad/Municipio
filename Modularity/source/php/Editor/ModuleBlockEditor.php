@@ -8,7 +8,7 @@ use Modularity\ModuleBlockContent;
 use Modularity\ModuleManager;
 use Modularity\ModulePlacement;
 
-/** One metadata-backed ACF block per reusable module post. */
+/** One locked block per reusable module post. */
 final class ModuleBlockEditor
 {
     private string $block;
@@ -17,7 +17,7 @@ final class ModuleBlockEditor
 
     public function __construct(private string $type)
     {
-        $this->block = 'acf/' . $type;
+        $this->block = ModuleBlockContent::blockName($type);
     }
 
     private function templateLock(): string
@@ -32,7 +32,7 @@ final class ModuleBlockEditor
         $args['supports'] = array_unique([...$args['supports'], 'editor']);
         $args['show_in_rest'] = true;
         $args['rest_controller_class'] = ModuleRestController::class;
-        $args['template'] = [[$this->block, ['mode' => 'preview']]];
+        $args['template'] = [[$this->block, ModuleBlockContent::usesAcf($this->type) ? ['mode' => 'preview'] : []]];
         $args['template_lock'] = $this->templateLock();
 
         add_filter("rest_prepare_{$this->type}", [$this, 'prepare'], 10, 3);
@@ -114,7 +114,7 @@ final class ModuleBlockEditor
     {
         $locations = [];
         foreach (ModuleManager::$enabled as $type) {
-            if (get_post_type_object($type)?->rest_controller_class === ModuleRestController::class) {
+            if (ModuleBlockContent::usesAcf($type) && get_post_type_object($type)?->rest_controller_class === ModuleRestController::class) {
                 $locations[] = [['param' => 'block', 'operator' => '==', 'value' => 'acf/' . $type]];
             }
         }
@@ -169,6 +169,7 @@ final class ModuleBlockEditor
     public function settings(array $settings, $context): array
     {
         if (($context->post->post_type ?? '') === $this->type) {
+            $settings['modularityBlockName'] = $this->block;
             $settings['allowedBlockTypes'] = $this->type === 'mod-text'
                 ? [$this->block, ...ModuleBlockContent::TEXT_BLOCKS]
                 : [$this->block];
@@ -192,7 +193,7 @@ final class ModuleBlockEditor
 
     public function removeDuplicateFields($type, $post, $groups): void
     {
-        if ($type === $this->type && $this->canEdit(true, $post)) {
+        if ($type === $this->type && ModuleBlockContent::usesAcf($type) && $this->canEdit(true, $post)) {
             $shared = array_column(acf_get_field_groups(['block' => $this->block]), 'key');
             foreach ($groups as $group) {
                 if (in_array($group['key'], $shared, true)) {

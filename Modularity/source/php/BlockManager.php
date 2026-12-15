@@ -248,7 +248,8 @@ class BlockManager
         if (function_exists('acf_register_block_type')) {
             Editor\ModuleBlockEditor::registerFields();
             foreach ($this->classes as $class) {
-                if (!isset($class->moduleSlug) || !in_array($class->moduleSlug, $enabledModules)) {
+                if (!isset($class->moduleSlug) || !in_array($class->moduleSlug, $enabledModules)
+                    || !ModuleBlockContent::usesAcf($class->moduleSlug)) {
                     continue;
                 }
 
