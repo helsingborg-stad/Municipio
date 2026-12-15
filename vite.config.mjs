@@ -83,7 +83,7 @@ const entries = {
 	"blockeditor": "./assets/source/sass/blockeditor.scss", // depends on styleguide
 	"acf": "./assets/source/sass/admin/acf.scss",
 	"external-content-filter-rules":
-		"./assets/source/sass/admin/external-content-filter-rules.scss",
+		"./library/SchemaData/ExternalContent/Acf/css/filter-rules.scss",
 	"general": "./assets/source/sass/admin/general.scss",
 	"a11y": "./assets/source/sass/admin/a11y.scss",
 	"login": "./assets/source/sass/admin/login.scss",
@@ -135,7 +135,7 @@ const entries = {
 	"js/palette-color-choices":
 		"./assets/source/js/admin/acf/paletteColorChoices.ts",
 	"js/external-content-filter-rules":
-		"./assets/source/js/admin/acf/externalContentFilterRules.ts",
+		"./library/SchemaData/ExternalContent/Acf/js/filterRules.ts",
 	"js/user-group-visibility":
 		"./assets/source/js/admin/private/userGroupVisibility.ts",
 	"js/widgets-area-hider": "./assets/source/js/admin/widgetsAreaHider.js",

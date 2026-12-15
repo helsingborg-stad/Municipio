@@ -52,7 +52,7 @@ const headings = () =>
 
 describe("external content filter rules field", () => {
 	beforeAll(() => {
-		jest.isolateModules(() => require("./externalContentFilterRules"));
+		jest.isolateModules(() => require("./filterRules"));
 	});
 
 	it("adds a rule after the clicked rule and renumbers the input names", () => {
