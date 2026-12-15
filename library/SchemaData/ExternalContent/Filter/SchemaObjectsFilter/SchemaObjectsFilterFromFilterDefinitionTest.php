@@ -217,4 +217,24 @@ class SchemaObjectsFilterFromFilterDefinitionTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $filter->filter([$object]);
     }
+
+    #[TestDox('rule groups combine inclusions and exclusions: all rules in a group, any group')]
+    public function testRuleGroupsCombineInclusionsAndExclusions(): void
+    {
+        $excludeCancelled = new Rule('name', 'cancelled', Operator::NOT_CONTAINS);
+        $filter = new SchemaObjectsFilterFromFilterDefinition(new FilterDefinition([
+            new RuleSet([new Rule('description', 'Event', Operator::EQUALS), $excludeCancelled], Relation::AND),
+            new RuleSet([new Rule('description', 'Exhibition', Operator::EQUALS), $excludeCancelled], Relation::AND),
+        ]));
+        $event = Schema::thing()->name('Concert')->description('Event');
+        $cancelledEvent = Schema::thing()->name('Concert (cancelled)')->description('Event');
+        $exhibition = Schema::thing()->name('Paintings')->description('Exhibition');
+        $cancelledExhibition = Schema::thing()->name('Cancelled sculptures')->description('Exhibition');
+        $other = Schema::thing()->name('Other')->description('Course');
+
+        $this->assertSame(
+            [$event, $exhibition],
+            $filter->filter([$event, $cancelledEvent, $exhibition, $cancelledExhibition, $other])
+        );
+    }
 }

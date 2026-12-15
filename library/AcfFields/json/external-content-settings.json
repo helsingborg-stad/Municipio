@@ -305,12 +305,12 @@
                     "parent_repeater": "field_66da923803552"
                 },
                 {
-                    "key": "field_67c940e8a3f5d",
-                    "label": "Filters rules",
-                    "name": "rules",
+                    "key": "field_6940a1c2e3f46",
+                    "label": "Rules for all groups",
+                    "name": "common_rules",
                     "aria-label": "",
                     "type": "repeater",
-                    "instructions": "",
+                    "instructions": "Every imported object must match all of these rules, whichever group it matches. Use them for exclusions or conditions that apply everywhere.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -323,12 +323,12 @@
                     "min": 0,
                     "max": 0,
                     "collapsed": "",
-                    "button_label": "Add filter rule",
+                    "button_label": "Add rule",
                     "rows_per_page": 20,
                     "parent_repeater": "field_66da923803552",
                     "sub_fields": [
                         {
-                            "key": "field_67c9411ba3f5e",
+                            "key": "field_6940a1c2e3f47",
                             "label": "Property path",
                             "name": "property_path",
                             "aria-label": "",
@@ -347,10 +347,10 @@
                             "placeholder": "",
                             "prepend": "",
                             "append": "",
-                            "parent_repeater": "field_67c940e8a3f5d"
+                            "parent_repeater": "field_6940a1c2e3f46"
                         },
                         {
-                            "key": "field_67c9413ba3f5f",
+                            "key": "field_6940a1c2e3f48",
                             "label": "Operator",
                             "name": "operator",
                             "aria-label": "",
@@ -379,12 +379,12 @@
                             "placeholder": "",
                             "allow_custom": 0,
                             "search_placeholder": "",
-                            "parent_repeater": "field_67c940e8a3f5d",
+                            "parent_repeater": "field_6940a1c2e3f46",
                             "create_options": 0,
                             "save_options": 0
                         },
                         {
-                            "key": "field_67c941a5a3f60",
+                            "key": "field_6940a1c2e3f49",
                             "label": "value",
                             "name": "value",
                             "aria-label": "",
@@ -403,46 +403,137 @@
                             "placeholder": "",
                             "prepend": "",
                             "append": "",
-                            "parent_repeater": "field_67c940e8a3f5d"
+                            "parent_repeater": "field_6940a1c2e3f46"
                         }
                     ]
                 },
                 {
-                    "key": "field_693bcb4c6a025",
-                    "label": "Filters relation",
-                    "name": "rules_relation",
+                    "key": "field_6940a1c2e3f41",
+                    "label": "Filter rule groups",
+                    "name": "filter_groups",
                     "aria-label": "",
-                    "type": "select",
-                    "instructions": "",
+                    "type": "repeater",
+                    "instructions": "An object is imported if it matches all rules in at least one group, and all rules for all groups. Leave both empty to import every object.",
                     "required": 0,
-                    "conditional_logic": [
-                        [
-                            {
-                                "field": "field_67c940e8a3f5d",
-                                "operator": "!=empty"
-                            }
-                        ]
-                    ],
+                    "conditional_logic": 0,
                     "wrapper": {
                         "width": "",
                         "class": "",
                         "id": ""
                     },
-                    "choices": {
-                        "OR": "Objects must match ANY of the provided rules",
-                        "AND": "Objects must match ALL of the provided rules"
-                    },
-                    "default_value": "OR",
-                    "return_format": "value",
-                    "multiple": 0,
-                    "allow_null": 0,
-                    "allow_in_bindings": 0,
-                    "ui": 0,
-                    "ajax": 0,
-                    "placeholder": "",
-                    "create_options": 0,
-                    "save_options": 0,
-                    "parent_repeater": "field_66da923803552"
+                    "acfe_repeater_stylised_button": 0,
+                    "layout": "block",
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Add rule group",
+                    "rows_per_page": 20,
+                    "parent_repeater": "field_66da923803552",
+                    "sub_fields": [
+                        {
+                            "key": "field_6940a1c2e3f42",
+                            "label": "Rules (an object must match all rules in the group)",
+                            "name": "rules",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "acfe_repeater_stylised_button": 0,
+                            "layout": "table",
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Add rule",
+                            "rows_per_page": 20,
+                            "parent_repeater": "field_6940a1c2e3f41",
+                            "sub_fields": [
+                                {
+                                    "key": "field_6940a1c2e3f43",
+                                    "label": "Property path",
+                                    "name": "property_path",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_6940a1c2e3f42"
+                                },
+                                {
+                                    "key": "field_6940a1c2e3f44",
+                                    "label": "Operator",
+                                    "name": "operator",
+                                    "aria-label": "",
+                                    "type": "select",
+                                    "instructions": "Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "20",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "EQUALS": "is equal to",
+                                        "NOT_EQUALS": "is not equal to",
+                                        "CONTAINS": "contains words",
+                                        "NOT_CONTAINS": "does not contain words"
+                                    },
+                                    "default_value": "EQUALS",
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "allow_in_bindings": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "allow_custom": 0,
+                                    "search_placeholder": "",
+                                    "parent_repeater": "field_6940a1c2e3f42",
+                                    "create_options": 0,
+                                    "save_options": 0
+                                },
+                                {
+                                    "key": "field_6940a1c2e3f45",
+                                    "label": "value",
+                                    "name": "value",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 1,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_6940a1c2e3f42"
+                                }
+                            ]
+                        }
+                    ]
                 }
             ]
         }
@@ -467,4 +558,3 @@
     "show_in_rest": 0,
     "display_title": ""
 }]
-

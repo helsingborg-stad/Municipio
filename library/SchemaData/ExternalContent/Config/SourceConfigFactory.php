@@ -27,8 +27,8 @@ class SourceConfigFactory
         'source_typesense_host',
         'source_typesense_port',
         'source_typesense_collection',
-        'rules',
-        'rules_relation',
+        'filter_groups',
+        'common_rules',
     ];
 
     private array $filterRulesSubFieldNames = [
@@ -79,30 +79,57 @@ class SourceConfigFactory
             $namedSettings['source_typesense_host'] ?? '',
             $namedSettings['source_typesense_port'] ?? '',
             $namedSettings['source_typesense_collection'] ?? '',
-            $this->getFilterDefinitionFromNamedSettings($namedSettings['rules'], $namedSettings['rules_relation'] ?? 'OR'),
+            $this->getFilterDefinitionFromNamedSettings($namedSettings['filter_groups'], $namedSettings['common_rules']),
         );
     }
 
     /**
-     * Get filter definition from named settings.
+     * Get filter definition from named filter group settings.
      *
-     * @param array $namedSettings The named settings array.
+     * An object matches the definition if it matches all common rules and all rules in at
+     * least one group. The common rules are added to every group, since
+     * (A || B) && C matches the same objects as (A && C) || (B && C).
+     *
+     * @param array<array<array{property_path?: string, operator?: string, value?: string}>> $filterGroups
+     *        A list of groups, each a list of rules.
+     * @param array<array{property_path?: string, operator?: string, value?: string}> $commonRules
+     *        Rules that every matching object must match, whichever group it matches.
      * @return FilterDefinitionInterface The filter definition.
      */
-    public function getFilterDefinitionFromNamedSettings(array $namedSettings, string $rulesRelation): FilterDefinitionInterface
+    public function getFilterDefinitionFromNamedSettings(array $filterGroups, array $commonRules = []): FilterDefinitionInterface
     {
-        $rules = array_map(function ($rule) {
-            $operator = match ($rule['operator']) {
-                'NOT_EQUALS' => Operator::NOT_EQUALS,
-                'CONTAINS' => Operator::CONTAINS,
-                'NOT_CONTAINS' => Operator::NOT_CONTAINS,
-                default => Operator::EQUALS,
-            };
-            return new Rule($rule['property_path'], $rule['value'], $operator);
-        }, $namedSettings);
+        if ($commonRules !== []) {
+            // Groups without rules are ignored when filtering, so they must not gain the common rules.
+            $groupsWithRules = array_values(array_filter($filterGroups, static fn(array $rules) => $rules !== []));
+            $filterGroups    = $groupsWithRules === []
+                ? [$commonRules]
+                : array_map(static fn(array $rules) => array_merge($rules, $commonRules), $groupsWithRules);
+        }
 
-        $relation = $rulesRelation === 'AND' ? Relation::AND : Relation::OR;
-        return new FilterDefinition([new RuleSet($rules, $relation)]);
+        $ruleSets = array_map(
+            fn(array $rules) => new RuleSet(array_map([$this, 'createRule'], $rules), Relation::AND),
+            $filterGroups
+        );
+
+        return new FilterDefinition($ruleSets);
+    }
+
+    /**
+     * Create a rule from named rule settings.
+     *
+     * @param array{property_path?: string, operator?: string, value?: string} $rule
+     * @return Rule
+     */
+    private function createRule(array $rule): Rule
+    {
+        $operator = match ($rule['operator'] ?? null) {
+            'NOT_EQUALS' => Operator::NOT_EQUALS,
+            'CONTAINS' => Operator::CONTAINS,
+            'NOT_CONTAINS' => Operator::NOT_CONTAINS,
+            default => Operator::EQUALS,
+        };
+
+        return new Rule($rule['property_path'] ?? '', $rule['value'] ?? '', $operator);
     }
 
     /**
@@ -120,8 +147,10 @@ class SourceConfigFactory
         }
 
         $options = $this->fetchOptions($groupName, $nbrOfRows, $this->subFieldNames);
-        $filterRulesOptions = $this->fetchFilterRulesOptions($groupName, $nbrOfRows, $options);
-        $settings = array_merge($options, $filterRulesOptions);
+        $ruleCountOptions = $this->fetchRuleCountOptions($groupName, $nbrOfRows, $options);
+        $settings = array_merge($options, $ruleCountOptions);
+        $ruleOptions = $this->fetchRuleOptions($groupName, $nbrOfRows, $settings);
+        $settings = array_merge($settings, $ruleOptions);
 
         return $this->buildNamedSettings($groupName, $nbrOfRows, $settings);
     }
@@ -150,8 +179,7 @@ class SourceConfigFactory
     {
         $optionNames = [];
 
-        foreach (range(1, $nbrOfRows) as $row) {
-            $rowIndex = $row - 1;
+        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
             foreach ($subFieldNames as $subFieldName) {
                 $optionNames[] = "{$groupName}_{$rowIndex}_{$subFieldName}";
             }
@@ -161,34 +189,87 @@ class SourceConfigFactory
     }
 
     /**
-     * Fetch filter rules options from the database.
+     * Fetch the number of rules in each filter group.
      *
      * @param string $groupName The group name.
      * @param int $nbrOfRows The number of rows.
-     * @param array $options The options.
-     * @return array The fetched filter rules options.
+     * @param array $settings The settings fetched so far.
+     * @return array The fetched rule count options.
      */
-    private function fetchFilterRulesOptions(string $groupName, int $nbrOfRows, array $options): array
+    private function fetchRuleCountOptions(string $groupName, int $nbrOfRows, array $settings): array
     {
-        $filterRulesOptionNames = [];
+        $optionNames = [];
 
-        foreach (range(1, $nbrOfRows) as $row) {
-            $rowIndex = $row - 1;
-            $nbrOfFilterRules = intval($options["{$groupName}_{$rowIndex}_rules"] ?? 0);
-
-            if ($nbrOfFilterRules === 0) {
-                continue;
+        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
+            foreach ($this->getFilterGroupIndexes($groupName, $rowIndex, $settings) as $filterGroupIndex) {
+                $optionNames[] = "{$groupName}_{$rowIndex}_filter_groups_{$filterGroupIndex}_rules";
             }
+        }
 
-            foreach (range(1, $nbrOfFilterRules) as $filterRuleRow) {
-                $filterRuleRowIndex = $filterRuleRow - 1;
+        return $optionNames === [] ? [] : $this->wpService->getOptions($optionNames);
+    }
+
+    /**
+     * Fetch the fields of every common rule and every rule in every filter group.
+     *
+     * @param string $groupName The group name.
+     * @param int $nbrOfRows The number of rows.
+     * @param array $settings The settings fetched so far, including rule counts.
+     * @return array The fetched rule options.
+     */
+    private function fetchRuleOptions(string $groupName, int $nbrOfRows, array $settings): array
+    {
+        $optionNames = [];
+
+        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
+            foreach ($this->getFilterGroupIndexes($groupName, $rowIndex, $settings) as $filterGroupIndex) {
+                foreach ($this->getRuleIndexes($groupName, $rowIndex, $filterGroupIndex, $settings) as $ruleIndex) {
+                    foreach ($this->filterRulesSubFieldNames as $subFieldName) {
+                        $optionNames[] = "{$groupName}_{$rowIndex}_filter_groups_{$filterGroupIndex}_rules_{$ruleIndex}_{$subFieldName}";
+                    }
+                }
+            }
+            foreach ($this->getCommonRuleIndexes($groupName, $rowIndex, $settings) as $ruleIndex) {
                 foreach ($this->filterRulesSubFieldNames as $subFieldName) {
-                    $filterRulesOptionNames[] = "{$groupName}_{$rowIndex}_rules_{$filterRuleRowIndex}_{$subFieldName}";
+                    $optionNames[] = "{$groupName}_{$rowIndex}_common_rules_{$ruleIndex}_{$subFieldName}";
                 }
             }
         }
 
-        return $this->wpService->getOptions($filterRulesOptionNames);
+        return $optionNames === [] ? [] : $this->wpService->getOptions($optionNames);
+    }
+
+    /**
+     * Get the indexes of the filter groups of a source row.
+     *
+     * @return int[]
+     */
+    private function getFilterGroupIndexes(string $groupName, int $rowIndex, array $settings): array
+    {
+        $nbrOfFilterGroups = intval($settings["{$groupName}_{$rowIndex}_filter_groups"] ?? 0);
+        return $nbrOfFilterGroups > 0 ? range(0, $nbrOfFilterGroups - 1) : [];
+    }
+
+    /**
+     * Get the indexes of the common rules of a source row.
+     *
+     * @return int[]
+     */
+    private function getCommonRuleIndexes(string $groupName, int $rowIndex, array $settings): array
+    {
+        $nbrOfRules = intval($settings["{$groupName}_{$rowIndex}_common_rules"] ?? 0);
+        return $nbrOfRules > 0 ? range(0, $nbrOfRules - 1) : [];
+    }
+
+    /**
+     * Get the indexes of the rules of a filter group.
+     *
+     * @return int[]
+     */
+    private function getRuleIndexes(string $groupName, int $rowIndex, int $filterGroupIndex, array $settings): array
+    {
+        $nbrOfRules = intval($settings["{$groupName}_{$rowIndex}_filter_groups_{$filterGroupIndex}_rules"] ?? 0);
+        return $nbrOfRules > 0 ? range(0, $nbrOfRules - 1) : [];
     }
 
     /**
@@ -203,8 +284,7 @@ class SourceConfigFactory
     {
         $namedSettings = [];
 
-        foreach (range(1, $nbrOfRows) as $row) {
-            $rowIndex = $row - 1;
+        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
             $namedSettings[] = $this->buildRowSettings($groupName, $rowIndex, $settings);
         }
 
@@ -229,34 +309,20 @@ class SourceConfigFactory
             }
         }
 
-        $rowSettings['rules'] = $this->buildFilterRulesSettings($groupName, $rowIndex, $settings);
+        $rowSettings['filter_groups'] = array_map(
+            fn(int $filterGroupIndex) => array_map(
+                fn(int $ruleIndex) => $this->buildSingleFilterRule($groupName, $rowIndex, $filterGroupIndex, $ruleIndex, $settings),
+                $this->getRuleIndexes($groupName, $rowIndex, $filterGroupIndex, $settings)
+            ),
+            $this->getFilterGroupIndexes($groupName, $rowIndex, $settings)
+        );
+
+        $rowSettings['common_rules'] = array_map(
+            fn(int $ruleIndex) => $this->buildFilterRuleSettings("{$groupName}_{$rowIndex}_common_rules_{$ruleIndex}", $settings),
+            $this->getCommonRuleIndexes($groupName, $rowIndex, $settings)
+        );
 
         return $rowSettings;
-    }
-
-    /**
-     * Build filter rules settings.
-     *
-     * @param string $groupName The group name.
-     * @param int $rowIndex The row index.
-     * @param array $settings The settings.
-     * @return array The filter rules settings.
-     */
-    private function buildFilterRulesSettings(string $groupName, int $rowIndex, array $settings): array
-    {
-        $nbrOfFilterRules = intval($settings["{$groupName}_{$rowIndex}_rules"] ?? 0);
-        $filterRules = [];
-
-        if ($nbrOfFilterRules === 0) {
-            return $filterRules;
-        }
-
-        foreach (range(1, $nbrOfFilterRules) as $filterRuleRow) {
-            $filterRuleRowIndex = $filterRuleRow - 1;
-            $filterRules[] = $this->buildSingleFilterRule($groupName, $rowIndex, $filterRuleRowIndex, $settings);
-        }
-
-        return $filterRules;
     }
 
     /**
@@ -264,16 +330,29 @@ class SourceConfigFactory
      *
      * @param string $groupName The group name.
      * @param int $rowIndex The row index.
-     * @param int $filterRuleRowIndex The filter rule row index.
+     * @param int $filterGroupIndex The filter group index.
+     * @param int $ruleIndex The rule index within the filter group.
      * @param array $settings The settings.
      * @return array The filter rule.
      */
-    private function buildSingleFilterRule(string $groupName, int $rowIndex, int $filterRuleRowIndex, array $settings): array
+    private function buildSingleFilterRule(string $groupName, int $rowIndex, int $filterGroupIndex, int $ruleIndex, array $settings): array
+    {
+        return $this->buildFilterRuleSettings("{$groupName}_{$rowIndex}_filter_groups_{$filterGroupIndex}_rules_{$ruleIndex}", $settings);
+    }
+
+    /**
+     * Build the settings of one filter rule.
+     *
+     * @param string $prefix The option name prefix of the rule row.
+     * @param array $settings The settings.
+     * @return array The filter rule.
+     */
+    private function buildFilterRuleSettings(string $prefix, array $settings): array
     {
         $filterRule = [];
 
         foreach ($this->filterRulesSubFieldNames as $subFieldName) {
-            $key = "{$groupName}_{$rowIndex}_rules_{$filterRuleRowIndex}_{$subFieldName}";
+            $key = "{$prefix}_{$subFieldName}";
             if (isset($settings[$key])) {
                 $filterRule[$subFieldName] = $settings[$key];
             }
