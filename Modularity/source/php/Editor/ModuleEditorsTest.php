@@ -11,7 +11,7 @@ final class ModuleEditorsTest extends TestCase
     public function testDropdownContainsBothEditorsInOrder(): void
     {
         $nodes = ModuleEditors::adminBarNodes('/classic', '/frontend');
-        self::assertStringContainsString('dashicons-grid-view', $nodes[0]['title']);
+        self::assertStringContainsString('dashicons-block-default', $nodes[0]['title']);
         self::assertSame([false, '/classic', '/frontend'], array_column($nodes, 'href'));
         self::assertSame(['modularity_editor', 'modularity_editor'], array_column($nodes, 'parent'));
     }
@@ -21,7 +21,7 @@ final class ModuleEditorsTest extends TestCase
         foreach ([['/classic', null], [null, '/frontend']] as [$classic, $frontend]) {
             $nodes = ModuleEditors::adminBarNodes($classic, $frontend);
             self::assertCount(1, $nodes);
-            self::assertStringContainsString('dashicons-grid-view', $nodes[0]['title']);
+            self::assertStringContainsString('dashicons-block-default', $nodes[0]['title']);
             self::assertSame($classic ?? $frontend, $nodes[0]['href']);
         }
     }

@@ -33,7 +33,7 @@ function ModulesPluginSidebar() {
 		wp.editor.PluginSidebar,
 		{
 			name: "modules-plugins-sidebar",
-			icon: "grid-view",
+			icon: "block-default",
 			title: editModulesLinkLabel,
 		},
 		wp.element.createElement(
@@ -43,7 +43,7 @@ function ModulesPluginSidebar() {
 				wp.components.Button,
 				{
 					isPrimary: true,
-					onClick: function () {
+					onClick: () => {
 						window.location.href = editModulesLinkHref;
 					},
 				},
