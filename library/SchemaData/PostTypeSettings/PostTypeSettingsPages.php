@@ -120,6 +120,9 @@ class PostTypeSettingsPages implements Hookable
 
     /**
      * Whether a post type gets a settings page.
+     *
+     * Post types with their own admin menu get one. Post types shown in another menu, such as
+     * the modules of Modularity, only get one if they already have settings, so they can be changed.
      */
     private function hasSettingsPage(object $postType): bool
     {
@@ -127,7 +130,11 @@ class PostTypeSettingsPages implements Hookable
             return false;
         }
 
-        return $this->getParentSlug($postType) !== null;
+        if ($postType->show_in_menu === true) {
+            return true;
+        }
+
+        return $this->getParentSlug($postType) !== null && $this->postTypeSettings->get($postType->name) !== [];
     }
 
     /**

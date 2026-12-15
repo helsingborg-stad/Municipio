@@ -11,11 +11,11 @@ use WpService\Implementations\FakeWpService;
 
 class PostTypeSettingsPagesTest extends TestCase
 {
-    #[TestDox('a settings page is added to the admin menu of every post type that has one')]
+    #[TestDox('a settings page is added to the admin menu of every post type with its own menu, and of nested post types with settings')]
     public function testRegistersPages(): void
     {
         $acfService = new FakeAcfService();
-        $pages      = $this->pages(acfService: $acfService, postTypes: [
+        $pages      = $this->pages(acfService: $acfService, settings: ['nested' => ['schema_type' => 'Thing']], postTypes: [
             $this->postType('post', true, builtin: true),
             $this->postType('page', true, builtin: true),
             $this->postType('attachment', true, builtin: true),
@@ -23,6 +23,7 @@ class PostTypeSettingsPagesTest extends TestCase
             $this->postType('event', true),
             $this->postType('hidden', false),
             $this->postType('nested', 'tools.php'),
+            $this->postType('mod-text', 'modularity'),
         ]);
 
         $pages->registerPages();
