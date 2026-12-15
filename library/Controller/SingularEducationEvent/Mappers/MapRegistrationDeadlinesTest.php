@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\Controller\SingularEducationEvent\Mappers;
 
+use DateTimeZone;
 use Municipio\Schema\Schema;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
@@ -22,5 +23,18 @@ class MapRegistrationDeadlinesTest extends TestCase
             ->offers([Schema::offer()->availabilityEnds('2026-12-15')]);
 
         static::assertSame(['2026-06-15', '2026-12-15'], (new MapRegistrationDeadlines())->map($educationEvent));
+    }
+
+    #[TestDox('reads UTC dates from the index as deadlines in the site timezone')]
+    public function testReadsUtcDatesInSiteTimezone(): void
+    {
+        $educationEvent = Schema::educationEvent()->eventSchedule([
+            Schema::schedule()->startDate('2026-06-14T22:00:00Z'),
+            Schema::schedule()->startDate('2026-12-14T23:00:00Z'),
+        ]);
+
+        $mapper = new MapRegistrationDeadlines(new DateTimeZone('Europe/Stockholm'));
+
+        static::assertSame(['2026-06-15', '2026-12-15'], $mapper->map($educationEvent));
     }
 }

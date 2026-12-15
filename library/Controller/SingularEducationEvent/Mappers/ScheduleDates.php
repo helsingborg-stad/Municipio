@@ -19,7 +19,8 @@ use Municipio\Schema\Schedule;
  * end date is an occasion. A schedule with only a date (midnight, no end) is
  * a registration deadline, which is how the internal offering transform
  * passes deadlines on. Dates without a timezone are read in the given (site)
- * timezone, as the schema date sanitizer does.
+ * timezone, as the schema date sanitizer does, and dates with one (such as
+ * UTC from the index) are converted to it.
  */
 class ScheduleDates
 {
@@ -72,7 +73,7 @@ class ScheduleDates
             $date = $value === '' ? false : DateTimeImmutable::createFromFormat('!' . $format, $value, $timezone);
 
             if ($date !== false) {
-                return $date;
+                return $timezone === null ? $date : $date->setTimezone($timezone);
             }
         }
 
