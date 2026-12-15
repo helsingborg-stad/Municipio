@@ -1,0 +1,39 @@
+@extends('templates.grid', ['layoutData' => [
+    'addToDefaultClassList' => ['u-margin__y--4']
+]])
+
+@section('hero-top-sidebar')
+    @include('partials.navigation.helper', [
+        'classList' => ['o-container', 'o-container--helper-nav'],
+    ])
+    @parent
+@stop
+
+{{-- Main content area --}}
+@section('layout')
+    @scope(['name' => ['single-schema-education-event', $postType . '-single-schema-education-event']])
+        @include('partials.schema.educationEvent.expired-notice', ['classes' => []])
+
+        @section('above-content')
+            @parent
+        @stop
+
+        @section('content')
+            @include('partials.schema.educationEvent.image')
+            @include('partials.schema.educationEvent.title-area')
+            @include('partials.schema.educationEvent.description')
+            @includeWhen(!empty($facts), 'partials.schema.educationEvent.facts-card')
+        @stop
+
+        @section('sidebar-right-content')
+            @includeWhen(!empty($place) || !empty($onlineUrl), 'partials.schema.educationEvent.place-card')
+            @includeWhen(!empty($occasions), 'partials.schema.educationEvent.occasions-card')
+            @includeWhen((!empty($registrationUrl) || !empty($registrationDeadlines)) && !$eventIsInThePast, 'partials.schema.educationEvent.registration-card')
+            @includeWhen($priceIsFree || !empty($priceItems), 'partials.schema.educationEvent.price-card')
+            @include('partials.schema.educationEvent.links')
+            @includeWhen(!empty($organizers), 'partials.schema.educationEvent.organizers-card')
+        @stop
+
+        @include('templates.sections.grid.content')
+    @endscope
+@stop
