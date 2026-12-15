@@ -20,5 +20,9 @@
                 {{-- Emblem in hero --}}
                 @includeWhen($emblem && $showEmblemInHero, 'partials.emblem')
         @endelement
+    @elseif (wp_script_is('modularity-frontend-editor'))
+        @push('modularity-areas')
+            slider-area
+        @endpush
     @endif
 @show

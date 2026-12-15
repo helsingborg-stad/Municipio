@@ -214,7 +214,7 @@ class ModuleManager
             'exclude_from_search' => false,
             'show_ui' => true,
             'show_in_nav_menus' => false,
-            'show_in_menu' => $this->showInAdminMenu() ? 'modularity' : false,
+            'show_in_menu' => 'modularity',
             'has_archive' => false,
             'rewrite' => false,
             'hierarchical' => false,
@@ -384,21 +384,6 @@ class ModuleManager
         }
 
         return $icons[$path] = $icon;
-    }
-
-    /**
-     * Check if the module should be displayed in the admin menu
-     * @return boolean
-     */
-    public function showInAdminMenu()
-    {
-        $options = get_option('modularity-options');
-
-        if (isset($options['show-modules-in-menu']) && $options['show-modules-in-menu'] == 'on') {
-            return true;
-        }
-
-        return false;
     }
 
     /**
@@ -731,35 +716,24 @@ class ModuleManager
         return $columns;
     }
 
-    /**
-     * Possibly adds a notice nag if a module is used in more than one place
-     * @return void
-     */
+    public static function sharedModuleWarning(int $postId): string
+    {
+        return count(self::getModuleUsage($postId)) > 1
+            ? __('This module is used in several places. Changes will apply everywhere it is used.', 'municipio')
+            : '';
+    }
+
     public function maybeShowEditModuleUsageNoticeNag()
     {
-        $options = get_option('modularity-options');
+        $screen = get_current_screen();
+        if (!$screen || $screen->base !== 'post' || $screen->is_block_editor()
+            || !str_starts_with((string) $screen->post_type, self::MODULE_PREFIX)) {
+            return;
+        }
 
-        // Add admin notice about module usage if setting is enabled
-        if (
-            isset($options['show-modules-usage-edit-notice-nag'])
-            && $options['show-modules-usage-edit-notice-nag'] == 'on'
-        ) {
-            $screen = get_current_screen();
-            $postId = is_numeric(get_the_ID()) ? intval(get_the_ID()) : null;
-
-            if (is_null($postId) || !$screen || !str_starts_with((string) $screen->post_type, self::MODULE_PREFIX)) {
-                return;
-            }
-
-            $usage = sizeof(ModuleManager::getModuleUsage($postId));
-
-            if ($usage > 1) {
-                echo '<div class="notice notice-warning">';
-                echo
-                    '<p>' . __('<strong>Heads up:</strong> This module is used in several places', 'municipio') . '</p>'
-                ;
-                echo '</div>';
-            }
+        $postId = get_the_ID();
+        if ($postId && ($warning = self::sharedModuleWarning($postId))) {
+            echo '<div class="notice notice-warning"><p>' . esc_html($warning) . '</p></div>';
         }
     }
 }

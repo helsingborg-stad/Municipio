@@ -1,4 +1,10 @@
 @if(isset($id) && $id)
+    {{-- Collect empty slots without making @hasSection allocate a column. --}}
+    @if (wp_script_is('modularity-frontend-editor'))
+        @push('modularity-areas')
+            {{ $id }}
+        @endpush
+    @endif
     @section('sidebar.' . $id . '.before')@show
     @if (is_active_sidebar($id))
         

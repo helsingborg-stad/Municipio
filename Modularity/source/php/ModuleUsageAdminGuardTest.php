@@ -7,13 +7,6 @@ namespace Modularity;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
-if (!function_exists(__NAMESPACE__ . '\get_option')) {
-    function get_option(string $option): array
-    {
-        return ModuleUsageAdminGuardTest::getOptions();
-    }
-}
-
 if (!function_exists(__NAMESPACE__ . '\is_user_logged_in')) {
     function is_user_logged_in(): bool
     {
@@ -67,18 +60,12 @@ if (!function_exists(__NAMESPACE__ . '\set_transient')) {
 
 class ModuleUsageAdminGuardTest extends TestCase
 {
-    private static array $options = [];
     private static array $posts = [];
     private static bool $admin = false;
     private static array $transients = [];
 
     protected function setUp(): void
     {
-        self::$options = [
-            'show-modules-usage-in-post-list' => 'on',
-            'show-modules-in-menu'            => 'on',
-        ];
-
         self::$posts = [
             (object) [
                 'ID'        => 123,
@@ -105,11 +92,6 @@ class ModuleUsageAdminGuardTest extends TestCase
         ];
     }
 
-    public static function getOptions(): array
-    {
-        return self::$options;
-    }
-
     public static function getPosts(): array
     {
         return self::$posts;
@@ -130,7 +112,14 @@ class ModuleUsageAdminGuardTest extends TestCase
         self::$transients[$transient] = $value;
     }
 
-    #[TestDox('Editor getModule does not calculate usage outside admin when post list usage is enabled')]
+    public function testAdminModuleAlwaysIncludesUsage(): void
+    {
+        self::$admin = true;
+        self::$transients[ModuleManagerTestProxy::getCacheKey(123)] = [(object) ['post_id' => 10]];
+        static::assertSame(1, Editor::getModule(123)->usage);
+    }
+
+    #[TestDox('Editor getModule does not calculate usage outside admin')]
     public function testEditorGetModuleDoesNotCalculateUsageOutsideAdmin(): void
     {
         $module = Editor::getModule(123);

@@ -69,6 +69,9 @@
     @include('templates.sections.styleguide-customize')
             
     {{-- Wordpress required call to wp_footer() --}}
+    @if (wp_script_is('modularity-frontend-editor'))
+        <template id="modularity-frontend-editor-areas">@stack('modularity-areas')</template>
+    @endif
     {!! $wpFooter !!}
 @stop
 

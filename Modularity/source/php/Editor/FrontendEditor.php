@@ -78,7 +78,7 @@ final class FrontendEditor
         $active = $this->editor->getActiveAreas(Post::getPostTemplate($id));
         Editor::$isEditing = $previous;
         $areas = array_intersect_key($wp_registered_sidebars, array_flip((array) $active));
-        // Keep all configured areas in the picker. Let Municipio decide which wrappers exist.
+        // The frontend intersects these enabled areas with the slots declared by the rendered template.
         add_action('wp_enqueue_scripts', function () use ($id, $areas) {
             $handle = 'modularity-frontend-editor';
             $css = 'source/css/frontend-editor.css';

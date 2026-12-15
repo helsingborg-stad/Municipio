@@ -34,9 +34,14 @@ wp.domReady(() => {
 
     function selectModule() {
         const block = select('core/block-editor').getBlocks()[0];
-        if (!block || block.name !== select('core/editor').getEditorSettings().modularityBlockName) return;
+        if (!block) return;
+        const {modularityBlockName, modularityUsageWarning} = select('core/editor').getEditorSettings();
+        if (block.name !== modularityBlockName) return;
 
         unsubscribe();
+        if (modularityUsageWarning) {
+            dispatch('core/notices').createWarningNotice(modularityUsageWarning, {id: 'modularity-shared-module'});
+        }
         // Let Gutenberg finish restoring its initial selection before opening the inspector.
         requestAnimationFrame(() => {
             dispatch('core/block-editor').selectBlock(block.clientId);

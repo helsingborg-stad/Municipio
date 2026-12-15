@@ -542,7 +542,6 @@ class Editor extends \Modularity\Options
 
     public static function getModule($id, $moduleArgs = [])
     {
-        $options = get_option('modularity-options');
         $available = \Modularity\ModuleManager::$available;
 
         $postStatuses = ['publish'];
@@ -567,15 +566,7 @@ class Editor extends \Modularity\Options
         $module->meta = get_post_custom($module->ID);
         $module->isDeprecated = in_array($module->post_type, \Modularity\ModuleManager::$deprecated, true);
 
-        $showUsageInPostList = $options['show-modules-usage-in-post-list'] ?? null;
-        $showModulesInMenu   = $options['show-modules-in-menu'] ?? null;
-
-        // Module usage
-        if (
-            is_admin()
-            && $showUsageInPostList === 'on'
-            && $showModulesInMenu === 'on'
-        ) {
+        if (is_admin()) {
             $module->usage = ModuleManager::getCachedModuleUsageCountForPostList($module->ID);
         }
 

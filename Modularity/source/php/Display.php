@@ -708,7 +708,6 @@ class Display
      */
     private function createEditModuleMarkup($module)
     {
-        $options = get_option('modularity-options');
         $linkParameters = [
             'post' => $module->ID,
             'action' => 'edit',
@@ -717,17 +716,12 @@ class Display
         ];
 
         $moduleName = $module->data['post_type_name'] ?? $module->nameSingular;
-        $label = $moduleName;
-        if (isset($options['show-modules-usage-in-frontend']) && $options['show-modules-usage-in-frontend'] == 'on') {
-            $usage = sizeof(ModuleManager::getModuleUsage($module->ID));
-            if ($usage > 1) {
-                $label .= ' (' . $usage . ')';
-            }
-        }
+        $usage = ModuleManager::getCachedModuleUsageCountForPostList($module->ID);
+        $label = $usage > 1 ? $moduleName . ' (' . $usage . ')' : $moduleName;
 
         return '
             <div class="modularity-edit-module">
-                <a data-module-name="' . esc_attr($moduleName) . '" href="' . admin_url('post.php?' . http_build_query($linkParameters)) . '">
+                <a data-module-name="' . esc_attr($moduleName) . '" data-module-label="' . esc_attr($label) . '" href="' . admin_url('post.php?' . http_build_query($linkParameters)) . '">
                     ' . __('Edit module', 'municipio') . ': ' . esc_html($label) . '
                 </a>
             </div>

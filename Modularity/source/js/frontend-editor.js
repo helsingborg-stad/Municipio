@@ -1,6 +1,13 @@
 (() => {
 	const { __ } = wp.i18n;
 	const config = window.modularityFrontend;
+	const slotsTemplate = document.getElementById("modularity-frontend-editor-areas");
+	if (slotsTemplate) {
+		const available = new Set(slotsTemplate.content.textContent.trim().split(/\s+/));
+		for (const key of Object.keys(config.areas)) {
+			if (!available.has(key)) delete config.areas[key];
+		}
+	}
 	const areas = Object.entries(config.areas);
 	const types = Object.entries(config.types).sort((a, b) =>
 		a[1].label.localeCompare(b[1].label),
@@ -656,7 +663,7 @@
 		const name = link.dataset.moduleName;
 		const url = link.href;
 		const editButton = tool(
-			__("Edit", "municipio") + " " + name,
+			__("Edit", "municipio") + " " + (link.dataset.moduleLabel || name),
 			"M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1z M14 6l4 4",
 			() => {
 				window.Modularity.Editor.Thickbox.postAction = "edit-inline-not-saved";

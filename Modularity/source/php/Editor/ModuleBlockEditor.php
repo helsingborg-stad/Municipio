@@ -187,6 +187,9 @@ final class ModuleBlockEditor
     {
         if (($context->post->post_type ?? '') === $this->type) {
             $settings['modularityBlockName'] = $this->block;
+            if (!empty($context->post->ID) && $context->post->post_status !== 'auto-draft') {
+                $settings['modularityUsageWarning'] = ModuleManager::sharedModuleWarning($context->post->ID);
+            }
             $settings['allowedBlockTypes'] = $this->type === 'mod-text'
                 ? [$this->block, ...ModuleBlockContent::TEXT_BLOCKS]
                 : [$this->block];

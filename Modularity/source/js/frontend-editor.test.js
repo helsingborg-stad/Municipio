@@ -27,7 +27,7 @@ beforeEach(() => {
 		.getElementById("sidebar-main")
 		.insertAdjacentHTML(
 			"beforeend",
-			'<article><div class="modularity-edit-module"><a href="https://example.org/wp-admin/post.php?post=42" data-module-name="Text">Edit module</a></div></article>',
+			'<article><div class="modularity-edit-module"><a href="https://example.org/wp-admin/post.php?post=42" data-module-name="Text" data-module-label="Text (2)">Edit module</a></div></article>',
 		);
 	window.wp = { i18n: { __: (text) => text } };
 	window.modularityFrontend = {
@@ -77,6 +77,23 @@ beforeEach(() => {
 });
 
 afterEach(() => jest.restoreAllMocks());
+
+test("only template areas appear, including empty slots without wrappers", () => {
+	jest.resetModules();
+	document.body.innerHTML = `
+		<main id="main-content"><div id="sidebar-main"></div></main>
+		<template id="modularity-frontend-editor-areas">
+			slider-area
+			main
+			disabled-area
+		</template>`;
+	require("./frontend-editor");
+	click("Module areas");
+	expect(document.querySelector('[data-area="slider-area"]')).toBeTruthy();
+	expect(document.querySelector('[data-area="main"]')).toBeTruthy();
+	expect(document.querySelector('[data-area="left-sidebar"]')).toBeNull();
+	expect(document.querySelector('[data-area="disabled-area"]')).toBeNull();
+});
 
 test("empty areas allow compatible types and create placements only on save", async () => {
 	chooseEmptyArea();
@@ -198,7 +215,7 @@ test("the existing edit link becomes an inline toolbar for its module and area",
 	expect(document.querySelector(".modularity-edit-module")).toBeNull();
 	document
 		.querySelector(
-			'.modularity-frontend-editor-inline [aria-label="Edit Text"]',
+			'.modularity-frontend-editor-inline [aria-label="Edit Text (2)"]',
 		)
 		.click();
 	expect(open).toHaveBeenCalledWith(
@@ -347,7 +364,7 @@ test("one inline icon toolbar exposes tooltips and opens creation in its own are
 		...document.querySelectorAll(".modularity-frontend-editor-inline button"),
 	];
 	expect(tools.map((node) => node.getAttribute("aria-label"))).toEqual([
-		"Edit Text",
+		"Edit Text (2)",
 		"Add module",
 		"More",
 	]);
