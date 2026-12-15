@@ -2,6 +2,7 @@
 
 namespace Municipio\SchemaData\ExternalContent\Filter\FilterDefinition;
 
+use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\FilterDefinition as FilterDefinitionInterface;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\RuleSet;
 
@@ -16,8 +17,9 @@ class FilterDefinition implements FilterDefinitionInterface
      * Filter constructor.
      *
      * @param RuleSet[] $ruleSets
+     * @param Relation $relation The relation to use between rule sets.
      */
-    public function __construct(private array $ruleSets)
+    public function __construct(private array $ruleSets, private Relation $relation = Relation::OR)
     {
     }
 
@@ -27,5 +29,13 @@ class FilterDefinition implements FilterDefinitionInterface
     public function getRuleSets(): array
     {
         return $this->ruleSets;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getRelation(): Relation
+    {
+        return $this->relation;
     }
 }

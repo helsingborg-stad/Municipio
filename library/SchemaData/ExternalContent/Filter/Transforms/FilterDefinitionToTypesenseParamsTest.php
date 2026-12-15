@@ -207,4 +207,21 @@ class FilterDefinitionToTypesenseParamsTest extends TestCase
     {
         return $this->createMock(FilterDefinitionInterface::class);
     }
+
+    #[TestDox('rule groups combine inclusions and exclusions: any rule in a group, every group')]
+    public function testRuleGroupsCombineInclusionsAndExclusions(): void
+    {
+        $definition = new FilterDefinition([
+            new RuleSet([
+                new Rule('type', 'Event', Operator::EQUALS),
+                new Rule('type', 'Exhibition', Operator::EQUALS),
+            ], Relation::OR),
+            new RuleSet([new Rule('name', 'cancelled', Operator::NOT_CONTAINS)], Relation::OR),
+        ], Relation::AND);
+
+        $this->assertSame(
+            '((type:=`Event`||type:=`Exhibition`)&&name:!cancelled)',
+            $this->decode((new FilterDefinitionToTypesenseParams())->transform($definition))
+        );
+    }
 }

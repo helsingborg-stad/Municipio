@@ -36,25 +36,30 @@ class SchemaObjectsFilterFromFilterDefinition implements SchemaObjectsFilterInte
         }
 
         $getValueByPathFromArray = new GetValueByPathFromArray();
-        $ruleMatcher = new RuleMatcher();
-        $results = [];
-        foreach ($ruleSets as $ruleSet) {
+        $ruleMatcher             = new RuleMatcher();
+        $isAnd                   = $this->filterDefinition->getRelation() === Relation::AND;
+
+        $matchesRuleSet = static function (array $data, $ruleSet) use ($getValueByPathFromArray, $ruleMatcher): bool {
             $relation = method_exists($ruleSet, 'getRelation') ? $ruleSet->getRelation() : null;
-            $rules = $ruleSet->getRules();
-            $filtered = array_filter($schemaObjects, static function ($schemaObject) use ($rules, $relation, $getValueByPathFromArray, $ruleMatcher) {
-                $isOr = $relation === null || $relation === Relation::OR;
-                foreach ($rules as $rule) {
-                    $value = $getValueByPathFromArray->getValueByPath($schemaObject->toArray(), $rule->getPropertyPath());
-                    if ($ruleMatcher->matches($value, $rule) === $isOr) {
-                        return $isOr;
-                    }
+            $isOr     = $relation === null || $relation === Relation::OR;
+            foreach ($ruleSet->getRules() as $rule) {
+                $value = $getValueByPathFromArray->getValueByPath($data, $rule->getPropertyPath());
+                if ($ruleMatcher->matches($value, $rule) === $isOr) {
+                    return $isOr;
                 }
-                return !$isOr;
-            });
-            foreach ($filtered as $obj) {
-                $results[spl_object_hash($obj)] = $obj;
             }
-        }
-        return array_values($results);
+            return !$isOr;
+        };
+
+        // An object matches all rule sets (AND) or at least one rule set (OR).
+        return array_values(array_filter($schemaObjects, static function ($schemaObject) use ($ruleSets, $isAnd, $matchesRuleSet) {
+            $data = $schemaObject->toArray();
+            foreach ($ruleSets as $ruleSet) {
+                if ($matchesRuleSet($data, $ruleSet) !== $isAnd) {
+                    return !$isAnd;
+                }
+            }
+            return $isAnd;
+        }));
     }
 }

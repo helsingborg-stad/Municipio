@@ -3,6 +3,7 @@
 namespace Municipio\SchemaData\ExternalContent\Config;
 
 use Municipio\SchemaData\Config\SchemaDataConfigInterface;
+use Municipio\SchemaData\ExternalContent\Acf\FilterRulesValue;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Operator;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\FilterDefinition as FilterDefinitionInterface;
@@ -27,15 +28,9 @@ class SourceConfigFactory
         'source_typesense_host',
         'source_typesense_port',
         'source_typesense_collection',
-        'rules',
-        'rules_relation',
+        'filters',
     ];
 
-    private array $filterRulesSubFieldNames = [
-        'property_path',
-        'operator',
-        'value',
-    ];
 
     /**
      * SourceConfigFactory constructor.
@@ -79,30 +74,45 @@ class SourceConfigFactory
             $namedSettings['source_typesense_host'] ?? '',
             $namedSettings['source_typesense_port'] ?? '',
             $namedSettings['source_typesense_collection'] ?? '',
-            $this->getFilterDefinitionFromNamedSettings($namedSettings['rules'], $namedSettings['rules_relation'] ?? 'OR'),
+            $this->getFilterDefinitionFromNamedSettings(FilterRulesValue::normalize($namedSettings['filters'] ?? [])),
         );
     }
 
     /**
-     * Get filter definition from named settings.
+     * Get filter definition from named filter group settings.
      *
-     * @param array $namedSettings The named settings array.
+     * An object matches the definition if it matches at least one rule in every group.
+     *
+     * @param array<array<array{property_path?: string, operator?: string, value?: string}>> $filterGroups
+     *        A list of groups, each a list of rules, as stored by the filter rules field.
      * @return FilterDefinitionInterface The filter definition.
      */
-    public function getFilterDefinitionFromNamedSettings(array $namedSettings, string $rulesRelation): FilterDefinitionInterface
+    public function getFilterDefinitionFromNamedSettings(array $filterGroups): FilterDefinitionInterface
     {
-        $rules = array_map(function ($rule) {
-            $operator = match ($rule['operator']) {
-                'NOT_EQUALS' => Operator::NOT_EQUALS,
-                'CONTAINS' => Operator::CONTAINS,
-                'NOT_CONTAINS' => Operator::NOT_CONTAINS,
-                default => Operator::EQUALS,
-            };
-            return new Rule($rule['property_path'], $rule['value'], $operator);
-        }, $namedSettings);
+        $ruleSets = array_map(
+            fn(array $rules) => new RuleSet(array_map([$this, 'createRule'], $rules), Relation::OR),
+            $filterGroups
+        );
 
-        $relation = $rulesRelation === 'AND' ? Relation::AND : Relation::OR;
-        return new FilterDefinition([new RuleSet($rules, $relation)]);
+        return new FilterDefinition($ruleSets, Relation::AND);
+    }
+
+    /**
+     * Create a rule from named rule settings.
+     *
+     * @param array{property_path?: string, operator?: string, value?: string} $rule
+     * @return Rule
+     */
+    private function createRule(array $rule): Rule
+    {
+        $operator = match ($rule['operator'] ?? null) {
+            'NOT_EQUALS' => Operator::NOT_EQUALS,
+            'CONTAINS' => Operator::CONTAINS,
+            'NOT_CONTAINS' => Operator::NOT_CONTAINS,
+            default => Operator::EQUALS,
+        };
+
+        return new Rule($rule['property_path'] ?? '', $rule['value'] ?? '', $operator);
     }
 
     /**
@@ -119,9 +129,7 @@ class SourceConfigFactory
             return [];
         }
 
-        $options = $this->fetchOptions($groupName, $nbrOfRows, $this->subFieldNames);
-        $filterRulesOptions = $this->fetchFilterRulesOptions($groupName, $nbrOfRows, $options);
-        $settings = array_merge($options, $filterRulesOptions);
+        $settings = $this->fetchOptions($groupName, $nbrOfRows, $this->subFieldNames);
 
         return $this->buildNamedSettings($groupName, $nbrOfRows, $settings);
     }
@@ -150,45 +158,13 @@ class SourceConfigFactory
     {
         $optionNames = [];
 
-        foreach (range(1, $nbrOfRows) as $row) {
-            $rowIndex = $row - 1;
+        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
             foreach ($subFieldNames as $subFieldName) {
                 $optionNames[] = "{$groupName}_{$rowIndex}_{$subFieldName}";
             }
         }
 
         return $this->wpService->getOptions($optionNames);
-    }
-
-    /**
-     * Fetch filter rules options from the database.
-     *
-     * @param string $groupName The group name.
-     * @param int $nbrOfRows The number of rows.
-     * @param array $options The options.
-     * @return array The fetched filter rules options.
-     */
-    private function fetchFilterRulesOptions(string $groupName, int $nbrOfRows, array $options): array
-    {
-        $filterRulesOptionNames = [];
-
-        foreach (range(1, $nbrOfRows) as $row) {
-            $rowIndex = $row - 1;
-            $nbrOfFilterRules = intval($options["{$groupName}_{$rowIndex}_rules"] ?? 0);
-
-            if ($nbrOfFilterRules === 0) {
-                continue;
-            }
-
-            foreach (range(1, $nbrOfFilterRules) as $filterRuleRow) {
-                $filterRuleRowIndex = $filterRuleRow - 1;
-                foreach ($this->filterRulesSubFieldNames as $subFieldName) {
-                    $filterRulesOptionNames[] = "{$groupName}_{$rowIndex}_rules_{$filterRuleRowIndex}_{$subFieldName}";
-                }
-            }
-        }
-
-        return $this->wpService->getOptions($filterRulesOptionNames);
     }
 
     /**
@@ -203,8 +179,7 @@ class SourceConfigFactory
     {
         $namedSettings = [];
 
-        foreach (range(1, $nbrOfRows) as $row) {
-            $rowIndex = $row - 1;
+        foreach (range(0, $nbrOfRows - 1) as $rowIndex) {
             $namedSettings[] = $this->buildRowSettings($groupName, $rowIndex, $settings);
         }
 
@@ -229,56 +204,12 @@ class SourceConfigFactory
             }
         }
 
-        $rowSettings['rules'] = $this->buildFilterRulesSettings($groupName, $rowIndex, $settings);
+        // Until the V75 upgrade has run, the filter rules are only stored in the legacy format.
+        if (($rowSettings['filters'] ?? false) === false) {
+            $rowSettings['filters'] = (new LegacyFilterRules($this->wpService))
+                ->getFilterGroups("{$groupName}_{$rowIndex}") ?? [];
+        }
 
         return $rowSettings;
-    }
-
-    /**
-     * Build filter rules settings.
-     *
-     * @param string $groupName The group name.
-     * @param int $rowIndex The row index.
-     * @param array $settings The settings.
-     * @return array The filter rules settings.
-     */
-    private function buildFilterRulesSettings(string $groupName, int $rowIndex, array $settings): array
-    {
-        $nbrOfFilterRules = intval($settings["{$groupName}_{$rowIndex}_rules"] ?? 0);
-        $filterRules = [];
-
-        if ($nbrOfFilterRules === 0) {
-            return $filterRules;
-        }
-
-        foreach (range(1, $nbrOfFilterRules) as $filterRuleRow) {
-            $filterRuleRowIndex = $filterRuleRow - 1;
-            $filterRules[] = $this->buildSingleFilterRule($groupName, $rowIndex, $filterRuleRowIndex, $settings);
-        }
-
-        return $filterRules;
-    }
-
-    /**
-     * Build single filter rule.
-     *
-     * @param string $groupName The group name.
-     * @param int $rowIndex The row index.
-     * @param int $filterRuleRowIndex The filter rule row index.
-     * @param array $settings The settings.
-     * @return array The filter rule.
-     */
-    private function buildSingleFilterRule(string $groupName, int $rowIndex, int $filterRuleRowIndex, array $settings): array
-    {
-        $filterRule = [];
-
-        foreach ($this->filterRulesSubFieldNames as $subFieldName) {
-            $key = "{$groupName}_{$rowIndex}_rules_{$filterRuleRowIndex}_{$subFieldName}";
-            if (isset($settings[$key])) {
-                $filterRule[$subFieldName] = $settings[$key];
-            }
-        }
-
-        return $filterRule;
     }
 }

@@ -3,7 +3,9 @@
 namespace Municipio\SchemaData\ExternalContent\Config;
 
 use Municipio\SchemaData\Config\SchemaDataConfigInterface;
+use Municipio\SchemaData\ExternalContent\Acf\FilterRulesValue;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Operator;
+use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
@@ -60,7 +62,9 @@ class SourceConfigFactoryTest extends TestCase
         $this->assertContains('source_typesense_port', $subFieldNames);
         $this->assertContains('source_typesense_collection', $subFieldNames);
         $this->assertContains('automatic_import_schedule', $subFieldNames);
-        $this->assertContains('rules', $subFieldNames);
+        $this->assertContains('filters', $subFieldNames);
+        $this->assertNotContains('rules', $subFieldNames);
+        $this->assertNotContains('rules_relation', $subFieldNames);
     }
 
     #[TestDox('create returns an empty array if no rows are found')]
@@ -93,20 +97,11 @@ class SourceConfigFactoryTest extends TestCase
                 'options_external_content_sources_0_source_typesense_host',
                 'options_external_content_sources_0_source_typesense_port',
                 'options_external_content_sources_0_source_typesense_collection',
-                'options_external_content_sources_0_rules',
-                'options_external_content_sources_0_rules_relation',
+                'options_external_content_sources_0_filters',
             ],
             $wpService->methodCalls['getOptions'][0][0],
         );
-
-        $this->assertEquals(
-            [
-                'options_external_content_sources_0_rules_0_property_path',
-                'options_external_content_sources_0_rules_0_operator',
-                'options_external_content_sources_0_rules_0_value',
-            ],
-            $wpService->methodCalls['getOptions'][1][0],
-        );
+        $this->assertCount(1, $wpService->methodCalls['getOptions']);
     }
 
     #[TestDox('array of SourceConfigInterface objects are returned')]
@@ -131,6 +126,93 @@ class SourceConfigFactoryTest extends TestCase
         $this->assertEquals('test_value', $sourceConfigs[0]->getFilterDefinition()->getRuleSets()[0]->getRules()[0]->getValue());
     }
 
+    #[TestDox('each filter group becomes a rule set where any rule may match, and every group must match')]
+    public function testFilterGroupsBecomeRuleSetsWithAndRelation(): void
+    {
+        $options = [
+            'options_external_content_sources_0_filters' => [
+                [
+                    ['property_path' => '@type', 'operator' => 'EQUALS', 'value' => 'Event'],
+                    ['property_path' => 'name', 'operator' => 'NOT_CONTAINS', 'value' => 'cancelled'],
+                ],
+                [
+                    ['property_path' => '@type', 'operator' => 'EQUALS', 'value' => 'ExhibitionEvent'],
+                    ['property_path' => '', 'operator' => 'EQUALS', 'value' => 'incomplete rules are skipped'],
+                ],
+            ],
+        ];
+        $getOption = fn($option, $default) => $option === 'options_external_content_sources' ? '1' : $default;
+        $getOptions = fn($names) => array_intersect_key($options, array_flip($names));
+        $wpService = new FakeWpService(['getOption' => $getOption, 'getOptions' => $getOptions]);
+
+        $definition = (new SourceConfigFactory($this->getSchemaDataConfig(), $wpService))->create()[0]->getFilterDefinition();
+        $ruleSets = $definition->getRuleSets();
+
+        $this->assertSame(Relation::AND, $definition->getRelation());
+
+        $this->assertCount(2, $ruleSets);
+        $this->assertSame(Relation::OR, $ruleSets[0]->getRelation());
+        $this->assertSame(Relation::OR, $ruleSets[1]->getRelation());
+        $this->assertSame(['@type', 'name'], array_map(fn($rule) => $rule->getPropertyPath(), $ruleSets[0]->getRules()));
+        $this->assertSame(Operator::NOT_CONTAINS, $ruleSets[0]->getRules()[1]->getOperator());
+        $this->assertSame('ExhibitionEvent', $ruleSets[1]->getRules()[0]->getValue());
+        $this->assertCount(1, $ruleSets[1]->getRules());
+    }
+
+    #[TestDox('a source without filter groups gets a filter definition without rule sets')]
+    public function testSourceWithoutFilterGroupsHasNoRuleSets(): void
+    {
+        $getOption = fn($option, $default) => $option === 'options_external_content_sources' ? '1' : $default;
+        $getOptions = fn($names) => ['options_external_content_sources_0_post_type' => 'test_post_type'];
+        $wpService = new FakeWpService(['getOption' => $getOption, 'getOptions' => $getOptions]);
+
+        $sourceConfigs = (new SourceConfigFactory($this->getSchemaDataConfig(), $wpService))->create();
+
+        $this->assertSame([], $sourceConfigs[0]->getFilterDefinition()->getRuleSets());
+        $this->assertCount(1, $wpService->methodCalls['getOptions']);
+    }
+
+    #[TestDox('legacy rules are used until the upgrade has stored filter groups')]
+    public function testLegacyRulesAreUsedWhenFiltersAreMissing(): void
+    {
+        $options = [
+            'options_external_content_sources'                          => '2',
+            'options_external_content_sources_0_rules'                  => '2',
+            'options_external_content_sources_0_rules_relation'         => 'AND',
+            'options_external_content_sources_0_rules_0_property_path'  => '@type',
+            'options_external_content_sources_0_rules_0_operator'       => 'EQUALS',
+            'options_external_content_sources_0_rules_0_value'          => 'Event',
+            'options_external_content_sources_0_rules_1_property_path'  => 'name',
+            'options_external_content_sources_0_rules_1_operator'       => 'NOT_CONTAINS',
+            'options_external_content_sources_0_rules_1_value'          => 'cancelled',
+            'options_external_content_sources_1_rules'                  => '1',
+            'options_external_content_sources_1_rules_0_property_path'  => 'ignored',
+            'options_external_content_sources_1_filters'                => [],
+        ];
+        $getOption = fn($option, $default) => $options[$option] ?? $default;
+        // Like get_options(), missing options are false.
+        $getOptions = fn($names) => array_map(fn($name) => $options[$name] ?? false, array_combine($names, $names));
+        $wpService = new FakeWpService(['getOption' => $getOption, 'getOptions' => $getOptions]);
+
+        $sourceConfigs = (new SourceConfigFactory($this->getSchemaDataConfig(), $wpService))->create();
+        $ruleSets = $sourceConfigs[0]->getFilterDefinition()->getRuleSets();
+
+        $this->assertCount(2, $ruleSets);
+        $this->assertSame('@type', $ruleSets[0]->getRules()[0]->getPropertyPath());
+        $this->assertSame(Operator::NOT_CONTAINS, $ruleSets[1]->getRules()[0]->getOperator());
+        $this->assertSame([], $sourceConfigs[1]->getFilterDefinition()->getRuleSets(), 'Saved filters win over legacy rules.');
+    }
+
+    #[TestDox('a filter group without rules becomes an empty rule set')]
+    public function testFilterGroupWithoutRulesBecomesEmptyRuleSet(): void
+    {
+        $definition = (new SourceConfigFactory($this->getSchemaDataConfig(), new FakeWpService()))
+            ->getFilterDefinitionFromNamedSettings([[]]);
+
+        $this->assertCount(1, $definition->getRuleSets());
+        $this->assertSame([], $definition->getRuleSets()[0]->getRules());
+    }
+
     #[TestDox('returned $sourceConfig contains schema type')]
     public function testReturnedSourceConfigContainsSchemaType()
     {
@@ -146,21 +228,18 @@ class SourceConfigFactoryTest extends TestCase
     public function testWordOperatorsAreAvailableInSettingsAndMappedToRules(): void
     {
         $factory = new SourceConfigFactory($this->getSchemaDataConfig(), new FakeWpService());
-        $choices = $this->getAcfFields()[0]['fields'][0]['sub_fields'];
-        $rules = array_values(array_filter($choices, fn($field) => $field['name'] === 'rules'))[0];
-        $operatorField = array_values(array_filter($rules['sub_fields'], fn($field) => $field['name'] === 'operator'))[0];
 
         foreach (['CONTAINS' => Operator::CONTAINS, 'NOT_CONTAINS' => Operator::NOT_CONTAINS] as $name => $operator) {
             $definition = $factory->getFilterDefinitionFromNamedSettings([
-                ['property_path' => 'name', 'value' => 'art', 'operator' => $name],
-            ], 'OR');
+                [['property_path' => 'name', 'value' => 'art', 'operator' => $name]],
+            ]);
 
-            $this->assertArrayHasKey($name, $operatorField['choices']);
+            $this->assertContains($name, FilterRulesValue::OPERATORS);
             $this->assertSame($operator, $definition->getRuleSets()[0]->getRules()[0]->getOperator());
         }
     }
 
-    public function testPhpAndJsonOperatorFieldsHaveMatchingChoicesAndInstructions(): void
+    public function testPhpAndJsonFieldsAreIdentical(): void
     {
         $script = <<<'PHP'
             function __($text, $domain = '') { return $text; }
@@ -184,16 +263,7 @@ class SourceConfigFactoryTest extends TestCase
         $this->assertSame(0, $exitCode, $errors);
         $phpGroup = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
         $jsonGroup = $this->getAcfFields()[0];
-        $getOperatorField = static function (array $group): array {
-            $sourceFields = $group['fields'][0]['sub_fields'];
-            $rules = array_values(array_filter($sourceFields, fn($field) => $field['name'] === 'rules'))[0];
-            return array_values(array_filter($rules['sub_fields'], fn($field) => $field['name'] === 'operator'))[0];
-        };
-        $phpOperator = $getOperatorField($phpGroup);
-        $jsonOperator = $getOperatorField($jsonGroup);
-
-        $this->assertSame($jsonOperator['choices'], $phpOperator['choices']);
-        $this->assertSame($jsonOperator['instructions'], $phpOperator['instructions']);
+        $this->assertSame($jsonGroup['fields'], $phpGroup['fields']);
     }
 
     private function getSchemaDataConfig(): SchemaDataConfigInterface
@@ -229,10 +299,9 @@ class SourceConfigFactoryTest extends TestCase
             'options_external_content_sources_0_source_typesense_host' => 'test_host',
             'options_external_content_sources_0_source_typesense_port' => 'test_port',
             'options_external_content_sources_0_source_typesense_collection' => 'test_collection',
-            'options_external_content_sources_0_rules' => '1',
-            'options_external_content_sources_0_rules_0_property_path' => 'test_property_path',
-            'options_external_content_sources_0_rules_0_operator' => 'test_operator',
-            'options_external_content_sources_0_rules_0_value' => 'test_value',
+            'options_external_content_sources_0_filters' => [
+                [['property_path' => 'test_property_path', 'operator' => 'test_operator', 'value' => 'test_value']],
+            ],
         ];
     }
 }

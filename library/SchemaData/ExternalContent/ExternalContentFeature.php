@@ -9,6 +9,7 @@ use Municipio\ProgressReporter\HttpHeader\HttpHeader;
 use Municipio\ProgressReporter\OutputBuffer\OutputBuffer;
 use Municipio\ProgressReporter\UI\AdminProgressActionButton;
 use Municipio\SchemaData\Config\SchemaDataConfigInterface;
+use Municipio\SchemaData\ExternalContent\Acf\FilterRulesField;
 use Municipio\SchemaData\ExternalContent\Config\SourceConfigFactory as ConfigSourceConfigFactory;
 use Municipio\SchemaData\ExternalContent\Cron\AllowCronToEditPosts;
 use Municipio\SchemaData\ExternalContent\ModifyPostTypeArgs\DisableEditingOfPostTypeUsingExternalContentSource;
@@ -18,6 +19,7 @@ use Municipio\SchemaData\ExternalContent\UI\HideSyncedMediaFromAdminMediaLibrary
 use Municipio\SchemaData\ExternalContent\WpPostArgsFromSchemaObject\ThumbnailDecorator;
 use WpCronService\WpCronJobManager;
 use WpService\WpService;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * Enables the External Content feature in WordPress.
@@ -31,12 +33,14 @@ class ExternalContentFeature
      * @param AcfService $acfService The ACF service instance.
      * @param AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar The ACF field content modifier registrar.
      * @param SchemaDataConfigInterface $schemaDataConfig The schema data config.
+     * @param EnqueueManagerInterface $enqueue Enqueues the assets of the filter rules field type.
      */
     public function __construct(
         private WpService $wpService,
         private AcfService $acfService,
         private AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar,
-        private SchemaDataConfigInterface $schemaDataConfig
+        private SchemaDataConfigInterface $schemaDataConfig,
+        private EnqueueManagerInterface $enqueue,
     ) {
     }
 
@@ -80,6 +84,7 @@ class ExternalContentFeature
         $postTypeSyncInProgress = new \Municipio\SchemaData\ExternalContent\SyncHandler\SyncInProgress\PostTypeSyncInProgress($this->wpService);
 
         $this->setupAcfExport();
+        $this->setupFilterRulesFieldType();
         $this->setupOptionsPage();
         $this->setupFieldModifiers();
         $this->setupUIButtons($sourceConfigs);
@@ -182,6 +187,16 @@ class ExternalContentFeature
         $this->wpService->addFilter('Municipio/AcfExportManager/autoExport', function (array $autoExportIds) {
             $autoExportIds['external-content-settings'] = 'group_66d94ae935cfb';
             return $autoExportIds;
+        });
+    }
+
+    /**
+     * Register the ACF field type for filter rules.
+     */
+    private function setupFilterRulesFieldType(): void
+    {
+        $this->wpService->addAction('acf/include_field_types', function () {
+            acf_register_field_type(new FilterRulesField($this->wpService, $this->enqueue));
         });
     }
 

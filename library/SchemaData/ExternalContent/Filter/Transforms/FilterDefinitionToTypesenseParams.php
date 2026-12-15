@@ -47,7 +47,7 @@ class FilterDefinitionToTypesenseParams implements FilterDefinitionToString
         }
 
         $expressions = array_map(fn(RuleSet $ruleSet) => $this->formatRuleSet($ruleSet), $ruleSets);
-        $expression  = $this->combine($expressions, Relation::OR);
+        $expression  = $this->combine($expressions, $filterDefinition->getRelation());
 
         if ($expression === true) {
             return '';

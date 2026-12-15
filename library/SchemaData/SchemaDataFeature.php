@@ -30,6 +30,7 @@ use WpCronService\WpCronJob\WpCronJob;
 use WpCronService\WpCronJobManager;
 use wpdb;
 use WpService\WpService;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * Enables the Schema Data feature in WordPress.
@@ -54,6 +55,7 @@ class SchemaDataFeature
         private SchemaDataConfigInterface $schemaDataConfig,
         private wpdb $wpdb,
         private PostObjectFromWpPostFactoryInterface $postObjectFactory,
+        private EnqueueManagerInterface $enqueue,
     ) {}
 
     /**
@@ -218,6 +220,7 @@ class SchemaDataFeature
             $this->acfService,
             $this->acfFieldContentModifierRegistrar,
             $this->schemaDataConfig,
+            $this->enqueue,
         ))->enable();
     }
 
