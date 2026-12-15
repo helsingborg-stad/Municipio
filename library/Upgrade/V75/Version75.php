@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\Upgrade\V75;
 
-use Municipio\SchemaData\ExternalContent\Acf\FilterRulesValue;
+use Municipio\SchemaData\ExternalContent\Config\LegacyFilterRules;
 use Municipio\Upgrade\VersionInterface;
 use WpService\Contracts\DeleteOption;
 use WpService\Contracts\GetOption;
@@ -21,8 +21,7 @@ use WpService\Contracts\UpdateOption;
  */
 class Version75 implements VersionInterface
 {
-    private const SOURCES           = 'options_external_content_sources';
-    private const RULE_SUB_FIELDS   = ['property_path', 'operator', 'value'];
+    private const SOURCES = 'options_external_content_sources';
     private const FILTERS_FIELD_KEY = 'field_6940a1c2e3f60';
 
     /**
@@ -57,44 +56,17 @@ class Version75 implements VersionInterface
      */
     private function migrateSource(string $prefix): void
     {
-        $nbrOfLegacyRules = intval($this->wpService->getOption("{$prefix}_rules", 0));
+        $legacyFilterRules = new LegacyFilterRules($this->wpService);
+        $groups            = $legacyFilterRules->getFilterGroups($prefix);
 
-        if ($this->wpService->getOption("{$prefix}_filters", false) === false && $nbrOfLegacyRules > 0) {
-            $rules    = $this->getLegacyRules($prefix, $nbrOfLegacyRules);
-            $relation = $this->wpService->getOption("{$prefix}_rules_relation", 'OR');
-            $groups   = FilterRulesValue::normalize(
-                $relation === 'AND' ? array_map(static fn(array $rule) => [$rule], $rules) : [$rules]
-            );
-
+        if ($groups !== null && $this->wpService->getOption("{$prefix}_filters", false) === false) {
             $this->writeField("{$prefix}_filters", $groups, self::FILTERS_FIELD_KEY);
         }
 
-        $this->deleteLegacyOptions($prefix, $nbrOfLegacyRules);
-    }
-
-    /**
-     * Reads the legacy rules of a source.
-     *
-     * @param string $prefix The option name prefix of the source row.
-     * @param int $nbrOfRules The number of legacy rules.
-     * @return array<array<string, mixed>> The rules, keyed by sub field name.
-     */
-    private function getLegacyRules(string $prefix, int $nbrOfRules): array
-    {
-        $rules = [];
-
-        for ($ruleIndex = 0; $ruleIndex < $nbrOfRules; $ruleIndex++) {
-            $rule = [];
-            foreach (self::RULE_SUB_FIELDS as $subField) {
-                $value = $this->wpService->getOption("{$prefix}_rules_{$ruleIndex}_{$subField}", false);
-                if ($value !== false) {
-                    $rule[$subField] = $value;
-                }
-            }
-            $rules[] = $rule;
+        foreach ($legacyFilterRules->getOptionNames($prefix) as $name) {
+            $this->wpService->deleteOption($name);
+            $this->wpService->deleteOption("_{$name}");
         }
-
-        return $rules;
     }
 
     /**
@@ -126,28 +98,6 @@ class Version75 implements VersionInterface
             && $this->wpService->getOption($name, null) != $value
         ) {
             throw new \RuntimeException("Could not migrate external content filter option {$name}.");
-        }
-    }
-
-    /**
-     * Deletes the legacy rule options of a source and their ACF field key references.
-     *
-     * @param string $prefix The option name prefix of the source row.
-     * @param int $nbrOfRules The number of legacy rules.
-     */
-    private function deleteLegacyOptions(string $prefix, int $nbrOfRules): void
-    {
-        $names = ["{$prefix}_rules", "{$prefix}_rules_relation"];
-
-        for ($ruleIndex = 0; $ruleIndex < $nbrOfRules; $ruleIndex++) {
-            foreach (self::RULE_SUB_FIELDS as $subField) {
-                $names[] = "{$prefix}_rules_{$ruleIndex}_{$subField}";
-            }
-        }
-
-        foreach ($names as $name) {
-            $this->wpService->deleteOption($name);
-            $this->wpService->deleteOption("_{$name}");
         }
     }
 }

@@ -172,6 +172,37 @@ class SourceConfigFactoryTest extends TestCase
         $this->assertCount(1, $wpService->methodCalls['getOptions']);
     }
 
+    #[TestDox('legacy rules are used until the upgrade has stored filter groups')]
+    public function testLegacyRulesAreUsedWhenFiltersAreMissing(): void
+    {
+        $options = [
+            'options_external_content_sources'                          => '2',
+            'options_external_content_sources_0_rules'                  => '2',
+            'options_external_content_sources_0_rules_relation'         => 'AND',
+            'options_external_content_sources_0_rules_0_property_path'  => '@type',
+            'options_external_content_sources_0_rules_0_operator'       => 'EQUALS',
+            'options_external_content_sources_0_rules_0_value'          => 'Event',
+            'options_external_content_sources_0_rules_1_property_path'  => 'name',
+            'options_external_content_sources_0_rules_1_operator'       => 'NOT_CONTAINS',
+            'options_external_content_sources_0_rules_1_value'          => 'cancelled',
+            'options_external_content_sources_1_rules'                  => '1',
+            'options_external_content_sources_1_rules_0_property_path'  => 'ignored',
+            'options_external_content_sources_1_filters'                => [],
+        ];
+        $getOption = fn($option, $default) => $options[$option] ?? $default;
+        // Like get_options(), missing options are false.
+        $getOptions = fn($names) => array_map(fn($name) => $options[$name] ?? false, array_combine($names, $names));
+        $wpService = new FakeWpService(['getOption' => $getOption, 'getOptions' => $getOptions]);
+
+        $sourceConfigs = (new SourceConfigFactory($this->getSchemaDataConfig(), $wpService))->create();
+        $ruleSets = $sourceConfigs[0]->getFilterDefinition()->getRuleSets();
+
+        $this->assertCount(2, $ruleSets);
+        $this->assertSame('@type', $ruleSets[0]->getRules()[0]->getPropertyPath());
+        $this->assertSame(Operator::NOT_CONTAINS, $ruleSets[1]->getRules()[0]->getOperator());
+        $this->assertSame([], $sourceConfigs[1]->getFilterDefinition()->getRuleSets(), 'Saved filters win over legacy rules.');
+    }
+
     #[TestDox('a filter group without rules becomes an empty rule set')]
     public function testFilterGroupWithoutRulesBecomesEmptyRuleSet(): void
     {

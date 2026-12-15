@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Municipio\SchemaData\ExternalContent\Acf;
 
+use Municipio\SchemaData\ExternalContent\Config\LegacyFilterRules;
 use WpService\Contracts\__;
 use WpService\Contracts\EscAttr;
 use WpService\Contracts\EscHtml;
+use WpService\Contracts\GetOption;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
@@ -24,7 +26,7 @@ class FilterRulesField extends \acf_field
      * Constructor.
      */
     public function __construct(
-        private EscAttr&EscHtml&__ $wpService,
+        private EscAttr&EscHtml&GetOption&__ $wpService,
         private EnqueueManagerInterface $enqueue,
     ) {
         $this->name     = self::TYPE;
@@ -170,10 +172,37 @@ class FilterRulesField extends \acf_field
 
     /**
      * Normalizes the value when it is loaded.
+     *
+     * Until the V75 upgrade has run, the rules are only stored in the legacy format.
+     * They are shown converted to groups, so saving the settings keeps them.
      */
     public function load_value($value, $postId, $field) // phpcs:ignore PSR1.Methods.CamelCapsMethodName
     {
+        if ($value === null) {
+            $value = $this->getLegacyFilterGroups($postId, $field) ?? [];
+        }
+
         return FilterRulesValue::normalize($value);
+    }
+
+    /**
+     * Gets the legacy rules of the source row the field belongs to, as filter rule groups.
+     *
+     * @param mixed $postId The ACF post id.
+     * @param array $field The field, named after its row, e.g. external_content_sources_0_filters.
+     * @return array|null The groups, or null if there are no legacy rules.
+     */
+    private function getLegacyFilterGroups(mixed $postId, array $field): ?array
+    {
+        $name   = (string) ($field['name'] ?? '');
+        $suffix = '_filters';
+
+        if (!in_array($postId, ['option', 'options'], true) || !str_ends_with($name, $suffix)) {
+            return null;
+        }
+
+        return (new LegacyFilterRules($this->wpService))
+            ->getFilterGroups('options_' . substr($name, 0, -strlen($suffix)));
     }
 
     /**

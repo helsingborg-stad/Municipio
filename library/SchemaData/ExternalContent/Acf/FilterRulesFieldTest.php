@@ -65,6 +65,33 @@ class FilterRulesFieldTest extends TestCase
         $this->assertSame([], $field->update_value('', 'options', []));
     }
 
+    #[TestDox('a source without stored filters shows its legacy rules as groups')]
+    public function testLoadsLegacyRulesWhenNoValueIsStored(): void
+    {
+        $options = [
+            'options_external_content_sources_1_rules'                 => '2',
+            'options_external_content_sources_1_rules_0_property_path' => '@type',
+            'options_external_content_sources_1_rules_0_operator'      => 'EQUALS',
+            'options_external_content_sources_1_rules_0_value'         => 'Event',
+            'options_external_content_sources_1_rules_1_property_path' => 'name',
+            'options_external_content_sources_1_rules_1_operator'      => 'CONTAINS',
+            'options_external_content_sources_1_rules_1_value'         => 'art',
+        ];
+        $field = $this->field(fn($option, $default = false) => $options[$option] ?? $default);
+        $acfField = ['name' => 'external_content_sources_1_filters'];
+
+        $this->assertSame(
+            [[
+                ['property_path' => '@type', 'operator' => 'EQUALS', 'value' => 'Event'],
+                ['property_path' => 'name', 'operator' => 'CONTAINS', 'value' => 'art'],
+            ]],
+            $field->load_value(null, 'options', $acfField)
+        );
+        $this->assertSame([], $field->load_value([], 'options', $acfField), 'A stored value wins.');
+        $this->assertSame([], $field->load_value(null, 123, $acfField), 'Only option pages have legacy rules.');
+        $this->assertSame([], $field->load_value(null, 'options', ['name' => 'external_content_sources_0_filters']));
+    }
+
     #[TestDox('a rule without a property path fails validation')]
     public function testValidatesPropertyPaths(): void
     {
@@ -90,14 +117,15 @@ class FilterRulesFieldTest extends TestCase
         $this->assertSame(['css/external-content-filter-rules.css', 'js/external-content-filter-rules.js'], $added);
     }
 
-    private function field(): FilterRulesField
+    private function field(?callable $getOption = null): FilterRulesField
     {
-        return new FilterRulesField($this->wpService(), $this->createMock(EnqueueManagerInterface::class));
+        return new FilterRulesField($this->wpService($getOption), $this->createMock(EnqueueManagerInterface::class));
     }
 
-    private function wpService(): FakeWpService
+    private function wpService(?callable $getOption = null): FakeWpService
     {
         return new FakeWpService([
+            'getOption' => $getOption ?? fn($option, $default = false) => $default,
             '__' => fn(string $text) => $text,
             'escAttr' => fn(string $text) => htmlspecialchars($text, ENT_QUOTES),
             'escHtml' => fn(string $text) => htmlspecialchars($text, ENT_QUOTES),

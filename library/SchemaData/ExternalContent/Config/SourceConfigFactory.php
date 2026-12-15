@@ -204,6 +204,12 @@ class SourceConfigFactory
             }
         }
 
+        // Until the V75 upgrade has run, the filter rules are only stored in the legacy format.
+        if (($rowSettings['filters'] ?? false) === false) {
+            $rowSettings['filters'] = (new LegacyFilterRules($this->wpService))
+                ->getFilterGroups("{$groupName}_{$rowIndex}") ?? [];
+        }
+
         return $rowSettings;
     }
 }
