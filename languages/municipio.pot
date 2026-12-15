@@ -31599,3 +31599,15 @@ msgstr ""
 msgctxt "block description"
 msgid "A block to display a list of posts."
 msgstr ""
+
+#: Modularity/templates/options/partials/modularity-core-options.php
+msgid "Module editors"
+msgstr ""
+
+#: Modularity/source/php/Editor/ModuleEditors.php
+msgid "Classic editor"
+msgstr ""
+
+#: Modularity/source/php/Editor/ModuleEditors.php
+msgid "Frontend editor"
+msgstr ""

@@ -8,7 +8,6 @@ class InlayList extends \Modularity\Module
 {
     public $slug = 'inlaylist';
     public $supports = [];
-    public $isBlockCompatible = true;
 
     public function init()
     {

@@ -50,6 +50,6 @@ final class FragmentCacheRequestPolicy
 
     private function mayChangeMarkup(string $name): bool
     {
-        return stripos($name, self::MODULE_PARAMETER_PREFIX) === 0 || in_array($name, $this->registeredQueryVars, true);
+        return $name === 'frontend-edit' || stripos($name, self::MODULE_PARAMETER_PREFIX) === 0 || in_array($name, $this->registeredQueryVars, true);
     }
 }

@@ -1,3 +1,11 @@
+<?php
+$pageId = (int) (\Modularity\Editor::$isEditing['id'] ?? 0);
+$frontendUrl = \Modularity\Editor\FrontendEditor::url($pageId);
+if ($frontendUrl) : ?>
+    <p><a class="button" href="<?php echo esc_url($frontendUrl); ?>">
+        <?php esc_html_e('The new editing experience', 'municipio'); ?>
+    </a><br><small><?php esc_html_e('Layout changes save immediately.', 'municipio'); ?></small></p>
+<?php endif; ?>
 <p>
     <ul>
         <!-- Page -->

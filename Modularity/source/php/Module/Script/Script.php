@@ -8,7 +8,6 @@ class Script extends \Modularity\Module
 {
     public $slug = 'script';
     public $supports = [];
-    public $isBlockCompatible = true;
 
     public function init()
     {

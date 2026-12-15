@@ -19,7 +19,6 @@
                 'id' => '',
             ),
             'choices' => array(
-                'disabled' => __('Disabled', 'municipio'),
                 'all' => __('All pages', 'municipio'),
                 'template' => __('Only on template (onepage)', 'municipio'),
             ),

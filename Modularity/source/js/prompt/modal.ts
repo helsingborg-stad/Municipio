@@ -1,62 +1,89 @@
-declare const modularityLang: {
-	close: string;
-};
-
-declare const modularityFrontLanguage: {
-	close: string;
-};
+declare const modularityLang: { close: string; modules: string; editModule: string };
+declare const modularityFrontLanguage: { close: string; modules: string; editModule: string };
 
 class Modal {
-	modalContainer: HTMLDivElement | null;
-	body: HTMLElement;
-	isOpen: boolean;
+	modalContainer: HTMLDialogElement | null = null;
 
-	constructor() {
-		this.modalContainer = null;
-		this.body = document.body;
-		this.isOpen = false;
-		this.handleEvents();
+	get isOpen() {
+		return this.modalContainer?.open ?? false;
 	}
 
-	private createModalContent(url: string) {
-		return `
-            <div class="modularity-modal-wrapper">
-                <button class="modularity-modal-close" data-modularity-modal-action="close">&times; ${modularityLang?.close ?? modularityFrontLanguage?.close ?? "Close"}</button>
-                <div class="modularity-modal-spinner-container" id="modularity-iframe-loader"><span class="modularity-modal-spinner"></span></div>
-                <iframe class="modularity-modal-iframe" src="${url}" frameborder="0" allowtransparency></iframe>
-            </div>
-        `;
-	}
+	constructor(private readonly onSave: (id: number) => void) {}
 
-	public open(url: string) {
-		this.modalContainer = document.createElement("div");
-		this.modalContainer.id = "modularity-modal";
-		this.modalContainer.innerHTML = this.createModalContent(url);
-
-		this.body.appendChild(this.modalContainer);
-		this.body.classList.add("modularity-modal-open");
-		this.isOpen = true;
-	}
-
-	private close() {
-		if (this.modalContainer) {
-			this.body.removeChild(this.modalContainer);
-			this.body.classList.remove("modularity-modal-open");
-			this.isOpen = false;
-		}
-	}
-
-	private handleEvents() {
-		this.body.addEventListener("click", (e) => {
-			const target = e.target as HTMLElement;
-			if (
-				target &&
-				target.getAttribute("data-modularity-modal-action") === "close"
-			) {
-				e.preventDefault();
-				this.close();
+	public open(url: string, moduleName?: string, onPublish?: (id: number) => void, placement?: HTMLElement) {
+		this.close();
+		const labels = typeof modularityLang !== "undefined" ? modularityLang :
+			typeof modularityFrontLanguage !== "undefined" ? modularityFrontLanguage : null;
+		const dialog = document.createElement("dialog");
+		dialog.id = "modularity-modal";
+		dialog.setAttribute("aria-labelledby", "modularity-modal-title");
+		dialog.innerHTML = `
+			<div class="modularity-modal-header">
+				<strong id="modularity-modal-title"></strong>
+				<button type="button" class="modularity-modal-close" autofocus>
+					<span aria-hidden="true">×</span>
+				</button>
+			</div>
+			<div class="modularity-modal-wrapper">
+				<div class="modularity-modal-spinner-container"><span class="modularity-modal-spinner"></span></div>
+				<iframe class="modularity-modal-iframe"></iframe>
+			</div>`;
+		const frame = dialog.querySelector("iframe")!;
+		frame.title = moduleName
+			? (labels?.editModule ?? "Edit %s").replace("%s", () => moduleName)
+			: labels?.modules ?? "Modularity";
+		dialog.querySelector("strong")!.textContent = frame.title;
+		frame.addEventListener("load", () => {
+			dialog.querySelector(".modularity-modal-spinner-container")?.remove();
+		}, { once: true });
+		const editorUrl = new URL(url, document.baseURI);
+		if (placement) {
+			const style = getComputedStyle(placement);
+			const width = Math.round(placement.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+			if (width > 0) {
+				editorUrl.searchParams.set("modularity_preview_width", String(width));
+				const heroArea = placement.closest<HTMLElement>("#sidebar-slider-area");
+				if (heroArea && width >= heroArea.clientWidth - 1) {
+					editorUrl.searchParams.set("modularity_full_width", "1");
+				}
 			}
+		}
+		const origin = editorUrl.origin;
+		const receiveSave = (event: MessageEvent) => {
+			if (this.modalContainer !== dialog || event.source !== frame.contentWindow || event.origin !== origin) return;
+			const message = event.data;
+			if (message?.type !== "modularity:saved" || !Number.isSafeInteger(message.id) || message.id <= 0) return;
+			if (onPublish) {
+				if (["publish", "private"].includes(message.status)) onPublish(message.id);
+			} else {
+				window.removeEventListener("message", receiveSave);
+				this.onSave(message.id);
+			}
+		};
+		window.addEventListener("message", receiveSave);
+		dialog.addEventListener("close", () => window.removeEventListener("message", receiveSave), { once: true });
+		frame.src = editorUrl.href;
+
+		const button = dialog.querySelector("button")!;
+		button.append(labels?.close ?? "Close");
+		button.addEventListener("click", () => this.close());
+		dialog.addEventListener("close", () => {
+			if (this.modalContainer === dialog) this.close();
 		});
+
+		this.modalContainer = dialog;
+		document.body.append(dialog);
+		document.body.classList.add("modularity-modal-open");
+		dialog.showModal();
+	}
+
+	public close() {
+		const dialog = this.modalContainer;
+		if (!dialog) return;
+		this.modalContainer = null;
+		dialog.close();
+		dialog.remove();
+		document.body.classList.remove("modularity-modal-open");
 	}
 }
 

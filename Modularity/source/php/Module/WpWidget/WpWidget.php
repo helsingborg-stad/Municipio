@@ -8,7 +8,6 @@ class WpWidget extends \Modularity\Module
 {
     public $slug = 'wpwidget';
     public $supports = ['editor'];
-    public $isBlockCompatible = false;
 
     public function init()
     {
@@ -25,8 +24,8 @@ class WpWidget extends \Modularity\Module
     {
         $data = $this->getFields();
         $data['settings'] = \Modularity\Module\WpWidget\WpWidget::createSettingsArray(
-            $data['mod_standard_widget_type'],
-            $this->ID,
+            $data['mod_standard_widget_type'] ?? '',
+            $this->ID ?: false,
         );
         $data['widgetBefore'] = apply_filters(
             'Modularity/Module/WpWidget/before',

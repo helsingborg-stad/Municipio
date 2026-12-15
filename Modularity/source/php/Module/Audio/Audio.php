@@ -8,7 +8,6 @@ class Audio extends \Modularity\Module
 {
     public $slug = 'audio';
     public $supports = [];
-    public $isBlockCompatible = true;
 
     public function init()
     {

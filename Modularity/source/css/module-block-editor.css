@@ -1,0 +1,60 @@
+@media (min-width: 782px) {
+    .interface-interface-skeleton__sidebar:has(.editor-sidebar) {
+        width: 50%;
+    }
+
+    /* Gutenberg sets inline pixel widths on both layers during transitions. */
+    .interface-interface-skeleton__sidebar .interface-complementary-area__fill:has(.editor-sidebar),
+    .interface-interface-skeleton__sidebar .interface-complementary-area.editor-sidebar {
+        width: 100% !important;
+    }
+}
+
+html:has(body.modularity-embedded-editor) {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.modularity-embedded-editor #wpadminbar,
+.modularity-embedded-editor #adminmenumain,
+.modularity-embedded-editor #wpfooter {
+    display: none;
+}
+
+.modularity-embedded-editor #wpcontent {
+    margin-inline-start: 0;
+}
+
+body.modularity-embedded-editor .interface-interface-skeleton {
+    inset: 0;
+}
+
+.modularity-embedded-editor .editor-header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modularity-embedded-editor .editor-header__back-button,
+.modularity-embedded-editor .editor-header__toolbar,
+.modularity-embedded-editor .editor-header__center {
+    display: none;
+}
+
+/* Fit the padded canvas without reducing the measured module width. */
+@supports (width: 1cqw) and (transform: scale(tan(atan2(1px, 1px)))) {
+    .modularity-sized-preview .block-editor-iframe__container {
+        container: modularity-preview / inline-size;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .modularity-sized-preview .block-editor-iframe__scale-container:not(.is-zoomed-out) {
+        --preview-scale: min(1, tan(atan2(100cqw, var(--modularity-preview-width))));
+        flex: none;
+        width: var(--modularity-preview-width);
+        height: calc(100% / var(--preview-scale));
+        transform: scale(var(--preview-scale));
+        transform-origin: top center;
+    }
+}

@@ -83,6 +83,10 @@ class Thickbox
      */
     public function enqueue()
     {
+        if (get_current_screen()->is_block_editor() && get_post_type_object(get_current_screen()->post_type)?->rest_controller_class === ModuleRestController::class) {
+            return;
+        }
+
         $this->wpEnqueue->add('js/modularity-editor-modal.js', [], '1.0.0', true)->add(
             'css/modularity-thickbox-edit.css',
         );

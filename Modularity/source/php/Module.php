@@ -116,10 +116,10 @@ class Module
     public $isDeprecated = false;
 
     /**
-     * Will the module work as a block?
-     * @var boolean
+     * @deprecated Only catches legacy assignments during init() without creating
+     * a dynamic property on PHP 8.2+. All modules support blocks.
      */
-    public $isBlockCompatible = true;
+    public $isBlockCompatible = null;
 
     /**
      * A field to replace the post title if module is used as a block.

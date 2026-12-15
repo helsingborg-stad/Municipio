@@ -404,7 +404,8 @@ Module.prototype.handleEvents = function () {
 
 			editingModule = $(e.target).closest("li");
 
-			lModularity.Prompt.Modal.open($(e.target).closest("a").attr("href"));
+			const name = editingModule.find(".modularity-module-name > strong").text().trim();
+			lModularity.Prompt.Modal.open(el.attr("href"), name);
 		}).bind(this),
 	);
 };

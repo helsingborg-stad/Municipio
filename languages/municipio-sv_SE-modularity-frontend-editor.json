@@ -1,0 +1,140 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "lang": "sv_SE",
+        "plural-forms": "nplurals=2; plural=(n != 1);"
+      },
+      "Add module": [
+        "Lägg till modul"
+      ],
+      "Area settings": [
+        "Områdesinställningar"
+      ],
+      "Auto width": [
+        "Automatisk bredd"
+      ],
+      "Changes save automatically": [
+        "Ändringar sparas automatiskt"
+      ],
+      "Close": [
+        "Stäng"
+      ],
+      "Dashed areas are empty": [
+        "Streckade områden är tomma"
+      ],
+      "Edit": [
+        "Redigera"
+      ],
+      "Empty": [
+        "Tomt"
+      ],
+      "Exit editing": [
+        "Avsluta redigering"
+      ],
+      "Find a module type": [
+        "Sök modultyp"
+      ],
+      "Hidden": [
+        "Dold"
+      ],
+      "Hide global widgets": [
+        "Dölj globala widgetar"
+      ],
+      "Import module": [
+        "Importera modul"
+      ],
+      "Imported modules are shared. Edits appear everywhere they are used.": [
+        "Importerade moduler delas. Ändringar visas på alla sidor där modulen används."
+      ],
+      "More": [
+        "Mer"
+      ],
+      "Module areas": [
+        "Modulområden"
+      ],
+      "Module editing": [
+        "Modulredigering"
+      ],
+      "Modules": [
+        "Moduler"
+      ],
+      "Move down": [
+        "Flytta ned"
+      ],
+      "Move to area": [
+        "Flytta till område"
+      ],
+      "Move to…": [
+        "Flytta till…"
+      ],
+      "Move up": [
+        "Flytta upp"
+      ],
+      "Next": [
+        "Nästa"
+      ],
+      "No enabled areas": [
+        "Inga aktiverade områden"
+      ],
+      "No matching module types.": [
+        "Inga matchande modultyper."
+      ],
+      "No modules": [
+        "Inga moduler"
+      ],
+      "No modules found.": [
+        "Inga moduler hittades."
+      ],
+      "Page content": [
+        "Sidinnehåll"
+      ],
+      "Place modules before widgets": [
+        "Visa moduler före widgetar"
+      ],
+      "Placement": [
+        "Placering"
+      ],
+      "Previous": [
+        "Föregående"
+      ],
+      "Reload and try again.": [
+        "Ladda om sidan och försök igen."
+      ],
+      "Remove": [
+        "Ta bort"
+      ],
+      "Remove this placement? The module will remain in the library.": [
+        "Ta bort modulen från området? Den finns kvar i biblioteket."
+      ],
+      "Saving…": [
+        "Sparar…"
+      ],
+      "Search existing modules": [
+        "Sök bland befintliga moduler"
+      ],
+      "Searching…": [
+        "Söker…"
+      ],
+      "Width": [
+        "Bredd"
+      ],
+      "module": [
+        "modul"
+      ],
+      "modules": [
+        "moduler"
+      ],
+      "← Back": [
+        "← Tillbaka"
+      ],
+      "Show module": [
+        "Visa modul"
+      ],
+      "Hide module": [
+        "Dölj modul"
+      ]
+    }
+  }
+}

@@ -16,7 +16,6 @@
                 "id": ""
             },
             "choices": {
-                "disabled": "Disabled",
                 "all": "All pages",
                 "template": "Only on template (onepage)"
             },

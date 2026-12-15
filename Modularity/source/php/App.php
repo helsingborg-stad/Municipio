@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modularity;
 
+use Modularity\Editor\ModuleEditors;
 use Modularity\Helper\FragmentCache\FragmentStoreFactory;
 use Modularity\Private\PrivateAcfFields;
 use Municipio\Helper\WpService;
@@ -49,13 +50,10 @@ class App
         new Ajax();
         new Options\General();
 
-        $upgradeInstance = new Upgrade();
-        new WpCli($upgradeInstance);
-
-        $archivesAdminPage = new Options\ArchivesAdminPage();
-        $archivesAdminPage->addHooks();
-        $optionsForSingleViews = new Options\SingleAdminPage();
-        $optionsForSingleViews->addHooks();
+        if (ModuleEditors::enabled(ModuleEditors::CLASSIC)) {
+            (new Options\ArchivesAdminPage())->addHooks();
+            (new Options\SingleAdminPage())->addHooks();
+        }
 
         // Rest Controllers
         $modulesRestController = new Api\V1\Modules($this->wpUtilService);
@@ -64,6 +62,9 @@ class App
         self::$moduleManager = new ModuleManager($this->wpUtilService);
 
         $this->editor = new Editor($this->wpEnqueue);
+        if (ModuleEditors::enabled(ModuleEditors::FRONTEND)) {
+            new Editor\FrontendEditor($this->editor);
+        }
         $fragmentStore = (new FragmentStoreFactory(WpService::get(), WpService::get()))->create();
         self::$display = new Display($this->wpUtilService, $fragmentStore);
 
@@ -172,14 +173,11 @@ class App
                     return;
                 }
 
-                $wp_admin_bar->add_node([
-                    'id' => 'modularity_editor',
-                    'title' => __('Edit', 'modularity') . ' ' . strtolower(__('Modules', 'municipio')),
-                    'href' => $editorLink,
-                    'meta' => [
-                        'class' => 'modularity-editor-icon',
-                    ],
-                ]);
+                $frontend = Editor\FrontendEditor::url(Editor\FrontendEditor::ownerId());
+                $classic = ModuleEditors::enabled(ModuleEditors::CLASSIC) ? $editorLink : null;
+                foreach (ModuleEditors::adminBarNodes($classic, $frontend) as $node) {
+                    $wp_admin_bar->add_node($node);
+                }
             },
             1050,
         );
@@ -244,6 +242,11 @@ class App
     public function enqueueBlockEditor()
     {
         if ($modulesEditorId = \Modularity\Helper\Wp::isGutenbergEditor()) {
+            $this->wpEnqueue->add('js/block-validation.js');
+            $url = ModuleEditors::preferredUrl($modulesEditorId);
+            if (!$url) {
+                return;
+            }
             $this->wpEnqueue
                 ->add(
                     'js/edit-modules-block-editor.js',
@@ -251,11 +254,10 @@ class App
                     null,
                     true,
                 ) // dependencies
-                ->add('js/block-validation.js')
                 ->with()
                 ->translation('modularityBlockEditor', [
                     'editModulesLinkLabel' => __('Edit Modules', 'municipio'),
-                    'editModulesLinkHref' => admin_url('options.php?page=modularity-editor&id=' . $modulesEditorId),
+                    'editModulesLinkHref' => $url,
                 ]);
         }
     }
@@ -351,12 +353,14 @@ class App
     {
         return [
             'langvisibility' => __('Toggle visibility', 'municipio'),
+            'editModule' => __('Edit %s', 'municipio'),
             'langedit' => __('Edit', 'municipio'),
             'langimport' => __('Import', 'municipio'),
             'langremove' => __('Remove', 'municipio'),
             'langhide' => __('Hide module', 'municipio'),
             'actionRemove' => __('Are you sure you want to remove this module?', 'municipio'),
             'isSaving' => __('Saving…', 'municipio'),
+            'modules' => __('Modules', 'municipio'),
             'close' => __('Close', 'municipio'),
             'width' => __('Width', 'municipio'),
             'widthOptions' => $this->editor->getWidthOptions(),

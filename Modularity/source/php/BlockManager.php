@@ -6,7 +6,6 @@ namespace Modularity;
 
 use Modularity\Helper\Cache;
 use Modularity\Helper\FragmentCache\BlockFragmentInput;
-use Modularity\Helper\FragmentCache\FragmentCacheRequestPolicy;
 use Modularity\Helper\FragmentCache\FragmentStoreInterface;
 use WpUtilService\WpUtilServiceInterface;
 
@@ -26,6 +25,7 @@ class BlockManager
         private ?FragmentStoreInterface $fragmentStore = null,
     ) {
         add_filter('block_categories_all', [$this, 'filterCategories'], 10, 2);
+        add_filter('acf/load_field_group', [Editor\ModuleBlockEditor::class, 'addLocations'], 11);
         add_filter('acf/load_field_group', [$this, 'addLocationRule']);
 
         add_action('init', [$this, 'addBlockFieldGroup']);
@@ -130,7 +130,11 @@ class BlockManager
         $metaLang = get_post_meta(get_the_ID() ?: 0, 'lang', true);
         $siteLanguage = strtolower(get_bloginfo('language'));
         $pageLanguage = is_string($metaLang) ? strtolower($metaLang) : $siteLanguage;
-        $blockLanguage = !empty($block['attrs']['data']['lang']) ? strtolower($block['attrs']['data']['lang']) : $pageLanguage;
+        $placement = $block['modularityPlacement'] ?? null;
+        $language = $placement instanceof ModulePlacement
+            ? $placement->language()
+            : ($block['attrs']['data']['lang'] ?? '');
+        $blockLanguage = $language ? strtolower($language) : $pageLanguage;
 
         if (!in_array($blockLanguage, [$siteLanguage, $pageLanguage]) && $blockLanguage != 'auto') {
             $blockContent = '<div lang="' . htmlspecialchars($blockLanguage, ENT_QUOTES, 'UTF-8') . '">' . $blockContent . '</div>';
@@ -225,15 +229,10 @@ class BlockManager
      */
     private function createFragmentCache(?int $postId, array $block, object $module): Cache
     {
-        return new Cache(
+        return Cache::forRender(
             $postId,
-            [
-                BlockFragmentInput::fromBlock($block),
-                $module->ID,
-            ],
-            FragmentCacheRequestPolicy::fromCurrentRequest()->allowsCaching() ? $module->cacheTtl ?? 0 : 0,
-            null,
-            \Municipio\Styleguide\ComponentAssets\WordPressAssetEnqueuer::instance(),
+            [BlockFragmentInput::fromBlock($block), $module->ID],
+            (int) ($module->cacheTtl ?? 0),
             $this->fragmentStore,
         );
     }
@@ -247,8 +246,10 @@ class BlockManager
         $enabledModules = \Modularity\ModuleManager::$enabled;
 
         if (function_exists('acf_register_block_type')) {
+            Editor\ModuleBlockEditor::registerFields();
             foreach ($this->classes as $class) {
-                if (!($class->isBlockCompatible && in_array($class->moduleSlug, $enabledModules))) {
+                if (!isset($class->moduleSlug) || !in_array($class->moduleSlug, $enabledModules)
+                    || !ModuleBlockContent::usesAcf($class->moduleSlug)) {
                     continue;
                 }
 
@@ -270,6 +271,10 @@ class BlockManager
                 ];
 
                 $blockSettings = apply_filters('Modularity/Block/Settings', $blockSettings, $class->slug);
+
+                if (get_post_type_object($class->moduleSlug)?->rest_controller_class === Editor\ModuleRestController::class) {
+                    Editor\ModuleBlockEditor::registerBlock($class->moduleSlug, $blockSettings);
+                }
 
                 if (!acf_register_block_type($blockSettings)) {
                     error_log('Could not create block for with the id of ' . $class->moduleSlug);
@@ -307,7 +312,7 @@ class BlockManager
      */
     public function customBlockData(array $viewData, array $block, object $module)
     {
-        if ('script' === $module->slug) {
+        if ('script' === $module->slug && $block['name'] !== 'acf/mod-script') {
             $viewData['embedContent'] = $block['data']['embed_code'];
         }
         return $viewData;
@@ -441,13 +446,27 @@ class BlockManager
      * The callback used by registerBlocks to render either a block or a notice if validation failed
      * @return void
      */
-    public function renderBlock($block)
+    public function renderBlock($block, $content = '', $isPreview = false, $postId = 0, $wpBlock = null)
     {
         global $post;
 
-        $module = $this->classes[$block['moduleName']];
+        // Display caches the entire placement, including the sidebar wrapper.
+        $placement = $wpBlock->parsed_block['modularityPlacement'] ?? null;
+        if ($placement instanceof ModulePlacement) {
+            echo $placement->renderView($content);
+            return;
+        }
 
-        $cache = $this->createFragmentCache($post->ID ?? null, $block, $module);
+        $module = clone $this->classes[$block['moduleName']];
+
+        if ($isPreview) {
+            $module->cacheTtl = 0;
+            if ($block['name'] === 'acf/' . $module->moduleSlug) {
+                Editor\ModuleBlockEditor::restorePreviewValues($block);
+            }
+        }
+        $ownerId = is_numeric($postId) && $postId > 0 ? (int) $postId : ($post->ID ?? null);
+        $cache = $this->createFragmentCache($ownerId, $block, $module);
 
         if ($cache->start()) { //Start cache
             //Append module data, set default values
@@ -459,6 +478,18 @@ class BlockManager
                 $block['data']['custom_block_title'] ?? $block['data']['field_block_title'] ?? '',
             );
             $module->data['hideTitle'] = $module->data['postTitle'] ? false : true;
+
+            if ($block['name'] === 'acf/' . $module->moduleSlug) {
+                $module->data['postTitle'] = $ownerId && get_post_status($ownerId) !== 'auto-draft'
+                    ? get_post_field('post_title', $ownerId) : '';
+                if ($isPreview && isset($block['modularityPreviewTitle'])) {
+                    $module->data['postTitle'] = sanitize_text_field($block['modularityPreviewTitle']);
+                }
+                if ($block['name'] === 'acf/mod-text') {
+                    $module->data['postContent'] = '<InnerBlocks templateLock="false" template="' . esc_attr(wp_json_encode([['core/paragraph']])) . '" />';
+                }
+                $module->data['hideTitle'] = (bool) get_field('modularity-module-hide-title');
+            }
 
             //Set anchor
             if (!empty($block['anchor'])) {
@@ -492,10 +523,11 @@ class BlockManager
 
             //Filter view data
             $viewData = apply_filters('Modularity/Block/Data', $viewData, $block, $module);
-            $viewData = apply_filters('Modularity/Block/' . $block['name'] . '/Data', $viewData, $block, $module);
+            $name = $block['name'] === 'acf/' . $module->moduleSlug ? 'acf/' . $module->slug : $block['name'];
+            $viewData = apply_filters('Modularity/Block/' . $name . '/Data', $viewData, $block, $module);
 
             if ($this->validateFields($viewData)) {
-                $display = new Display($this->wpUtilService);
+                $display = App::$display ?? new Display($this->wpUtilService);
                 $renderedView = (string) $display->renderView($view, $viewData);
 
                 //If result is empty, display error for admins
@@ -633,6 +665,9 @@ class BlockManager
      */
     public function blockTypeArgs($args)
     {
+        if (str_starts_with($args['name'], 'acf/mod-')) {
+            return $args;
+        }
         $args['supports'] = array_merge($args['supports'], [
             'anchor' => true,
         ]);

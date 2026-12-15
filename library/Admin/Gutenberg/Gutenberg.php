@@ -48,11 +48,14 @@ class Gutenberg
             return $useBlockEditor;
         }
 
-        //Get current mode
-        $gutenbergEditorMode = get_field('gutenberg_editor_mode', 'option') ?? 'disabled';
+        if (str_starts_with($postType, 'mod-')) {
+            return $useBlockEditor;
+        }
 
-        if ($gutenbergEditorMode === 'disabled') {
-            $useBlockEditor = false;
+        //Get current mode
+        $gutenbergEditorMode = get_field('gutenberg_editor_mode', 'option');
+        if ($gutenbergEditorMode !== 'all') {
+            $gutenbergEditorMode = 'template';
         }
 
         if ($gutenbergEditorMode === 'all') {

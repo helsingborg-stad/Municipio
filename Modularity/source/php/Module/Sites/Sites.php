@@ -9,7 +9,6 @@ class Sites extends \Modularity\Module
     public $slug = 'sites';
     public $supports = [];
     public $multisiteOnly = true;
-    public $isBlockCompatible = false;
 
     public function init()
     {
@@ -31,7 +30,7 @@ class Sites extends \Modularity\Module
         }
 
         $sites = get_sites();
-        $includeMainSite = get_field('include_main_site', $this->ID);
+        $includeMainSite = $this->getFields()['include_main_site'] ?? false;
 
         foreach ($sites as $key => &$site) {
             if (!$includeMainSite && is_main_site($site->blog_id)) {

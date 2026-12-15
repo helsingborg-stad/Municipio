@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modularity\Helper;
 
 use Modularity\Helper\FragmentCache\Fragment;
+use Modularity\Helper\FragmentCache\FragmentCacheRequestPolicy;
+use Municipio\Styleguide\ComponentAssets\WordPressAssetEnqueuer;
 use Modularity\Helper\FragmentCache\FragmentHash;
 use Modularity\Helper\FragmentCache\FragmentKey;
 use Modularity\Helper\FragmentCache\FragmentStoreFactory;
@@ -49,6 +51,23 @@ class Cache
         $this->postId = $postId ?? '';
         $this->ttl = is_numeric($ttl) ? (int) $ttl : null;
         $this->hash = (new FragmentHash())->create($module, $cacheGroup);
+    }
+
+    /** Shared cache policy and component asset handling for blocks and placements. */
+    public static function forRender(
+        ?int $ownerId,
+        array $input,
+        int $ttl,
+        ?FragmentStoreInterface $store,
+    ): self {
+        return new self(
+            $ownerId,
+            $input,
+            FragmentCacheRequestPolicy::fromCurrentRequest()->allowsCaching() ? $ttl : 0,
+            null,
+            WordPressAssetEnqueuer::instance(),
+            $store,
+        );
     }
 
     /**

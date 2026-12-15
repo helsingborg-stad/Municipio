@@ -8,7 +8,6 @@ class Search extends \Modularity\Module
 {
     public $slug = 'search';
     public $supports = [];
-    public $isBlockCompatible = true;
 
     public function init()
     {

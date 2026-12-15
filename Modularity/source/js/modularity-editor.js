@@ -23,7 +23,17 @@ if (!parent.Modularity) {
 
 	Modularity.Prompt = Modularity.Prompt || {};
 
-	Modularity.Prompt.Modal = new Modal(Modularity);
+	Modularity.Prompt.Modal = new Modal((id) => {
+		const { Thickbox, Module } = Modularity.Editor;
+		if (Thickbox.postAction === "edit-inline-not-saved") {
+			Modularity.Prompt.Modal.close();
+			window.location.reload();
+		} else if (Module.isEditingModule()) {
+			Thickbox.modulePostCreated(id);
+		} else {
+			Modularity.Prompt.Modal.close();
+		}
+	});
 
 	parent.Modularity = Modularity;
 
@@ -101,7 +111,7 @@ if (!parent.Modularity) {
 			e.preventDefault();
 
 			Modularity.Editor.Thickbox.postAction = "edit-inline-not-saved";
-			Modularity.Prompt.Modal.open($(e.target).closest("a").attr("href"));
+			Modularity.Prompt.Modal.open(e.currentTarget.href, e.currentTarget.dataset.moduleName, undefined, e.currentTarget.parentElement.parentElement);
 		});
 	});
 }

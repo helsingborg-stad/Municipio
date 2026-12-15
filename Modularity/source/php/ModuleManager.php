@@ -160,7 +160,7 @@ class ModuleManager
             $class = $namespace . '\\' . $module;
             $class = new $class(null, [], $this->wpUtilService);
 
-            $this->register($class, $path);
+            $this->register($class);
             self::$blockManager->classes[$class->slug] = $class;
         }
 
@@ -172,10 +172,9 @@ class ModuleManager
     /**
      * Registers a module with all it's components (post types etc)
      * @param  object $class Module class (\Modularity\Module extension)
-     * @param  string $path  Path to module
      * @return string        Module's post type slug
      */
-    public function register($class, string $path = '')
+    public function register($class)
     {
         if (empty($class->slug)) {
             return;
@@ -247,6 +246,20 @@ class ModuleManager
 
         // Register the post type if module is enabled
         if (in_array($postTypeSlug, self::$enabled)) {
+            if (isset($class->isBlockCompatible)) {
+                _doing_it_wrong(
+                    __METHOD__,
+                    sprintf(
+                        /* translators: %s: PHP class of the module. */
+                        __('Remove <code>$isBlockCompatible</code> from <code>%s</code>. All modules must support blocks. This setting is ignored.', 'municipio'),
+                        esc_html(get_class($class)),
+                    ),
+                    '6.90.35',
+                );
+            }
+
+            $editor = new Editor\ModuleBlockEditor($postTypeSlug);
+            $args = $editor->configure($args);
             register_post_type($postTypeSlug, $args);
             $this->setupListTableField($postTypeSlug);
 
@@ -431,6 +444,11 @@ class ModuleManager
     public function saveHideTitleCheckbox($postId, $post)
     {
         if (substr($post->post_type, 0, 4) != 'mod-') {
+            return;
+        }
+
+        if (get_post_type_object($post->post_type)?->rest_controller_class === Editor\ModuleRestController::class
+            && ModuleBlockContent::upgrade($post->post_type, $post->post_content) !== null) {
             return;
         }
 
