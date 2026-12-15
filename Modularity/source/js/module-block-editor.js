@@ -35,8 +35,11 @@ wp.domReady(() => {
         if (block?.name !== 'acf/' + select('core/editor').getCurrentPostType()) return;
 
         unsubscribe();
-        dispatch('core/block-editor').selectBlock(block.clientId);
-        dispatch('core/edit-post').openGeneralSidebar('edit-post/block');
+        // Let Gutenberg finish restoring its initial selection before opening the inspector.
+        requestAnimationFrame(() => {
+            dispatch('core/block-editor').selectBlock(block.clientId);
+            dispatch('core/edit-post').openGeneralSidebar('edit-post/block');
+        });
     }
 
     const unsubscribe = subscribe(selectModule);

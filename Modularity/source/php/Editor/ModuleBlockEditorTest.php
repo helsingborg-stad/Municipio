@@ -67,6 +67,19 @@ final class ModuleBlockEditorTest extends TestCase
         self::assertFalse($settings['codeEditingEnabled']);
     }
 
+    public function testContactBannerKeepsItsOwnHeadingWithoutTheExtraEditorTitle(): void
+    {
+        $editor = new ModuleBlockEditor('mod-contact-banner');
+        $context = (object) ['post' => (object) ['post_type' => 'mod-contact-banner']];
+        $settings = $editor->settings([], $context);
+        self::assertMatchesRegularExpression(
+            '/\.editor-visual-editor__post-title-wrapper\s*\{\s*display: none;/',
+            $settings['styles'][0]['css'],
+        );
+        $context->post->post_type = 'page';
+        self::assertSame([], $editor->settings([], $context));
+    }
+
     public function testTextAllowsRichTextWithinOneLockedRoot(): void
     {
         $editor = new ModuleBlockEditor('mod-text');

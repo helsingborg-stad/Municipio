@@ -175,16 +175,15 @@ final class ModuleBlockEditor
             $settings['canLockBlocks'] = false;
             $settings['codeEditingEnabled'] = false;
             $settings['templateLock'] = $this->templateLock();
-            // Gutenberg may render the preview in its own document.
+            // The inspector edits the post title. Let the module template decide
+            // where and whether it appears in the preview, including iframe mode.
             $settings['styles'][] = [
-                'css' => '.editor-visual-editor__post-title-wrapper,
-                .is-root-container.block-editor-block-list__layout {
-                    box-sizing: border-box;
-                    --modularity-preview-padding: clamp(16px, 4vw, 40px);
-                    padding-inline: var(--modularity-preview-padding);
+                'css' => '.editor-visual-editor__post-title-wrapper {
+                    display: none;
                 }
                 .is-root-container.block-editor-block-list__layout {
-                    padding-block: var(--modularity-preview-padding);
+                    box-sizing: border-box;
+                    padding: clamp(16px, 4vw, 40px);
                 }',
             ];
         }
