@@ -6,6 +6,7 @@
 		a[1].label.localeCompare(b[1].label),
 	);
 	const slots = new Map();
+	const placements = new Map();
 	let area,
 		anchor,
 		busy = false,
@@ -289,7 +290,8 @@
 		}
 	}
 
-	function edit(type, id) {
+	function edit(type, item) {
+		const id = item?.id;
 		panel.hidePopover();
 		const { Editor, Prompt } = window.Modularity;
 		Editor.Thickbox.postAction = id
@@ -302,7 +304,7 @@
 			...(id ? { post: id, action: "edit" } : { post_type: type }),
 		});
 		const label = config.types[type]?.label || type;
-		if (id) return Prompt.Modal.open(url.href, label);
+		if (id) return Prompt.Modal.open(url.href, label, undefined, placements.get(item));
 
 		const feedback = el("span");
 		feedback.setAttribute("role", "status");
@@ -410,7 +412,7 @@
 			const row = el("div", "", "modularity-frontend-editor-row");
 			const title = item.title || type?.label || "#" + item.id;
 			const name = item.edit
-				? button(title, () => edit(item.type, item.id))
+				? button(title, () => edit(item.type, item))
 				: el("span", title);
 			name.className = "modularity-frontend-editor-name";
 			const info = el("div", "", "modularity-frontend-editor-info");
@@ -448,7 +450,7 @@
 			up.disabled = index === 0;
 			down.disabled = index === current.items.length - 1;
 			const editItem = actionIcon(__("Edit", "municipio"), "edit", () =>
-				edit(item.type, item.id),
+				edit(item.type, item),
 			);
 			editItem.disabled = !item.edit;
 			const visibility = actionIcon(
@@ -658,7 +660,7 @@
 			"M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1z M14 6l4 4",
 			() => {
 				window.Modularity.Editor.Thickbox.postAction = "edit-inline-not-saved";
-				window.Modularity.Prompt.Modal.open(url, name);
+				window.Modularity.Prompt.Modal.open(url, name, undefined, wrapper);
 			},
 		);
 		wrapper.classList.add("modularity-frontend-editor-module");
@@ -666,6 +668,12 @@
 			"modularity-frontend-editor modularity-frontend-editor-inline";
 		bar.replaceChildren(editButton);
 		if (slot) {
+			// A shared module can have different widths in the same area.
+			const id = Number(new URL(url).searchParams.get("post"));
+			const item = config.areas[slot.dataset.modularityFrontendEditorArea].items.find(
+				(entry) => entry.id === id && !entry.hidden && !placements.has(entry),
+			);
+			if (item) placements.set(item, wrapper);
 			const add = tool(__("Add module", "municipio"), "M5 12h14 M12 5v14", () =>
 				show(slot.dataset.modularityFrontendEditorArea, add, create),
 			);

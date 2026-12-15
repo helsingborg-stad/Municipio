@@ -9,7 +9,6 @@ class Sites extends \Modularity\Module
     public $slug = 'sites';
     public $supports = [];
     public $multisiteOnly = true;
-    public $isBlockCompatible = false;
 
     public function init()
     {

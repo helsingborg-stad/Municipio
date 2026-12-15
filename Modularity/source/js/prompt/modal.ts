@@ -10,7 +10,7 @@ class Modal {
 
 	constructor(private readonly onSave: (id: number) => void) {}
 
-	public open(url: string, moduleName?: string, onPublish?: (id: number) => void) {
+	public open(url: string, moduleName?: string, onPublish?: (id: number) => void, placement?: HTMLElement) {
 		this.close();
 		const labels = typeof modularityLang !== "undefined" ? modularityLang :
 			typeof modularityFrontLanguage !== "undefined" ? modularityFrontLanguage : null;
@@ -36,7 +36,19 @@ class Modal {
 		frame.addEventListener("load", () => {
 			dialog.querySelector(".modularity-modal-spinner-container")?.remove();
 		}, { once: true });
-		const origin = new URL(url, document.baseURI).origin;
+		const editorUrl = new URL(url, document.baseURI);
+		if (placement) {
+			const style = getComputedStyle(placement);
+			const width = Math.round(placement.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+			if (width > 0) {
+				editorUrl.searchParams.set("modularity_preview_width", String(width));
+				const heroArea = placement.closest<HTMLElement>("#sidebar-slider-area");
+				if (heroArea && width >= heroArea.clientWidth - 1) {
+					editorUrl.searchParams.set("modularity_full_width", "1");
+				}
+			}
+		}
+		const origin = editorUrl.origin;
 		const receiveSave = (event: MessageEvent) => {
 			if (this.modalContainer !== dialog || event.source !== frame.contentWindow || event.origin !== origin) return;
 			const message = event.data;
@@ -50,7 +62,7 @@ class Modal {
 		};
 		window.addEventListener("message", receiveSave);
 		dialog.addEventListener("close", () => window.removeEventListener("message", receiveSave), { once: true });
-		frame.src = url;
+		frame.src = editorUrl.href;
 
 		const button = dialog.querySelector("button")!;
 		button.append(labels?.close ?? "Close");

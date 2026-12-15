@@ -39,3 +39,22 @@ body.modularity-embedded-editor .interface-interface-skeleton {
 .modularity-embedded-editor .editor-header__center {
     display: none;
 }
+
+/* Fit the padded canvas without reducing the measured module width. */
+@supports (width: 1cqw) and (transform: scale(tan(atan2(1px, 1px)))) {
+    .modularity-sized-preview .block-editor-iframe__container {
+        container: modularity-preview / inline-size;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .modularity-sized-preview .block-editor-iframe__scale-container:not(.is-zoomed-out) {
+        --preview-scale: min(1, tan(atan2(100cqw, var(--modularity-preview-width))));
+        flex: none;
+        width: var(--modularity-preview-width);
+        height: calc(100% / var(--preview-scale));
+        transform: scale(var(--preview-scale));
+        transform-origin: top center;
+    }
+}

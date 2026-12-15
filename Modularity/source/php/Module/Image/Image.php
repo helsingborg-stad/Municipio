@@ -12,7 +12,6 @@ class Image extends \Modularity\Module
 {
     public $slug = 'image';
     public $supports = [];
-    public $isBlockCompatible = false;
 
     /**
      * Init the module, give it a name etc.

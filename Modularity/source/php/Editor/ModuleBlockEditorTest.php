@@ -67,6 +67,36 @@ final class ModuleBlockEditorTest extends TestCase
         self::assertFalse($settings['codeEditingEnabled']);
     }
 
+    public function testFullWidthHeroFillsTheCanvasWithoutChangingSidebarHeroes(): void
+    {
+        $original = $_GET;
+        try {
+            $_GET = ['is_thickbox' => 'true', 'modularity_preview_width' => '1920', 'modularity_full_width' => '1'];
+            $editor = new ModuleBlockEditor('mod-hero');
+            $context = (object) ['post' => (object) ['post_type' => 'mod-hero']];
+            $css = $editor->settings([], $context)['styles'][0]['css'];
+            self::assertStringContainsString('padding: 0;', $css);
+            self::assertStringContainsString('max-width: none;', $css);
+            unset($_GET['modularity_full_width']);
+            self::assertStringContainsString('padding: 24px;', $editor->settings([], $context)['styles'][0]['css']);
+        } finally {
+            $_GET = $original;
+        }
+    }
+
+    public function testNarrowSidebarRetainsPaddingInsideThePreview(): void
+    {
+        $original = $_GET;
+        try {
+            $_GET = ['is_thickbox' => 'true', 'modularity_preview_width' => '320'];
+            $editor = new ModuleBlockEditor('mod-notice');
+            $settings = $editor->settings([], (object) ['post' => (object) ['post_type' => 'mod-notice']]);
+            self::assertStringContainsString('padding: 24px;', $settings['styles'][0]['css']);
+        } finally {
+            $_GET = $original;
+        }
+    }
+
     public function testContactBannerKeepsItsOwnHeadingWithoutTheExtraEditorTitle(): void
     {
         $editor = new ModuleBlockEditor('mod-contact-banner');

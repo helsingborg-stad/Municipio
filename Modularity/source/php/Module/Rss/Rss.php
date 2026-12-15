@@ -8,7 +8,6 @@ class Rss extends \Modularity\Module
 {
     public $slug = 'rss';
     public $supports = [];
-    public $isBlockCompatible = false;
 
     public function init()
     {

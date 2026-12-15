@@ -71,3 +71,29 @@ test("placement accepts only a published module from this editor and origin", ()
 	window.dispatchEvent(new MessageEvent("message", {origin, source, data}));
 	expect(publish).toHaveBeenCalledTimes(1);
 });
+
+test("uses the rendered column content width without its gutters", () => {
+	const modal = new Modal(jest.fn());
+	const column = document.createElement("article");
+	column.style.padding = "0 16px 0 24px";
+	Object.defineProperty(column, "clientWidth", {value: 520});
+	modal.open("/post.php?post=42", "Text", undefined, column);
+	const url = new URL(document.querySelector("iframe")!.src);
+	expect(url.searchParams.get("modularity_preview_width")).toBe("480");
+	expect(url.searchParams.get("post")).toBe("42");
+	modal.close();
+});
+
+test.each([1920, 960])("detects whether a %ipx placement spans the hero area", (width) => {
+	const modal = new Modal(jest.fn());
+	const area = document.createElement("section");
+	area.id = "sidebar-slider-area";
+	const placement = area.appendChild(document.createElement("div"));
+	placement.style.padding = "0px";
+	Object.defineProperty(area, "clientWidth", {value: 1920});
+	Object.defineProperty(placement, "clientWidth", {value: width});
+	modal.open("/post.php?post=42", "Hero", undefined, placement);
+	const url = new URL(document.querySelector("iframe")!.src);
+	expect(url.searchParams.has("modularity_full_width")).toBe(width === 1920);
+	modal.close();
+});

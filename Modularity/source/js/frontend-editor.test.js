@@ -204,6 +204,8 @@ test("the existing edit link becomes an inline toolbar for its module and area",
 	expect(open).toHaveBeenCalledWith(
 		"https://example.org/wp-admin/post.php?post=42",
 		"Text",
+		undefined,
+		document.querySelector("#sidebar-main > article"),
 	);
 	expect(window.Modularity.Editor.Thickbox.postAction).toBe(
 		"edit-inline-not-saved",

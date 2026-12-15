@@ -8,7 +8,6 @@ class WpWidget extends \Modularity\Module
 {
     public $slug = 'wpwidget';
     public $supports = ['editor'];
-    public $isBlockCompatible = false;
 
     public function init()
     {

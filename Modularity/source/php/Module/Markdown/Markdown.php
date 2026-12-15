@@ -12,7 +12,6 @@ class Markdown extends \Modularity\Module
 {
     public $slug = 'markdown';
     public $supports = [];
-    public $isBlockCompatible = true;
     public $cacheTtl = MINUTE_IN_SECONDS * 60 * 12; //Seconds (12 hours)
     private $providers = [];
     private $lastUpdatedKey = '_last_updated';

@@ -276,7 +276,7 @@ class BlockManager
                     Editor\ModuleBlockEditor::registerBlock($class->moduleSlug, $blockSettings);
                 }
 
-                if ($class->isBlockCompatible && !acf_register_block_type($blockSettings)) {
+                if (!acf_register_block_type($blockSettings)) {
                     error_log('Could not create block for with the id of ' . $class->moduleSlug);
                 }
             }

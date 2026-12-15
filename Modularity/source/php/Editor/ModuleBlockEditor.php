@@ -12,6 +12,7 @@ use Modularity\ModulePlacement;
 final class ModuleBlockEditor
 {
     private string $block;
+    private const PREVIEW_PADDING = 24;
     private const HIDE = 'modularity-module-hide-title';
     private const HIDE_FIELD = 'field_modularity_editor_hide';
 
@@ -166,6 +167,22 @@ final class ModuleBlockEditor
         return $post;
     }
 
+    private function previewWidth(): ?int
+    {
+        if (($_GET['is_thickbox'] ?? '') !== 'true') {
+            return null;
+        }
+        return filter_var($_GET['modularity_preview_width'] ?? null, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 16384],
+        ]) ?: null;
+    }
+
+    private function isFullWidthHero(): bool
+    {
+        return $this->type === 'mod-hero' && $this->previewWidth() !== null
+            && ($_GET['modularity_full_width'] ?? '') === '1';
+    }
+
     public function settings(array $settings, $context): array
     {
         if (($context->post->post_type ?? '') === $this->type) {
@@ -178,13 +195,19 @@ final class ModuleBlockEditor
             $settings['templateLock'] = $this->templateLock();
             // The inspector edits the post title. Let the module template decide
             // where and whether it appears in the preview, including iframe mode.
+            $padding = $this->isFullWidthHero() ? '0' : self::PREVIEW_PADDING . 'px';
             $settings['styles'][] = [
                 'css' => '.editor-visual-editor__post-title-wrapper {
                     display: none;
                 }
                 .is-root-container.block-editor-block-list__layout {
                     box-sizing: border-box;
-                    padding: clamp(16px, 4vw, 40px);
+                    padding: ' . $padding . ';
+                }
+                .is-root-container.block-editor-block-list__layout > .wp-block {
+                    width: 100%;
+                    max-width: none;
+                    box-sizing: border-box;
                 }',
             ];
         }
@@ -209,7 +232,23 @@ final class ModuleBlockEditor
             wp_enqueue_style('modularity-module-editor', MODULARITY_URL . 'source/css/module-block-editor.css',
                 ['wp-edit-post'], filemtime(MODULARITY_PATH . 'source/css/module-block-editor.css'));
             if (isset($_GET['is_thickbox']) && $_GET['is_thickbox'] === 'true') {
-                add_filter('admin_body_class', static fn($classes) => $classes . ' modularity-embedded-editor ');
+                $width = $this->previewWidth();
+                if ($width) {
+                    // Leave the full measured column available inside the canvas gutters.
+                    $canvasWidth = $this->isFullWidthHero() ? $width : $width + 2 * self::PREVIEW_PADDING;
+                    wp_add_inline_style('modularity-module-editor', "
+                        body.modularity-embedded-editor { --modularity-preview-width: {$canvasWidth}px; }
+                        @container modularity-preview (width > {$canvasWidth}px) {
+                            .block-editor-iframe__scale-container:not(.is-zoomed-out) {
+                                border-radius: 8px;
+                                contain: paint;
+                                corner-shape: squircle;
+                            }
+                        }
+                    ");
+                }
+                add_filter('admin_body_class', static fn($classes) => $classes . ' modularity-embedded-editor '
+                    . ($width ? 'modularity-sized-preview ' : ''));
             }
             wp_enqueue_script('modularity-module-editor', MODULARITY_URL . 'source/js/module-block-editor.js',
                 ['wp-dom-ready', 'wp-data', 'wp-edit-post', 'wp-hooks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-i18n'], filemtime(MODULARITY_PATH . 'source/js/module-block-editor.js'), true);
