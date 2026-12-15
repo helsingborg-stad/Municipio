@@ -1,208 +1,202 @@
 import { postsListRender } from "../restApi/endpoints/postsListRender";
-import { updateTaxonomyFilters } from "./updateTaxonomyFilters";
-import { updateUrlParams } from "./updateUrlParams";
+import type { TaxonomyFiltersInterface } from "./TaxonomyFilters";
+import type { UrlParamsInterface } from "./UrlParams";
 
-export const postsListAsync = (
-	container: HTMLElement,
-	postsContainer: HTMLElement,
-	form: HTMLFormElement | null,
-) => {
-    const addFilterCacheKey = (params: Record<string, unknown>) => {
-        const filterEntries = Object.entries(params)
-            .filter(([key, value]) => key.startsWith("archive_") && value !== "")
-            .flatMap(([key, value]) => {
-                const values = Array.isArray(value) ? [...value].sort() : [value];
-                return values.map((item) => `${key}=${String(item)}`);
-            })
-            .sort();
+type Params = Record<string, unknown>;
 
-        if (filterEntries.length === 0) return params;
+/**
+ * Filters and paginates a posts list without reloading the page:
+ * the list is rendered again through the REST API and swapped in place.
+ */
+export default class PostsListAsync {
+	private readonly attributes: Params;
+	private requestCount: number = 0;
 
-        const cacheKey = filterEntries.join("&").split("").reduce(
-            (hash, value) => ((hash << 5) - hash + value.charCodeAt(0)) | 0,
-            0,
-        ).toString(36);
+	public constructor(
+		private container: HTMLElement,
+		private postsContainer: HTMLElement,
+		private form: HTMLFormElement | null,
+		private taxonomyFilters: TaxonomyFiltersInterface,
+		private urlParams: UrlParamsInterface,
+	) {
+		this.attributes = JSON.parse(this.container.dataset?.postsListAttributes || "{}");
+	}
 
-        return { ...params, posts_list_cache_key: cacheKey };
-    };
+	public init(): void {
+		this.setupAccessibility();
+		this.container.addEventListener("click", this.handlePaginationClick);
+		this.container.addEventListener("click", this.handleResetClick);
+		this.form?.addEventListener("submit", this.handleFormSubmit);
+	}
 
-	const fetchHTML = (
-		(attributes: Record<string, unknown>) =>
-		(params: Record<string, unknown>) => {
-			return postsListRender.call({
-				attributes: JSON.stringify(attributes) as unknown as Record<
-					string,
-					unknown
-				>,
-				...params,
-			});
+	private setupAccessibility(): void {
+		this.container.setAttribute("aria-live", "polite");
+		this.container.setAttribute("aria-atomic", "true");
+	}
+
+	private handlePaginationClick = (e: MouseEvent): void => {
+		const link = (e.target as HTMLElement).closest(".c-pagination a[href]");
+
+		if (!link) return;
+
+		e.preventDefault();
+		const url = new URL(link.getAttribute("href") || "", window.location.origin);
+		this.render(Object.fromEntries(url.searchParams.entries()), false);
+	};
+
+	private handleFormSubmit = (e: SubmitEvent): void => {
+		if (!this.form) return;
+
+		e.preventDefault();
+		const params = this.getFormParams(this.form);
+
+		// Filtering starts over from the first page.
+		new URL(window.location.href).searchParams.forEach((value, key) => {
+			if (key.endsWith("_page") && !isNaN(Number(value))) {
+				params[key] = "";
+			}
+		});
+
+		this.render(params);
+	};
+
+	/**
+	 * The reset button is a link inside the filter form.
+	 */
+	private handleResetClick = (e: MouseEvent): void => {
+		const resetLink = (e.target as HTMLElement).closest('a[href]:not([href*="page"])');
+
+		if (!resetLink || !this.form || !this.form.contains(resetLink)) return;
+
+		e.preventDefault();
+		this.clearSelects(this.form);
+		this.form.reset();
+		this.render({}, true);
+	};
+
+	/**
+	 * Multiselect inputs give several values for one key: those are collected
+	 * under the key with array notation, so that PHP reads them as an array.
+	 */
+	private getFormParams(form: HTMLFormElement): Params {
+		const formData = new FormData(form);
+		const params: Params = {};
+
+		new Set(formData.keys()).forEach((key) => {
+			const values = formData.getAll(key);
+
+			if (values.length > 1) {
+				params[key.endsWith("[]") ? key : `${key}[]`] = values;
+			} else {
+				params[key] = values[0];
+			}
+		});
+
+		return params;
+	}
+
+	/**
+	 * form.reset() does not reach the styleguide's select components, so they are cleared one by one.
+	 */
+	private clearSelects(form: HTMLFormElement): void {
+		form.querySelectorAll<HTMLElement>("[data-js-select-component]").forEach((component) => {
+			const selectEl = component.querySelector<HTMLSelectElement>("[data-js-select-element]");
+
+			if (!selectEl) return;
+
+			if (selectEl.hasAttribute("multiple")) {
+				Array.from(selectEl.options).forEach((option) => {
+					option.selected = false;
+					option.removeAttribute("selected");
+				});
+				selectEl.dispatchEvent(new Event("change"));
+			} else {
+				component.querySelector<HTMLButtonElement>("[data-js-select-clear]")?.click();
+			}
+		});
+	}
+
+	private async render(params: Params, clearUrlParams: boolean = false): Promise<void> {
+		const paramsWithCacheKey = this.addFilterCacheKey(params);
+		this.urlParams.update(paramsWithCacheKey, clearUrlParams);
+		const currentRequest = ++this.requestCount;
+
+		try {
+			this.setIsLoading(true);
+			const html = await this.fetchHTML(paramsWithCacheKey);
+			const staleResponse = currentRequest !== this.requestCount;
+			if (staleResponse) return;
+			this.renderHTML(html);
+			this.scrollIntoViewIfNeeded();
+		} catch (err) {
+			console.error(err);
+		} finally {
+			this.setIsLoading(false);
 		}
-	)(JSON.parse(container.dataset?.postsListAttributes || "{}"));
+	}
 
-	const renderHTML = (html: string) => {
+	/**
+	 * Adds a key made from the archive filters, so that each combination of filters is cached on its own.
+	 */
+	private addFilterCacheKey(params: Params): Params {
+		const filterEntries = Object.entries(params)
+			.filter(([key, value]) => key.startsWith("archive_") && value !== "")
+			.flatMap(([key, value]) => {
+				const values = Array.isArray(value) ? [...value].sort() : [value];
+				return values.map((item) => `${key}=${String(item)}`);
+			})
+			.sort();
+
+		if (filterEntries.length === 0) return params;
+
+		const cacheKey = filterEntries
+			.join("&")
+			.split("")
+			.reduce((hash, value) => ((hash << 5) - hash + value.charCodeAt(0)) | 0, 0)
+			.toString(36);
+
+		return { ...params, posts_list_cache_key: cacheKey };
+	}
+
+	private fetchHTML(params: Params): Promise<string> {
+		return postsListRender.call({
+			attributes: JSON.stringify(this.attributes) as unknown as Params,
+			...params,
+		});
+	}
+
+	private renderHTML(html: string): void {
 		const temp = document.createElement("div");
 		temp.innerHTML = html;
-		const classNames = [...postsContainer.classList].reduce(
-			(acc, className) => {
-				return `${acc}.${className}`;
-			},
-			"",
-		);
-		const newContent = temp.querySelector(classNames) as HTMLElement;
-		if (newContent) postsContainer.innerHTML = newContent.innerHTML;
-		updateTaxonomyFilters(form, temp);
-	};
 
-	const setIsLoading = (isLoading: boolean) => {
-		const toggle = (e: Element, className: string) =>
-			isLoading ? e.classList.add(className) : e.classList.remove(className);
+		const selector = [...this.postsContainer.classList]
+			.map((className) => `.${className}`)
+			.join("");
+		const newContent = temp.querySelector<HTMLElement>(selector);
 
-		container.setAttribute("aria-busy", isLoading ? "true" : "false");
-		container.querySelectorAll("[data-js-posts-list-item]").forEach((e) => {
-			toggle(e, "u-preloader--inner");
-			toggle(e, "u-preloader--exclude");
+		if (newContent) this.postsContainer.innerHTML = newContent.innerHTML;
+		this.taxonomyFilters.replaceFrom(temp);
+	}
+
+	private setIsLoading(isLoading: boolean): void {
+		const toggle = (element: Element, className: string) =>
+			element.classList.toggle(className, isLoading);
+
+		this.container.setAttribute("aria-busy", isLoading ? "true" : "false");
+		this.container.querySelectorAll("[data-js-posts-list-item]").forEach((item) => {
+			toggle(item, "u-preloader--inner");
+			toggle(item, "u-preloader--exclude");
 		});
 
-		toggle(container, "is-loading");
-	};
-	const scrollView = () => {
-		const isContainerTopInView = (
-			container: HTMLElement,
-			offset = 0,
-		): boolean => {
-			const rect = container.getBoundingClientRect();
-			return rect.top >= 0 + offset && rect.top <= window.innerHeight;
-		};
+		toggle(this.container, "is-loading");
+	}
 
-		if (!isContainerTopInView(postsContainer))
-			postsContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-	};
+	private scrollIntoViewIfNeeded(): void {
+		const rect = this.postsContainer.getBoundingClientRect();
+		const isTopInView = rect.top >= 0 && rect.top <= window.innerHeight;
 
-	const render = (
-		(requestCount: number = 0) =>
-		async (
-			params: Record<string, unknown>,
-			clearUrlParams: boolean = false,
-		) => {
-			const paramsWithCacheKey = addFilterCacheKey(params);
-			updateUrlParams(paramsWithCacheKey, clearUrlParams);
-			const currentRequest = ++requestCount;
-
-			try {
-				setIsLoading(true);
-				const html = await fetchHTML(paramsWithCacheKey);
-				const staleResponse = currentRequest !== requestCount;
-				if (staleResponse) return;
-				renderHTML(html);
-				scrollView();
-			} catch (err) {
-				console.error(err);
-			} finally {
-				setIsLoading(false);
-			}
+		if (!isTopInView) {
+			this.postsContainer.scrollIntoView({ behavior: "smooth", block: "start" });
 		}
-	)();
-
-	const setupAccessibility = () => {
-		container.setAttribute("aria-live", "polite");
-		container.setAttribute("aria-atomic", "true");
-	};
-
-	const setupPagination = () => {
-		container.addEventListener("click", (e) => {
-			const target = e.target as HTMLElement;
-			const link = target.closest(".c-pagination a[href]");
-
-			if (!link) return;
-
-			e.preventDefault();
-			const url = new URL(
-				link.getAttribute("href") || "",
-				window.location.origin,
-			);
-			const params = Object.fromEntries(url.searchParams.entries());
-			render(params, false);
-		});
-	};
-
-	const setupFilterForm = () => {
-		if (!form) return;
-		form.addEventListener("submit", (e) => {
-			e.preventDefault();
-			const formData = new FormData(form);
-			const params: Record<string, unknown> = {};
-
-			// Handle multiselect inputs by collecting all values for eachhttps://github.com/helsingborg-stad/ key
-			const uniqueKeys = [...new Set(formData.keys())];
-			uniqueKeys.forEach((key) => {
-				const values = formData.getAll(key);
-				// For multiple values, use array notation in parameter name for PHP
-				if (values.length > 1) {
-					const arrayKey = key.endsWith("[]") ? key : `${key}[]`;
-					params[arrayKey] = values;
-				} else {
-					params[key] = values[0];
-				}
-			});
-
-			const currentUrl = new URL(window.location.href);
-			currentUrl.searchParams.forEach((value, key) => {
-				if (key.endsWith("_page") && !isNaN(Number(value))) {
-					params[key] = "";
-				}
-			});
-			render(params);
-		});
-	};
-
-	const setupResetButton = () => {
-		container.addEventListener("click", (e: PointerEvent) => {
-			const target = e.target as HTMLElement;
-			const resetLink = target.closest('a[href]:not([href*="page"])');
-
-			if (!resetLink) return;
-
-			// Check if this is inside the filter form area (reset button)
-			const form = container.querySelector("form");
-			if (!form || !form.contains(resetLink)) return;
-
-			// Skip if it's a pagination link
-			if (resetLink.getAttribute("href")?.includes("page")) return;
-
-			e.preventDefault();
-
-			form //select fix
-				.querySelectorAll<HTMLElement>("[data-js-select-component]")
-				.forEach((e) => {
-					const selectEl = e.querySelector<HTMLSelectElement>(
-						"[data-js-select-element]",
-					);
-
-					if (!selectEl) return;
-
-					if (selectEl.hasAttribute("multiple")) {
-						//multi
-						Array.from(selectEl.options).forEach((option) => {
-							option.selected = false;
-							option.removeAttribute("selected");
-						});
-						selectEl.dispatchEvent(new Event("change"));
-					} else {
-						//single
-						const clearBtn = e.querySelector<HTMLButtonElement>(
-							"[data-js-select-clear]",
-						);
-						clearBtn?.click();
-					}
-				});
-
-			form.reset();
-			render({}, true);
-		});
-	};
-
-	setupAccessibility();
-	setupPagination();
-	setupFilterForm();
-	setupResetButton();
-};
+	}
+}

@@ -1,4 +1,4 @@
-import { updateTaxonomyFilters } from "./updateTaxonomyFilters";
+import TaxonomyFilters from "./TaxonomyFilters";
 
 const createForm = (filtersHtml: string | null): HTMLFormElement => {
 	document.body.innerHTML = `
@@ -19,12 +19,11 @@ const createRendered = (filtersHtml: string | null): HTMLElement => {
 	return temp;
 };
 
-describe("updateTaxonomyFilters", () => {
+describe("TaxonomyFilters.replaceFrom", () => {
 	it("replaces the taxonomy filters with the rendered ones", () => {
 		const form = createForm('<select name="archive_category[]"><option value="a">A (10)</option></select>');
 
-		const updated = updateTaxonomyFilters(
-			form,
+		const updated = new TaxonomyFilters(form).replaceFrom(
 			createRendered('<select name="archive_category[]"><option value="a" selected>A (4)</option><option value="b">B (2)</option></select>'),
 		);
 
@@ -38,7 +37,7 @@ describe("updateTaxonomyFilters", () => {
 		const form = createForm("<span>old</span>");
 		const searchField = form.querySelector('input[name="archive_search"]');
 
-		updateTaxonomyFilters(form, createRendered("<span>new</span>"));
+		new TaxonomyFilters(form).replaceFrom(createRendered("<span>new</span>"));
 
 		expect(form.querySelector('input[name="archive_search"]')).toBe(searchField);
 		expect(form.querySelector("button")).not.toBeNull();
@@ -47,7 +46,7 @@ describe("updateTaxonomyFilters", () => {
 	it("empties the filters when the rendered list has none", () => {
 		const form = createForm("<span>old</span>");
 
-		updateTaxonomyFilters(form, createRendered(""));
+		new TaxonomyFilters(form).replaceFrom(createRendered(""));
 
 		expect(form.querySelector("[data-js-posts-list-taxonomy-filters]")?.childElementCount).toBe(0);
 	});
@@ -55,8 +54,8 @@ describe("updateTaxonomyFilters", () => {
 	it("does nothing when either side lacks taxonomy filters", () => {
 		const form = createForm("<span>old</span>");
 
-		expect(updateTaxonomyFilters(form, createRendered(null))).toBe(false);
-		expect(updateTaxonomyFilters(null, createRendered("<span>new</span>"))).toBe(false);
+		expect(new TaxonomyFilters(form).replaceFrom(createRendered(null))).toBe(false);
+		expect(new TaxonomyFilters(null).replaceFrom(createRendered("<span>new</span>"))).toBe(false);
 		expect(form.querySelector("span")?.textContent).toBe("old");
 	});
 });
