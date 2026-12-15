@@ -13,34 +13,20 @@ use WpService\Contracts\UpdateOption;
 class Version75Test extends TestCase
 {
     private const P = 'options_external_content_sources_0';
+    private const TYPE_RULE = ['property_path' => '@type', 'operator' => 'EQUALS', 'value' => 'Event'];
+    private const NAME_RULE = ['property_path' => 'name', 'operator' => 'NOT_CONTAINS', 'value' => 'cancelled'];
 
-    #[TestDox('OR rules become one group per rule')]
-    public function testOrRulesBecomeOneGroupPerRule(): void
+    #[TestDox('AND rules become one group per rule, stored as one option with its field key')]
+    public function testAndRulesBecomeOneGroupPerRule(): void
     {
-        $service = $this->service($this->legacySource('OR'));
+        $service = $this->service($this->legacySource('AND'));
 
         (new Version75($service))->upgradeToVersion();
 
         $this->assertSame([
             'options_external_content_sources' => '1',
-            '_' . self::P . '_filter_groups_0_rules_0_property_path' => 'field_6940a1c2e3f43',
-            self::P . '_filter_groups_0_rules_0_property_path' => '@type',
-            '_' . self::P . '_filter_groups_0_rules_0_operator' => 'field_6940a1c2e3f44',
-            self::P . '_filter_groups_0_rules_0_operator' => 'EQUALS',
-            '_' . self::P . '_filter_groups_0_rules_0_value' => 'field_6940a1c2e3f45',
-            self::P . '_filter_groups_0_rules_0_value' => 'Event',
-            '_' . self::P . '_filter_groups_0_rules' => 'field_6940a1c2e3f42',
-            self::P . '_filter_groups_0_rules' => 1,
-            '_' . self::P . '_filter_groups_1_rules_0_property_path' => 'field_6940a1c2e3f43',
-            self::P . '_filter_groups_1_rules_0_property_path' => 'name',
-            '_' . self::P . '_filter_groups_1_rules_0_operator' => 'field_6940a1c2e3f44',
-            self::P . '_filter_groups_1_rules_0_operator' => 'NOT_CONTAINS',
-            '_' . self::P . '_filter_groups_1_rules_0_value' => 'field_6940a1c2e3f45',
-            self::P . '_filter_groups_1_rules_0_value' => 'cancelled',
-            '_' . self::P . '_filter_groups_1_rules' => 'field_6940a1c2e3f42',
-            self::P . '_filter_groups_1_rules' => 1,
-            '_' . self::P . '_filter_groups' => 'field_6940a1c2e3f41',
-            self::P . '_filter_groups' => 2,
+            '_' . self::P . '_filters' => 'field_6940a1c2e3f60',
+            self::P . '_filters' => [[self::TYPE_RULE], [self::NAME_RULE]],
         ], $service->options);
     }
 
@@ -53,21 +39,17 @@ class Version75Test extends TestCase
 
         (new Version75($service))->upgradeToVersion();
 
-        $this->assertSame(2, $service->options[self::P . '_filter_groups']);
+        $this->assertSame([[self::TYPE_RULE, self::NAME_RULE]], $service->options[self::P . '_filters']);
     }
 
-    #[TestDox('AND rules become a single group')]
-    public function testAndRulesBecomeOneGroup(): void
+    #[TestDox('OR rules become a single group')]
+    public function testOrRulesBecomeOneGroup(): void
     {
-        $service = $this->service($this->legacySource('AND'));
+        $service = $this->service($this->legacySource('OR'));
 
         (new Version75($service))->upgradeToVersion();
 
-        $this->assertSame(1, $service->options[self::P . '_filter_groups']);
-        $this->assertSame(2, $service->options[self::P . '_filter_groups_0_rules']);
-        $this->assertSame('@type', $service->options[self::P . '_filter_groups_0_rules_0_property_path']);
-        $this->assertSame('cancelled', $service->options[self::P . '_filter_groups_0_rules_1_value']);
-        $this->assertArrayNotHasKey(self::P . '_filter_groups_1_rules', $service->options);
+        $this->assertSame([[self::TYPE_RULE, self::NAME_RULE]], $service->options[self::P . '_filters']);
     }
 
     #[TestDox('legacy options and their field key references are deleted')]
@@ -81,7 +63,7 @@ class Version75Test extends TestCase
         $this->assertSame([], array_values($legacy));
     }
 
-    #[TestDox('a source without rules gets no filter groups')]
+    #[TestDox('a source without rules gets no filters')]
     public function testSourceWithoutRulesIsLeftWithoutGroups(): void
     {
         $service = $this->service([
@@ -98,14 +80,14 @@ class Version75Test extends TestCase
     #[TestDox('a migrated source is not migrated again, but leftover legacy options are deleted')]
     public function testMigratedSourceIsNotMigratedAgain(): void
     {
-        $options = $this->legacySource('OR') + [self::P . '_filter_groups' => ''];
+        $options = $this->legacySource('OR') + [self::P . '_filters' => ''];
         $service = $this->service($options);
 
         (new Version75($service))->upgradeToVersion();
 
         $this->assertSame([
             'options_external_content_sources' => '1',
-            self::P . '_filter_groups' => '',
+            self::P . '_filters' => '',
         ], $service->options);
     }
 

@@ -31653,3 +31653,37 @@ msgstr "innehåller ord"
 #: library/AcfFields/php/external-content-settings.php:377
 msgid "does not contain words"
 msgstr "innehåller inte ord"
+
+msgid "Import objects if"
+msgstr "Importera objekt om"
+
+msgid "or"
+msgstr "eller"
+
+msgid "and"
+msgstr "och"
+
+msgid "Filter rules"
+msgstr "Filterregler"
+
+msgid "Add rule group"
+msgstr "Lägg till regelgrupp"
+
+msgid "Value"
+msgstr "Värde"
+
+msgid "Property path, e.g. @type"
+msgstr "Sökväg till egenskap, t.ex. @type"
+
+
+msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
+msgstr "Lämna tomt för att importera alla objekt. Innehåller matchande ord utan hänsyn till versaler eller ordning. JSON-källor matchar alla ord i en sträng eller array-element; ord består av bokstäver, siffror och kombinerande tecken. Typesense-matchning beror på dess samlings tokeniseringsinställningar."
+
+msgid "External content filter rules"
+msgstr "Filterregler för externt innehåll"
+
+msgid "Remove rule"
+msgstr "Ta bort regel"
+
+msgid "Every rule needs a property path."
+msgstr "Varje regel behöver en sökväg till egenskap."

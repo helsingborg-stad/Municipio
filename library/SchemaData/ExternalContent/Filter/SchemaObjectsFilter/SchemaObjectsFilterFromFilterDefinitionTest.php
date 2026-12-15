@@ -218,14 +218,16 @@ class SchemaObjectsFilterFromFilterDefinitionTest extends TestCase
         $filter->filter([$object]);
     }
 
-    #[TestDox('rule groups combine inclusions and exclusions: all rules in a group, any group')]
+    #[TestDox('rule groups combine inclusions and exclusions: any rule in a group, every group')]
     public function testRuleGroupsCombineInclusionsAndExclusions(): void
     {
-        $excludeCancelled = new Rule('name', 'cancelled', Operator::NOT_CONTAINS);
         $filter = new SchemaObjectsFilterFromFilterDefinition(new FilterDefinition([
-            new RuleSet([new Rule('description', 'Event', Operator::EQUALS), $excludeCancelled], Relation::AND),
-            new RuleSet([new Rule('description', 'Exhibition', Operator::EQUALS), $excludeCancelled], Relation::AND),
-        ]));
+            new RuleSet([
+                new Rule('description', 'Event', Operator::EQUALS),
+                new Rule('description', 'Exhibition', Operator::EQUALS),
+            ], Relation::OR),
+            new RuleSet([new Rule('name', 'cancelled', Operator::NOT_CONTAINS)], Relation::OR),
+        ], Relation::AND));
         $event = Schema::thing()->name('Concert')->description('Event');
         $cancelledEvent = Schema::thing()->name('Concert (cancelled)')->description('Event');
         $exhibition = Schema::thing()->name('Paintings')->description('Exhibition');
@@ -236,5 +238,19 @@ class SchemaObjectsFilterFromFilterDefinitionTest extends TestCase
             [$event, $exhibition],
             $filter->filter([$event, $cancelledEvent, $exhibition, $cancelledExhibition, $other])
         );
+    }
+
+    #[TestDox('rule sets are combined with OR by default and keep the objects in their original order')]
+    public function testRuleSetsAreCombinedWithOrByDefault(): void
+    {
+        $foo = Schema::thing()->name('Foo');
+        $bar = Schema::thing()->name('Bar');
+        $baz = Schema::thing()->name('Baz');
+        $filter = new SchemaObjectsFilterFromFilterDefinition(new FilterDefinition([
+            new RuleSet([new Rule('name', 'Baz', Operator::EQUALS)]),
+            new RuleSet([new Rule('name', 'Foo', Operator::EQUALS)]),
+        ]));
+
+        $this->assertSame([$foo, $baz], $filter->filter([$foo, $bar, $baz]));
     }
 }

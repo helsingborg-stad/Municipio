@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\Upgrade\V75;
 
+use Municipio\SchemaData\ExternalContent\Acf\FilterRulesValue;
 use Municipio\Upgrade\VersionInterface;
 use WpService\Contracts\DeleteOption;
 use WpService\Contracts\GetOption;
@@ -13,22 +14,16 @@ use WpService\Contracts\UpdateOption;
  * Moves the flat external content filter rules into filter rule groups.
  *
  * Before: each source had a list of rules and one relation (AND/OR) for all of them.
- * After: each source has groups of rules. Rules within a group are combined with AND
- * and groups are combined with OR. The migrated groups filter exactly as before:
- * an AND relation becomes one group with every rule, and an OR relation becomes one
+ * After: each source has groups of rules. Rules within a group are combined with OR
+ * and groups are combined with AND. The migrated groups filter exactly as before:
+ * an OR relation becomes one group with every rule, and an AND relation becomes one
  * group per rule.
  */
 class Version75 implements VersionInterface
 {
-    private const SOURCES          = 'options_external_content_sources';
-    private const RULE_SUB_FIELDS  = ['property_path', 'operator', 'value'];
-    private const GROUPS_FIELD_KEY = 'field_6940a1c2e3f41';
-    private const RULES_FIELD_KEY  = 'field_6940a1c2e3f42';
-    private const RULE_FIELD_KEYS  = [
-        'property_path' => 'field_6940a1c2e3f43',
-        'operator'      => 'field_6940a1c2e3f44',
-        'value'         => 'field_6940a1c2e3f45',
-    ];
+    private const SOURCES           = 'options_external_content_sources';
+    private const RULE_SUB_FIELDS   = ['property_path', 'operator', 'value'];
+    private const FILTERS_FIELD_KEY = 'field_6940a1c2e3f60';
 
     /**
      * Constructor.
@@ -54,7 +49,7 @@ class Version75 implements VersionInterface
     /**
      * Migrates the filter rules of one source.
      *
-     * The group count is written last, so a source that has it has been fully
+     * All groups are written as one option, so a source that has it has been fully
      * migrated. Such a source only has its legacy options removed, which makes the
      * migration safe to run again after a failure.
      *
@@ -64,12 +59,14 @@ class Version75 implements VersionInterface
     {
         $nbrOfLegacyRules = intval($this->wpService->getOption("{$prefix}_rules", 0));
 
-        if ($this->wpService->getOption("{$prefix}_filter_groups", false) === false && $nbrOfLegacyRules > 0) {
+        if ($this->wpService->getOption("{$prefix}_filters", false) === false && $nbrOfLegacyRules > 0) {
             $rules    = $this->getLegacyRules($prefix, $nbrOfLegacyRules);
             $relation = $this->wpService->getOption("{$prefix}_rules_relation", 'OR');
-            $groups   = $relation === 'AND' ? [$rules] : array_map(static fn(array $rule) => [$rule], $rules);
+            $groups   = FilterRulesValue::normalize(
+                $relation === 'AND' ? array_map(static fn(array $rule) => [$rule], $rules) : [$rules]
+            );
 
-            $this->writeGroups($prefix, $groups);
+            $this->writeField("{$prefix}_filters", $groups, self::FILTERS_FIELD_KEY);
         }
 
         $this->deleteLegacyOptions($prefix, $nbrOfLegacyRules);
@@ -101,29 +98,6 @@ class Version75 implements VersionInterface
     }
 
     /**
-     * Writes filter groups, with the ACF field key references ACF uses to load them.
-     *
-     * @param string $prefix The option name prefix of the source row.
-     * @param array<array<array<string, mixed>>> $groups The groups, each a list of rules.
-     */
-    private function writeGroups(string $prefix, array $groups): void
-    {
-        foreach ($groups as $groupIndex => $rules) {
-            $groupPrefix = "{$prefix}_filter_groups_{$groupIndex}";
-
-            foreach ($rules as $ruleIndex => $rule) {
-                foreach ($rule as $subField => $value) {
-                    $this->writeField("{$groupPrefix}_rules_{$ruleIndex}_{$subField}", $value, self::RULE_FIELD_KEYS[$subField]);
-                }
-            }
-
-            $this->writeField("{$groupPrefix}_rules", count($rules), self::RULES_FIELD_KEY);
-        }
-
-        $this->writeField("{$prefix}_filter_groups", count($groups), self::GROUPS_FIELD_KEY);
-    }
-
-    /**
      * Writes an ACF option value and its field key reference.
      *
      * @param string $name The option name.
@@ -149,7 +123,7 @@ class Version75 implements VersionInterface
         // updateOption() also returns false when the stored value is unchanged.
         if (
             !$this->wpService->updateOption($name, $value, false)
-            && (string) $this->wpService->getOption($name, null) !== (string) $value
+            && $this->wpService->getOption($name, null) != $value
         ) {
             throw new \RuntimeException("Could not migrate external content filter option {$name}.");
         }
