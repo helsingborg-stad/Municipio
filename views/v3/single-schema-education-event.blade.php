@@ -26,7 +26,7 @@
         @stop
 
         @section('sidebar-right-content')
-            @includeWhen(!empty($place) || !empty($onlineUrl), 'partials.schema.educationEvent.place-card')
+            @include('partials.schema.educationEvent.place-card')
             @includeWhen(!empty($occasions), 'partials.schema.educationEvent.occasions-card')
             @includeWhen((!empty($registrationUrl) || !empty($registrationDeadlines)) && !$eventIsInThePast, 'partials.schema.educationEvent.registration-card')
             @includeWhen($priceIsFree || !empty($priceItems), 'partials.schema.educationEvent.price-card')

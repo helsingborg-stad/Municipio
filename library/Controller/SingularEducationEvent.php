@@ -50,6 +50,7 @@ class SingularEducationEvent extends Singular
             'registrationInfo' => $actions['registrationInfo'],
             'onlineUrl' => $actions['onlineUrl'],
             'place' => $place === null ? null : (object) $place,
+            'comesToYou' => $place === null && $actions['onlineUrl'] === null,
             'priceIsFree' => $priceList['isFree'] ?? false,
             'priceItems' => self::toListing(array_map(
                 static fn(array $item) => ($item['name'] !== '' ? $item['name'] . ': ' : '') . $item['price'],
@@ -114,6 +115,7 @@ class SingularEducationEvent extends Singular
             'factsTitle' => $this->wpService->_x('Facts', 'EducationEvent', 'municipio'),
             'occasionsTitle' => $this->wpService->_x('Date & time', 'EducationEvent', 'municipio'),
             'placeTitle' => $this->wpService->_x('Place', 'EducationEvent', 'municipio'),
+            'comesToYou' => $this->wpService->_x('We come to you', 'EducationEvent', 'municipio'),
             'directionsLabel' => $this->wpService->_x('Get directions', 'EducationEvent', 'municipio'),
             'onlineNotice' => $this->wpService->_x('The offering takes place online.', 'EducationEvent', 'municipio'),
             'onlineButton' => $this->wpService->_x('Go to the online session', 'EducationEvent', 'municipio'),

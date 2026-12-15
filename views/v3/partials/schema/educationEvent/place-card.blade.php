@@ -1,6 +1,6 @@
 @card([
     'heading' => $lang->placeTitle,
-    'content' => $place->address ?? null
+    'content' => $comesToYou ? $lang->comesToYou : ($place->address ?? null)
 ])
     @if(!empty($place->lat) && !empty($place->lng))
         @slot('beforeContent')

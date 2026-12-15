@@ -31669,6 +31669,11 @@ msgctxt "EducationEvent"
 msgid "Place"
 msgstr "Plats"
 
+#: library/Controller/SingularEducationEvent.php
+msgctxt "EducationEvent"
+msgid "We come to you"
+msgstr "Vi kommer till er"
+
 #: library/Controller/SingularEducationEvent.php:86
 msgctxt "EducationEvent"
 msgid "Get directions"
