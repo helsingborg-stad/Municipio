@@ -11,6 +11,7 @@ use WpService\Contracts\DeleteOption;
 use WpService\Contracts\GetOption;
 use WpService\Contracts\GetOptions;
 use WpService\Contracts\UpdateOption;
+use wpdb;
 
 /**
  * Moves the schema types and external content sources to the settings of each post type.
@@ -27,9 +28,12 @@ class Version76 implements VersionInterface
      * Constructor.
      *
      * @param GetOption&GetOptions&UpdateOption&DeleteOption $wpService
+     * @param wpdb $wpdb Finds the options of sub fields that the repeaters no longer have.
      */
-    public function __construct(private GetOption&GetOptions&UpdateOption&DeleteOption $wpService)
-    {
+    public function __construct(
+        private GetOption&GetOptions&UpdateOption&DeleteOption $wpService,
+        private wpdb $wpdb,
+    ) {
     }
 
     /**
@@ -48,9 +52,32 @@ class Version76 implements VersionInterface
             }
         }
 
-        foreach ($legacySettings->getOptionNames() as $name) {
+        foreach ([...$legacySettings->getOptionNames(), ...$this->getLeftoverOptionNames()] as $name) {
             $this->wpService->deleteOption($name);
         }
+    }
+
+    /**
+     * Gets the names of all other options of the repeater rows, e.g. of sub fields that were
+     * removed from the repeaters in earlier versions.
+     *
+     * @return string[] The option names.
+     */
+    private function getLeftoverOptionNames(): array
+    {
+        $names = [];
+
+        foreach ([LegacyPostTypeSettings::SCHEMA_ROWS, LegacyPostTypeSettings::SOURCE_ROWS] as $group) {
+            foreach (["{$group}_", "_{$group}_"] as $prefix) {
+                $query = $this->wpdb->prepare(
+                    "SELECT option_name FROM {$this->wpdb->options} WHERE option_name LIKE %s",
+                    $this->wpdb->esc_like($prefix) . '%'
+                );
+                $names = [...$names, ...array_map('strval', (array) $this->wpdb->get_col($query))];
+            }
+        }
+
+        return $names;
     }
 
     /**

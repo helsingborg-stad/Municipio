@@ -1371,7 +1371,7 @@ class Upgrade
     public function v_76(): bool
     {
         try {
-            (new Version76(WpService::get()))->upgradeToVersion();
+            (new Version76(WpService::get(), $GLOBALS['wpdb']))->upgradeToVersion();
         } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             return false;

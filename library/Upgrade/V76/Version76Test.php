@@ -10,6 +10,7 @@ use WpService\Contracts\DeleteOption;
 use WpService\Contracts\GetOption;
 use WpService\Contracts\GetOptions;
 use WpService\Contracts\UpdateOption;
+use wpdb;
 
 class Version76Test extends TestCase
 {
@@ -20,7 +21,7 @@ class Version76Test extends TestCase
     {
         $service = $this->service($this->legacySettings());
 
-        (new Version76($service))->upgradeToVersion();
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
 
         $this->assertSame([
             '_mun_post_type_event_schema_type'                => 'field_66da9e4dffa66',
@@ -43,7 +44,7 @@ class Version76Test extends TestCase
     {
         $service = $this->service($this->legacySettings() + ['mun_post_type_event_schema_type' => 'ExhibitionEvent']);
 
-        (new Version76($service))->upgradeToVersion();
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
 
         $this->assertSame('ExhibitionEvent', $service->options['mun_post_type_event_schema_type']);
         $this->assertArrayNotHasKey('_mun_post_type_event_schema_type', $service->options);
@@ -61,7 +62,7 @@ class Version76Test extends TestCase
             'options_post_type_schema_types_1_schema_type' => 'ExhibitionEvent',
         ]);
 
-        (new Version76($service))->upgradeToVersion();
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
 
         $this->assertSame([
             '_mun_post_type_event_schema_type' => 'field_66da9e4dffa66',
@@ -82,7 +83,7 @@ class Version76Test extends TestCase
             'options_external_content_sources_0_rules_0_value'         => 'Event',
         ]);
 
-        (new Version76($service))->upgradeToVersion();
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
 
         $this->assertSame(self::FILTERS, $service->options['mun_post_type_event_filters']);
         $this->assertSame([], array_values(array_filter(array_keys($service->options), fn($name) => str_contains($name, 'options_'))));
@@ -93,9 +94,9 @@ class Version76Test extends TestCase
     {
         $service = $this->service($this->legacySettings());
 
-        (new Version76($service))->upgradeToVersion();
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
         $afterFirstRun = $service->options;
-        (new Version76($service))->upgradeToVersion();
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
 
         $this->assertSame($afterFirstRun, $service->options);
     }
@@ -106,12 +107,49 @@ class Version76Test extends TestCase
         $service = $this->service($this->legacySettings(), failWrites: true);
 
         try {
-            (new Version76($service))->upgradeToVersion();
+            (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
             $this->fail('Expected exception');
         } catch (\RuntimeException) {
         }
 
         $this->assertSame($this->legacySettings(), $service->options);
+    }
+
+    #[TestDox('options of sub fields that the repeaters no longer have are deleted too')]
+    public function testLeftoverSubFieldOptionsAreDeleted(): void
+    {
+        $service = $this->service($this->legacySettings() + [
+            'options_external_content_sources_0_taxonomies'             => '1',
+            '_options_external_content_sources_0_taxonomies'            => 'field_old',
+            'options_external_content_sources_0_taxonomies_0_name'      => 'Category',
+            'options_post_type_schema_types_9_post_type'                => 'stale',
+            'options_unrelated'                                         => 'kept',
+        ]);
+
+        (new Version76($service, $this->wpdb($service)))->upgradeToVersion();
+
+        $this->assertSame([], array_values(array_filter(
+            array_keys($service->options),
+            fn($name) => preg_match('/^_?options_(post_type_schema_types|external_content_sources)/', $name)
+        )));
+        $this->assertSame('kept', $service->options['options_unrelated']);
+    }
+
+    /**
+     * A wpdb that finds the options of the service by the prefix of a LIKE query.
+     */
+    private function wpdb(object $service): wpdb
+    {
+        $wpdb          = $this->createMock(wpdb::class);
+        $wpdb->options = 'wp_options';
+        $wpdb->method('esc_like')->willReturnArgument(0);
+        $wpdb->method('prepare')->willReturnCallback(fn($query, $like) => $like);
+        $wpdb->method('get_col')->willReturnCallback(fn($like) => array_values(array_filter(
+            array_keys($service->options),
+            fn($name) => str_starts_with($name, substr($like, 0, -1))
+        )));
+
+        return $wpdb;
     }
 
     private function legacySettings(): array
