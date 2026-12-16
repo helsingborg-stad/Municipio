@@ -88,9 +88,7 @@ class Listing implements DataDecoratorInterface
             'repeatSlide' => false,
             'peekSlides' => true,
             'shadow' => false,
-            'showNavigation' => false,
-            'navigationHover' => false,
-            'compactNavigation' => false,
+            'hideNavigationOnTouch' => true,
             'slidesPerPage' => $this->getLargeBreakpointColumns($amountOfItems, $data['spaced'] ? 3 : 4),
         ];
     }

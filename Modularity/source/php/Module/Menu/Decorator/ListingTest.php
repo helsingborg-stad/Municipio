@@ -57,6 +57,7 @@ class ListingTest extends TestCase
 
         $this->assertSame(['mod-menu__wrapper'], $result['wrapperClasses']);
         $this->assertTrue($result['slider']['narrowOnly']);
+        $this->assertTrue($result['slider']['hideNavigationOnTouch']);
     }
 
     #[DataProvider('provideVisibleChildren')]
