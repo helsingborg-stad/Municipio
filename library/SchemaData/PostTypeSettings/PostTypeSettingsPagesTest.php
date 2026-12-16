@@ -63,6 +63,46 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame('modularity', $registered['mun-post-type-settings-mod-text']['parent_slug']);
     }
 
+    #[TestDox('a settings page is added to the menu that the Nested Pages plugin replaces the menu of a post type with')]
+    public function testUsesNestedPagesMenu(): void
+    {
+        $postTypes = [
+            $this->postType('post', true, builtin: true),
+            $this->postType('page', true, builtin: true),
+            $this->postType('event', true),
+            $this->postType('place', true),
+            $this->postType('news', true),
+        ];
+        $options   = ['nestedpages_posttypes' => [
+            'page'  => ['replace_menu' => true],
+            'event' => ['replace_menu' => 'true', 'hide_default' => 'true'],
+            'place' => ['thumbnails' => []],
+            'news'  => ['replace_menu' => false],
+        ]];
+
+        $parentSlugs = function (bool $isNestedPagesActive) use ($postTypes, $options): array {
+            $acfService = new FakeAcfService();
+            $this->pages(
+                postTypes: $postTypes,
+                acfService: $acfService,
+                options: $options,
+                themePostTypes: ['event', 'place', 'news'],
+                isNestedPagesActive: $isNestedPagesActive,
+            )->registerPages();
+
+            return array_column(array_column($acfService->methodCalls['addOptionsSubPage'], 0), 'parent_slug', 'menu_slug');
+        };
+
+        $this->assertSame([
+            'mun-post-type-settings-post'  => 'edit.php',
+            'mun-post-type-settings-page'  => 'nestedpages',
+            'mun-post-type-settings-event' => 'nestedpages-event',
+            'mun-post-type-settings-place' => 'edit.php?post_type=place',
+            'mun-post-type-settings-news'  => 'edit.php?post_type=news',
+        ], $parentSlugs(true));
+        $this->assertSame('edit.php?post_type=page', $parentSlugs(false)['mun-post-type-settings-page'], 'The settings of an inactive plugin are ignored.');
+    }
+
     #[TestDox('the post types of the theme are read once per registration')]
     public function testReadsThemePostTypesOnce(): void
     {
@@ -187,6 +227,7 @@ class PostTypeSettingsPagesTest extends TestCase
         ?FakeAcfService $acfService = null,
         array $options = [],
         array|\Closure $themePostTypes = [],
+        bool $isNestedPagesActive = false,
     ): PostTypeSettingsPages {
         $wpService = new FakeWpService([
             'getPostTypes' => fn() => $postTypes,
@@ -199,6 +240,7 @@ class PostTypeSettingsPagesTest extends TestCase
             $wpService,
             $acfService ?? new FakeAcfService(),
             $themePostTypes instanceof \Closure ? $themePostTypes : static fn () => $themePostTypes,
+            static fn () => $isNestedPagesActive,
         );
     }
 
