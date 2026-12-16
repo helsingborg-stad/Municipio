@@ -16,7 +16,9 @@ use WpService\Contracts\_x;
  *
  * Unlike the event price list, the name of a price is optional, since an
  * offering with one price usually has none. Both PriceSpecification and
- * UnitPriceSpecification (which carries unitText) are read.
+ * UnitPriceSpecification (which carries unitText) are read. Offers with
+ * availabilityEnds are registration deadlines, so their description is not
+ * taken as price info.
  */
 class MapPriceList implements EducationEventDataMapperInterface
 {
@@ -42,7 +44,8 @@ class MapPriceList implements EducationEventDataMapperInterface
             return null;
         }
 
-        $descriptions = Strings::nonEmptyList(array_map(static fn(Offer $offer) => $offer->getProperty('description'), $offers));
+        $priceOffers = array_filter($offers, static fn(Offer $offer) => $offer->getProperty('availabilityEnds') === null);
+        $descriptions = Strings::nonEmptyList(array_map(static fn(Offer $offer) => $offer->getProperty('description'), $priceOffers));
 
         return ['isFree' => $isFree, 'items' => $items, 'description' => $descriptions[0] ?? null];
     }

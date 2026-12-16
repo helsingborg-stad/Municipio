@@ -53,6 +53,21 @@ class MapPriceListTest extends TestCase
         );
     }
 
+    #[TestDox('does not take a registration deadline description as price info')]
+    public function testIgnoresDeadlineDescription(): void
+    {
+        $educationEvent = Schema::educationEvent()
+            ->isAccessibleForFree(true)
+            ->offers([
+                Schema::offer()->description('Sista anmälningsdag')->availabilityEnds('2026-12-26T23:00:00Z'),
+            ]);
+
+        static::assertSame(
+            ['isFree' => true, 'items' => [], 'description' => null],
+            (new MapPriceList(static::wpService()))->map($educationEvent),
+        );
+    }
+
     #[TestDox('returns null when there is neither a price nor free of charge')]
     public function testNoPrice(): void
     {

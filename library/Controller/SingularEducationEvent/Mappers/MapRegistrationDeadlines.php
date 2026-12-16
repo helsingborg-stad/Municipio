@@ -14,7 +14,8 @@ use Municipio\Schema\Offer;
  *
  * Deadlines are read from date-only schedules and from the offers'
  * availabilityEnds, so the view works with both ways of passing them on.
- * A schedule's description, e.g. "Applies to both sessions", is kept.
+ * A schedule's description or an offer's name, e.g. "Applies to both
+ * sessions", is kept.
  */
 class MapRegistrationDeadlines implements EducationEventDataMapperInterface
 {
@@ -33,7 +34,8 @@ class MapRegistrationDeadlines implements EducationEventDataMapperInterface
         foreach (EnsureArrayOf::ensureArrayOf($educationEvent->getProperty('offers'), Offer::class) as $offer) {
             $date = ScheduleDates::toDateTime($offer->getProperty('availabilityEnds'), $this->timezone);
             if ($date !== null) {
-                $deadlines[] = ['date' => $date, 'description' => ''];
+                $name = $offer->getProperty('name');
+                $deadlines[] = ['date' => $date, 'description' => is_string($name) ? $name : ''];
             }
         }
 

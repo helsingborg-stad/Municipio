@@ -43,4 +43,19 @@ class MapRegistrationDeadlinesTest extends TestCase
 
         static::assertSame(['2026-06-15', '2026-12-15'], array_column($mapper->map($educationEvent), 'date'));
     }
+
+    #[TestDox('uses the offer name as the deadline description')]
+    public function testUsesOfferNameAsDescription(): void
+    {
+        $educationEvent = Schema::educationEvent()->offers([
+            Schema::offer()->name('Applies to both sessions')->availabilityEnds('2026-12-26T23:00:00Z'),
+        ]);
+
+        $mapper = new MapRegistrationDeadlines(new DateTimeZone('Europe/Stockholm'));
+
+        static::assertSame(
+            [['date' => '2026-12-27', 'description' => 'Applies to both sessions']],
+            $mapper->map($educationEvent),
+        );
+    }
 }
