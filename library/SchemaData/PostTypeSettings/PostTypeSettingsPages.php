@@ -25,15 +25,14 @@ class PostTypeSettingsPages implements Hookable
     private const CAPABILITY = 'manage_options';
 
     /**
-     * Built in post types that get a settings page. Other built in post types are internal.
+     * Built in post types that get a settings page. Other built in post types never get one.
      */
     private const BUILT_IN_POST_TYPES = ['post', 'page'];
 
     /**
-     * Attachments only get a settings page if they already have settings, since the former
-     * settings pages offered them. It is added to the Media menu.
+     * The internal post types of ACF start with this prefix. They never get a settings page.
      */
-    private const ATTACHMENT = 'attachment';
+    private const ACF_POST_TYPE_PREFIX = 'acf-';
 
     /**
      * Constructor.
@@ -83,7 +82,7 @@ class PostTypeSettingsPages implements Hookable
             $parentSlug = $this->getParentSlug($postType);
             $label      = (string) ($postType->labels->name ?? $postType->label ?? $postType->name);
             $title      = sprintf($this->wpService->__('%s settings', 'municipio'), $label);
-            $isOwnMenu  = $postType->show_in_menu === true && $postType->name !== self::ATTACHMENT;
+            $isOwnMenu  = $postType->show_in_menu === true;
 
             $this->acfService->addOptionsSubPage([
                 'page_title'      => $title,
@@ -145,23 +144,20 @@ class PostTypeSettingsPages implements Hookable
      * Whether a post type gets a settings page.
      *
      * Posts, pages and the post types registered on the post types page of the theme get one,
-     * in the admin menu they are shown in. Other post types, such as those of plugins and
-     * attachments, only get one if they already have settings, so they can be changed.
+     * in the admin menu they are shown in. Other post types of plugins only get one if they
+     * already have settings, so they can be changed. Other built in post types and the internal
+     * post types of ACF never get one.
      *
      * @param string[] $themePostTypes The post types registered on the post types page of the theme.
      */
     private function hasSettingsPage(object $postType, array $themePostTypes): bool
     {
-        if ($postType->name === self::ATTACHMENT) {
-            return $this->postTypeSettings->get($postType->name) !== [];
-        }
-
-        if ($this->getParentSlug($postType) === null) {
-            return false;
-        }
-
         if (($postType->_builtin ?? false) === true) {
-            return in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true);
+            return in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true) && $this->getParentSlug($postType) !== null;
+        }
+
+        if (str_starts_with($postType->name, self::ACF_POST_TYPE_PREFIX) || $this->getParentSlug($postType) === null) {
+            return false;
         }
 
         return in_array($postType->name, $themePostTypes, strict: true)
@@ -175,10 +171,6 @@ class PostTypeSettingsPages implements Hookable
      */
     private function getParentSlug(object $postType): ?string
     {
-        if ($postType->name === self::ATTACHMENT) {
-            return 'upload.php';
-        }
-
         if ($postType->show_in_menu === true) {
             return $postType->name === 'post' ? 'edit.php' : "edit.php?post_type={$postType->name}";
         }

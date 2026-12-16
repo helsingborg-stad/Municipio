@@ -11,13 +11,13 @@ use WpService\Implementations\FakeWpService;
 
 class PostTypeSettingsPagesTest extends TestCase
 {
-    #[TestDox('a settings page is added to the admin menu of posts, pages and the post types of the theme, and of other post types with settings')]
+    #[TestDox('a settings page is added to the admin menu of posts, pages and the post types of the theme, and of plugin post types with settings')]
     public function testRegistersPages(): void
     {
         $acfService = new FakeAcfService();
         $pages      = $this->pages(
             acfService: $acfService,
-            settings: ['plugin-with-settings' => ['schema_type' => 'Thing'], 'mod-text' => ['easy_reading' => '1'], 'attachment' => ['show_date_updated' => '1']],
+            settings: ['plugin-with-settings' => ['schema_type' => 'Thing'], 'mod-text' => ['easy_reading' => '1']],
             postTypes: [
                 $this->postType('post', true, builtin: true),
                 $this->postType('page', true, builtin: true),
@@ -42,7 +42,6 @@ class PostTypeSettingsPagesTest extends TestCase
             [
                 'mun-post-type-settings-post',
                 'mun-post-type-settings-page',
-                'mun-post-type-settings-attachment',
                 'mun-post-type-settings-event',
                 'mun-post-type-settings-under-pages',
                 'mun-post-type-settings-nested-pages',
@@ -62,8 +61,6 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame('nestedpages', $registered['mun-post-type-settings-nested-pages']['parent_slug']);
         $this->assertSame('tools.php', $registered['mun-post-type-settings-plugin-with-settings']['parent_slug']);
         $this->assertSame('modularity', $registered['mun-post-type-settings-mod-text']['parent_slug']);
-        $this->assertSame('upload.php', $registered['mun-post-type-settings-attachment']['parent_slug']);
-        $this->assertSame('Attachments settings', $registered['mun-post-type-settings-attachment']['menu_title']);
     }
 
     #[TestDox('the post types of the theme are read once per registration')]
@@ -83,11 +80,25 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame(1, $calls);
     }
 
-    #[TestDox('attachments without settings get no settings page')]
-    public function testSkipsAttachmentsWithoutSettings(): void
+    #[TestDox('built in post types other than posts and pages, and the internal post types of ACF, never get a settings page')]
+    public function testSkipsBuiltInAndAcfPostTypes(): void
     {
         $acfService = new FakeAcfService();
-        $pages      = $this->pages(acfService: $acfService, postTypes: [$this->postType('attachment', true, builtin: true)]);
+        $postTypes  = ['attachment', 'wp_block', 'wp_navigation', 'acf-field-group', 'acf-post-type', 'acf-taxonomy', 'acf-ui-options-page'];
+        $pages      = $this->pages(
+            acfService: $acfService,
+            settings: array_fill_keys($postTypes, ['schema_type' => 'Thing']),
+            postTypes: [
+                $this->postType('attachment', true, builtin: true),
+                $this->postType('wp_block', 'edit.php?post_type=wp_block', builtin: true),
+                $this->postType('wp_navigation', true, builtin: true),
+                $this->postType('acf-field-group', 'edit.php?post_type=acf-field-group'),
+                $this->postType('acf-post-type', true),
+                $this->postType('acf-taxonomy', true),
+                $this->postType('acf-ui-options-page', true),
+            ],
+            themePostTypes: $postTypes,
+        );
 
         $pages->registerPages();
 
