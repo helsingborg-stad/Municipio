@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Municipio\SchemaData\ExternalContent\Acf;
 
 /**
- * The value of the external content filter rules field.
+ * The value of the import filter rules field.
  *
  * A list of rule groups, each a list of rules with a property path, an operator and a
  * value. An object must match at least one rule in every group.

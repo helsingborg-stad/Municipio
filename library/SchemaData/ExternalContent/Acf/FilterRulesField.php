@@ -12,7 +12,7 @@ use WpService\Contracts\GetOption;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
- * ACF field type for external content filter rules.
+ * ACF field type for import filter rules.
  *
  * Shows rule groups like the ACF location rules: every rule is a row with a property
  * path, an operator and a value, rules within a group are combined with "or", and
@@ -30,7 +30,7 @@ class FilterRulesField extends \acf_field
         private EnqueueManagerInterface $enqueue,
     ) {
         $this->name     = self::TYPE;
-        $this->label    = $this->wpService->__('External content filter rules', 'municipio');
+        $this->label    = $this->wpService->__('Import filter rules', 'municipio');
         $this->category = 'advanced';
         $this->defaults = [];
         $this->public   = false;
@@ -61,12 +61,11 @@ class FilterRulesField extends \acf_field
      */
     public function renderField(string $name, array $groups): string
     {
-        $t = fn(string $text): string => $this->wpService->__($text, 'municipio');
 
         $html = sprintf(
             '<div class="mun-filter-rules" data-first-heading="%s" data-and-heading="%s">',
-            $this->wpService->escAttr($t('Import objects if')),
-            $this->wpService->escAttr($t('and'))
+            $this->wpService->escAttr($this->wpService->__('Import objects if', 'municipio')),
+            $this->wpService->escAttr($this->wpService->__('and', 'municipio'))
         );
         $html .= sprintf('<input type="hidden" name="%s" value="">', $this->wpService->escAttr($name));
         $html .= '<div class="mun-filter-rules__groups">';
@@ -75,7 +74,7 @@ class FilterRulesField extends \acf_field
             $html .= '<div class="mun-filter-rules__group">';
             $html .= sprintf(
                 '<h4 class="mun-filter-rules__heading">%s</h4>',
-                $this->wpService->escHtml($groupIndex === 0 ? $t('Import objects if') : $t('and'))
+                $this->wpService->escHtml($groupIndex === 0 ? $this->wpService->__('Import objects if', 'municipio') : $this->wpService->__('and', 'municipio'))
             );
             $html .= '<table class="mun-filter-rules__rules"><tbody>';
             foreach ($rules as $ruleIndex => $rule) {
@@ -88,11 +87,11 @@ class FilterRulesField extends \acf_field
         $html .= sprintf(
             '<h4 class="mun-filter-rules__heading mun-filter-rules__add-heading"%s>%s</h4>',
             $groups === [] ? ' hidden' : '',
-            $this->wpService->escHtml($t('and'))
+            $this->wpService->escHtml($this->wpService->__('and', 'municipio'))
         );
         $html .= sprintf(
             '<button type="button" class="button mun-filter-rules__add-group">%s</button>',
-            $this->wpService->escHtml($t('Add rule group'))
+            $this->wpService->escHtml($this->wpService->__('Add rule group', 'municipio'))
         );
         $html .= '<template class="mun-filter-rules__rule-template">';
         $html .= $this->renderRule(null, ['property_path' => '', 'operator' => 'EQUALS', 'value' => '']);
@@ -110,7 +109,6 @@ class FilterRulesField extends \acf_field
      */
     private function renderRule(?string $prefix, array $rule): string
     {
-        $t    = fn(string $text): string => $this->wpService->__($text, 'municipio');
         $attr = fn(string $text): string => $this->wpService->escAttr($text);
         $name = fn(string $key): string => $prefix === null ? '' : sprintf(' name="%s"', $attr("{$prefix}[{$key}]"));
 
@@ -129,28 +127,28 @@ class FilterRulesField extends \acf_field
                 '<td><input type="text" data-key="property_path"%s value="%s" placeholder="%s" aria-label="%s"></td>',
                 $name('property_path'),
                 $attr($rule['property_path']),
-                $attr($t('Property path, e.g. @type')),
-                $attr($t('Property path'))
+                $attr($this->wpService->__('Property path, e.g. @type', 'municipio')),
+                $attr($this->wpService->__('Property path', 'municipio'))
             )
             . sprintf(
                 '<td><select data-key="operator"%s aria-label="%s">%s</select></td>',
                 $name('operator'),
-                $attr($t('Operator')),
+                $attr($this->wpService->__('Operator', 'municipio')),
                 $options
             )
             . sprintf(
                 '<td><input type="text" data-key="value"%s value="%s" placeholder="%s" aria-label="%s"></td>',
                 $name('value'),
                 $attr($rule['value']),
-                $attr($t('Value')),
-                $attr($t('Value'))
+                $attr($this->wpService->__('Value', 'municipio')),
+                $attr($this->wpService->__('Value', 'municipio'))
             )
             . sprintf(
                 '<td class="mun-filter-rules__actions"><button type="button" class="button mun-filter-rules__add-rule">%s</button>'
                 . '<button type="button" class="mun-filter-rules__remove-rule" aria-label="%s">'
                 . '<span class="dashicons dashicons-remove" aria-hidden="true"></span></button></td>',
-                $this->wpService->escHtml($t('or')),
-                $attr($t('Remove rule'))
+                $this->wpService->escHtml($this->wpService->__('or', 'municipio')),
+                $attr($this->wpService->__('Remove rule', 'municipio'))
             )
             . '</tr>';
     }

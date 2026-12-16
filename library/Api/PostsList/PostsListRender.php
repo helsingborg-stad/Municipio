@@ -4,7 +4,6 @@ namespace Municipio\Api\PostsList;
 
 use Municipio\Helper\ComponentBladeService;
 use Municipio\Api\RestApiEndpoint;
-use Municipio\Helper\AcfService;
 use Municipio\Helper\Renderer\ClosureSafeRenderer;
 use Municipio\Helper\WpService;
 use Municipio\PostsList\Block\PostsListBlockRenderer\PostsListBlockRenderer;
@@ -73,11 +72,10 @@ class PostsListRender extends RestApiEndpoint
 
         try {
             $wpService  = WpService::get();
-            $acfService = AcfService::get();
             $wpdb       = $GLOBALS['wpdb'];
 
             $renderer = new PostsListBlockRenderer(
-                new PostsListFactory($wpService, $wpdb, new SchemaToPostTypeResolver($acfService, $wpService)),
+                new PostsListFactory($wpService, $wpdb, new SchemaToPostTypeResolver(\Municipio\Helper\PostTypeSettings::get(), $wpService)),
                 new ClosureSafeRenderer(ComponentBladeService::create([PostsListFeature::getTemplateDir()], $wpService)),
                 $wpService,
             );

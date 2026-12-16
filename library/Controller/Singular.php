@@ -7,6 +7,7 @@ use Municipio\PostObject\CallToActionItems\CallToActionItemsResolver;
 use Municipio\PostObject\Language\PostLanguageResolver;
 use Municipio\PostObject\PostObjectInterface;
 use WP_Post;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
 
 /**
  * Class Singular
@@ -177,14 +178,9 @@ class Singular extends \Municipio\Controller\BaseController
         $displayAvatar = $this->acfService->getField('page_show_author_image', 'option');
         $linkAuthor = $this->acfService->getField('page_link_to_author_archive', 'option');
 
-        $displayPublish = in_array(
-            $this->data['postType'],
-            (array) $this->acfService->getField('show_date_published', 'option') ?? [],
-        );
-        $displayUpdated = in_array(
-            $this->data['postType'],
-            (array) $this->acfService->getField('show_date_updated', 'option') ?? [],
-        );
+        $postTypeSettings = \Municipio\Helper\PostTypeSettings::get();
+        $displayPublish = $postTypeSettings->isEnabled((string) $this->data['postType'], PostTypeSettingsFields::SHOW_DATE_PUBLISHED);
+        $displayUpdated = $postTypeSettings->isEnabled((string) $this->data['postType'], PostTypeSettingsFields::SHOW_DATE_UPDATED);
 
         return $this->maybeRunInOtherSite(function () use ($post, $displayAuthor, $displayAvatar, $linkAuthor, $displayPublish, $displayUpdated) {
             return (object) [
