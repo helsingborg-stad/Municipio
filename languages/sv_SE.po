@@ -5377,6 +5377,10 @@ msgstr "typesense"
 msgid "Automatic import schedule"
 msgstr "Automatiskt schema för import"
 
+#: library/AcfFields/php/post-type-settings.php:124
+msgid "How often the posts are imported. They can also be imported from the list of posts."
+msgstr "Hur ofta inläggen importeras. De kan också importeras från listan med inlägg."
+
 #: library/AcfFields/php/external-content-settings.php:127
 msgid "File path"
 msgstr "Filsökväg"

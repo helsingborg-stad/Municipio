@@ -121,7 +121,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'name' => 'automatic_import_schedule',
                 'aria-label' => '',
                 'type' => 'select',
-                'instructions' => '',
+                'instructions' => __('How often the posts are imported. They can also be imported from the list of posts.', 'municipio'),
                 'required' => 0,
                 'conditional_logic' => array(
                     0 => array(
