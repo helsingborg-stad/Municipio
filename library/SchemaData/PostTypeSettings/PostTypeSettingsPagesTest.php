@@ -11,26 +11,43 @@ use WpService\Implementations\FakeWpService;
 
 class PostTypeSettingsPagesTest extends TestCase
 {
-    #[TestDox('a settings page is added to the admin menu of every post type with its own menu, and of nested post types and attachments with settings')]
+    #[TestDox('a settings page is added to the admin menu of posts, pages and the post types of the theme, and of plugin post types with settings')]
     public function testRegistersPages(): void
     {
         $acfService = new FakeAcfService();
-        $pages      = $this->pages(acfService: $acfService, settings: ['nested' => ['schema_type' => 'Thing'], 'attachment' => ['show_date_updated' => '1']], postTypes: [
-            $this->postType('post', true, builtin: true),
-            $this->postType('page', true, builtin: true),
-            $this->postType('attachment', true, builtin: true),
-            $this->postType('wp_block', 'edit.php?post_type=wp_block', builtin: true),
-            $this->postType('event', true),
-            $this->postType('hidden', false),
-            $this->postType('nested', 'tools.php'),
-            $this->postType('mod-text', 'modularity'),
-        ]);
+        $pages      = $this->pages(
+            acfService: $acfService,
+            settings: ['plugin-with-settings' => ['schema_type' => 'Thing'], 'mod-text' => ['easy_reading' => '1']],
+            postTypes: [
+                $this->postType('post', true, builtin: true),
+                $this->postType('page', true, builtin: true),
+                $this->postType('attachment', true, builtin: true),
+                $this->postType('wp_block', 'edit.php?post_type=wp_block', builtin: true),
+                $this->postType('event', true),
+                $this->postType('under-pages', 'edit.php?post_type=page'),
+                $this->postType('nested-pages', 'nestedpages'),
+                $this->postType('hidden', false),
+                $this->postType('plugin', true),
+                $this->postType('plugin-with-settings', 'tools.php'),
+                $this->postType('mod-text', 'modularity'),
+                $this->postType('mod-image', 'modularity'),
+            ],
+            themePostTypes: ['event', 'under-pages', 'nested-pages', 'hidden'],
+        );
 
         $pages->registerPages();
 
         $registered = array_column(array_column($acfService->methodCalls['addOptionsSubPage'], 0), null, 'menu_slug');
         $this->assertSame(
-            ['mun-post-type-settings-post', 'mun-post-type-settings-page', 'mun-post-type-settings-attachment', 'mun-post-type-settings-event', 'mun-post-type-settings-nested'],
+            [
+                'mun-post-type-settings-post',
+                'mun-post-type-settings-page',
+                'mun-post-type-settings-event',
+                'mun-post-type-settings-under-pages',
+                'mun-post-type-settings-nested-pages',
+                'mun-post-type-settings-plugin-with-settings',
+                'mun-post-type-settings-mod-text',
+            ],
             array_keys($registered)
         );
         $this->assertSame('edit.php', $registered['mun-post-type-settings-post']['parent_slug']);
@@ -39,17 +56,49 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame('manage_options', $registered['mun-post-type-settings-event']['capability']);
         $this->assertSame('Settings', $registered['mun-post-type-settings-event']['menu_title']);
         $this->assertSame('Events settings', $registered['mun-post-type-settings-event']['page_title']);
-        $this->assertSame('tools.php', $registered['mun-post-type-settings-nested']['parent_slug']);
-        $this->assertSame('Nesteds settings', $registered['mun-post-type-settings-nested']['menu_title']);
-        $this->assertSame('upload.php', $registered['mun-post-type-settings-attachment']['parent_slug']);
-        $this->assertSame('Attachments settings', $registered['mun-post-type-settings-attachment']['menu_title']);
+        $this->assertSame('edit.php?post_type=page', $registered['mun-post-type-settings-under-pages']['parent_slug']);
+        $this->assertSame('Under-pagess settings', $registered['mun-post-type-settings-under-pages']['menu_title']);
+        $this->assertSame('nestedpages', $registered['mun-post-type-settings-nested-pages']['parent_slug']);
+        $this->assertSame('tools.php', $registered['mun-post-type-settings-plugin-with-settings']['parent_slug']);
+        $this->assertSame('modularity', $registered['mun-post-type-settings-mod-text']['parent_slug']);
     }
 
-    #[TestDox('attachments without settings get no settings page')]
-    public function testSkipsAttachmentsWithoutSettings(): void
+    #[TestDox('the post types of the theme are read once per registration')]
+    public function testReadsThemePostTypesOnce(): void
+    {
+        $calls = 0;
+        $pages = $this->pages(
+            postTypes: [$this->postType('event', true), $this->postType('place', true)],
+            themePostTypes: function () use (&$calls) {
+                $calls++;
+                return ['event'];
+            },
+        );
+
+        $pages->registerPages();
+
+        $this->assertSame(1, $calls);
+    }
+
+    #[TestDox('built in post types other than posts and pages, and the internal post types of ACF, never get a settings page')]
+    public function testSkipsBuiltInAndAcfPostTypes(): void
     {
         $acfService = new FakeAcfService();
-        $pages      = $this->pages(acfService: $acfService, postTypes: [$this->postType('attachment', true, builtin: true)]);
+        $postTypes  = ['attachment', 'wp_block', 'wp_navigation', 'acf-field-group', 'acf-post-type', 'acf-taxonomy', 'acf-ui-options-page'];
+        $pages      = $this->pages(
+            acfService: $acfService,
+            settings: array_fill_keys($postTypes, ['schema_type' => 'Thing']),
+            postTypes: [
+                $this->postType('attachment', true, builtin: true),
+                $this->postType('wp_block', 'edit.php?post_type=wp_block', builtin: true),
+                $this->postType('wp_navigation', true, builtin: true),
+                $this->postType('acf-field-group', 'edit.php?post_type=acf-field-group'),
+                $this->postType('acf-post-type', true),
+                $this->postType('acf-taxonomy', true),
+                $this->postType('acf-ui-options-page', true),
+            ],
+            themePostTypes: $postTypes,
+        );
 
         $pages->registerPages();
 
@@ -67,6 +116,36 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertFalse($pages->matchLocation(false, $rule, []));
         $this->assertTrue($pages->matchLocation(false, ['operator' => '!='] + $rule, ['options_page' => 'other']));
         $this->assertTrue($pages->matchLocation(true, ['value' => 'other'] + $rule, ['options_page' => 'other']));
+    }
+
+    #[TestDox('the settings pages of posts and pages only show the General tab, with the dates and easy reading')]
+    public function testRemoveSchemaDataFields(): void
+    {
+        $pages  = $this->pages();
+        $group  = PostTypeSettingsFields::FIELD_GROUP_KEY;
+        $fields = [
+            ['key' => PostTypeSettingsFields::GENERAL_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ['key' => 'schema', 'name' => 'schema_type', 'parent' => $group],
+            ['key' => 'published', 'name' => 'show_date_published', 'parent' => $group],
+            ['key' => 'updated', 'name' => 'show_date_updated', 'parent' => $group],
+            ['key' => 'easy', 'name' => 'easy_reading', 'parent' => $group],
+            ['key' => 'import', 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ['key' => 'source', 'name' => 'source_type', 'parent' => $group],
+            ['key' => 'filters', 'name' => 'filters', 'parent' => $group],
+            ['key' => 'other', 'name' => 'schema_type', 'parent' => 'group_other'],
+        ];
+
+        foreach (['mun_post_type_post', 'mun_post_type_page'] as $postId) {
+            $this->assertSame(
+                [PostTypeSettingsFields::GENERAL_TAB_KEY, 'published', 'updated', 'easy', 'other'],
+                array_column($pages->removeSchemaDataFields($fields, $postId), 'key'),
+                $postId
+            );
+        }
+
+        $this->assertSame($fields, $pages->removeSchemaDataFields($fields, 'mun_post_type_event'));
+        $this->assertSame($fields, $pages->removeSchemaDataFields($fields, 'options'));
+        $this->assertSame($fields, $pages->removeSchemaDataFields($fields, 12));
     }
 
     #[TestDox('a setting that has not been saved on the settings page is loaded from the repository, before the default value')]
@@ -87,7 +166,7 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame('Other', $pages->loadUnsavedValue('Other', 'mun_post_type_event', ['name' => 'schema_type']));
     }
 
-    #[TestDox('pages are registered late on init, after post types')]
+    #[TestDox('pages are registered last on init, after post types')]
     public function testAddHooks(): void
     {
         $wpService = new FakeWpService(['addAction' => true, 'addFilter' => true]);
@@ -95,22 +174,32 @@ class PostTypeSettingsPagesTest extends TestCase
         (new PostTypeSettingsPages(new FakePostTypeSettingsRepository(), $wpService, new FakeAcfService()))->addHooks();
 
         $this->assertSame('init', $wpService->methodCalls['addAction'][0][0]);
-        $this->assertSame(99, $wpService->methodCalls['addAction'][0][2]);
+        $this->assertSame(PHP_INT_MAX, $wpService->methodCalls['addAction'][0][2]);
         $this->assertSame(
-            ['acf/location/rule_match/options_page', 'acf/pre_load_value'],
+            ['acf/location/rule_match/options_page', 'acf/pre_load_value', 'acf/pre_render_fields'],
             array_column($wpService->methodCalls['addFilter'], 0)
         );
     }
 
-    private function pages(array $postTypes = [], array $settings = [], ?FakeAcfService $acfService = null, array $options = []): PostTypeSettingsPages
-    {
+    private function pages(
+        array $postTypes = [],
+        array $settings = [],
+        ?FakeAcfService $acfService = null,
+        array $options = [],
+        array|\Closure $themePostTypes = [],
+    ): PostTypeSettingsPages {
         $wpService = new FakeWpService([
             'getPostTypes' => fn() => $postTypes,
             '__'           => fn($text) => $text,
             'getOption'    => fn($name, $default = false) => $options[$name] ?? $default,
         ]);
 
-        return new PostTypeSettingsPages(new FakePostTypeSettingsRepository($settings), $wpService, $acfService ?? new FakeAcfService());
+        return new PostTypeSettingsPages(
+            new FakePostTypeSettingsRepository($settings),
+            $wpService,
+            $acfService ?? new FakeAcfService(),
+            $themePostTypes instanceof \Closure ? $themePostTypes : static fn () => $themePostTypes,
+        );
     }
 
     private function postType(string $name, bool|string $showInMenu, bool $builtin = false): object

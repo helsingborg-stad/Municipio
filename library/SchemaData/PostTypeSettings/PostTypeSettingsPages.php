@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Municipio\SchemaData\PostTypeSettings;
 
 use AcfService\Contracts\AddOptionsSubPage;
+use Closure;
+use Municipio\Content\CustomPostType;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
@@ -13,22 +15,24 @@ use WpService\Contracts\GetOption;
 use WpService\Contracts\GetPostTypes;
 
 /**
- * Adds a settings page to the admin menu of every post type, for its schema type and import source.
+ * Adds a settings page to the admin menu of the post types the theme manages, for its schema type,
+ * import source, dates and easy reading.
+ *
+ * Post types registered by plugins are left alone, since their settings could change how they work.
  */
 class PostTypeSettingsPages implements Hookable
 {
     private const CAPABILITY = 'manage_options';
 
     /**
-     * Built in post types that get a settings page. Other built in post types are internal.
+     * Built in post types that get a settings page. Other built in post types never get one.
      */
     private const BUILT_IN_POST_TYPES = ['post', 'page'];
 
     /**
-     * Attachments only get a settings page if they already have settings, since the former
-     * settings pages offered them. It is added to the Media menu.
+     * The internal post types of ACF start with this prefix. They never get a settings page.
      */
-    private const ATTACHMENT = 'attachment';
+    private const ACF_POST_TYPE_PREFIX = 'acf-';
 
     /**
      * Constructor.
@@ -36,12 +40,19 @@ class PostTypeSettingsPages implements Hookable
      * @param PostTypeSettingsRepositoryInterface $postTypeSettings
      * @param AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService
      * @param AddOptionsSubPage $acfService
+     * @param Closure(): string[]|null $getThemePostTypes Gets the post types registered on the
+     *                                                    post types page of the theme.
      */
     public function __construct(
         private PostTypeSettingsRepositoryInterface $postTypeSettings,
         private AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService,
         private AddOptionsSubPage $acfService,
+        private ?Closure $getThemePostTypes = null,
     ) {
+        $this->getThemePostTypes ??= static fn (): array => array_map(
+            static fn ($definition): string => CustomPostType::getPostTypeKey((string) ($definition['post_type_name'] ?? '')),
+            CustomPostType::getTypeDefinitions()
+        );
     }
 
     /**
@@ -49,27 +60,30 @@ class PostTypeSettingsPages implements Hookable
      */
     public function addHooks(): void
     {
-        // Late, so post types registered on init are included.
-        $this->wpService->addAction('init', [$this, 'registerPages'], 99);
+        // Last on init, so post types registered on init are included, at any priority.
+        $this->wpService->addAction('init', [$this, 'registerPages'], PHP_INT_MAX);
         $this->wpService->addFilter('acf/location/rule_match/options_page', [$this, 'matchLocation'], 10, 3);
         // Before the stored value and the field's default value are loaded.
         $this->wpService->addFilter('acf/pre_load_value', [$this, 'loadUnsavedValue'], 10, 3);
+        $this->wpService->addFilter('acf/pre_render_fields', [$this, 'removeSchemaDataFields'], 10, 2);
     }
 
     /**
-     * Registers the settings page of every post type that has an admin menu.
+     * Registers the settings page of every post type that gets one.
      */
     public function registerPages(): void
     {
+        $themePostTypes = ($this->getThemePostTypes)();
+
         foreach ($this->wpService->getPostTypes(['show_ui' => true], 'objects') as $postType) {
-            if (!$this->hasSettingsPage($postType)) {
+            if (!$this->hasSettingsPage($postType, $themePostTypes)) {
                 continue;
             }
 
             $parentSlug = $this->getParentSlug($postType);
             $label      = (string) ($postType->labels->name ?? $postType->label ?? $postType->name);
             $title      = sprintf($this->wpService->__('%s settings', 'municipio'), $label);
-            $isOwnMenu  = $postType->show_in_menu === true && $postType->name !== self::ATTACHMENT;
+            $isOwnMenu  = $postType->show_in_menu === true;
 
             $this->acfService->addOptionsSubPage([
                 'page_title'      => $title,
@@ -103,6 +117,28 @@ class PostTypeSettingsPages implements Hookable
     }
 
     /**
+     * Shows only the General tab, with the dates and easy reading, on the settings pages of
+     * posts and pages. Schema types and imports are not offered for built in post types.
+     *
+     * @param array $fields The fields to render.
+     * @param mixed $postId The ACF post id.
+     * @return array The fields to render.
+     */
+    public function removeSchemaDataFields($fields, $postId)
+    {
+        $postType = PostTypeSettingsFields::tryGetPostTypeFromOptionsPostId($postId);
+
+        if (!is_array($fields) || !in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
+            return $fields;
+        }
+
+        return array_values(array_filter($fields, static fn ($field): bool => !is_array($field)
+            || ($field['parent'] ?? null) !== PostTypeSettingsFields::FIELD_GROUP_KEY
+            || ($field['key'] ?? null) === PostTypeSettingsFields::GENERAL_TAB_KEY
+            || in_array($field['name'] ?? null, PostTypeSettingsFields::GENERAL_FIELDS, strict: true)));
+    }
+
+    /**
      * Shows a setting that has not been saved on the settings page yet, e.g. one not migrated
      * from the former central settings pages, so that saving the page keeps it.
      *
@@ -130,25 +166,25 @@ class PostTypeSettingsPages implements Hookable
     /**
      * Whether a post type gets a settings page.
      *
-     * Post types with their own admin menu get one. Post types shown in another menu, such as
-     * the modules of Modularity, and attachments only get one if they already have settings,
-     * so they can be changed.
+     * Posts, pages and the post types registered on the post types page of the theme get one,
+     * in the admin menu they are shown in. Other post types of plugins only get one if they
+     * already have settings, so they can be changed. Other built in post types and the internal
+     * post types of ACF never get one.
+     *
+     * @param string[] $themePostTypes The post types registered on the post types page of the theme.
      */
-    private function hasSettingsPage(object $postType): bool
+    private function hasSettingsPage(object $postType, array $themePostTypes): bool
     {
-        if ($postType->name === self::ATTACHMENT) {
-            return $this->postTypeSettings->get($postType->name) !== [];
+        if (($postType->_builtin ?? false) === true) {
+            return in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true) && $this->getParentSlug($postType) !== null;
         }
 
-        if (($postType->_builtin ?? false) === true && !in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true)) {
+        if (str_starts_with($postType->name, self::ACF_POST_TYPE_PREFIX) || $this->getParentSlug($postType) === null) {
             return false;
         }
 
-        if ($postType->show_in_menu === true) {
-            return true;
-        }
-
-        return $this->getParentSlug($postType) !== null && $this->postTypeSettings->get($postType->name) !== [];
+        return in_array($postType->name, $themePostTypes, strict: true)
+            || $this->postTypeSettings->get($postType->name) !== [];
     }
 
     /**
@@ -158,10 +194,6 @@ class PostTypeSettingsPages implements Hookable
      */
     private function getParentSlug(object $postType): ?string
     {
-        if ($postType->name === self::ATTACHMENT) {
-            return 'upload.php';
-        }
-
         if ($postType->show_in_menu === true) {
             return $postType->name === 'post' ? 'edit.php' : "edit.php?post_type={$postType->name}";
         }
