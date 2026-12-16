@@ -8,7 +8,7 @@ The **SchemaData** feature provides a structured way to manage schema.org data w
 ### For Administrators / Editors 
 - **Administrators** can configure schema settings through the WordPress admin panel.
 - **Capabilities/Permissions Required:** `manage_options`
-- **Settings Location:** Each post type has a `Settings` page in its own admin menu, e.g. `Events` > `Settings`. Set the post type's schema type on the `General` tab, and its import source on the `Import` tab.
+- **Settings Location:** Each post type has a `Settings` page in its own admin menu, e.g. `Events` > `Settings`. Set the post type's schema type on the `Content` tab, and its import source on the `Import` tab.
 - **Post types of the theme:** Post types are added by slug under `Appearance` > `Post Types`, where each one links to its `Settings` page. The slug cannot be changed once saved. How the post type is registered, e.g. its display name, permalink and whether it is public, is set on the `Post type` tab of that page. Its admin menu is always shown, also when it is not public.
 - **Storage:** The settings of a post type are stored as options named `mun_post_type_{post type}_{field name}`, e.g. `mun_post_type_event_schema_type`. Read them through `PostTypeSettingsRepositoryInterface`.
 
