@@ -23,7 +23,7 @@ use WpService\WpService;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
- * Enables the External Content feature in WordPress.
+ * Enables the import feature in WordPress: imports the posts of post types from their sources.
  */
 class ExternalContentFeature
 {
@@ -48,9 +48,9 @@ class ExternalContentFeature
     }
 
     /**
-     * Enable the External Content feature.
+     * Enable the import feature.
      *
-     * This method sets up the necessary hooks and filters to enable the External Content functionality.
+     * This method sets up the necessary hooks and filters to enable the import functionality.
      */
     public function enable(): void
     {
@@ -59,7 +59,7 @@ class ExternalContentFeature
     }
 
     /**
-     * Setup basic external content functionality.
+     * Setup basic import functionality.
      */
     private function setupBasicFunctionality(): void
     {
@@ -164,7 +164,7 @@ class ExternalContentFeature
     }
 
     /**
-     * Setup WP-CLI commands for listing and syncing external content sources.
+     * Setup WP-CLI commands for listing and importing post types.
      */
     private function setupCli(array $sourceConfigs, $postTypeSyncInProgress): void
     {

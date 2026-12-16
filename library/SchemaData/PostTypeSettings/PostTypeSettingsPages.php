@@ -13,7 +13,7 @@ use WpService\Contracts\GetOption;
 use WpService\Contracts\GetPostTypes;
 
 /**
- * Adds a settings page to the admin menu of every post type, for its schema type and external content source.
+ * Adds a settings page to the admin menu of every post type, for its schema type and import source.
  */
 class PostTypeSettingsPages implements Hookable
 {

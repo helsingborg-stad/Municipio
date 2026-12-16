@@ -9962,10 +9962,6 @@ msgstr "Fler tillfällen finns"
 msgid "Takes place online"
 msgstr "Sker digitalt"
 
-#: library/SchemaData/ExternalContent/Rest/AjaxSync.php:58
-msgid "You are not allowed to sync external content."
-msgstr "Du har inte behörighet att synkronisera externt innehåll."
-
 #: library/SchemaData/ExternalContent/Rest/AjaxSync.php:59
 msgid "The sync request could not be verified. Reload the page and try again."
 msgstr "Synkroniseringsförfrågan kunde inte verifieras. Ladda om sidan och försök igen."
@@ -9981,10 +9977,6 @@ msgstr "Synkronisering pågår redan"
 #: library/SchemaData/ExternalContent/Rest/AjaxSync.php:97
 msgid "Sync completed. Reload page to see changes."
 msgstr "Synkronisering klar. Ladda om sidan för att visa ändringar."
-
-#: library/SchemaData/ExternalContent/SourceReaders/TrustworthySourceReader.php:45
-msgid "We could not verify the external content at this time. Please try again later."
-msgstr "Vi kunde inte verifiera det externa innehållet just nu. Vänligen försök igen senare."
 
 #: library/SchemaData/ExternalContent/SyncHandler/SyncHandler.php:66
 msgid "Fetching source data..."
@@ -31599,10 +31591,6 @@ msgstr "Sökväg till egenskap, t.ex. @type"
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr "Lämna tomt för att importera alla objekt. Innehåller matchande ord utan hänsyn till versaler eller ordning. JSON-källor matchar alla ord i en sträng eller array-element; ord består av bokstäver, siffror och kombinerande tecken. Typesense-matchning beror på dess samlings tokeniseringsinställningar."
 
-#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:33
-msgid "External content filter rules"
-msgstr "Filterregler för externt innehåll"
-
 #: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:151
 msgid "Remove rule"
 msgstr "Ta bort regel"
@@ -31826,3 +31814,15 @@ msgstr "Visa fältet för lättläst på inläggen."
 msgctxt "verb"
 msgid "Import"
 msgstr "Importera"
+
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:33
+msgid "Import filter rules"
+msgstr "Filterregler för import"
+
+#: library/SchemaData/ExternalContent/Rest/AjaxSync.php:58
+msgid "You are not allowed to import posts."
+msgstr "Du har inte behörighet att importera inlägg."
+
+#: library/SchemaData/ExternalContent/SourceReaders/TrustworthySourceReader.php:45
+msgid "We could not verify the import source at this time. Please try again later."
+msgstr "Vi kunde inte verifiera importkällan just nu. Vänligen försök igen senare."

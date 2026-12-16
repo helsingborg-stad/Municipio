@@ -12,7 +12,7 @@ use WpService\Contracts\GetOption;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
- * ACF field type for external content filter rules.
+ * ACF field type for import filter rules.
  *
  * Shows rule groups like the ACF location rules: every rule is a row with a property
  * path, an operator and a value, rules within a group are combined with "or", and
@@ -30,7 +30,7 @@ class FilterRulesField extends \acf_field
         private EnqueueManagerInterface $enqueue,
     ) {
         $this->name     = self::TYPE;
-        $this->label    = $this->wpService->__('External content filter rules', 'municipio');
+        $this->label    = $this->wpService->__('Import filter rules', 'municipio');
         $this->category = 'advanced';
         $this->defaults = [];
         $this->public   = false;

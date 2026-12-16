@@ -40,7 +40,7 @@ class AjaxSync extends AbstractProgressAjaxAction
     }
 
     /**
-     * Get the external content AJAX action name.
+     * Get the import AJAX action name.
      */
     protected function actionName(): string
     {
@@ -48,14 +48,14 @@ class AjaxSync extends AbstractProgressAjaxAction
     }
 
     /**
-     * Get external content request configuration.
+     * Get the import request configuration.
      */
     protected function config(): ProgressAjaxActionConfig
     {
         return new ProgressAjaxActionConfig(
             requiredCapability: 'administrator',
             messages: new ProgressAjaxActionMessages(
-                unauthorized: $this->translationService->__('You are not allowed to sync external content.', 'municipio'),
+                unauthorized: $this->translationService->__('You are not allowed to import posts.', 'municipio'),
                 invalidNonce: $this->translationService->__('The sync request could not be verified. Reload the page and try again.', 'municipio'),
             ),
             nonceAction: self::$action,
@@ -63,7 +63,7 @@ class AjaxSync extends AbstractProgressAjaxAction
     }
 
     /**
-     * Handles the AJAX request for syncing external content.
+     * Handles the AJAX request for importing posts.
      *
      * @return void
      * @throws \InvalidArgumentException if the post_type parameter is missing.

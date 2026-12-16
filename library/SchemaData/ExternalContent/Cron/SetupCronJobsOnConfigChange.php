@@ -10,7 +10,7 @@ use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
 
 /**
- * Sets up WP Cron jobs when external content configuration changes.
+ * Sets up WP Cron jobs when the import settings change.
  *
  * Registers cron jobs based on provided source configs and hooks into WordPress actions.
  */

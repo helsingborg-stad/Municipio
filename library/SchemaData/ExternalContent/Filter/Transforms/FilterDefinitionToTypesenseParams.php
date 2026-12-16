@@ -54,7 +54,7 @@ class FilterDefinitionToTypesenseParams implements FilterDefinitionToString
         }
 
         if ($expression === false) {
-            throw new \InvalidArgumentException('External content filter can never match any document.');
+            throw new \InvalidArgumentException('Import filter can never match any document.');
         }
 
         return 'filter_by=' . rawurlencode($expression);

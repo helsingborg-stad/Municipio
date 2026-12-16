@@ -28,7 +28,7 @@ final class PostTypeSettingsFields
     public const EASY_READING        = 'easy_reading';
 
     /**
-     * The settings of the external content source, without the post type.
+     * The settings of the import source, without the post type.
      */
     public const SOURCE_FIELDS = [
         'automatic_import_schedule',

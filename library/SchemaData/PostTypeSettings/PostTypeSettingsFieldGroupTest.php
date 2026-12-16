@@ -23,7 +23,7 @@ class PostTypeSettingsFieldGroupTest extends TestCase
         $this->assertSame(PostTypeSettingsFields::LOCATION_VALUE, $group['location'][0][0]['value']);
     }
 
-    #[TestDox('the external content fields are shown only when a schema type is set')]
+    #[TestDox('the import fields are shown only when a schema type is set')]
     public function testExternalContentFieldsRequireSchemaType(): void
     {
         $fields = array_column($this->getJsonGroup()['fields'], null, 'name');

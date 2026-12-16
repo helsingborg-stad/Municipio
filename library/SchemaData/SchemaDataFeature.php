@@ -210,7 +210,7 @@ class SchemaDataFeature
     }
 
     /**
-     * Setup external content feature.
+     * Setup the import feature.
      */
     private function setupExternalContent(): void
     {

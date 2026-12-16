@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Municipio\SchemaData\PostTypeSettings;
 
 /**
- * Derives the schema types and external content sources from the settings of every post type.
+ * Derives the schema types and import sources from the settings of every post type.
  */
 abstract class AbstractPostTypeSettingsRepository implements PostTypeSettingsRepositoryInterface
 {

@@ -36,7 +36,7 @@ interface PostTypeSettingsRepositoryInterface
     public function getSchemaTypes(): array;
 
     /**
-     * Gets the external content source of every post type that has a schema type and a source.
+     * Gets the import source of every post type that has a schema type and a source.
      *
      * @return array<array<string, mixed>> The source settings, each with its post type as post_type.
      */
