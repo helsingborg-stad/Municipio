@@ -28,6 +28,20 @@ final class PostTypeSettingsFields
     public const EASY_READING        = 'easy_reading';
 
     /**
+     * The key of the General tab.
+     */
+    public const GENERAL_TAB_KEY = 'field_6940b7a1c3d21';
+
+    /**
+     * The settings on the General tab that are not about schema data.
+     */
+    public const GENERAL_FIELDS = [
+        self::SHOW_DATE_PUBLISHED,
+        self::SHOW_DATE_UPDATED,
+        self::EASY_READING,
+    ];
+
+    /**
      * The settings of the import source, without the post type.
      */
     public const SOURCE_FIELDS = [

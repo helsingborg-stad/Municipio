@@ -65,6 +65,7 @@ class PostTypeSettingsPages implements Hookable
         $this->wpService->addFilter('acf/location/rule_match/options_page', [$this, 'matchLocation'], 10, 3);
         // Before the stored value and the field's default value are loaded.
         $this->wpService->addFilter('acf/pre_load_value', [$this, 'loadUnsavedValue'], 10, 3);
+        $this->wpService->addFilter('acf/pre_render_fields', [$this, 'removeSchemaDataFields'], 10, 2);
     }
 
     /**
@@ -113,6 +114,28 @@ class PostTypeSettingsPages implements Hookable
         $isMatch     = is_string($optionsPage) && str_starts_with($optionsPage, PostTypeSettingsFields::MENU_SLUG_PREFIX);
 
         return ($rule['operator'] ?? '==') === '!=' ? !$isMatch : $isMatch;
+    }
+
+    /**
+     * Shows only the General tab, with the dates and easy reading, on the settings pages of
+     * posts and pages. Schema types and imports are not offered for built in post types.
+     *
+     * @param array $fields The fields to render.
+     * @param mixed $postId The ACF post id.
+     * @return array The fields to render.
+     */
+    public function removeSchemaDataFields($fields, $postId)
+    {
+        $postType = PostTypeSettingsFields::tryGetPostTypeFromOptionsPostId($postId);
+
+        if (!is_array($fields) || !in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
+            return $fields;
+        }
+
+        return array_values(array_filter($fields, static fn ($field): bool => !is_array($field)
+            || ($field['parent'] ?? null) !== PostTypeSettingsFields::FIELD_GROUP_KEY
+            || ($field['key'] ?? null) === PostTypeSettingsFields::GENERAL_TAB_KEY
+            || in_array($field['name'] ?? null, PostTypeSettingsFields::GENERAL_FIELDS, strict: true)));
     }
 
     /**
