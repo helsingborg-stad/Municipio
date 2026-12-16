@@ -132,6 +132,7 @@ const entries = {
 	"js/design-share": "./assets/source/js/admin/designShare.ts",
 	"js/hidden-post-status-conditional":
 		"./assets/source/js/admin/acf/hiddenPostStatusConditional.ts",
+	"js/acf-wysiwyg-link-sync": "./assets/source/js/admin/acf/wysiwygLinkSync.ts",
 	"js/palette-color-choices":
 		"./assets/source/js/admin/acf/paletteColorChoices.ts",
 	"js/external-content-filter-rules":
