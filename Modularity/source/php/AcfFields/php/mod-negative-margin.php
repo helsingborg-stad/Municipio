@@ -32,7 +32,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'label' => __('Turn off on small screens', 'municipio'),
                 'name' => 'negative_margin_disable_on_small_screens',
                 'type' => 'true_false',
-                'instructions' => __('Below 896 pixels, the following content is placed below instead of overlapping.', 'municipio'),
+                'instructions' => __('Below 688 pixels, the following content is placed below instead of overlapping.', 'municipio'),
                 'required' => 0,
                 'conditional_logic' => 0,
                 'wrapper' => [

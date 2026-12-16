@@ -28,7 +28,7 @@
 				"label": "Turn off on small screens",
 				"name": "negative_margin_disable_on_small_screens",
 				"type": "true_false",
-				"instructions": "Below 896 pixels, the following content is placed below instead of overlapping.",
+				"instructions": "Below 688 pixels, the following content is placed below instead of overlapping.",
 				"required": 0,
 				"conditional_logic": 0,
 				"wrapper": {

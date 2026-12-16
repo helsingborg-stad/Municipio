@@ -31667,5 +31667,5 @@ msgid "Turn off on small screens"
 msgstr "Stäng av på små skärmar"
 
 #: Modularity/source/php/AcfFields/php/mod-negative-margin.php
-msgid "Below 896 pixels, the following content is placed below instead of overlapping."
-msgstr "Under 896 pixlar läggs efterföljande innehåll nedanför i stället för att överlappa."
+msgid "Below 688 pixels, the following content is placed below instead of overlapping."
+msgstr "Under 688 pixlar läggs efterföljande innehåll nedanför i stället för att överlappa."
