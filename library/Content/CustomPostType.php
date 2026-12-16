@@ -14,6 +14,7 @@ class CustomPostType
     private const FIELD_SLUG = 'field_56b3619c5defc';
     private const FIELD_DISPLAY_NAME = 'field_6912b0c4a7e51';
     private const POST_TYPE_KEY_MAX_LENGTH = 19;
+    private const POST_TYPE_KEY_WP_MAX_LENGTH = 20;
 
     public function __construct()
     {
@@ -40,8 +41,9 @@ class CustomPostType
         add_filter('single_template', array($this, 'setPageTemplate'), 20);
 
         // The slug decides which posts belong to the post type, so it cannot be changed once saved.
+        // Applied twice, so a new slug is never longer than what is kept when it is loaded.
         add_filter('acf/update_value/key=' . self::FIELD_SLUG, static function ($value) {
-            return self::getPostTypeKey((string) $value);
+            return self::getPostTypeKey(self::getPostTypeKey((string) $value));
         }, 10, 1);
         // Until the V78 upgrade has run, the stored value is a name that can be longer than a slug.
         add_filter('acf/load_value/key=' . self::FIELD_SLUG, static function ($value) {
@@ -152,19 +154,39 @@ class CustomPostType
     /**
      * Get the post type key for a post type name.
      *
-     * Must stay identical to how keys have always been derived, otherwise
-     * existing posts end up under an unregistered post type. Applying it to
-     * an existing key returns the same key.
+     * Must stay identical to how WordPress has always registered the post types, otherwise
+     * existing posts end up under an unregistered post type. Applying it to an existing key
+     * returns the same key.
+     *
+     * Letters that are not Latin are percent-encoded by sanitize_title(), and WordPress removes
+     * the percent signs when it registers the post type. That makes the key longer than the
+     * shortened name, so it can have the 20 characters that WordPress allows.
      *
      * @param string        $postTypeName  Post type name or key.
      * @param callable|null $sanitizeTitle Sanitizer, defaults to sanitize_title().
+     * @param callable|null $hasSettings   Whether a key has stored settings, defaults to looking for its display name.
      * @return string
      */
-    public static function getPostTypeKey(string $postTypeName, ?callable $sanitizeTitle = null): string
-    {
+    public static function getPostTypeKey(
+        string $postTypeName,
+        ?callable $sanitizeTitle = null,
+        ?callable $hasSettings = null,
+    ): string {
         $sanitizeTitle ??= 'sanitize_title';
+        $hasSettings   ??= static fn (string $key): bool => get_option(PostTypeSettingsFields::getOptionName($key, 'display_name'), null) !== null;
 
-        return (string) $sanitizeTitle(substr($postTypeName, 0, self::POST_TYPE_KEY_MAX_LENGTH));
+        // A key this long would be shortened like a name. The V78 upgrade gave every key a display name.
+        if (preg_match('/^[a-z0-9_-]{' . self::POST_TYPE_KEY_WP_MAX_LENGTH . '}$/', $postTypeName) === 1 && $hasSettings($postTypeName)) {
+            return $postTypeName;
+        }
+
+        $title = (string) $sanitizeTitle(substr($postTypeName, 0, self::POST_TYPE_KEY_MAX_LENGTH));
+        $key   = (string) preg_replace('/[^a-z0-9_-]/', '', strtolower($title));
+
+        // WordPress has never registered longer keys, so there are no posts to keep.
+        return strlen($key) > self::POST_TYPE_KEY_WP_MAX_LENGTH
+            ? rtrim(substr($key, 0, self::POST_TYPE_KEY_MAX_LENGTH), '-')
+            : $key;
     }
 
     /**
@@ -179,8 +201,8 @@ class CustomPostType
         $typeDefinitions = [];
 
         foreach (is_array($rows) ? $rows : [] as $row) {
-            // Until the V78 upgrade has run, this is the name that the slug is made from.
-            $postType = self::getPostTypeKey((string) ($row['post_type_name'] ?? ''));
+            // Made into a slug when it is loaded.
+            $postType = (string) ($row['post_type_name'] ?? '');
 
             if ($postType !== '') {
                 $typeDefinitions[] = self::getTypeDefinition($postType, PostTypeSettings::get()->get($postType));
@@ -229,6 +251,8 @@ class CustomPostType
     {
         if (is_array($field) && !empty($field['value'])) {
             $field['readonly'] = 1;
+        } elseif (is_array($field)) {
+            $field['maxlength'] = self::POST_TYPE_KEY_MAX_LENGTH;
         }
 
         return $field;

@@ -15,7 +15,7 @@ class LegacyCustomPostTypeSettingsTest extends TestCase
     {
         $this->assertSame(
             [
-                'my event' => ['slug' => 'events', 'public' => '0', 'display_name' => 'My Event'],
+                'my-event' => ['slug' => 'events', 'public' => '0', 'display_name' => 'My Event'],
                 'place'    => ['display_name' => 'Platser', 'supports' => ['author']],
             ],
             $this->settings([
@@ -60,8 +60,8 @@ class LegacyCustomPostTypeSettingsTest extends TestCase
             ['post_type_name' => 'Another long post type name', 'slug' => 'another'],
         ])->get();
 
-        $this->assertSame('a very long post type name', $settings['a very long post ty']['rest_base']);
-        $this->assertArrayNotHasKey('rest_base', $settings['another long post t']);
+        $this->assertSame('a-very-long-post-type-name', $settings['a-very-long-post-ty']['rest_base']);
+        $this->assertArrayNotHasKey('rest_base', $settings['another-long-post-t']);
     }
 
     #[TestDox('the settings are migrated from database version 78')]
@@ -82,6 +82,11 @@ class LegacyCustomPostTypeSettingsTest extends TestCase
             }
         }
 
-        return new LegacyCustomPostTypeSettings(new InMemoryOptions($options), strtolower(...));
+        return new LegacyCustomPostTypeSettings(new InMemoryOptions($options), self::sanitizeTitle(...));
+    }
+
+    private static function sanitizeTitle(string $title): string
+    {
+        return trim(str_replace(' ', '-', strtolower($title)), '-');
     }
 }
