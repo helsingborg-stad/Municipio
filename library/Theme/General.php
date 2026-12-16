@@ -184,7 +184,7 @@ class General
             }
         }
 
-        if (!$image && ($logo = get_field('logotype_negative', 'option'))) {
+        if (!$image && ($logo = get_field('logotype_negative', 'option')) && !empty($logo['url'])) {
             $image = '<div class="box-image">
                ' . \Municipio\Helper\Svg::extract($logo['url']) . '
             </div>';

@@ -99,10 +99,10 @@ class Curator extends \Modularity\Module
         $fields = $this->getFields();
 
         //General fields
-        $data['embedCode'] = $this->parseEmbedCode($fields['embed_code']);
-        $data['numberOfItems'] = $fields['number_of_posts'] ?: 12;
-        $data['layout'] = $fields['layout'] ?: 'card';
-        $data['columns'] = $fields['columns'] ?: 4;
+        $data['embedCode'] = $this->parseEmbedCode($fields['embed_code'] ?? '');
+        $data['numberOfItems'] = ($fields['number_of_posts'] ?? null) ?: 12;
+        $data['layout'] = ($fields['layout'] ?? null) ?: 'card';
+        $data['columns'] = ($fields['columns'] ?? null) ?: 4;
         $data['showPoweredBy'] = isset($fields['show_powered_by']) ? (bool) $fields['show_powered_by'] : false;
 
         //Exclusive fields for blocks
@@ -115,7 +115,9 @@ class Curator extends \Modularity\Module
         $data['columnClasses'] .= $this->getGridClass($data['columns']);
 
         //Fetch feed data
-        $feed = $this->getFeed($data['embedCode'], (int) $data['numberOfItems'] + 1, 0, (bool) !isset($_GET['flush']));
+        $feed = $data['embedCode']
+            ? $this->getFeed($data['embedCode'], (int) $data['numberOfItems'] + 1, 0, !isset($_GET['flush']))
+            : null;
 
         //Assign to params
         if (!empty($feed->posts)) {

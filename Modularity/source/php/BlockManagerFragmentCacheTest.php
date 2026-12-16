@@ -30,6 +30,16 @@ class BlockManagerFragmentCacheTest extends TestCase
         $this->blockManager->classes = ['text' => $this->module];
     }
 
+    public function testPreviewBypassesCachedMarkupWithoutChangingModuleInterval(): void
+    {
+        $block = $this->createBlock(['text' => 'Preview']);
+        $this->storeFragment($block);
+
+        self::assertTrue($this->isMiss($block, true));
+        self::assertSame(60, $this->module->cacheTtl);
+        self::assertFalse($this->isMiss($block));
+    }
+
     protected function tearDown(): void
     {
         $_GET = [];
@@ -108,10 +118,10 @@ class BlockManagerFragmentCacheTest extends TestCase
     /**
      * @param array<string, mixed> $block
      */
-    private function isMiss(array $block): bool
+    private function isMiss(array $block, bool $preview = false): bool
     {
         ob_start();
-        $cache = $this->createFragmentCache($block);
+        $cache = $this->createFragmentCache($block, $preview);
         $isMiss = $cache->start();
         if ($isMiss) {
             $cache->stop();
@@ -124,10 +134,10 @@ class BlockManagerFragmentCacheTest extends TestCase
     /**
      * @param array<string, mixed> $block
      */
-    private function createFragmentCache(array $block): Cache
+    private function createFragmentCache(array $block, bool $preview = false): Cache
     {
         $createFragmentCache = new \ReflectionMethod(BlockManager::class, 'createFragmentCache');
 
-        return $createFragmentCache->invoke($this->blockManager, 2, $block, $this->module);
+        return $createFragmentCache->invoke($this->blockManager, 2, $block, $this->module, $preview);
     }
 }

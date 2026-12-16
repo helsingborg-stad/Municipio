@@ -121,7 +121,7 @@ class Markdown extends \Modularity\Module
         $fields = $this->getFields();
 
         //Handle data
-        $markdownUrl = $fields['mod_markdown_url'] ?: false;
+        $markdownUrl = (string) ($fields['mod_markdown_url'] ?? '');
         $isMarkdownUrl = $this->checkIfIsValidMarkdownProvider($markdownUrl, ...$this->providers);
         $markdownContent = $isMarkdownUrl ? $this->getDocument($markdownUrl) : false;
         $isWrapped = $fields['mod_markdown_wrap_in_container'] ?? false;
@@ -145,7 +145,7 @@ class Markdown extends \Modularity\Module
             $parsedMarkdown = false;
         }
 
-        $showMarkdownSource = $fields['mod_markdown_show_source'] ?: false;
+        $showMarkdownSource = $fields['mod_markdown_show_source'] ?? false;
 
         //Return data
         return [

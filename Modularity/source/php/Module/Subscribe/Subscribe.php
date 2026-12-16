@@ -27,7 +27,7 @@ class Subscribe extends \Modularity\Module
         $data['uid'] = uniqid($this->slug);
 
         //Get module data
-        $fields = get_fields($this->ID);
+        $fields = $this->getFields();
 
         $data['type'] = $fields['service'] ?? false;
         $data['content'] = $fields['content'] ?? '';
@@ -68,6 +68,10 @@ class Subscribe extends \Modularity\Module
                 ),
             ],
         ];
+
+        if (empty($data['type'])) {
+            return $data;
+        }
 
         //Run service filter
         $method = 'handle' . ucfirst($data['type']) . 'Data';

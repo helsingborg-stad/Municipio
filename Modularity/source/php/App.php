@@ -124,6 +124,9 @@ class App
 
         foreach ($caps as $roleId => $cap) {
             $role = get_role($roleId);
+            if (!$role) {
+                continue;
+            }
 
             foreach ($cap as $item) {
                 $role->add_cap($item);

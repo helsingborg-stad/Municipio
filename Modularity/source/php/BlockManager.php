@@ -225,14 +225,15 @@ class BlockManager
      * @param int|null $postId The post the block is rendered on
      * @param array    $block  The block, as prepared by ACF
      * @param object   $module The module the block renders
+     * @param bool     $isPreview Bypass fragment caching without changing the module’s own refresh interval.
      * @return Cache
      */
-    private function createFragmentCache(?int $postId, array $block, object $module): Cache
+    private function createFragmentCache(?int $postId, array $block, object $module, bool $isPreview = false): Cache
     {
         return Cache::forRender(
             $postId,
             [BlockFragmentInput::fromBlock($block), $module->ID],
-            (int) ($module->cacheTtl ?? 0),
+            $isPreview ? 0 : (int) ($module->cacheTtl ?? 0),
             $this->fragmentStore,
         );
     }
@@ -401,7 +402,7 @@ class BlockManager
     {
         if (is_array($data) && !empty($data)) {
             foreach ($data as $key => &$dataPoint) {
-                if (!empty($dataPoint)) {
+                if (!is_string($key) || !empty($dataPoint)) {
                     continue;
                 }
 
@@ -459,14 +460,11 @@ class BlockManager
 
         $module = clone $this->classes[$block['moduleName']];
 
-        if ($isPreview) {
-            $module->cacheTtl = 0;
-            if ($block['name'] === 'acf/' . $module->moduleSlug) {
-                Editor\ModuleBlockEditor::restorePreviewValues($block);
-            }
+        if ($isPreview && $block['name'] === 'acf/' . $module->moduleSlug) {
+            Editor\ModuleBlockEditor::restorePreviewValues($block);
         }
         $ownerId = is_numeric($postId) && $postId > 0 ? (int) $postId : ($post->ID ?? null);
-        $cache = $this->createFragmentCache($ownerId, $block, $module);
+        $cache = $this->createFragmentCache($ownerId, $block, $module, $isPreview);
 
         if ($cache->start()) { //Start cache
             //Append module data, set default values
@@ -526,6 +524,7 @@ class BlockManager
             $name = $block['name'] === 'acf/' . $module->moduleSlug ? 'acf/' . $module->slug : $block['name'];
             $viewData = apply_filters('Modularity/Block/' . $name . '/Data', $viewData, $block, $module);
 
+            $renderedView = '';
             if ($this->validateFields($viewData)) {
                 $display = App::$display ?? new Display($this->wpUtilService);
                 $renderedView = (string) $display->renderView($view, $viewData);
@@ -541,7 +540,7 @@ class BlockManager
             } elseif (is_user_logged_in()) {
                 $renderedView = $this->displayNotice(
                     $module->nameSingular,
-                    __('Please fill in all required fields.', 'municipio'),
+                    $module->data['configurationMessage'] ?? __('Please fill in all required fields.', 'municipio'),
                 );
             }
 

@@ -4302,6 +4302,10 @@ msgstr "För att kunna utnyttja <strong>Modularity</strong> maximalt rekommender
 msgid "Audio"
 msgstr "Ljud"
 
+#: Modularity/source/php/Module/Audio/Audio.php
+msgid "Choose an audio file or enter an external audio URL to display the player."
+msgstr "Välj en ljudfil eller ange en extern ljudadress för att visa spelaren."
+
 #: library/Customizer/PanelsRegistry.php:205
 msgid "Breadcrumbs"
 msgstr "Brödsmulor"
