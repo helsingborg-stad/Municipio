@@ -12,10 +12,7 @@ class NegativeMarginTest extends TestCase
     #[DataProvider('amountProvider')]
     public function testWrapperClassUsesAClampedAmount(mixed $amount, string $expectedClass): void
     {
-        $module = (new \ReflectionClass(NegativeMargin::class))->newInstanceWithoutConstructor();
-        $module->data = ['amount' => $amount];
-
-        static::assertSame([$expectedClass], $module->wrapperClasses());
+        static::assertSame([$expectedClass], $this->createModule(['amount' => $amount])->wrapperClasses());
     }
 
     /**
@@ -34,8 +31,7 @@ class NegativeMarginTest extends TestCase
     #[DataProvider('disableOnSmallScreensProvider')]
     public function testWrapperClassesCanTurnOffTheMarginOnSmallScreens(mixed $disableOnSmallScreens, array $expectedClasses): void
     {
-        $module = (new \ReflectionClass(NegativeMargin::class))->newInstanceWithoutConstructor();
-        $module->data = ['amount' => 6, 'disableOnSmallScreens' => $disableOnSmallScreens];
+        $module = $this->createModule(['amount' => 6, 'disableOnSmallScreens' => $disableOnSmallScreens]);
 
         static::assertSame($expectedClasses, $module->wrapperClasses());
     }
@@ -50,5 +46,18 @@ class NegativeMarginTest extends TestCase
             'turned off' => [false, ['modularity-negative-margin--6']],
             'false nulled by view data' => [null, ['modularity-negative-margin--6']],
         ];
+    }
+
+    private function createModule(array $data): NegativeMargin
+    {
+        $module = new class extends NegativeMargin {
+            public function __construct()
+            {
+                // Skips the parent constructor, which depends on WordPress.
+            }
+        };
+        $module->data = $data;
+
+        return $module;
     }
 }
