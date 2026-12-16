@@ -88,6 +88,21 @@ class PostTypeSettingsRepositoryTest extends TestCase
         $this->assertFalse($repository->isEnabled('page', 'show_date_updated'));
     }
 
+    #[TestDox('the settings in the list of post types are used until the V78 upgrade has run')]
+    public function testCustomPostTypeFallback(): void
+    {
+        $options = [
+            'options_avabile_dynamic_post_types'                  => '1',
+            'options_avabile_dynamic_post_types_0_post_type_name' => 'event',
+            'options_avabile_dynamic_post_types_0_slug'           => 'events',
+            'options_avabile_dynamic_post_types_0_public'         => '1',
+            'mun_post_type_event_public'                          => '0',
+        ];
+
+        $this->assertSame(['slug' => 'events', 'public' => '0', 'display_name' => 'event'], $this->repository($options + ['municipio_db_version' => '77'])->get('event'));
+        $this->assertSame(['public' => '0'], $this->repository($options + ['municipio_db_version' => '78'])->get('event'));
+    }
+
     #[TestDox('settings are read again after a switch to another site')]
     public function testSettingsAreReadPerSite(): void
     {
@@ -127,7 +142,7 @@ class PostTypeSettingsRepositoryTest extends TestCase
     {
         $names = array_values(array_filter(array_keys($options), fn($name) => str_starts_with($name, 'mun_post_type_')));
 
-        return new PostTypeSettingsRepository($this->wpdb($names), $this->service($options));
+        return new PostTypeSettingsRepository($this->wpdb($names), $this->service($options), static fn (string $title): string => $title);
     }
 
     private function wpdb(array $optionNames): wpdb&MockObject

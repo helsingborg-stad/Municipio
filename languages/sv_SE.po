@@ -832,6 +832,7 @@ msgstr "Instagram"
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/EventFormFactory.php:73
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/PlaceFormFactory.php:35
 #: Modularity/source/php/AcfFields/php/mod-contacts.php:371
+#: assets/dist/blocks/js/blocks.js:1
 msgid "URL"
 msgstr "URL"
 
@@ -876,6 +877,7 @@ msgid "Curator Social Media"
 msgstr "Social Media (Curator.io)"
 
 #: Modularity/source/php/AcfFields/php/mod-curator.php:12
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Number of posts"
 msgstr "Antal inlägg"
 
@@ -892,12 +894,14 @@ msgstr "Layout"
 #: Modularity/source/php/AcfFields/php/mod-curator.php:47
 #: Modularity/source/php/AcfFields/php/mod-posts-displau.php:372
 #: Modularity/source/php/AcfFields/php/mod-script.php:46
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Card"
 msgstr "Kort"
 
 #: library/Theme/Icon.php:621
 #: Modularity/source/php/AcfFields/php/mod-curator.php:48
 #: Modularity/source/php/AcfFields/php/mod-posts-displau.php:371
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Block"
 msgstr "Block"
 
@@ -1036,9 +1040,11 @@ msgid "Yes"
 msgstr "Ja"
 
 #: library/AcfFields/php/options-chat.php:781
+#: library/AcfFields/php/options-theme-custom-post-type.php:53
 #: library/Api/Pdf/PdfGenerator.php:135
 #: library/Customizer/Controls/Sortable/SortableControl.php:71
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:70
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsLinks.php:63
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:93
 #: library/Theme/Icon.php:3336
 #: Modularity/source/php/AcfFields/php/mod-fileslist.php:106
 msgid "Settings"
@@ -1401,7 +1407,8 @@ msgstr "pixlar"
 #: Modularity/source/php/AcfFields/php/mod-slider.php:503
 #: Modularity/source/php/AcfFields/php/mod-slider.php:904
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:52
-#: Modularity/source/php/Module/Posts/Posts.php:253
+#: Modularity/source/php/Module/Posts/Posts.php:252
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Description"
 msgstr "Beskrivning"
 
@@ -1418,7 +1425,7 @@ msgstr "Tillåtna filtyper: jpg, png, gif"
 msgid "Image caption"
 msgstr "Bildtext"
 
-#: library/AcfFields/php/post-type-settings.php:175
+#: library/AcfFields/php/post-type-settings.php:474
 #: library/Admin/Acf/PaletteColorChoices.php:62
 #: library/Admin/Acf/PaletteColorChoicesTest.php:30
 #: library/Api/Pdf/PdfGenerator.php:473
@@ -1556,6 +1563,7 @@ msgstr "För interna länkar kan fältet lämnas tomt för att använda det vald
 #: library/Helper/TranslatedLabels.php:81
 #: Modularity/source/php/AcfFields/php/mod-inlaylist.php:175
 #: Modularity/source/php/AcfFields/php/mod-rss.php:87
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Date"
 msgstr "Datum"
 
@@ -1624,7 +1632,7 @@ msgstr "Bild/Logotyp"
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/SpecialAnnouncementFormFactory.php:33
 #: Modularity/source/php/AcfFields/php/mod-logogrid.php:55
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:53
-#: Modularity/source/php/Module/Posts/Posts.php:254
+#: Modularity/source/php/Module/Posts/Posts.php:253
 msgid "Name"
 msgstr "Namn"
 
@@ -1746,6 +1754,7 @@ msgstr "Ögonbryn"
 #: Modularity/source/php/AcfFields/php/mod-slider.php:293
 #: Modularity/source/php/AcfFields/php/mod-slider.php:607
 #: Modularity/source/php/Module/ManualInput/ManualInput.php:325
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Title"
 msgstr "Rubrik"
 
@@ -2518,17 +2527,20 @@ msgid "Menu order"
 msgstr "Menyordning"
 
 #: Modularity/source/php/AcfFields/php/mod-posts-sorting.php:46
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Order"
 msgstr "Ordna efter"
 
 #: library/Customizer/Sections/Archive.php:361
 #: Modularity/source/php/AcfFields/php/mod-posts-sorting.php:60
 #: Modularity/source/php/AcfFields/php/mod-rss.php:62
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Ascending"
 msgstr "Stigande"
 
 #: Modularity/source/php/AcfFields/php/mod-posts-sorting.php:61
 #: Modularity/source/php/AcfFields/php/mod-rss.php:61
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Descending"
 msgstr "Fallande"
 
@@ -2994,7 +3006,7 @@ msgstr "Extern"
 #: library/Theme/Enqueue.php:146
 #: Modularity/source/php/AcfFields/php/mod-slider.php:842
 #: Modularity/source/php/Module/ManualInput/ManualInput.php:168
-#: Modularity/source/php/Module/Posts/Posts.php:250
+#: Modularity/source/php/Module/Posts/Posts.php:249
 msgid "Read more"
 msgstr "Läs mer"
 
@@ -3140,6 +3152,7 @@ msgstr ";"
 #: library/Theme/Icon.php:3792
 #: Modularity/source/php/AcfFields/php/mod-table-block.php:93
 #: Modularity/source/php/AcfFields/php/mod-table.php:95
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Table"
 msgstr "Tabell"
 
@@ -3261,6 +3274,7 @@ msgstr ""
 #: library/AcfFields/php/options-chat.php:776
 #: library/AcfFields/php/user-author-image.php:131
 #: Modularity/source/php/AcfFields/php/mod-video.php:147
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Add Row"
 msgstr "Lägg till rad"
 
@@ -4170,7 +4184,7 @@ msgstr "Redigera moduler"
 msgid "Toggle visibility"
 msgstr "Synlighet"
 
-#: library/AcfFields/php/post-type-settings.php:120
+#: library/AcfFields/php/post-type-settings.php:419
 msgid "Import"
 msgstr "Import"
 
@@ -4346,12 +4360,12 @@ msgid "Outputs a gallery with images"
 msgstr "Visar ett galleri med bilder"
 
 #: Modularity/source/php/Module/Gallery/Gallery.php:32
-#: Modularity/source/php/Module/Posts/Posts.php:235
+#: Modularity/source/php/Module/Posts/Posts.php:234
 msgid "Previous slide"
 msgstr "Gå till föregående bild"
 
 #: Modularity/source/php/Module/Gallery/Gallery.php:33
-#: Modularity/source/php/Module/Posts/Posts.php:236
+#: Modularity/source/php/Module/Posts/Posts.php:235
 msgid "Next slide"
 msgstr "Gå till nästa bild"
 
@@ -4447,19 +4461,19 @@ msgstr "Sök"
 #: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorAuthViewFactory.php:64
 #: library/Theme/Icon.php:3230
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:50
-#: Modularity/source/php/Module/Posts/Posts.php:251
+#: Modularity/source/php/Module/Posts/Posts.php:250
 msgid "Save"
 msgstr "Spara"
 
 #: library/Chat/Render/ChatRenderConfig.php:73
 #: library/Theme/Icon.php:781
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:51
-#: Modularity/source/php/Module/Posts/Posts.php:252
+#: Modularity/source/php/Module/Posts/Posts.php:251
 msgid "Cancel"
 msgstr "Avbryt"
 
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:54
-#: Modularity/source/php/Module/Posts/Posts.php:255
+#: Modularity/source/php/Module/Posts/Posts.php:254
 msgid "Saving"
 msgstr "Sparar"
 
@@ -4468,13 +4482,13 @@ msgid "This item is obligatory"
 msgstr "Detta är obligatoriskt"
 
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:56
-#: Modularity/source/php/Module/Posts/Posts.php:256
+#: Modularity/source/php/Module/Posts/Posts.php:255
 #, fuzzy
 msgid "An error occurred and the data could not be saved. Please try again later"
 msgstr "Ett fel har uppstått, vilket antagligen betyder att flödet är nere. Försök igen senare."
 
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:57
-#: Modularity/source/php/Module/Posts/Posts.php:257
+#: Modularity/source/php/Module/Posts/Posts.php:256
 msgid "Change the lists content"
 msgstr "Ändra listans innehåll"
 
@@ -4616,7 +4630,7 @@ msgstr "Inlägg"
 msgid "Outputs selected posts in specified layout"
 msgstr "Visar valda inlägg i en vald layout"
 
-#: Modularity/source/php/Module/Posts/Posts.php:249
+#: Modularity/source/php/Module/Posts/Posts.php:248
 msgid "Show more"
 msgstr "Visa mer"
 
@@ -4748,39 +4762,39 @@ msgstr "Kategorier"
 msgid "Pages"
 msgstr "Sidor"
 
-#: library/Content/CustomPostType.php:71
+#: library/Content/CustomPostType.php:74
 #: Modularity/source/php/ModuleManager.php:198
 #, php-format
 msgid "Add new %s"
 msgstr "Skapa ny %s"
 
-#: library/Content/CustomPostType.php:72
+#: library/Content/CustomPostType.php:75
 #: Modularity/source/php/ModuleManager.php:199
 #, php-format
 msgid "New %s"
 msgstr "Ny %s"
 
-#: library/Content/CustomPostType.php:73
+#: library/Content/CustomPostType.php:76
 #: Modularity/source/php/ModuleManager.php:200
 #: Modularity/source/php/ModuleManager.php:202
 #, php-format
 msgid "Edit %s"
 msgstr "Redigera %s"
 
-#: library/Content/CustomPostType.php:74
+#: library/Content/CustomPostType.php:77
 #: Modularity/source/php/ModuleManager.php:201
 #, php-format
 msgid "View %s"
 msgstr "Visa %s"
 
-#: library/Content/CustomPostType.php:76
+#: library/Content/CustomPostType.php:79
 #: library/PostsList/ViewCallableProviders/Filter/GetTextSearchFieldArguments.php:97
 #: Modularity/source/php/ModuleManager.php:203
 #, php-format
 msgid "Search %s"
 msgstr "Sök %s"
 
-#: library/Content/CustomPostType.php:77
+#: library/Content/CustomPostType.php:80
 #: Modularity/source/php/ModuleManager.php:204
 #, php-format
 msgid "Parent %s"
@@ -4883,17 +4897,17 @@ msgstr "Posttyp moduler"
 msgid "The database may need to be updated to accomodate new datatastructures. Run wp-cli \"modularity upgrade\" to upgrade."
 msgstr "Databasen kan behöva uppdateras för att anpassas till nya datastrukturer. Kör wp-cli ”modularity upgrade” för att uppgradera."
 
-#: library/Upgrade.php:1615
+#: library/Upgrade.php:1628
 #: Modularity/source/php/Upgrade.php:78
 msgid "To be installed database version must be a number."
 msgstr "Databasversionen som ska uppnås, måste vara ett nummer."
 
-#: library/Upgrade.php:1619
+#: library/Upgrade.php:1632
 #: Modularity/source/php/Upgrade.php:83
 msgid "Current database version must be a number."
 msgstr "Den aktuella databasversionen måste vara ett nummer."
 
-#: library/Upgrade.php:1624
+#: library/Upgrade.php:1637
 #: Modularity/source/php/Upgrade.php:88
 msgid "Database cannot be lower than currently installed (cannot downgrade)."
 msgstr "Databasversionen som ska uppnås, kan inte vara lägre än den version som är sparad (kan inte nedgradera databasen)."
@@ -5339,57 +5353,58 @@ msgstr "Markera rutan för att lägga till en lättläst innehållsversion."
 msgid "Alternate content"
 msgstr "Alternativt innehåll"
 
-#: library/AcfFields/php/post-type-settings.php:145
+#: library/AcfFields/php/post-type-settings.php:444
 msgid "Source type"
 msgstr "Källtyp"
 
-#: library/AcfFields/php/post-type-settings.php:165
+#: library/AcfFields/php/post-type-settings.php:464
 msgid "json"
 msgstr "json"
 
-#: library/AcfFields/php/post-type-settings.php:166
+#: library/AcfFields/php/post-type-settings.php:465
 msgid "typesense"
 msgstr "typesense"
 
-#: library/AcfFields/php/post-type-settings.php:183
+#: library/AcfFields/php/post-type-settings.php:482
 msgid "Automatic import schedule"
 msgstr "Automatiskt schema för import"
 
-#: library/AcfFields/php/post-type-settings.php:187
+#: library/AcfFields/php/post-type-settings.php:486
 msgid "How often the posts are imported. They can also be imported from the list of posts."
 msgstr "Hur ofta inläggen importeras. De kan också importeras från listan med inlägg."
 
-#: library/AcfFields/php/post-type-settings.php:223
+#: library/AcfFields/php/post-type-settings.php:522
 msgid "File path"
 msgstr "Filsökväg"
 
-#: library/AcfFields/php/post-type-settings.php:256
+#: library/AcfFields/php/post-type-settings.php:555
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: library/AcfFields/php/post-type-settings.php:281
+#: library/AcfFields/php/post-type-settings.php:580
 msgid "https"
 msgstr "https"
 
-#: library/AcfFields/php/post-type-settings.php:282
+#: library/AcfFields/php/post-type-settings.php:581
 msgid "http"
 msgstr "http"
 
-#: library/AcfFields/php/post-type-settings.php:299
+#: library/AcfFields/php/post-type-settings.php:598
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr "Värdnamn"
 
-#: library/AcfFields/php/post-type-settings.php:332
+#: library/AcfFields/php/post-type-settings.php:631
 msgid "Port"
 msgstr "Port"
 
-#: library/AcfFields/php/post-type-settings.php:365
+#: library/AcfFields/php/post-type-settings.php:664
 #: library/Customizer/Sections/Archive.php:460
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Collection"
 msgstr "Samlingar"
 
-#: library/AcfFields/php/post-type-settings.php:398
+#: library/AcfFields/php/post-type-settings.php:697
 msgid "API key"
 msgstr "API Nyckel"
 
@@ -5811,7 +5826,7 @@ msgid "Popup heading"
 msgstr "Popuprubrik"
 
 #: library/AcfFields/php/options-menu-icon.php:8
-#: library/AcfFields/php/options-theme-custom-post-type.php:118
+#: library/AcfFields/php/post-type-settings.php:253
 msgid "Menu icon"
 msgstr "Menyikon"
 
@@ -6007,211 +6022,174 @@ msgstr "Inludera skript i sidfot"
 msgid "Disable script"
 msgstr "Inaktivera skript"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:8
+#: library/AcfFields/php/options-theme-custom-post-type.php:6
 msgid "Manage post types"
 msgstr "Hantera posttyper"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:12
+#: library/AcfFields/php/options-theme-custom-post-type.php:10
 msgid "Available post types"
 msgstr "Tillgängliga inläggstyper"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:27
+#: library/AcfFields/php/options-theme-custom-post-type.php:25
 msgid "Add post type"
 msgstr "Lägg till inläggstyp"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:34
-msgid "Post type name"
-msgstr "Posttypens namn"
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:38
-msgid "<span style=\"color: #ff0000;\">Will generate the post type name, select a name with care! Cannot be changed! </span>"
-msgstr "<span style=\"color: #ff0000;\">Välj namn med omsorg. Namnet går inte att ändra.</span>"
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:55
+#: library/AcfFields/php/post-type-settings.php:190
 msgid "Display name"
 msgstr "Visningsnamn"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:59
-msgid "Optional. Name shown to visitors and editors, for example in breadcrumbs, page titles and the admin menu. Leave empty to use the post type name. Can be changed at any time without affecting existing posts."
-msgstr "Valfritt. Namnet som visas för besökare och redaktörer, till exempel i brödsmulor, sidtitlar och adminmenyn. Lämna tomt för att använda posttypens namn. Kan ändras när som helst utan att befintliga inlägg påverkas."
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:76
 #: library/AcfFields/php/options-theme-custom-taxonomy.php:56
+#: library/AcfFields/php/post-type-settings.php:211
 msgid "Permalänk"
 msgstr "Permalänk"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:80
+#: library/AcfFields/php/post-type-settings.php:215
 msgid "Public URL slug for the archive, without leading or trailing slashes."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:97
+#: library/AcfFields/php/post-type-settings.php:232
 msgid "Rewrite with front"
 msgstr "Skriv om med front"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:101
+#: library/AcfFields/php/post-type-settings.php:236
 msgid "Check if you would like to prefix the slug with blogfront"
 msgstr "Bocka i om du vill prefixa permalänken med blogfront (exempel /blog/slug)"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:110
+#: library/AcfFields/php/post-type-settings.php:245
 msgid "Prefix slug with blog front"
 msgstr "Lägg bloggfront framför slug"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:146
+#: library/AcfFields/php/post-type-settings.php:281
 msgid "Menu position"
 msgstr "Menyposition"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:150
+#: library/AcfFields/php/post-type-settings.php:285
 msgid "Select where to place this custom post type admin section."
 msgstr "Välj var inläggstypen ska ligga i amdinistrationsmenyn."
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:161
+#: library/AcfFields/php/post-type-settings.php:296
 msgid "Below Posts"
 msgstr "Under inlägg"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:162
+#: library/AcfFields/php/post-type-settings.php:297
 msgid "Below Media"
 msgstr "Under media"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:163
+#: library/AcfFields/php/post-type-settings.php:298
 msgid "Below Links"
 msgstr "Under länkar"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:164
+#: library/AcfFields/php/post-type-settings.php:299
 msgid "Below Pages"
 msgstr "Under sidor"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:165
+#: library/AcfFields/php/post-type-settings.php:300
 msgid "Below comments"
 msgstr "Under kommentarer"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:166
+#: library/AcfFields/php/post-type-settings.php:301
 msgid "Below first separator"
 msgstr "Under första avgränsningen"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:167
+#: library/AcfFields/php/post-type-settings.php:302
 msgid "Below Plugins"
 msgstr "Under plugin"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:168
+#: library/AcfFields/php/post-type-settings.php:303
 msgid "Below Users"
 msgstr "Under användare"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:169
+#: library/AcfFields/php/post-type-settings.php:304
 msgid "Below Tools"
 msgstr "Under verktyg"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:170
+#: library/AcfFields/php/post-type-settings.php:305
 msgid "Below Settings"
 msgstr "Under inställningar"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:171
+#: library/AcfFields/php/post-type-settings.php:306
 msgid "Below second separator"
 msgstr "Under andra avgränsningen"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:186
+#: library/AcfFields/php/post-type-settings.php:321
 msgid "Public?"
 msgstr "Publik?"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:198
-msgid "Controls how the type is visible to authors"
-msgstr "Kontrollerar inläggstypens tillgänglighet"
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:207
-msgid "Exclude from search?"
-msgstr "Exkludera från sökresultat?"
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:219
-msgid "Whether to exclude posts with this post type from front end search results."
-msgstr "Om inläggstypen ska exkluderas från sökresultat."
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:228
-msgid "Avabile in nav menus?"
-msgstr "Tillgänglig i menyer?"
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:240
-msgid "Make post type available for selection in navigation menus."
-msgstr "Tillåt inläggstypen att kunna visas i menyer."
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:249
+#: library/AcfFields/php/post-type-settings.php:342
 msgid "Hierarchical"
 msgstr "Hierarkisk"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:261
+#: library/AcfFields/php/post-type-settings.php:354
 msgid "Whether the post type is hierarchical (e.g. page). Allows Parent to be specified."
 msgstr "Om inläggstypen är hierarkisk. Tillåter parent/child förhållande mellan inlägg."
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:270
+#: library/AcfFields/php/post-type-settings.php:363
 msgid "Place under pages menu?"
 msgstr "Placera under Sidor?"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:282
+#: library/AcfFields/php/post-type-settings.php:375
 msgid "Place this post type under \"Pages\" in the admin panel?"
 msgstr "Placera denna inläggstyp under \"Sidor\" i adminpanelen?"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:291
 #: library/Theme/Icon.php:2583
 msgid "Navigation"
 msgstr "Navigering"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:312
-msgid "Show posts in sidebar menu (only ofr automatically generated menus)"
-msgstr "Visa inlägg i sidebar-meny (bara för automatiskt genererade menyer)"
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:320
+#: library/AcfFields/php/post-type-settings.php:384
 msgid "Post type functions"
 msgstr "Funktioner för posttypen"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:340
+#: library/AcfFields/php/post-type-settings.php:397
 #: library/Admin/Options/Theme.php:73
 #: library/Admin/Options/Theme.php:74
 msgid "Content editor"
 msgstr "Innehållsförfattare"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:341
+#: library/AcfFields/php/post-type-settings.php:398
 msgid "Author Select"
 msgstr "Val av författare"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:342
+#: library/AcfFields/php/post-type-settings.php:399
 msgid "Featured Image"
 msgstr "Utvald bild"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:343
+#: library/AcfFields/php/post-type-settings.php:400
 msgid "Excerpt"
 msgstr "Ingress"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:344
+#: library/AcfFields/php/post-type-settings.php:401
 msgid "Trackbacks"
 msgstr "Trackbacks"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:345
+#: library/AcfFields/php/post-type-settings.php:402
 msgid "Comments"
 msgstr "Kommentarer"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:346
+#: library/AcfFields/php/post-type-settings.php:403
 msgid "Page Attributes"
 msgstr "Sidattribut"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:347
+#: library/AcfFields/php/post-type-settings.php:404
 msgid "Post Formats"
 msgstr "Inläggsformat"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:348
+#: library/AcfFields/php/post-type-settings.php:405
 msgid "Revisions"
 msgstr "Versioner"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:362
+#: library/AcfFields/php/post-type-settings.php:120
 msgid "Display age notification on posts"
 msgstr "Visa notis om innehållets ålder"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:374
+#: library/AcfFields/php/post-type-settings.php:132
 msgid "Wether to display an information notice on posts after X amount of days"
 msgstr "Om en notis ska visas på respektive inlägg med information om hur länge sen innehållet publicerades ska visas efter X antal dagar"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:383
+#: library/AcfFields/php/post-type-settings.php:141
 msgid "Display the notice after this many days"
 msgstr "Visa notisen på inlägg äldre än så här många dagar"
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:409
+#: library/AcfFields/php/post-type-settings.php:167
 #: library/Helper/TranslatedLabels.php:36
 msgid "days"
 msgstr "dagar"
@@ -7168,6 +7146,7 @@ msgstr "Godtycklig URL"
 
 #: library/AcfFields/php/user-group-url.php:49
 #: library/AcfFields/php/user-group-url.php:89
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Post Type"
 msgstr "Posttyp"
 
@@ -7720,21 +7699,21 @@ msgstr "Modifiera inställningarna på huvudsiten."
 msgid "Common field groups settings has been saved."
 msgstr "Gemensamma fältgrupper har sparats."
 
-#: library/Content/CustomPostType.php:70
+#: library/Content/CustomPostType.php:73
 msgid "Add new"
 msgstr "Skapa ny"
 
-#: library/Content/CustomPostType.php:75
+#: library/Content/CustomPostType.php:78
 #, php-format
 msgid "All %s"
 msgstr "Alla %s"
 
-#: library/Content/CustomPostType.php:78
+#: library/Content/CustomPostType.php:81
 #, php-format
 msgid "No %s found"
 msgstr "Inga %s hittades"
 
-#: library/Content/CustomPostType.php:79
+#: library/Content/CustomPostType.php:82
 #, php-format
 msgid "No %s found in trash"
 msgstr "Inga %s hittades i papperskorgen"
@@ -7809,6 +7788,7 @@ msgid "Go to homepage"
 msgstr "Gå till startsidan"
 
 #: library/Controller/BaseController.php:701
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Design"
 msgstr "Design"
 
@@ -7931,7 +7911,7 @@ msgstr "Visa sida"
 msgid "Reply"
 msgstr "Svara"
 
-#: library/Controller/Singular.php:323
+#: library/Controller/Singular.php:318
 #, php-format
 msgid "This content was published more than %s day ago."
 msgid_plural "This content was published more than %s days ago."
@@ -8400,6 +8380,7 @@ msgid "Tailor"
 msgstr "Specialanpassa"
 
 #: library/Customizer/CustomizerField.php:44
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Disable"
 msgstr "Inaktivera"
 
@@ -8617,14 +8598,17 @@ msgid "What field type to use for the %s filter."
 msgstr "Vilken fälttyp ska användas för filtret \"%s\"."
 
 #: library/Customizer/Sections/Archive.php:250
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Multiselect"
 msgstr "Flervalsväljare"
 
 #: library/Customizer/Sections/Archive.php:251
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Single select"
 msgstr "Ettvalsväljare"
 
 #: library/Customizer/Sections/Archive.php:252
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Checkboxes"
 msgstr "Kryssrutor"
 
@@ -8697,6 +8681,7 @@ msgid "Hide date"
 msgstr "Dölj datum"
 
 #: library/Customizer/Sections/Archive.php:403
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Date format"
 msgstr "Datumformat"
 
@@ -8709,6 +8694,7 @@ msgid "Date, Time"
 msgstr "Datum, Tid"
 
 #: library/Customizer/Sections/Archive.php:410
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Date badge"
 msgstr "Datumetikett"
 
@@ -8721,6 +8707,7 @@ msgid "Wether to display the estimated reading time for each post"
 msgstr "Om den beräknade lästiden för varje inlägg ska visas"
 
 #: library/Customizer/Sections/Archive.php:455
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Compressed"
 msgstr "Komprimerad"
 
@@ -8735,6 +8722,7 @@ msgstr "Block"
 
 #: library/Customizer/Sections/Archive.php:466
 #: library/Theme/Icon.php:3243
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Schema"
 msgstr "Schema"
 
@@ -9356,6 +9344,7 @@ msgid "Quicklinks item direction"
 msgstr "Snabblänkar länk riktning"
 
 #: library/Customizer/Sections/Menu/Quicklinks.php:77
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Row"
 msgstr "Rad"
 
@@ -12718,987 +12707,987 @@ msgctxt "design-builder-token-data"
 msgid "Adjust heading contrast from 1.10 to 2.00 in steps of 0.05. Balanced is 1.25. Body text stays the same size."
 msgstr "Justera rubrikernas kontrast från 1,10 till 2,00 i steg om 0,05. Balanserad är 1,25. Brödtexten behåller sin storlek."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:87
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:82
 msgctxt "design-builder-token-data"
 msgid "Normal Weight"
 msgstr "Normal vikt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:88
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:83
 msgctxt "design-builder-token-data"
 msgid "Thin (100)"
 msgstr "Tunn (100)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:89
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:84
 msgctxt "design-builder-token-data"
 msgid "Extra Light (200)"
 msgstr "Extra lätt (200)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:90
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:85
 msgctxt "design-builder-token-data"
 msgid "Light (300)"
 msgstr "Lätt (300)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:91
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:86
 msgctxt "design-builder-token-data"
 msgid "Regular (400)"
 msgstr "Normal (400)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:92
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:87
 msgctxt "design-builder-token-data"
 msgid "Medium (500)"
 msgstr "Medium (500)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:93
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:88
 msgctxt "design-builder-token-data"
 msgid "Semi Bold (600)"
 msgstr "Halvfet (600)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:94
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:89
 msgctxt "design-builder-token-data"
 msgid "Bold (700)"
 msgstr "Fet (700)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:95
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:90
 msgctxt "design-builder-token-data"
 msgid "Extra Bold (800)"
 msgstr "Extra fet (800)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:96
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:91
 msgctxt "design-builder-token-data"
 msgid "Black (900)"
 msgstr "Svart (900)"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:97
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:92
 msgctxt "design-builder-token-data"
 msgid "Palette 1 Border"
 msgstr "Palett 1 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:98
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:93
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 1 border and hover states."
 msgstr "Manuell kompletterande token för palett 1 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:99
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:94
 msgctxt "design-builder-token-data"
 msgid "Palette 1 Alt"
 msgstr "Palett 1 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:100
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:95
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 1 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 1."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:101
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:96
 msgctxt "design-builder-token-data"
 msgid "Medium Weight"
 msgstr "Medium vikt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:102
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:97
 msgctxt "design-builder-token-data"
 msgid "Bold Weight"
 msgstr "Fet vikt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:103
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:98
 msgctxt "design-builder-token-data"
 msgid "Palette 2 Border"
 msgstr "Palett 2 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:104
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:99
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 2 border and hover states."
 msgstr "Manuell kompletterande token för palett 2 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:105
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:100
 msgctxt "design-builder-token-data"
 msgid "Palette 2 Alt"
 msgstr "Palett 2 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:106
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:101
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 2 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 2."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:107
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:102
 msgctxt "design-builder-token-data"
 msgid "Heading Weight"
 msgstr "Rubrikvikt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:108
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:103
 msgctxt "design-builder-token-data"
 msgid "Body Line Height"
 msgstr "Radavstånd för brödtext"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:109
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:104
 msgctxt "design-builder-token-data"
 msgid "Palette 3 Border"
 msgstr "Palett 3 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:110
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:105
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 3 border and hover states."
 msgstr "Manuell kompletterande token för palett 3 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:111
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:106
 msgctxt "design-builder-token-data"
 msgid "Palette 3 Alt"
 msgstr "Palett 3 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:112
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:107
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 3 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 3."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:113
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:108
 msgctxt "design-builder-token-data"
 msgid "Heading Line Height"
 msgstr "Radavstånd för rubriker"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:114
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:109
 msgctxt "design-builder-token-data"
 msgid "Palette 4 Border"
 msgstr "Palett 4 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:115
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:110
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 4 border and hover states."
 msgstr "Manuell kompletterande token för palett 4 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:116
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:111
 msgctxt "design-builder-token-data"
 msgid "Palette 4 Alt"
 msgstr "Palett 4 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:117
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:112
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 4 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 4."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:118
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:113
 msgctxt "design-builder-token-data"
 msgid "Font Sizes"
 msgstr "Teckenstorlekar"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:119
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:114
 msgctxt "design-builder-token-data"
 msgid "Computed font size scale derived from base font size and type scale ratio."
 msgstr "Beräknad skala för teckenstorlekar baserad på grundstorlek och förhållandet i den typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:120
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:115
 msgctxt "design-builder-token-data"
 msgid "Palette 5 Border"
 msgstr "Palett 5 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:121
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:116
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 5 border and hover states."
 msgstr "Manuell kompletterande token för palett 5 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:122
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:117
 msgctxt "design-builder-token-data"
 msgid "Palette 5 Alt"
 msgstr "Palett 5 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:123
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:118
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 5 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 5."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:124
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:119
 msgctxt "design-builder-token-data"
 msgid "Font Size 80"
 msgstr "Teckenstorlek 80"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:125
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:120
 msgctxt "design-builder-token-data"
 msgid "Two steps below base in the type scale."
 msgstr "Två steg under basen i den typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:126
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:121
 msgctxt "design-builder-token-data"
 msgid "Palette 6 Border"
 msgstr "Palett 6 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:127
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:122
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 6 border and hover states."
 msgstr "Manuell kompletterande token för palett 6 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:128
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:123
 msgctxt "design-builder-token-data"
 msgid "Palette 6 Alt"
 msgstr "Palett 6 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:129
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:124
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 6 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 6."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:130
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:125
 msgctxt "design-builder-token-data"
 msgid "Font Size 90"
 msgstr "Teckenstorlek 90"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:131
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:126
 msgctxt "design-builder-token-data"
 msgid "One step below base in the type scale."
 msgstr "Ett steg under basen i den typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:132
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:127
 msgctxt "design-builder-token-data"
 msgid "Palette 7 Border"
 msgstr "Palett 7 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:133
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:128
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 7 border and hover states."
 msgstr "Manuell kompletterande token för palett 7 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:134
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:129
 msgctxt "design-builder-token-data"
 msgid "Palette 7 Alt"
 msgstr "Palett 7 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:135
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:130
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 7 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 7."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:136
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:131
 msgctxt "design-builder-token-data"
 msgid "Font Size 100"
 msgstr "Teckenstorlek 100"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:137
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:132
 msgctxt "design-builder-token-data"
 msgid "Base font size."
 msgstr "Grundstorlek för teckensnitt."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:138
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:133
 msgctxt "design-builder-token-data"
 msgid "Palette 8 Border"
 msgstr "Palett 8 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:139
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:134
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 8 border and hover states."
 msgstr "Manuell kompletterande token för palett 8 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:140
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:135
 msgctxt "design-builder-token-data"
 msgid "Palette 8 Alt"
 msgstr "Palett 8 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:141
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:136
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 8 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 8."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:142
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:137
 msgctxt "design-builder-token-data"
 msgid "Font Size 200"
 msgstr "Teckenstorlek 200"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:143
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:138
 msgctxt "design-builder-token-data"
 msgid "One step above base in the legacy type scale."
 msgstr "Ett steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:144
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:139
 msgctxt "design-builder-token-data"
 msgid "Palette 9 Border"
 msgstr "Palett 9 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:145
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:140
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 9 border and hover states."
 msgstr "Manuell kompletterande token för palett 9 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:146
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:141
 msgctxt "design-builder-token-data"
 msgid "Palette 9 Alt"
 msgstr "Palett 9 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:147
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:142
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 9 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 9."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:148
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:143
 msgctxt "design-builder-token-data"
 msgid "Font Size 300"
 msgstr "Teckenstorlek 300"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:149
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:144
 msgctxt "design-builder-token-data"
 msgid "Two steps above base in the legacy type scale."
 msgstr "Två steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:150
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:145
 msgctxt "design-builder-token-data"
 msgid "Palette 10 Border"
 msgstr "Palett 10 Kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:151
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:146
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 10 border and hover states."
 msgstr "Manuell kompletterande token för palett 10 kantlinje och hover states."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:152
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:147
 msgctxt "design-builder-token-data"
 msgid "Palette 10 Alt"
 msgstr "Palett 10 Alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:153
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:148
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 10 surfaces."
 msgstr "Manuell kompletterande token för subtila ytor i palett 10."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:154
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:149
 msgctxt "design-builder-token-data"
 msgid "Font Size 400"
 msgstr "Teckenstorlek 400"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:155
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:150
 msgctxt "design-builder-token-data"
 msgid "Three steps above base in the legacy type scale."
 msgstr "Tre steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:156
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:151
 msgctxt "design-builder-token-data"
 msgid "Font Size 500"
 msgstr "Teckenstorlek 500"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:157
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:152
 msgctxt "design-builder-token-data"
 msgid "Four steps above base in the legacy type scale."
 msgstr "Fyra steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:158
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:153
 msgctxt "design-builder-token-data"
 msgid "Font Size 600"
 msgstr "Teckenstorlek 600"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:159
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:154
 msgctxt "design-builder-token-data"
 msgid "Five steps above base in the legacy type scale."
 msgstr "Fem steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:160
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:155
 msgctxt "design-builder-token-data"
 msgid "Font Size 700"
 msgstr "Teckenstorlek 700"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:161
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:156
 msgctxt "design-builder-token-data"
 msgid "Six steps above base in the legacy type scale."
 msgstr "Sex steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:162
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:157
 msgctxt "design-builder-token-data"
 msgid "Font Size 800"
 msgstr "Teckenstorlek 800"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:163
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:158
 msgctxt "design-builder-token-data"
 msgid "Seven steps above base in the legacy type scale."
 msgstr "Sju steg över basen i den äldre typografiska skalan."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:164
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:159
 msgctxt "design-builder-token-data"
 msgid "Borders"
 msgstr "Kantlinjer"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:165
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:160
 msgctxt "design-builder-token-data"
 msgid "Border width tokens for UI elements."
 msgstr "Variabler för kantlinjebredd för gränssnittselement."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:166
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:161
 msgctxt "design-builder-token-data"
 msgid "Size"
 msgstr "Storlek"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:167
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:162
 msgctxt "design-builder-token-data"
 msgid "Border Mix Amount"
 msgstr "Blandningsgrad för kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:168
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:163
 msgctxt "design-builder-token-data"
 msgid "Controls contrast intensity used when generating companion border colors."
 msgstr "Styr kontrastintensiteten som används när kompletterande kantlinjefärger genereras."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:169
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:164
 msgctxt "design-builder-token-data"
 msgid "Spacing"
 msgstr "Mellanrum"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:170
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:165
 msgctxt "design-builder-token-data"
 msgid "Spacing tokens for UI elements."
 msgstr "Variabler för mellanrum i gränssnittselement."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:171
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:166
 msgctxt "design-builder-token-data"
 msgid "Outer Space"
 msgstr "Yttre mellanrum"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:172
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:167
 msgctxt "design-builder-token-data"
 msgid "Spacing between components. Use --space for spacing inside components."
 msgstr "Mellanrum mellan komponenter. Använd --space för mellanrum inuti komponenter."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:173
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:168
 msgctxt "design-builder-token-data"
 msgid "Shadows"
 msgstr "Skuggor"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:174
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:169
 msgctxt "design-builder-token-data"
 msgid "Global shadow multipliers and color."
 msgstr "Globala multiplikatorer och färg för skuggor."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:175
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:170
 msgctxt "design-builder-token-data"
 msgid "Shadow Color"
 msgstr "Skuggfärg"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:176
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:171
 msgctxt "design-builder-token-data"
 msgid "Drop Shadow Intensity"
 msgstr "Intensitet för skugga"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:177
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:172
 msgctxt "design-builder-token-data"
 msgid "Multiplier for elevation shadows. 0 = none, 1 = default."
 msgstr "Multiplikator för elevationsskuggor. 0 = ingen, 1 = standard."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:178
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:173
 msgctxt "design-builder-token-data"
 msgid "Brand Colors"
 msgstr "Varumärkesfärger"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:179
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:174
 msgctxt "design-builder-token-data"
 msgid "Primary, secondary, and accent brand colors with contrast pairs."
 msgstr "Primära, sekundära och accentfärger för varumärket med kontrastpar."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:180
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:175
 msgctxt "design-builder-token-data"
 msgid "Primary"
 msgstr "Primär"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:181
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:176
 msgctxt "design-builder-token-data"
 msgid "Primary Contrast"
 msgstr "Primär kontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:182
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:177
 msgctxt "design-builder-token-data"
 msgid "Primary Border"
 msgstr "Primär kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:183
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:178
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for primary border and hover states."
 msgstr "Manuell kompletterande variabel för primär kantlinje och hovringstillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:184
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:179
 msgctxt "design-builder-token-data"
 msgid "Primary Alt"
 msgstr "Primär alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:185
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:180
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle primary surfaces."
 msgstr "Manuell kompletterande variabel för diskreta primära ytor."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:186
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:181
 msgctxt "design-builder-token-data"
 msgid "Secondary"
 msgstr "Sekundär"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:187
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:182
 msgctxt "design-builder-token-data"
 msgid "Secondary Contrast"
 msgstr "Sekundär kontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:188
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:183
 msgctxt "design-builder-token-data"
 msgid "Secondary Border"
 msgstr "Sekundär kantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:189
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:184
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for secondary border and hover states."
 msgstr "Manuell kompletterande variabel för sekundär kantlinje och hovringstillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:190
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:185
 msgctxt "design-builder-token-data"
 msgid "Secondary Alt"
 msgstr "Sekundär alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:191
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:186
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle secondary surfaces."
 msgstr "Manuell kompletterande variabel för diskreta sekundära ytor."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:192
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:187
 msgctxt "design-builder-token-data"
 msgid "Layout Colors"
 msgstr "Layoutfärger"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:193
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:188
 msgctxt "design-builder-token-data"
 msgid "Background and surface colors."
 msgstr "Bakgrunds- och ytfärger."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:194
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:189
 msgctxt "design-builder-token-data"
 msgid "Alt Mix Amount"
 msgstr "Blandningsgrad för alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:195
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:190
 msgctxt "design-builder-token-data"
 msgid "Controls contrast intensity used when generating companion alt colors."
 msgstr "Styr kontrastintensiteten som används när kompletterande alt-färger genereras."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:196
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:191
 msgctxt "design-builder-token-data"
 msgid "Background"
 msgstr "Bakgrund"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:197
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:192
 msgctxt "design-builder-token-data"
 msgid "Background Contrast"
 msgstr "Bakgrundskontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:198
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:193
 msgctxt "design-builder-token-data"
 msgid "Used for text and icons on background with less contrast."
 msgstr "Används för text och ikoner på bakgrund med lägre kontrast."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:199
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:194
 msgctxt "design-builder-token-data"
 msgid "Background Contrast Muted"
 msgstr "Dämpad bakgrundskontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:200
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:195
 msgctxt "design-builder-token-data"
 msgid "Derived muted contrast for text and icons on background surfaces."
 msgstr "Härledd dämpad kontrast för text och ikoner på bakgrundsytor."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:201
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:196
 msgctxt "design-builder-token-data"
 msgid "Background Border"
 msgstr "Bakgrundskantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:202
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:197
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for borders on background surfaces."
 msgstr "Manuell kompletterande variabel för kantlinjer på bakgrundsytor."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:203
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:198
 msgctxt "design-builder-token-data"
 msgid "Surface"
 msgstr "Yta"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:204
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:199
 msgctxt "design-builder-token-data"
 msgid "Surface Contrast"
 msgstr "Ytkontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:205
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:200
 msgctxt "design-builder-token-data"
 msgid "Used for text and icons on surface backgrounds with less contrast."
 msgstr "Används för text och ikoner på ytbakgrunder med lägre kontrast."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:206
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:201
 msgctxt "design-builder-token-data"
 msgid "Surface Contrast Muted"
 msgstr "Dämpad ytkontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:207
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:202
 msgctxt "design-builder-token-data"
 msgid "Derived muted contrast for text and icons on surface backgrounds."
 msgstr "Härledd dämpad kontrast för text och ikoner på ytbakgrunder."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:208
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:203
 msgctxt "design-builder-token-data"
 msgid "Surface Border"
 msgstr "Ytkantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:209
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:204
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for borders on surface elements."
 msgstr "Manuell kompletterande variabel för kantlinjer på ytelement."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:210
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:205
 msgctxt "design-builder-token-data"
 msgid "Surface Alt"
 msgstr "Yta alt"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:211
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:206
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle surface backgrounds."
 msgstr "Manuell kompletterande variabel för diskreta ytbakgrunder."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:212
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:207
 msgctxt "design-builder-token-data"
 msgid "UI Colors"
 msgstr "Gränssnittsfärger"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:213
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:208
 msgctxt "design-builder-token-data"
 msgid "Borders, focus, and interactive states."
 msgstr "Kantlinjer, fokus och interaktiva tillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:214
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:209
 msgctxt "design-builder-token-data"
 msgid "Focus"
 msgstr "Fokus"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:215
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:210
 msgctxt "design-builder-token-data"
 msgid "Alpha Color"
 msgstr "Alfafärg"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:216
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:211
 msgctxt "design-builder-token-data"
 msgid "Used for overlays. Includes opacity — set both color and alpha together."
 msgstr "Används för överlägg. Inkluderar opacitet — ange både färg och alfa tillsammans."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:217
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:212
 msgctxt "design-builder-token-data"
 msgid "Alpha Contrast"
 msgstr "Alfakontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:218
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:213
 msgctxt "design-builder-token-data"
 msgid "Used for text and icons on alpha overlays."
 msgstr "Används för text och ikoner på alfaöverlägg."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:219
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:214
 msgctxt "design-builder-token-data"
 msgid "Alpha Border"
 msgstr "Alfakantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:220
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:215
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for alpha overlay border states."
 msgstr "Manuell kompletterande variabel för kantlinjetillstånd på alfaöverlägg."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:221
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:216
 msgctxt "design-builder-token-data"
 msgid "State Colors"
 msgstr "Tillståndsfärger"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:222
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:217
 msgctxt "design-builder-token-data"
 msgid "Feedback colors for success, warning, error, and info."
 msgstr "Återkopplingsfärger för bekräftelse, varning, fel och information."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:223
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:218
 msgctxt "design-builder-token-data"
 msgid "Success"
 msgstr "Bekräftelse"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:224
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:219
 msgctxt "design-builder-token-data"
 msgid "Success Contrast"
 msgstr "Bekräftelsekontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:225
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:220
 msgctxt "design-builder-token-data"
 msgid "Success Border"
 msgstr "Bekräftelsekantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:226
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:221
 msgctxt "design-builder-token-data"
 msgid "Auto-generated companion token for success border and emphasis states."
 msgstr "Automatiskt genererad kompletterande variabel för bekräftelsekantlinje och betonade tillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:227
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:222
 msgctxt "design-builder-token-data"
 msgid "Warning"
 msgstr "Varning"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:228
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:223
 msgctxt "design-builder-token-data"
 msgid "Warning Contrast"
 msgstr "Varningskontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:229
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:224
 msgctxt "design-builder-token-data"
 msgid "Warning Border"
 msgstr "Varningskantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:230
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:225
 msgctxt "design-builder-token-data"
 msgid "Auto-generated companion token for warning border and emphasis states."
 msgstr "Automatiskt genererad kompletterande variabel för varningskantlinje och betonade tillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:231
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:226
 msgctxt "design-builder-token-data"
 msgid "Danger"
 msgstr "Fel"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:232
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:227
 msgctxt "design-builder-token-data"
 msgid "Danger Contrast"
 msgstr "Felkontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:233
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:228
 msgctxt "design-builder-token-data"
 msgid "Danger Border"
 msgstr "Felkantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:234
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:229
 msgctxt "design-builder-token-data"
 msgid "Info"
 msgstr "Info"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:235
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:230
 msgctxt "design-builder-token-data"
 msgid "Info Contrast"
 msgstr "Infokontrast"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:236
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:231
 msgctxt "design-builder-token-data"
 msgid "Info Border"
 msgstr "Infokantlinje"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:237
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:232
 msgctxt "design-builder-token-data"
 msgid "Auto-generated companion token for info border and emphasis states."
 msgstr "Automatiskt genererad kompletterande variabel för infokantlinje och betonade tillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:238
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:233
 msgctxt "design-builder-token-data"
 msgid "Container Wide Width Multiplier"
 msgstr "Multiplikator för bredd på bred container"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:239
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:234
 msgctxt "design-builder-token-data"
 msgid "Container Wide Width"
 msgstr "Bredd på bred container"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:240
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:235
 msgctxt "design-builder-token-data"
 msgid "Base spacing unit. Used for padding and margin inside components."
 msgstr "Grundläggande enhet för mellanrum. Används för utfyllnad och marginal i komponenter."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:241
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:236
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for danger border and emphasis states."
 msgstr "Manuell kompletterande variabel för felkantlinje och betonade tillstånd."
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:242
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:237
 msgctxt "design-builder-token-data"
 msgid "Brand Palette"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:243
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:238
 msgctxt "design-builder-token-data"
 msgid "Optional brand palette slots for reusable campaign and accent colors."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:244
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:239
 msgctxt "design-builder-token-data"
 msgid "Palette 1"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:245
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:240
 msgctxt "design-builder-token-data"
 msgid "Palette 1 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:246
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:241
 msgctxt "design-builder-token-data"
 msgid "Palette 2"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:247
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:242
 msgctxt "design-builder-token-data"
 msgid "Palette 2 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:248
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:243
 msgctxt "design-builder-token-data"
 msgid "Palette 3"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:249
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:244
 msgctxt "design-builder-token-data"
 msgid "Palette 3 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:250
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:245
 msgctxt "design-builder-token-data"
 msgid "Palette 4"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:251
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:246
 msgctxt "design-builder-token-data"
 msgid "Palette 4 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:252
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:247
 msgctxt "design-builder-token-data"
 msgid "Palette 5"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:253
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:248
 msgctxt "design-builder-token-data"
 msgid "Palette 5 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:254
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:249
 msgctxt "design-builder-token-data"
 msgid "Palette 6"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:255
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:250
 msgctxt "design-builder-token-data"
 msgid "Palette 6 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:256
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:251
 msgctxt "design-builder-token-data"
 msgid "Palette 7"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:257
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:252
 msgctxt "design-builder-token-data"
 msgid "Palette 7 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:258
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:253
 msgctxt "design-builder-token-data"
 msgid "Palette 8"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:259
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:254
 msgctxt "design-builder-token-data"
 msgid "Palette 8 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:260
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:255
 msgctxt "design-builder-token-data"
 msgid "Palette 9"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:261
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:256
 msgctxt "design-builder-token-data"
 msgid "Palette 9 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:262
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:257
 msgctxt "design-builder-token-data"
 msgid "Palette 10"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:263
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:258
 msgctxt "design-builder-token-data"
 msgid "Palette 10 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:264
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:259
 msgctxt "design-builder-token-data"
 msgid "Background Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:265
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:260
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle background surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:266
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:261
 msgctxt "design-builder-token-data"
 msgid "Body Letter Spacing"
 msgstr "Teckens avstånd i brödtext"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:267
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:262
 msgctxt "design-builder-token-data"
 msgid "Heading Letter Spacing"
 msgstr "Teckens avstånd i rubriker"
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:268
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:263
 msgctxt "design-builder-token-data"
 msgid "Motion"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:269
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:264
 msgctxt "design-builder-token-data"
 msgid "Shared durations and easing curves for interface feedback and state changes."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:270
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:265
 msgctxt "design-builder-token-data"
 msgid "100ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:271
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:266
 msgctxt "design-builder-token-data"
 msgid "For the most immediate feedback, such as a small selected-state change."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:272
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:267
 msgctxt "design-builder-token-data"
 msgid "120ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:273
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:268
 msgctxt "design-builder-token-data"
 msgid "For press feedback that should feel immediate."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:274
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:269
 msgctxt "design-builder-token-data"
 msgid "160ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:275
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:270
 msgctxt "design-builder-token-data"
 msgid "For compact controls and icon changes."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:276
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:271
 msgctxt "design-builder-token-data"
 msgid "180ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:277
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:272
 msgctxt "design-builder-token-data"
 msgid "Default duration for nearby layers and component state changes."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:278
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:273
 msgctxt "design-builder-token-data"
 msgid "300ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:279
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:274
 msgctxt "design-builder-token-data"
 msgid "For larger context shifts such as drawers."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:280
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:275
 msgctxt "design-builder-token-data"
 msgid "Enter Easing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:281
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:276
 msgctxt "design-builder-token-data"
 msgid "Default deceleration curve for entering and settling interface elements."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:282
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:277
 msgctxt "design-builder-token-data"
 msgid "Exit Easing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:283
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:278
 msgctxt "design-builder-token-data"
 msgid "A quicker exit curve for elements fading away after an intentional action."
 msgstr ""
@@ -31545,7 +31534,7 @@ msgstr "eller"
 msgid "and"
 msgstr "och"
 
-#: library/AcfFields/php/post-type-settings.php:431
+#: library/AcfFields/php/post-type-settings.php:730
 msgid "Filter rules"
 msgstr "Filterregler"
 
@@ -31562,7 +31551,7 @@ msgstr "Värde"
 msgid "Property path, e.g. @type"
 msgstr "Sökväg till egenskap, t.ex. @type"
 
-#: library/AcfFields/php/post-type-settings.php:435
+#: library/AcfFields/php/post-type-settings.php:734
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr "Lämna tomt för att importera alla objekt. Innehåller matchande ord utan hänsyn till versaler eller ordning. JSON-källor matchar alla ord i en sträng eller array-element; ord består av bokstäver, siffror och kombinerande tecken. Typesense-matchning beror på dess samlings tokeniseringsinställningar."
 
@@ -31582,11 +31571,11 @@ msgstr "Inställningar för posttypen"
 msgid "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source."
 msgstr "Inläggens schema.org-typ. Den lägger till schema.org-data och fält i inläggen och behövs för att importera dem från en extern källa."
 
-#: library/AcfFields/php/post-type-settings.php:149
+#: library/AcfFields/php/post-type-settings.php:448
 msgid "Import the posts from an external source. Only administrators can edit imported posts."
 msgstr "Importera inläggen från en extern källa. Bara administratörer kan redigera importerade inlägg."
 
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:65
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:88
 #, php-format
 msgid "%s settings"
 msgstr "Inställningar för %s"
@@ -31801,3 +31790,31 @@ msgstr "Du har inte behörighet att importera inlägg."
 #: library/SchemaData/ExternalContent/SourceReaders/TrustworthySourceReader.php:45
 msgid "We could not verify the import source at this time. Please try again later."
 msgstr "Vi kunde inte verifiera importkällan just nu. Vänligen försök igen senare."
+
+#: library/AcfFields/php/post-type-settings.php:172
+msgid "Post type"
+msgstr "Inläggstyp"
+
+#: library/AcfFields/php/post-type-settings.php:333
+msgid "Whether visitors can see the posts. Post types that are not public are still shown in the admin menu."
+msgstr "Om besökare kan se inläggen. Inläggstyper som inte är offentliga visas ändå i adminmenyn."
+
+#: library/AcfFields/php/post-type-settings.php:414
+msgid "Add new choice"
+msgstr "Lägg till nytt val"
+
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsLinks.php:59
+msgid "Save to edit the settings."
+msgstr "Spara för att redigera inställningarna."
+
+#: library/AcfFields/php/options-theme-custom-post-type.php:32
+msgid "Post type slug"
+msgstr "Inläggstypens slug"
+
+#: library/AcfFields/php/options-theme-custom-post-type.php:36
+msgid "Identifies the post type, in lowercase letters, numbers and dashes. Cannot be changed once saved. The name shown to visitors and editors is set in the settings."
+msgstr "Identifierar inläggstypen, med små bokstäver, siffror och bindestreck. Kan inte ändras efter att den har sparats. Namnet som visas för besökare och redaktörer anges i inställningarna."
+
+#: library/AcfFields/php/post-type-settings.php:194
+msgid "Optional. Name shown to visitors and editors, for example in breadcrumbs, page titles and the admin menu. Leave empty to use the post type slug. Can be changed at any time without affecting existing posts."
+msgstr "Valfritt. Namn som visas för besökare och redaktörer, till exempel i brödsmulor, sidtitlar och adminmenyn. Lämna tomt för att använda inläggstypens slug. Kan ändras när som helst utan att påverka befintliga inlägg."
