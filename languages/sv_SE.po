@@ -1418,7 +1418,7 @@ msgstr "Tillåtna filtyper: jpg, png, gif"
 msgid "Image caption"
 msgstr "Bildtext"
 
-#: library/AcfFields/php/post-type-settings.php:112
+#: library/AcfFields/php/post-type-settings.php:175
 #: library/Admin/Acf/PaletteColorChoices.php:62
 #: library/Admin/Acf/PaletteColorChoicesTest.php:30
 #: library/Api/Pdf/PdfGenerator.php:473
@@ -2692,7 +2692,7 @@ msgid "Summary"
 msgstr "Sammanfattning"
 
 #: library/AcfFields/php/options-theme-author.php:8
-#: library/Controller/Singular.php:192
+#: library/Controller/Singular.php:188
 #: Modularity/source/php/AcfFields/php/mod-rss.php:86
 msgid "Author"
 msgstr "Författare"
@@ -4869,7 +4869,6 @@ msgstr "Har moduler"
 msgid "Edit modules"
 msgstr "Redigera moduler"
 
-#: library/AcfFields/php/easy-reading-options.php:12
 #: library/EasyRead/Admin/AcfLocationRules.php:28
 msgid "Post types"
 msgstr "Innehållstyper"
@@ -4884,17 +4883,17 @@ msgstr "Posttyp moduler"
 msgid "The database may need to be updated to accomodate new datatastructures. Run wp-cli \"modularity upgrade\" to upgrade."
 msgstr "Databasen kan behöva uppdateras för att anpassas till nya datastrukturer. Kör wp-cli ”modularity upgrade” för att uppgradera."
 
-#: library/Upgrade.php:1602
+#: library/Upgrade.php:1615
 #: Modularity/source/php/Upgrade.php:78
 msgid "To be installed database version must be a number."
 msgstr "Databasversionen som ska uppnås, måste vara ett nummer."
 
-#: library/Upgrade.php:1606
+#: library/Upgrade.php:1619
 #: Modularity/source/php/Upgrade.php:83
 msgid "Current database version must be a number."
 msgstr "Den aktuella databasversionen måste vara ett nummer."
 
-#: library/Upgrade.php:1611
+#: library/Upgrade.php:1624
 #: Modularity/source/php/Upgrade.php:88
 msgid "Database cannot be lower than currently installed (cannot downgrade)."
 msgstr "Databasversionen som ska uppnås, kan inte vara lägre än den version som är sparad (kan inte nedgradera databasen)."
@@ -5327,15 +5326,8 @@ msgstr "Nätverk 1"
 msgid "Use Network 1"
 msgstr "Använd nätverk 1"
 
-#: library/AcfFields/php/easy-reading-options.php:8
-msgid "Easy reading settings"
-msgstr "Inställningar för lättläst"
-
-#: library/AcfFields/php/easy-reading-options.php:16
-msgid "Show easy reading field on selected post types."
-msgstr "Visa fältet för lättläst på valda innehållstyper."
-
 #: library/AcfFields/php/easy-reading.php:8
+#: library/AcfFields/php/post-type-settings.php:99
 msgid "Easy reading"
 msgstr "Lättläst"
 
@@ -5347,57 +5339,57 @@ msgstr "Markera rutan för att lägga till en lättläst innehållsversion."
 msgid "Alternate content"
 msgstr "Alternativt innehåll"
 
-#: library/AcfFields/php/post-type-settings.php:82
+#: library/AcfFields/php/post-type-settings.php:145
 msgid "Source type"
 msgstr "Källtyp"
 
-#: library/AcfFields/php/post-type-settings.php:102
+#: library/AcfFields/php/post-type-settings.php:165
 msgid "json"
 msgstr "json"
 
-#: library/AcfFields/php/post-type-settings.php:103
+#: library/AcfFields/php/post-type-settings.php:166
 msgid "typesense"
 msgstr "typesense"
 
-#: library/AcfFields/php/post-type-settings.php:120
+#: library/AcfFields/php/post-type-settings.php:183
 msgid "Automatic import schedule"
 msgstr "Automatiskt schema för import"
 
-#: library/AcfFields/php/post-type-settings.php:124
+#: library/AcfFields/php/post-type-settings.php:187
 msgid "How often the posts are imported. They can also be imported from the list of posts."
 msgstr "Hur ofta inläggen importeras. De kan också importeras från listan med inlägg."
 
-#: library/AcfFields/php/post-type-settings.php:160
+#: library/AcfFields/php/post-type-settings.php:223
 msgid "File path"
 msgstr "Filsökväg"
 
-#: library/AcfFields/php/post-type-settings.php:193
+#: library/AcfFields/php/post-type-settings.php:256
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: library/AcfFields/php/post-type-settings.php:218
+#: library/AcfFields/php/post-type-settings.php:281
 msgid "https"
 msgstr "https"
 
-#: library/AcfFields/php/post-type-settings.php:219
+#: library/AcfFields/php/post-type-settings.php:282
 msgid "http"
 msgstr "http"
 
-#: library/AcfFields/php/post-type-settings.php:236
+#: library/AcfFields/php/post-type-settings.php:299
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr "Värdnamn"
 
-#: library/AcfFields/php/post-type-settings.php:269
+#: library/AcfFields/php/post-type-settings.php:332
 msgid "Port"
 msgstr "Port"
 
-#: library/AcfFields/php/post-type-settings.php:302
+#: library/AcfFields/php/post-type-settings.php:365
 #: library/Customizer/Sections/Archive.php:460
 msgid "Collection"
 msgstr "Samlingar"
 
-#: library/AcfFields/php/post-type-settings.php:335
+#: library/AcfFields/php/post-type-settings.php:398
 msgid "API key"
 msgstr "API Nyckel"
 
@@ -6878,19 +6870,11 @@ msgstr "Uteslut sidans titel från Google Translate"
 msgid "Seperate the words with a comma"
 msgstr "Separera orden med ett kommatecken"
 
-#: library/AcfFields/php/options-theme-post-timestamps.php:11
-msgid "Check boxes to enable timestamps for post types. Will be displayed after the content area, if applicable."
-msgstr "Klicka i kryssrutorna för att aktivera tidsstämplar för inläggstyper. Tidstämplarna visas under brödtexten, om möjligt."
-
-#: library/AcfFields/php/options-theme-post-timestamps.php:15
-msgid "Post footer timestamps"
-msgstr "Tidstämplar under inlägg"
-
-#: library/AcfFields/php/options-theme-post-timestamps.php:42
+#: library/AcfFields/php/post-type-settings.php:57
 msgid "Date published"
 msgstr "Publiceringsdatum"
 
-#: library/AcfFields/php/options-theme-post-timestamps.php:69
+#: library/AcfFields/php/post-type-settings.php:78
 msgid "Date updated"
 msgstr "Senast uppdaterad"
 
@@ -7947,7 +7931,7 @@ msgstr "Visa sida"
 msgid "Reply"
 msgstr "Svara"
 
-#: library/Controller/Singular.php:327
+#: library/Controller/Singular.php:323
 #, php-format
 msgid "This content was published more than %s day ago."
 msgid_plural "This content was published more than %s days ago."
@@ -8432,6 +8416,7 @@ msgid "Manage site-wide design options."
 msgstr ""
 
 #: library/AcfFields/php/options-app-settings.php:11
+#: library/AcfFields/php/post-type-settings.php:10
 #: library/Customizer/PanelsRegistry.php:129
 #: library/Customizer/PanelsRegistry.php:168
 msgid "General"
@@ -8748,7 +8733,6 @@ msgstr "Nyheter"
 msgid "Blocks"
 msgstr "Block"
 
-#: library/AcfFields/php/post-type-settings.php:10
 #: library/Customizer/Sections/Archive.php:466
 #: library/Theme/Icon.php:3243
 msgid "Schema"
@@ -9550,16 +9534,6 @@ msgstr "Ställ in önskad bredd på höger och vänster kolumn. Innehållsytan a
 #: library/EasyRead/Admin/AcfLocationRules.php:34
 msgid "Selected"
 msgstr "Valda"
-
-#: library/EasyRead/Admin/OptionsPage.php:27
-msgctxt "ACF"
-msgid "Easy reading settings"
-msgstr "Inställningar för lättläst"
-
-#: library/EasyRead/Admin/OptionsPage.php:28
-msgctxt "Easy reading settings"
-msgid "Easy reading"
-msgstr "Lättläst"
 
 #: library/EasyRead/Content/ContentSwitcher.php:54
 msgid "Default version"
@@ -31604,7 +31578,7 @@ msgstr "eller"
 msgid "and"
 msgstr "och"
 
-#: library/AcfFields/php/post-type-settings.php:368
+#: library/AcfFields/php/post-type-settings.php:431
 msgid "Filter rules"
 msgstr "Filterregler"
 
@@ -31621,7 +31595,7 @@ msgstr "Värde"
 msgid "Property path, e.g. @type"
 msgstr "Sökväg till egenskap, t.ex. @type"
 
-#: library/AcfFields/php/post-type-settings.php:372
+#: library/AcfFields/php/post-type-settings.php:435
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr "Lämna tomt för att importera alla objekt. Innehåller matchande ord utan hänsyn till versaler eller ordning. JSON-källor matchar alla ord i en sträng eller array-element; ord består av bokstäver, siffror och kombinerande tecken. Typesense-matchning beror på dess samlings tokeniseringsinställningar."
 
@@ -31645,11 +31619,11 @@ msgstr "Inställningar för posttypen"
 msgid "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source."
 msgstr "Inläggens schema.org-typ. Den lägger till schema.org-data och fält i inläggen och behövs för att importera dem från en extern källa."
 
-#: library/AcfFields/php/post-type-settings.php:57
+#: library/AcfFields/php/post-type-settings.php:120
 msgid "External content"
 msgstr "Externt innehåll"
 
-#: library/AcfFields/php/post-type-settings.php:86
+#: library/AcfFields/php/post-type-settings.php:149
 msgid "Import the posts from an external source. Only administrators can edit imported posts."
 msgstr "Importera inläggen från en extern källa. Bara administratörer kan redigera importerade inlägg."
 
@@ -31842,3 +31816,12 @@ msgstr ""
 msgctxt "design-builder-component-data"
 msgid "Ken Burns"
 msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:61
+#: library/AcfFields/php/post-type-settings.php:82
+msgid "Shown after the content of the posts."
+msgstr "Visas efter inläggens innehåll."
+
+#: library/AcfFields/php/post-type-settings.php:103
+msgid "Show the easy reading field on the posts."
+msgstr "Visa fältet för lättläst på inläggen."
