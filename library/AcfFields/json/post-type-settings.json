@@ -4,167 +4,6 @@
         "title": "Post type settings",
         "fields": [
             {
-                "key": "field_6940b7a1c3d21",
-                "label": "Content",
-                "name": "",
-                "aria-label": "",
-                "type": "tab",
-                "instructions": "",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "",
-                    "class": "",
-                    "id": ""
-                },
-                "placement": "top",
-                "endpoint": 0,
-                "selected": 0
-            },
-            {
-                "key": "field_66da9e4dffa66",
-                "label": "Schema type",
-                "name": "schema_type",
-                "aria-label": "",
-                "type": "select",
-                "instructions": "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source.",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "",
-                    "class": "",
-                    "id": ""
-                },
-                "choices": {},
-                "default_value": false,
-                "return_format": "value",
-                "multiple": 0,
-                "allow_null": 1,
-                "allow_in_bindings": 0,
-                "ui": 0,
-                "ajax": 0,
-                "placeholder": "",
-                "allow_custom": 0,
-                "search_placeholder": "",
-                "create_options": 0,
-                "save_options": 0
-            },
-            {
-                "key": "field_6941d2e4a7b10",
-                "label": "Date published",
-                "name": "show_date_published",
-                "aria-label": "",
-                "type": "true_false",
-                "instructions": "Shown after the content of the posts.",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "50",
-                    "class": "",
-                    "id": ""
-                },
-                "message": "",
-                "default_value": 0,
-                "allow_in_bindings": 0,
-                "ui": 1,
-                "ui_on_text": "",
-                "ui_off_text": ""
-            },
-            {
-                "key": "field_6941d2e4a7b11",
-                "label": "Date updated",
-                "name": "show_date_updated",
-                "aria-label": "",
-                "type": "true_false",
-                "instructions": "Shown after the content of the posts.",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "50",
-                    "class": "",
-                    "id": ""
-                },
-                "message": "",
-                "default_value": 0,
-                "allow_in_bindings": 0,
-                "ui": 1,
-                "ui_on_text": "",
-                "ui_off_text": ""
-            },
-            {
-                "key": "field_6941d2e4a7b12",
-                "label": "Easy reading",
-                "name": "easy_reading",
-                "aria-label": "",
-                "type": "true_false",
-                "instructions": "Show the easy reading field on the posts.",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "",
-                    "class": "",
-                    "id": ""
-                },
-                "message": "",
-                "default_value": 0,
-                "allow_in_bindings": 0,
-                "ui": 1,
-                "ui_on_text": "",
-                "ui_off_text": ""
-            },
-            {
-                "key": "field_633d67ea3f62c",
-                "label": "Display age notification on posts",
-                "name": "display_age_notification_on_posts",
-                "aria-label": "",
-                "type": "true_false",
-                "instructions": "",
-                "required": 0,
-                "conditional_logic": 0,
-                "wrapper": {
-                    "width": "50",
-                    "class": "",
-                    "id": ""
-                },
-                "message": "Wether to display an information notice on posts after X amount of days",
-                "default_value": 0,
-                "ui_on_text": "",
-                "ui_off_text": "",
-                "ui": 1,
-                "allow_in_bindings": 0
-            },
-            {
-                "key": "field_633d68aec93bb",
-                "label": "Display the notice after this many days",
-                "name": "post_age_days",
-                "aria-label": "",
-                "type": "number",
-                "instructions": "",
-                "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_633d67ea3f62c",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
-                "wrapper": {
-                    "width": "50",
-                    "class": "",
-                    "id": ""
-                },
-                "default_value": 60,
-                "min": "",
-                "max": "",
-                "placeholder": "",
-                "step": "",
-                "prepend": "",
-                "append": "days",
-                "allow_in_bindings": 0
-            },
-            {
                 "key": "field_6942c1d7e8a31",
                 "label": "Post type",
                 "name": "",
@@ -408,6 +247,167 @@
                 "toggle": 0,
                 "save_custom": 0,
                 "custom_choice_button_text": "Add new choice",
+                "allow_in_bindings": 0
+            },
+            {
+                "key": "field_6940b7a1c3d21",
+                "label": "Content",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_66da9e4dffa66",
+                "label": "Schema type",
+                "name": "schema_type",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {},
+                "default_value": false,
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 1,
+                "allow_in_bindings": 0,
+                "ui": 0,
+                "ajax": 0,
+                "placeholder": "",
+                "allow_custom": 0,
+                "search_placeholder": "",
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_6941d2e4a7b10",
+                "label": "Date published",
+                "name": "show_date_published",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Shown after the content of the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6941d2e4a7b11",
+                "label": "Date updated",
+                "name": "show_date_updated",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Shown after the content of the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6941d2e4a7b12",
+                "label": "Easy reading",
+                "name": "easy_reading",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Show the easy reading field on the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_633d67ea3f62c",
+                "label": "Display age notification on posts",
+                "name": "display_age_notification_on_posts",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Wether to display an information notice on posts after X amount of days",
+                "default_value": 0,
+                "ui_on_text": "",
+                "ui_off_text": "",
+                "ui": 1,
+                "allow_in_bindings": 0
+            },
+            {
+                "key": "field_633d68aec93bb",
+                "label": "Display the notice after this many days",
+                "name": "post_age_days",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_633d67ea3f62c",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 60,
+                "min": "",
+                "max": "",
+                "placeholder": "",
+                "step": "",
+                "prepend": "",
+                "append": "days",
                 "allow_in_bindings": 0
             },
             {
