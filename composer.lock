@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "53b4bb3426dbfdcff7ba130b36900776",
+    "content-hash": "0d2400c97c31ef6fda3a3dfef5ab5b15",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
-            "version": "4.57.0",
+            "version": "4.58.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/algolia/algoliasearch-client-php.git",
-                "reference": "3dc8523ae41cb9da4276caace1fa22eb495c7ead"
+                "reference": "e5b357a0528a2451c57e6353ea4cfbccaebde4e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/algolia/algoliasearch-client-php/zipball/3dc8523ae41cb9da4276caace1fa22eb495c7ead",
-                "reference": "3dc8523ae41cb9da4276caace1fa22eb495c7ead",
+                "url": "https://api.github.com/repos/algolia/algoliasearch-client-php/zipball/e5b357a0528a2451c57e6353ea4cfbccaebde4e6",
+                "reference": "e5b357a0528a2451c57e6353ea4cfbccaebde4e6",
                 "shasum": ""
             },
             "require": {
@@ -71,9 +71,9 @@
             ],
             "support": {
                 "issues": "https://github.com/algolia/algoliasearch-client-php/issues",
-                "source": "https://github.com/algolia/algoliasearch-client-php/tree/4.57.0"
+                "source": "https://github.com/algolia/algoliasearch-client-php/tree/4.58.0"
             },
-            "time": "2026-12-11T15:36:41+00:00"
+            "time": "2026-12-15T17:41:11+00:00"
         },
         {
             "name": "astrotomic/php-deepface",
@@ -882,16 +882,16 @@
         },
         {
             "name": "firebase/php-jwt",
-            "version": "v7.3.0",
+            "version": "v7.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/php-jwt.git",
-                "reference": "80013d089d8de1b69c8cf4b495d44c11738d8ef3"
+                "reference": "3fa0862d301f0a84395ae359332315206ae64bf3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/80013d089d8de1b69c8cf4b495d44c11738d8ef3",
-                "reference": "80013d089d8de1b69c8cf4b495d44c11738d8ef3",
+                "url": "https://api.github.com/repos/googleapis/php-jwt/zipball/3fa0862d301f0a84395ae359332315206ae64bf3",
+                "reference": "3fa0862d301f0a84395ae359332315206ae64bf3",
                 "shasum": ""
             },
             "require": {
@@ -950,9 +950,9 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/php-jwt/issues",
-                "source": "https://github.com/googleapis/php-jwt/tree/v7.3.0"
+                "source": "https://github.com/googleapis/php-jwt/tree/v7.3.1"
             },
-            "time": "2026-12-09T00:57:42+00:00"
+            "time": "2026-12-16T02:48:32+00:00"
         },
         {
             "name": "freshleafmedia/autofocus",
@@ -1151,16 +1151,16 @@
         },
         {
             "name": "helsingborg-stad/acf-select-image-field",
-            "version": "1.6.2",
+            "version": "1.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/acf-image-select-field.git",
-                "reference": "8ee361ea70896d7f3d371f7a1df48324258925e6"
+                "reference": "cf48f8f9ad8302fe37812048c76eb123a4707169"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/acf-image-select-field/zipball/8ee361ea70896d7f3d371f7a1df48324258925e6",
-                "reference": "8ee361ea70896d7f3d371f7a1df48324258925e6",
+                "url": "https://api.github.com/repos/helsingborg-stad/acf-image-select-field/zipball/cf48f8f9ad8302fe37812048c76eb123a4707169",
+                "reference": "cf48f8f9ad8302fe37812048c76eb123a4707169",
                 "shasum": ""
             },
             "type": "wordpress-muplugin",
@@ -1176,9 +1176,9 @@
             ],
             "support": {
                 "issues": "https://github.com/helsingborg-stad/acf-image-select-field/issues",
-                "source": "https://github.com/helsingborg-stad/acf-image-select-field/tree/1.6.2"
+                "source": "https://github.com/helsingborg-stad/acf-image-select-field/tree/1.6.3"
             },
-            "time": "2026-11-06T09:01:23+00:00"
+            "time": "2026-12-14T12:45:21+00:00"
         },
         {
             "name": "helsingborg-stad/acfservice",
@@ -1411,16 +1411,16 @@
         },
         {
             "name": "helsingborg-stad/schema-library",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/schema-library.git",
-                "reference": "56969acaeb72b1d9e02b6dc3ef38afd0b792745f"
+                "reference": "be669a1018d419011c7949889a062d2224c6c96f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/schema-library/zipball/56969acaeb72b1d9e02b6dc3ef38afd0b792745f",
-                "reference": "56969acaeb72b1d9e02b6dc3ef38afd0b792745f",
+                "url": "https://api.github.com/repos/helsingborg-stad/schema-library/zipball/be669a1018d419011c7949889a062d2224c6c96f",
+                "reference": "be669a1018d419011c7949889a062d2224c6c96f",
                 "shasum": ""
             },
             "require-dev": {
@@ -1442,9 +1442,9 @@
             ],
             "support": {
                 "issues": "https://github.com/helsingborg-stad/schema-library/issues",
-                "source": "https://github.com/helsingborg-stad/schema-library/tree/1.0.0"
+                "source": "https://github.com/helsingborg-stad/schema-library/tree/1.0.1"
             },
-            "time": "2026-11-19T13:33:19+00:00"
+            "time": "2026-12-14T12:41:40+00:00"
         },
         {
             "name": "helsingborg-stad/styleguide",
@@ -1575,16 +1575,16 @@
         },
         {
             "name": "helsingborg-stad/wputilservice",
-            "version": "0.3.6",
+            "version": "0.3.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/helsingborg-stad/wputilservice.git",
-                "reference": "a28a8517cc1c03a8d40f369543944400e0b15996"
+                "reference": "98d00fb1445f5639c40a7cadc7d37c0a88c60b31"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/helsingborg-stad/wputilservice/zipball/a28a8517cc1c03a8d40f369543944400e0b15996",
-                "reference": "a28a8517cc1c03a8d40f369543944400e0b15996",
+                "url": "https://api.github.com/repos/helsingborg-stad/wputilservice/zipball/98d00fb1445f5639c40a7cadc7d37c0a88c60b31",
+                "reference": "98d00fb1445f5639c40a7cadc7d37c0a88c60b31",
                 "shasum": ""
             },
             "require": {
@@ -1617,9 +1617,9 @@
             "description": "Simplifies WordPress development by providing a centralized WpUtilService that exposes a WordPress api wrapped in a streamlined manner. Simplify your development workflow and enhance WordPress integration with ease.",
             "support": {
                 "issues": "https://github.com/helsingborg-stad/wputilservice/issues",
-                "source": "https://github.com/helsingborg-stad/wputilservice/tree/0.3.6"
+                "source": "https://github.com/helsingborg-stad/wputilservice/tree/0.3.7"
             },
-            "time": "2026-12-07T12:50:25+00:00"
+            "time": "2026-12-14T12:34:00+00:00"
         },
         {
             "name": "illuminate/bus",
@@ -2503,16 +2503,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.12",
+            "version": "2.10.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47"
+                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
-                "reference": "a5f8f142e6c17e01da2a1df5b4da00488cc77f47",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3c3d4c57b257654f0d582cc06585717b8bd1dd99",
+                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99",
                 "shasum": ""
             },
             "require": {
@@ -2600,13 +2600,9 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T23:24:15+00:00"
+            "time": "2026-12-16T03:04:03+00:00"
         },
         {
             "name": "league/config",
