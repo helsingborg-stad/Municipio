@@ -114,6 +114,35 @@ class CustomPostTypeTest extends TestCase
     }
 
     /**
+     * sanitize_title() percent-encodes letters that are not Latin, and WordPress registers the
+     * post type without the percent signs.
+     */
+    #[DataProvider('postTypeKeyProvider')]
+    public function testPostTypeKeyIsTheRegisteredKeyAndIsStable(string $name, string $expected): void
+    {
+        $sanitize    = static fn (string $title): string => preg_match('/[^\x00-\x7F]/', $title) === 1
+            ? strtolower(rawurlencode($title))
+            : self::sanitizeTitle($title);
+        $hasSettings = static fn (string $key): bool => $key === $expected;
+
+        $key = CustomPostType::getPostTypeKey($name, $sanitize, static fn (): bool => false);
+
+        $this->assertSame($expected, $key);
+        $this->assertSame($expected, CustomPostType::getPostTypeKey($key, $sanitize, $hasSettings));
+    }
+
+    public static function postTypeKeyProvider(): array
+    {
+        return [
+            'shorter than the limit'            => ['新闻稿', 'e696b0e997bbe7a8bf'],
+            'as long as WordPress allows'       => ['афиша', 'd0b0d184d0b8d188d0b0'],
+            'too long to have been registered'  => ['Новости города', substr(str_replace('%', '', strtolower(rawurlencode('Новости'))), 0, 19)],
+            'latin'                             => ['Intranet News', 'intranet-news'],
+            'latin name with 20 characters'     => ['abcdefghijklmnopqrst', 'abcdefghijklmnopqrs'],
+        ];
+    }
+
+    /**
      * Simplified sanitize_title() for tests: transliterates Swedish characters,
      * lowercases and replaces everything else with dashes.
      */

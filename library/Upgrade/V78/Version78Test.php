@@ -18,7 +18,7 @@ class Version78Test extends TestCase
         '_' . self::ROWS                        => 'field_56b347f3ffb6c',
         self::ROWS . '_0_post_type_name'        => 'event',
         '_' . self::ROWS . '_0_post_type_name'  => 'field_56b3619c5defc',
-        self::ROWS . '_1_post_type_name'        => 'a very long post ty',
+        self::ROWS . '_1_post_type_name'        => 'a-very-long-post-ty',
     ];
 
     private const LEGACY = [
@@ -43,11 +43,11 @@ class Version78Test extends TestCase
         '_mun_post_type_event_display_name'           => 'field_6912b0c4a7e51',
         'mun_post_type_event_display_name'            => 'Event',
 
-        '_mun_post_type_a very long post ty_public'       => 'field_56b361b25defd',
-        'mun_post_type_a very long post ty_public'        => '0',
-        'mun_post_type_a very long post ty_rest_base'     => 'a very long post type name',
-        '_mun_post_type_a very long post ty_display_name' => 'field_6912b0c4a7e51',
-        'mun_post_type_a very long post ty_display_name'  => 'A very long post type name',
+        '_mun_post_type_a-very-long-post-ty_public'       => 'field_56b361b25defd',
+        'mun_post_type_a-very-long-post-ty_public'        => '0',
+        'mun_post_type_a-very-long-post-ty_rest_base'     => 'a-very-long-post-type-name',
+        '_mun_post_type_a-very-long-post-ty_display_name' => 'field_6912b0c4a7e51',
+        'mun_post_type_a-very-long-post-ty_display_name'  => 'A very long post type name',
     ];
 
     #[TestDox('the settings of each row move to its post type, with their field keys, and only the slugs remain in the list')]
@@ -86,7 +86,7 @@ class Version78Test extends TestCase
 
     private function migrate(InMemoryOptions $service): InMemoryOptions
     {
-        (new Version78($service, $this->wpdb($service), strtolower(...)))->upgradeToVersion();
+        (new Version78($service, $this->wpdb($service), self::sanitizeTitle(...)))->upgradeToVersion();
 
         return $service;
     }
@@ -106,5 +106,10 @@ class Version78Test extends TestCase
         )));
 
         return $wpdb;
+    }
+
+    private static function sanitizeTitle(string $title): string
+    {
+        return trim(str_replace(' ', '-', strtolower($title)), '-');
     }
 }

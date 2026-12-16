@@ -53,7 +53,7 @@ class PostTypeSettingsPages implements Hookable
     ) {
         $this->isNestedPagesActive ??= static fn (): bool => defined('NESTEDPAGES_DIR');
         $this->getThemePostTypes ??= static fn (): array => array_map(
-            static fn ($definition): string => CustomPostType::getPostTypeKey((string) ($definition['post_type_name'] ?? '')),
+            static fn ($definition): string => $definition['post_type_name'],
             CustomPostType::getTypeDefinitions()
         );
     }

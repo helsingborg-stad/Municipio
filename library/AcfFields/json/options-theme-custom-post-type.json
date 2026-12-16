@@ -40,7 +40,7 @@
                             "id": ""
                         },
                         "default_value": "",
-                        "maxlength": 19,
+                        "maxlength": 20,
                         "placeholder": "",
                         "prepend": "",
                         "append": "",
