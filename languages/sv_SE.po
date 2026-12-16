@@ -1038,6 +1038,7 @@ msgstr "Ja"
 #: library/AcfFields/php/options-chat.php:781
 #: library/Api/Pdf/PdfGenerator.php:135
 #: library/Customizer/Controls/Sortable/SortableControl.php:71
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:68
 #: library/Theme/Icon.php:3336
 #: Modularity/source/php/AcfFields/php/mod-fileslist.php:106
 msgid "Settings"
@@ -1417,6 +1418,7 @@ msgstr "Tillåtna filtyper: jpg, png, gif"
 msgid "Image caption"
 msgstr "Bildtext"
 
+#: library/AcfFields/php/post-type-settings.php:112
 #: library/Admin/Acf/PaletteColorChoices.php:62
 #: library/Admin/Acf/PaletteColorChoicesTest.php:30
 #: library/Api/Pdf/PdfGenerator.php:473
@@ -3257,7 +3259,6 @@ msgstr ""
 #: library/AcfFields/php/block-container.php:279
 #: library/AcfFields/php/options-chat.php:199
 #: library/AcfFields/php/options-chat.php:776
-#: library/AcfFields/php/post-type-schema-settings.php:30
 #: library/AcfFields/php/user-author-image.php:131
 #: Modularity/source/php/AcfFields/php/mod-video.php:147
 msgid "Add Row"
@@ -4883,17 +4884,17 @@ msgstr "Posttyp moduler"
 msgid "The database may need to be updated to accomodate new datatastructures. Run wp-cli \"modularity upgrade\" to upgrade."
 msgstr "Databasen kan behöva uppdateras för att anpassas till nya datastrukturer. Kör wp-cli ”modularity upgrade” för att uppgradera."
 
-#: library/Upgrade.php:1575
+#: library/Upgrade.php:1602
 #: Modularity/source/php/Upgrade.php:78
 msgid "To be installed database version must be a number."
 msgstr "Databasversionen som ska uppnås, måste vara ett nummer."
 
-#: library/Upgrade.php:1579
+#: library/Upgrade.php:1606
 #: Modularity/source/php/Upgrade.php:83
 msgid "Current database version must be a number."
 msgstr "Den aktuella databasversionen måste vara ett nummer."
 
-#: library/Upgrade.php:1584
+#: library/Upgrade.php:1611
 #: Modularity/source/php/Upgrade.php:88
 msgid "Database cannot be lower than currently installed (cannot downgrade)."
 msgstr "Databasversionen som ska uppnås, kan inte vara lägre än den version som är sparad (kan inte nedgradera databasen)."
@@ -4921,12 +4922,6 @@ msgstr ""
 #: Modularity/source/php/Upgrade.php:129
 msgid "Database is already up to date."
 msgstr ""
-
-#: library/AcfFields/php/external-content-settings.php:35
-#: library/AcfFields/php/post-type-schema-settings.php:35
-#, fuzzy
-msgid "Post type"
-msgstr "Posttyp"
 
 #: library/A11yStatement/A11yStatement.php:95
 #: library/A11yStatement/A11yStatement.php:109
@@ -5352,28 +5347,19 @@ msgstr "Markera rutan för att lägga till en lättläst innehållsversion."
 msgid "Alternate content"
 msgstr "Alternativt innehåll"
 
-#: library/AcfFields/php/external-content-settings.php:8
-#: library/SchemaData/ExternalContent/ExternalContentFeature.php:196
-msgid "External Content"
-msgstr "Externt innehåll"
-
-#: library/AcfFields/php/external-content-settings.php:30
-msgid "Add Source"
-msgstr "Lägg till källa"
-
-#: library/AcfFields/php/external-content-settings.php:65
+#: library/AcfFields/php/post-type-settings.php:82
 msgid "Source type"
 msgstr "Källtyp"
 
-#: library/AcfFields/php/external-content-settings.php:78
+#: library/AcfFields/php/post-type-settings.php:102
 msgid "json"
 msgstr "json"
 
-#: library/AcfFields/php/external-content-settings.php:79
+#: library/AcfFields/php/post-type-settings.php:103
 msgid "typesense"
 msgstr "typesense"
 
-#: library/AcfFields/php/external-content-settings.php:97
+#: library/AcfFields/php/post-type-settings.php:120
 msgid "Automatic import schedule"
 msgstr "Automatiskt schema för import"
 
@@ -5381,79 +5367,55 @@ msgstr "Automatiskt schema för import"
 msgid "How often the posts are imported. They can also be imported from the list of posts."
 msgstr "Hur ofta inläggen importeras. De kan också importeras från listan med inlägg."
 
-#: library/AcfFields/php/external-content-settings.php:127
+#: library/AcfFields/php/post-type-settings.php:160
 msgid "File path"
 msgstr "Filsökväg"
 
-#: library/AcfFields/php/external-content-settings.php:156
+#: library/AcfFields/php/post-type-settings.php:193
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: library/AcfFields/php/external-content-settings.php:177
+#: library/AcfFields/php/post-type-settings.php:218
 msgid "https"
 msgstr "https"
 
-#: library/AcfFields/php/external-content-settings.php:178
+#: library/AcfFields/php/post-type-settings.php:219
 msgid "http"
 msgstr "http"
 
-#: library/AcfFields/php/external-content-settings.php:196
+#: library/AcfFields/php/post-type-settings.php:236
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr "Värdnamn"
 
-#: library/AcfFields/php/external-content-settings.php:226
+#: library/AcfFields/php/post-type-settings.php:269
 msgid "Port"
 msgstr "Port"
 
-#: library/AcfFields/php/external-content-settings.php:256
+#: library/AcfFields/php/post-type-settings.php:302
 #: library/Customizer/Sections/Archive.php:460
 msgid "Collection"
 msgstr "Samlingar"
 
-#: library/AcfFields/php/external-content-settings.php:286
+#: library/AcfFields/php/post-type-settings.php:335
 msgid "API key"
 msgstr "API Nyckel"
 
-#: library/AcfFields/php/external-content-settings.php:316
-msgid "Filters rules"
-msgstr "Filterregler"
-
-#: library/AcfFields/php/external-content-settings.php:333
-msgid "Add filter rule"
-msgstr "Lägg till regel"
-
-#: library/AcfFields/php/external-content-settings.php:339
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:131
 msgid "Property path"
 msgstr "Sökväg till egenskap"
 
-#: library/AcfFields/php/external-content-settings.php:361
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:136
 msgid "Operator"
 msgstr "Jämförelse"
 
-#: library/AcfFields/php/external-content-settings.php:374
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:164
 msgid "is equal to"
 msgstr "är lika med"
 
-#: library/AcfFields/php/external-content-settings.php:375
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:165
 msgid "is not equal to"
 msgstr "är ej lika med"
-
-#: library/AcfFields/php/external-content-settings.php:395
-msgid "value"
-msgstr ""
-
-#: library/AcfFields/php/external-content-settings.php:419
-msgid "Filters relation"
-msgstr "Filterrelation"
-
-#: library/AcfFields/php/external-content-settings.php:439
-msgid "Objects must match ANY of the provided rules"
-msgstr "Objekt måste matcha NÅGON av de angivna reglerna"
-
-#: library/AcfFields/php/external-content-settings.php:440
-msgid "Objects must match ALL of the provided rules"
-msgstr "Objekt måste matcha ALLA angivna regler"
 
 #: library/AcfFields/php/global-notices.php:8
 #: library/AcfFields/php/global-notices.php:12
@@ -7008,15 +6970,7 @@ msgstr "En beskrivning av SVG-ikonen av tillgänglighetsskäl"
 msgid "Hidden Post Status Condition"
 msgstr "Dold poststatusvillkor"
 
-#: library/AcfFields/php/post-type-schema-settings.php:8
-msgid "Post types Schema settings"
-msgstr "Schemainställnigar för posttyper"
-
-#: library/AcfFields/php/post-type-schema-settings.php:12
-msgid "Post type schema"
-msgstr "Posttypens schema"
-
-#: library/AcfFields/php/post-type-schema-settings.php:57
+#: library/AcfFields/php/post-type-settings.php:28
 msgid "Schema type"
 msgstr "Schematyp"
 
@@ -7505,14 +7459,14 @@ msgstr "PDF-generatorn saknar några föreslagna beroenden. Vänligen installera
 #: library/Api/Pdf/PdfGenerator.php:78
 #: library/Controller/Navigation/Decorators/Accessibility/AppendPrintMenuItem.php:36
 #: library/Controller/VirtualPage/VirtualPageControllerTrait.php:102
-#: library/Helper/Navigation.php:794
+#: Modularity/source/php/Module/Breadcrumbs/Navigation/AccessibilityItems.php:35
 msgid "Print"
 msgstr "Skriv ut"
 
 #: library/Api/Pdf/PdfGenerator.php:79
 #: library/Controller/Navigation/Decorators/Accessibility/AppendPrintMenuItem.php:37
 #: library/Controller/VirtualPage/VirtualPageControllerTrait.php:103
-#: library/Helper/Navigation.php:795
+#: Modularity/source/php/Module/Breadcrumbs/Navigation/AccessibilityItems.php:36
 msgid "Print this page"
 msgstr "Skriv ut den här sidan"
 
@@ -7613,11 +7567,11 @@ msgstr ""
 msgid "Missing lat/lng for reverse geocoding"
 msgstr ""
 
-#: library/Api/PostsList/PostsListRender.php:41
+#: library/Api/PostsList/PostsListRender.php:40
 msgid "Block attributes for PostsList configuration (JSON string)."
 msgstr ""
 
-#: library/Api/PostsList/PostsListRender.php:62
+#: library/Api/PostsList/PostsListRender.php:61
 msgid "Invalid or missing attributes."
 msgstr ""
 
@@ -7835,7 +7789,6 @@ msgid "No items found at this query."
 msgstr "Inga inlägg kunde hittas med den här sökfrågan."
 
 #: library/Controller/BaseController.php:430
-#: library/Customizer/Sections/Header/LoginLogout.php:22
 #: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorAuthViewFactory.php:53
 #: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorAuthViewFactory.php:63
 #: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorAuthViewFactory.php:106
@@ -7922,10 +7875,8 @@ msgstr "Är du säker på att du vill radera denna post permanent?"
 #: library/Controller/Navigation/Decorators/Breadcrumb/AppendArchiveMenuItem.php:48
 #: library/Controller/Navigation/Decorators/Breadcrumb/AppendPageTreeAncestorsMenuItems.php:62
 #: library/Controller/Navigation/Decorators/Menu/PageTreeAppendMenuItemsCustomTitle.php:51
-#: library/Helper/Navigation.php:710
-#: library/Helper/Navigation.php:838
-#: library/Helper/Navigation.php:843
-#: library/Helper/Navigation.php:878
+#: Modularity/source/php/Module/Breadcrumbs/Navigation/AncestorItems.php:50
+#: Modularity/source/php/Module/Breadcrumbs/Navigation/ArchiveItem.php:38
 msgid "Untitled page"
 msgstr "Namnlös sida"
 
@@ -8153,18 +8104,18 @@ msgid "This exhibition has already taken place."
 msgstr "Denna utställning har redan ägt rum."
 
 #: library/Controller/SingularExhibitionEvent.php:139
-#: library/PostObject/Date/ExhibitionEventArchiveDateFormatResolver.php:73
-#: library/PostsList/ViewCallableProviders/Schema/ExhibitionEvent/GetOccasionText.php:101
+#: library/PostObject/Date/ExhibitionEventArchiveDateFormatResolver.php:77
+#: library/PostsList/ViewCallableProviders/Schema/ExhibitionEvent/GetOccasionText.php:106
 msgctxt "ExhibitionEvent"
 msgid "until further notice"
 msgstr "tills vidare"
 
-#: library/Controller/SingularExhibitionEvent.php:166
+#: library/Controller/SingularExhibitionEvent.php:170
 msgctxt "ExhibitionEvent"
 msgid "Free entrance"
 msgstr "Fri entré"
 
-#: library/Controller/SingularExhibitionEvent.php:186
+#: library/Controller/SingularExhibitionEvent.php:190
 msgid "Price not available"
 msgstr "Pris ej tillgängligt"
 
@@ -8797,6 +8748,7 @@ msgstr "Nyheter"
 msgid "Blocks"
 msgstr "Block"
 
+#: library/AcfFields/php/post-type-settings.php:10
 #: library/Customizer/Sections/Archive.php:466
 #: library/Theme/Icon.php:3243
 msgid "Schema"
@@ -9154,24 +9106,11 @@ msgstr "Hopfällbart sökformulär"
 msgid "Brand Text"
 msgstr "Logotyp kompletterande text"
 
-#: library/Customizer/Sections/Header/LoginLogout.php:15
-msgid "Display login/logout"
-msgstr "Visa logga in/ut"
-
-#: library/Customizer/Sections/Header/LoginLogout.php:16
-msgid "Select when the login/logout button should be visible"
-msgstr "Välj när logga in/ut knapp ska vara synlig"
-
-#: library/Customizer/Sections/Header/LoginLogout.php:21
-#: library/SchemaData/ExternalContent/ExternalContentFeature.php:221
+#: library/SchemaData/ExternalContent/ExternalContentFeature.php:200
 msgid "Never"
 msgstr "Aldrig"
 
-#: library/Customizer/Sections/Header/LoginLogout.php:23
-msgid "Login and Logout"
-msgstr "Logga in och logga ut"
-
-#: library/Customizer/Sections/Header/LoginLogout.php:33
+#: library/Customizer/Sections/Header/LoginLogout.php:14
 msgid "Show in mobile menu"
 msgstr "Visa i mobilmeny"
 
@@ -9951,16 +9890,16 @@ msgstr "Något gick fel"
 msgid "Try again"
 msgstr "Försök igen"
 
-#: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorFeature.php:60
+#: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorFeature.php:80
 msgid "Kulturkortet Profile Editor"
 msgstr "Kulturkortet Profilredigerare"
 
-#: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorFeature.php:67
+#: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorFeature.php:87
 msgid "Link to the ticket"
 msgstr "Länk till kulturkortet (biljett)"
 
-#: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorFeature.php:72
-#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerFeature.php:102
+#: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorFeature.php:92
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerFeature.php:115
 #, fuzzy
 msgid "Link to renew/buy page"
 msgstr "Länk till användarens profil"
@@ -10003,11 +9942,11 @@ msgstr "Ett fel uppstod"
 msgid "Profile"
 msgstr "Profil"
 
-#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerFeature.php:90
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerFeature.php:103
 msgid "Kulturkortet QR Code Viewer"
 msgstr "Kulturkortet QR-Kod"
 
-#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerFeature.php:97
+#: library/Kulturkortet/QRCodeViewer/KulturkortetQRCodeViewerFeature.php:110
 msgid "Link profile page"
 msgstr "Länk till användarens profil"
 
@@ -10048,10 +9987,6 @@ msgstr "Fler tillfällen finns"
 #: library/PostsList/ViewCallableProviders/Schema/Event/GetOnlineAttendanceLabel.php:44
 msgid "Takes place online"
 msgstr "Sker digitalt"
-
-#: library/SchemaData/ExternalContent/ExternalContentFeature.php:195
-msgid "External Content Settings"
-msgstr "Inställningar för Externt innehåll"
 
 #: library/SchemaData/ExternalContent/Rest/AjaxSync.php:58
 msgid "You are not allowed to sync external content."
@@ -31646,48 +31581,264 @@ msgstr ""
 msgid "Edit label: %s"
 msgstr ""
 
-#: library/AcfFields/php/external-content-settings.php:365
-msgid "Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
-msgstr "Innehåller matchande ord utan hänsyn till versaler eller ordning. JSON-källor matchar alla ord i en sträng eller array-element; ord består av bokstäver, siffror och kombinerande tecken. Typesense-matchning beror på dess samlings tokeniseringsinställningar."
-
-#: library/AcfFields/php/external-content-settings.php:376
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:166
 msgid "contains words"
 msgstr "innehåller ord"
 
-#: library/AcfFields/php/external-content-settings.php:377
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:167
 msgid "does not contain words"
 msgstr "innehåller inte ord"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:67
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:77
 msgid "Import objects if"
 msgstr "Importera objekt om"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:150
 msgid "or"
 msgstr "eller"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:68
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:77
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:90
 msgid "and"
 msgstr "och"
 
+#: library/AcfFields/php/post-type-settings.php:368
 msgid "Filter rules"
 msgstr "Filterregler"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:94
 msgid "Add rule group"
 msgstr "Lägg till regelgrupp"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:143
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:144
 msgid "Value"
 msgstr "Värde"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:130
 msgid "Property path, e.g. @type"
 msgstr "Sökväg till egenskap, t.ex. @type"
 
-
+#: library/AcfFields/php/post-type-settings.php:372
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr "Lämna tomt för att importera alla objekt. Innehåller matchande ord utan hänsyn till versaler eller ordning. JSON-källor matchar alla ord i en sträng eller array-element; ord består av bokstäver, siffror och kombinerande tecken. Typesense-matchning beror på dess samlings tokeniseringsinställningar."
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:33
 msgid "External content filter rules"
 msgstr "Filterregler för externt innehåll"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:151
 msgid "Remove rule"
 msgstr "Ta bort regel"
 
+#: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:220
 msgid "Every rule needs a property path."
 msgstr "Varje regel behöver en sökväg till egenskap."
+
+#: library/AcfFields/php/post-type-settings.php:6
+msgid "Post type settings"
+msgstr "Inställningar för posttypen"
+
+#: library/AcfFields/php/post-type-settings.php:32
+msgid "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source."
+msgstr "Inläggens schema.org-typ. Den lägger till schema.org-data och fält i inläggen och behövs för att importera dem från en extern källa."
+
+#: library/AcfFields/php/post-type-settings.php:57
+msgid "External content"
+msgstr "Externt innehåll"
+
+#: library/AcfFields/php/post-type-settings.php:86
+msgid "Import the posts from an external source. Only administrators can edit imported posts."
+msgstr "Importera inläggen från en extern källa. Bara administratörer kan redigera importerade inlägg."
+
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:63
+#, php-format
+msgid "%s settings"
+msgstr "Inställningar för %s"
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:475
+msgctxt "design-builder-component-data"
+msgid "Content Background"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:476
+msgctxt "design-builder-component-data"
+msgid "Show the content color and its contrast color behind the text."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:477
+msgctxt "design-builder-component-data"
+msgid "Content Container Color"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:478
+msgctxt "design-builder-component-data"
+msgid "Background and text contrast for the enabled content container."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:479
+msgctxt "design-builder-component-data"
+msgid "Media Controls Color"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:480
+msgctxt "design-builder-component-data"
+msgid "Layout Colors"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:481
+msgctxt "design-builder-component-data"
+msgid "Background Color"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:482
+msgctxt "design-builder-component-data"
+msgid "Hero background and unboxed text contrast. The overlay uses the global alpha color."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:483
+msgctxt "design-builder-component-data"
+msgid "Content Alignment"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:484
+msgctxt "design-builder-component-data"
+msgid "Alignment in containers at least 744px wide. Component arguments supply the initial alignment."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:485
+msgctxt "design-builder-component-data"
+msgid "Horizontal Alignment"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:486
+msgctxt "design-builder-component-data"
+msgid "Vertical Alignment"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:487
+msgctxt "design-builder-component-data"
+msgid "Top"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:488
+msgctxt "design-builder-component-data"
+msgid "Bottom"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:489
+msgctxt "design-builder-component-data"
+msgid "Layout and Spacing"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:490
+msgctxt "design-builder-component-data"
+msgid "Height Multiplier"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:491
+msgctxt "design-builder-component-data"
+msgid "Scales preferred viewport height and media proportions. Minimum height and content can make the Hero taller."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:492
+msgctxt "design-builder-component-data"
+msgid "Content Width Multiplier"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:493
+msgctxt "design-builder-component-data"
+msgid "Scales the initial content width for each view."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:494
+msgctxt "design-builder-component-data"
+msgid "Container Padding Multiplier"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:495
+msgctxt "design-builder-component-data"
+msgid "Scales initial container padding while retaining responsive inset inheritance."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:496
+msgctxt "design-builder-component-data"
+msgid "Content Element Whitespace Multiplier"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:497
+msgctxt "design-builder-component-data"
+msgid "Scales the initial whitespace between content elements."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:498
+msgctxt "design-builder-component-data"
+msgid "Vertical Whitespace Multiplier"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:499
+msgctxt "design-builder-component-data"
+msgid "Scales the initial whitespace above and below content in each view."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:500
+msgctxt "design-builder-component-data"
+msgid "Shared adjustments to each view’s built-in proportions. 1 preserves the initial appearance."
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:501
+msgctxt "design-builder-component-data"
+msgid "Rounded Content Corners"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:502
+msgctxt "design-builder-component-data"
+msgid "Content Shadow"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:503
+msgctxt "design-builder-component-data"
+msgid "Corner Radius"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:504
+msgctxt "design-builder-component-data"
+msgid "Corner Shape"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:505
+msgctxt "design-builder-component-data"
+msgid "Shadow Amount"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:506
+msgctxt "design-builder-component-data"
+msgid "Media Controls"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:507
+msgctxt "design-builder-component-data"
+msgid "Control Inset"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:508
+msgctxt "design-builder-component-data"
+msgid "Text Entrance Duration"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:509
+msgctxt "design-builder-component-data"
+msgid "Image Animation"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:510
+msgctxt "design-builder-component-data"
+msgid "None"
+msgstr ""
+
+#: library/Styleguide/Customize/ComponentData/Decorators/ApplyI18n.php:511
+msgctxt "design-builder-component-data"
+msgid "Ken Burns"
+msgstr ""
