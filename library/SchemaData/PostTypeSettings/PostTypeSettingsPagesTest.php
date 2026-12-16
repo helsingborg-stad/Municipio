@@ -56,17 +56,22 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertTrue($pages->matchLocation(true, ['value' => 'other'] + $rule, ['options_page' => 'other']));
     }
 
-    #[TestDox('a setting that has not been saved on the settings page is loaded from the repository')]
+    #[TestDox('a setting that has not been saved on the settings page is loaded from the repository, before the default value')]
     public function testLoadUnsavedValue(): void
     {
-        $pages = $this->pages(settings: ['event' => ['schema_type' => 'Event']]);
-        $field = ['name' => 'schema_type'];
+        $pages = $this->pages(
+            settings: ['event' => ['schema_type' => 'Event', 'show_date_updated' => '1']],
+            options: ['mun_post_type_event_show_date_updated' => '0'],
+        );
 
-        $this->assertSame('Event', $pages->loadUnsavedValue(null, 'mun_post_type_event', $field));
-        $this->assertSame('Saved', $pages->loadUnsavedValue('Saved', 'mun_post_type_event', $field));
-        $this->assertNull($pages->loadUnsavedValue(null, 'mun_post_type_place', $field));
-        $this->assertNull($pages->loadUnsavedValue(null, 'options', $field));
-        $this->assertNull($pages->loadUnsavedValue(null, 12, $field));
+        $this->assertSame('Event', $pages->loadUnsavedValue(null, 'mun_post_type_event', ['name' => 'schema_type']));
+        $this->assertNull($pages->loadUnsavedValue(null, 'mun_post_type_event', ['name' => 'show_date_updated']), 'A saved setting is loaded by ACF.');
+        $this->assertNull($pages->loadUnsavedValue(null, 'mun_post_type_event', ['name' => 'easy_reading']), 'ACF loads the default value.');
+        $this->assertNull($pages->loadUnsavedValue(null, 'mun_post_type_place', ['name' => 'schema_type']));
+        $this->assertNull($pages->loadUnsavedValue(null, 'options', ['name' => 'schema_type']));
+        $this->assertNull($pages->loadUnsavedValue(null, 12, ['name' => 'schema_type']));
+        $this->assertNull($pages->loadUnsavedValue(null, 'mun_post_type_event', ['name' => '']));
+        $this->assertSame('Other', $pages->loadUnsavedValue('Other', 'mun_post_type_event', ['name' => 'schema_type']));
     }
 
     #[TestDox('pages are registered late on init, after post types')]
@@ -79,16 +84,17 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame('init', $wpService->methodCalls['addAction'][0][0]);
         $this->assertSame(99, $wpService->methodCalls['addAction'][0][2]);
         $this->assertSame(
-            ['acf/location/rule_match/options_page', 'acf/load_value'],
+            ['acf/location/rule_match/options_page', 'acf/pre_load_value'],
             array_column($wpService->methodCalls['addFilter'], 0)
         );
     }
 
-    private function pages(array $postTypes = [], array $settings = [], ?FakeAcfService $acfService = null): PostTypeSettingsPages
+    private function pages(array $postTypes = [], array $settings = [], ?FakeAcfService $acfService = null, array $options = []): PostTypeSettingsPages
     {
         $wpService = new FakeWpService([
             'getPostTypes' => fn() => $postTypes,
             '__'           => fn($text) => $text,
+            'getOption'    => fn($name, $default = false) => $options[$name] ?? $default,
         ]);
 
         return new PostTypeSettingsPages(new FakePostTypeSettingsRepository($settings), $wpService, $acfService ?? new FakeAcfService());

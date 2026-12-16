@@ -9,6 +9,7 @@ use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\AddFilter;
+use WpService\Contracts\GetOption;
 use WpService\Contracts\GetPostTypes;
 
 /**
@@ -27,12 +28,12 @@ class PostTypeSettingsPages implements Hookable
      * Constructor.
      *
      * @param PostTypeSettingsRepositoryInterface $postTypeSettings
-     * @param AddAction&AddFilter&GetPostTypes&__ $wpService
+     * @param AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService
      * @param AddOptionsSubPage $acfService
      */
     public function __construct(
         private PostTypeSettingsRepositoryInterface $postTypeSettings,
-        private AddAction&AddFilter&GetPostTypes&__ $wpService,
+        private AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService,
         private AddOptionsSubPage $acfService,
     ) {
     }
@@ -45,7 +46,8 @@ class PostTypeSettingsPages implements Hookable
         // Late, so post types registered on init are included.
         $this->wpService->addAction('init', [$this, 'registerPages'], 99);
         $this->wpService->addFilter('acf/location/rule_match/options_page', [$this, 'matchLocation'], 10, 3);
-        $this->wpService->addFilter('acf/load_value', [$this, 'loadUnsavedValue'], 5, 3);
+        // Before the stored value and the field's default value are loaded.
+        $this->wpService->addFilter('acf/pre_load_value', [$this, 'loadUnsavedValue'], 10, 3);
     }
 
     /**
@@ -98,24 +100,25 @@ class PostTypeSettingsPages implements Hookable
      * Shows a setting that has not been saved on the settings page yet, e.g. one not migrated
      * from the former central settings pages, so that saving the page keeps it.
      *
-     * @param mixed $value The stored value, null if there is none.
+     * @param mixed $value Null, unless another filter has loaded the value.
      * @param mixed $postId The ACF post id.
      * @param array $field The field.
-     * @return mixed The value.
+     * @return mixed The setting, or null to let ACF load the stored value or the field's default value.
      */
     public function loadUnsavedValue($value, $postId, $field)
     {
-        if ($value !== null) {
+        $postType  = PostTypeSettingsFields::tryGetPostTypeFromOptionsPostId($postId);
+        $fieldName = $field['name'] ?? null;
+
+        if ($value !== null || $postType === null || !is_string($fieldName) || $fieldName === '') {
             return $value;
         }
 
-        $postType = PostTypeSettingsFields::tryGetPostTypeFromOptionsPostId($postId);
-
-        if ($postType === null || !is_string($field['name'] ?? null)) {
-            return $value;
+        if ($this->wpService->getOption(PostTypeSettingsFields::getOptionName($postType, $fieldName), null) !== null) {
+            return null;
         }
 
-        return $this->postTypeSettings->get($postType)[$field['name']] ?? $value;
+        return $this->postTypeSettings->get($postType)[$fieldName] ?? null;
     }
 
     /**
