@@ -21,8 +21,11 @@ final class PostTypeSettingsFields
      */
     public const LOCATION_VALUE = 'mun-post-type-settings';
 
-    public const SCHEMA_TYPE = 'schema_type';
-    public const SOURCE_TYPE = 'source_type';
+    public const SCHEMA_TYPE         = 'schema_type';
+    public const SOURCE_TYPE         = 'source_type';
+    public const SHOW_DATE_PUBLISHED = 'show_date_published';
+    public const SHOW_DATE_UPDATED   = 'show_date_updated';
+    public const EASY_READING        = 'easy_reading';
 
     /**
      * The settings of the external content source, without the post type.
@@ -53,6 +56,9 @@ final class PostTypeSettingsFields
         'source_typesense_port'       => 'field_66da93cc4c9a6',
         'source_typesense_collection' => 'field_66da93e44c9a7',
         'filters'                     => 'field_6940a1c2e3f60',
+        'show_date_published'         => 'field_6941d2e4a7b10',
+        'show_date_updated'           => 'field_6941d2e4a7b11',
+        'easy_reading'                => 'field_6941d2e4a7b12',
     ];
 
     /**

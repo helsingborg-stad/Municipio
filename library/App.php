@@ -177,6 +177,7 @@ class App
         (new \Municipio\EasyRead\EasyReadFeature(
             $this->wpService,
             $this->acfService,
+            \Municipio\Helper\PostTypeSettings::get(),
         ))->enable();
 
         (new \Municipio\SearchIndex\SearchIndexFeature(
@@ -241,7 +242,6 @@ class App
         new \Municipio\Admin\Gutenberg\Blocks\BlockManager();
 
         new \Municipio\Admin\Options\Theme($this->wpService);
-        new \Municipio\Admin\Options\Timestamp();
         new \Municipio\Admin\Options\GoogleTranslate();
         new \Municipio\Admin\Options\ContentEditor();
         new \Municipio\Admin\Options\AttachmentConsent();

@@ -10,10 +10,8 @@ interface EasyReadConfigInterface
 
     public function contentField(): string;
 
-    public function postTypesField(): string;
-
     public function readableQueryParameter(): string;
 
-    /** @return string[] */
-    public function enabledPostTypes(): array;
+    /** Whether the posts of a post type have easy reading, as set on the post type's settings page. */
+    public function isEnabledForPostType(string $postType): bool;
 }

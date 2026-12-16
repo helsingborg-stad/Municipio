@@ -73,6 +73,41 @@ class PostTypeSettingsRepositoryTest extends TestCase
         $this->assertSame('json', $repository->get('event')['source_type']);
     }
 
+    #[TestDox('legacy post type lists are used for what has not been saved on the settings pages')]
+    public function testLegacyListsAreUsedUntilSaved(): void
+    {
+        $repository = $this->repository([
+            'mun_post_type_page_easy_reading' => '0',
+            'options_show_date_updated'       => ['post'],
+            'options_easy_reading_posttypes'  => ['page', 'post'],
+        ]);
+
+        $this->assertTrue($repository->isEnabled('post', 'show_date_updated'));
+        $this->assertTrue($repository->isEnabled('post', 'easy_reading'));
+        $this->assertFalse($repository->isEnabled('page', 'easy_reading'));
+        $this->assertFalse($repository->isEnabled('page', 'show_date_updated'));
+    }
+
+    #[TestDox('settings are read again after a switch to another site')]
+    public function testSettingsAreReadPerSite(): void
+    {
+        $wpdb          = $this->createMock(wpdb::class);
+        $wpdb->options = 'wp_options';
+        $wpdb->method('esc_like')->willReturnArgument(0);
+        $wpdb->method('prepare')->willReturn('query');
+        $wpdb->method('get_col')->willReturnCallback(fn() => $wpdb->options === 'wp_options'
+            ? ['mun_post_type_event_schema_type']
+            : ['mun_post_type_place_schema_type']);
+        $repository = new PostTypeSettingsRepository($wpdb, $this->service([
+            'mun_post_type_event_schema_type' => 'Event',
+            'mun_post_type_place_schema_type' => 'Place',
+        ]));
+
+        $this->assertSame(['event' => 'Event'], $repository->getSchemaTypes());
+        $wpdb->options = 'wp_2_options';
+        $this->assertSame(['place' => 'Place'], $repository->getSchemaTypes());
+    }
+
     #[TestDox('sources are returned for post types with a schema type and a source type')]
     public function testSourceSettings(): void
     {

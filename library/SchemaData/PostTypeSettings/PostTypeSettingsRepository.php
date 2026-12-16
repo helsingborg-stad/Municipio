@@ -11,12 +11,17 @@ use wpdb;
 /**
  * Reads the post type settings from their options.
  *
- * Settings of the former central settings pages are used until the V76 upgrade has moved
- * them. A setting saved on a post type's settings page wins over the legacy one.
+ * Settings of the former central settings pages are used until the V76 and V77 upgrades
+ * have moved them. A setting saved on a post type's settings page wins over the legacy one.
  */
 class PostTypeSettingsRepository extends AbstractPostTypeSettingsRepository
 {
-    private ?array $settings = null;
+    /**
+     * Settings by options table, so a switch to another site in a multisite is followed.
+     *
+     * @var array<string, array<string, array<string, mixed>>>
+     */
+    private array $settings = [];
 
     /**
      * Constructor.
@@ -33,17 +38,26 @@ class PostTypeSettingsRepository extends AbstractPostTypeSettingsRepository
      */
     public function getAll(): array
     {
-        if ($this->settings !== null) {
-            return $this->settings;
+        $table = (string) $this->wpdb->options;
+
+        if (array_key_exists($table, $this->settings)) {
+            return $this->settings[$table];
         }
 
-        $settings = (new LegacyPostTypeSettings($this->wpService))->get();
+        $settings = [];
+        $sources  = [
+            (new LegacyPostTypeSettings($this->wpService))->get(),
+            (new LegacyPostTypeListSettings($this->wpService))->get(),
+            $this->getStoredSettings(),
+        ];
 
-        foreach ($this->getStoredSettings() as $postType => $fields) {
-            $settings[$postType] = array_merge($settings[$postType] ?? [], $fields);
+        foreach ($sources as $source) {
+            foreach ($source as $postType => $fields) {
+                $settings[$postType] = array_merge($settings[$postType] ?? [], $fields);
+            }
         }
 
-        return $this->settings = $settings;
+        return $this->settings[$table] = $settings;
     }
 
     /**

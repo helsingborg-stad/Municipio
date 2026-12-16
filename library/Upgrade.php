@@ -39,6 +39,7 @@ use Municipio\Upgrade\V73\Version73;
 use Municipio\Upgrade\V74\Version74;
 use Municipio\Upgrade\V75\Version75;
 use Municipio\Upgrade\V76\Version76;
+use Municipio\Upgrade\V77\Version77;
 use Municipio\Upgrade\Palette\PopulateUsedColors;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
@@ -55,7 +56,7 @@ use WpService\Contracts\UpdateOption;
  */
 class Upgrade
 {
-    private $dbVersion = 76; //The db version we want to achive
+    private $dbVersion = 77; //The db version we want to achive
     private $dbVersionKey = 'municipio_db_version';
     private $db;
 
@@ -1371,6 +1372,18 @@ class Upgrade
     {
         try {
             (new Version76(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves the date and easy reading settings to the settings of each post type. */
+    public function v_77(): bool
+    {
+        try {
+            (new Version77(WpService::get()))->upgradeToVersion();
         } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             return false;

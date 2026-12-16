@@ -20,6 +20,14 @@ abstract class AbstractPostTypeSettingsRepository implements PostTypeSettingsRep
     /**
      * @inheritDoc
      */
+    public function isEnabled(string $postType, string $fieldName): bool
+    {
+        return in_array($this->get($postType)[$fieldName] ?? null, [true, 1, '1'], true);
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function getSchemaTypes(): array
     {
         $schemaTypes = [];

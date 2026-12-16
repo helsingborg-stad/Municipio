@@ -24,6 +24,11 @@ interface PostTypeSettingsRepositoryInterface
     public function get(string $postType): array;
 
     /**
+     * Whether an on/off setting of a post type is turned on.
+     */
+    public function isEnabled(string $postType, string $fieldName): bool;
+
+    /**
      * Gets the schema type of every post type that has one.
      *
      * @return array<string, string> Schema types by post type.

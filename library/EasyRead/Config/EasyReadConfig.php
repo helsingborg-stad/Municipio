@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Municipio\EasyRead\Config;
 
-use AcfService\Contracts\GetField;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 
 /**
  * Centralizes the persisted Easy Read keys to protect existing content.
@@ -13,10 +14,9 @@ final class EasyReadConfig implements EasyReadConfigInterface
 {
     public const ENABLED_FIELD = 'easy_reading_select';
     public const CONTENT_FIELD = 'easy_reading_content';
-    public const POST_TYPES_FIELD = 'easy_reading_posttypes';
     public const READABLE_QUERY_PARAMETER = 'readable';
 
-    public function __construct(private GetField $acfService) {}
+    public function __construct(private PostTypeSettingsRepositoryInterface $postTypeSettings) {}
 
     public function enabledField(): string
     {
@@ -28,24 +28,13 @@ final class EasyReadConfig implements EasyReadConfigInterface
         return self::CONTENT_FIELD;
     }
 
-    public function postTypesField(): string
-    {
-        return self::POST_TYPES_FIELD;
-    }
-
     public function readableQueryParameter(): string
     {
         return self::READABLE_QUERY_PARAMETER;
     }
 
-    public function enabledPostTypes(): array
+    public function isEnabledForPostType(string $postType): bool
     {
-        $postTypes = $this->acfService->getField($this->postTypesField(), 'option');
-
-        if (!is_array($postTypes)) {
-            return [];
-        }
-
-        return array_values(array_filter($postTypes, 'is_string'));
+        return $this->postTypeSettings->isEnabled($postType, PostTypeSettingsFields::EASY_READING);
     }
 }

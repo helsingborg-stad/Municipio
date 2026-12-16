@@ -5,7 +5,7 @@
         "fields": [
             {
                 "key": "field_6940b7a1c3d21",
-                "label": "Schema",
+                "label": "General",
                 "name": "",
                 "aria-label": "",
                 "type": "tab",
@@ -48,6 +48,69 @@
                 "search_placeholder": "",
                 "create_options": 0,
                 "save_options": 0
+            },
+            {
+                "key": "field_6941d2e4a7b10",
+                "label": "Date published",
+                "name": "show_date_published",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Shown after the content of the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6941d2e4a7b11",
+                "label": "Date updated",
+                "name": "show_date_updated",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Shown after the content of the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6941d2e4a7b12",
+                "label": "Easy reading",
+                "name": "easy_reading",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Show the easy reading field on the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
             },
             {
                 "key": "field_6940b7a1c3d22",

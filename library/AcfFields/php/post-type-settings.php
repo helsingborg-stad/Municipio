@@ -7,7 +7,7 @@ if (function_exists('acf_add_local_field_group')) {
         'fields' => array(
             0 => array(
                 'key' => 'field_6940b7a1c3d21',
-                'label' => __('Schema', 'municipio'),
+                'label' => __('General', 'municipio'),
                 'name' => '',
                 'aria-label' => '',
                 'type' => 'tab',
@@ -53,6 +53,69 @@ if (function_exists('acf_add_local_field_group')) {
                 'save_options' => 0,
             ),
             2 => array(
+                'key' => 'field_6941d2e4a7b10',
+                'label' => __('Date published', 'municipio'),
+                'name' => 'show_date_published',
+                'aria-label' => '',
+                'type' => 'true_false',
+                'instructions' => __('Shown after the content of the posts.', 'municipio'),
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'message' => '',
+                'default_value' => 0,
+                'allow_in_bindings' => 0,
+                'ui' => 1,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+            ),
+            3 => array(
+                'key' => 'field_6941d2e4a7b11',
+                'label' => __('Date updated', 'municipio'),
+                'name' => 'show_date_updated',
+                'aria-label' => '',
+                'type' => 'true_false',
+                'instructions' => __('Shown after the content of the posts.', 'municipio'),
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '50',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'message' => '',
+                'default_value' => 0,
+                'allow_in_bindings' => 0,
+                'ui' => 1,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+            ),
+            4 => array(
+                'key' => 'field_6941d2e4a7b12',
+                'label' => __('Easy reading', 'municipio'),
+                'name' => 'easy_reading',
+                'aria-label' => '',
+                'type' => 'true_false',
+                'instructions' => __('Show the easy reading field on the posts.', 'municipio'),
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'message' => '',
+                'default_value' => 0,
+                'allow_in_bindings' => 0,
+                'ui' => 1,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+            ),
+            5 => array(
                 'key' => 'field_6940b7a1c3d22',
                 'label' => __('External content', 'municipio'),
                 'name' => '',
@@ -77,7 +140,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'endpoint' => 0,
                 'selected' => 0,
             ),
-            3 => array(
+            6 => array(
                 'key' => 'field_66da92a003554',
                 'label' => __('Source type', 'municipio'),
                 'name' => 'source_type',
@@ -115,7 +178,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'create_options' => 0,
                 'save_options' => 0,
             ),
-            4 => array(
+            7 => array(
                 'key' => 'field_66da9961f781e',
                 'label' => __('Automatic import schedule', 'municipio'),
                 'name' => 'automatic_import_schedule',
@@ -155,7 +218,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'create_options' => 0,
                 'save_options' => 0,
             ),
-            5 => array(
+            8 => array(
                 'key' => 'field_66da92db03555',
                 'label' => __('File path', 'municipio'),
                 'name' => 'source_json_file_path',
@@ -188,7 +251,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ),
-            6 => array(
+            9 => array(
                 'key' => 'field_66da93814c9a4',
                 'label' => __('Protocol', 'municipio'),
                 'name' => 'source_typesense_protocol',
@@ -231,7 +294,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'create_options' => 0,
                 'save_options' => 0,
             ),
-            7 => array(
+            10 => array(
                 'key' => 'field_66da93a44c9a5',
                 'label' => __('Host', 'municipio'),
                 'name' => 'source_typesense_host',
@@ -264,7 +327,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ),
-            8 => array(
+            11 => array(
                 'key' => 'field_66da93cc4c9a6',
                 'label' => __('Port', 'municipio'),
                 'name' => 'source_typesense_port',
@@ -297,7 +360,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ),
-            9 => array(
+            12 => array(
                 'key' => 'field_66da93e44c9a7',
                 'label' => __('Collection', 'municipio'),
                 'name' => 'source_typesense_collection',
@@ -330,7 +393,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ),
-            10 => array(
+            13 => array(
                 'key' => 'field_66da933b4c9a3',
                 'label' => __('API key', 'municipio'),
                 'name' => 'source_typesense_api_key',
@@ -363,7 +426,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ),
-            11 => array(
+            14 => array(
                 'key' => 'field_6940a1c2e3f60',
                 'label' => __('Filter rules', 'municipio'),
                 'name' => 'filters',
