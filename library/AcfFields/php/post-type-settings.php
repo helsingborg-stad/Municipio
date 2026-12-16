@@ -7,7 +7,7 @@ if (function_exists('acf_add_local_field_group')) {
         'fields' => array(
             0 => array(
                 'key' => 'field_6940b7a1c3d21',
-                'label' => __('General', 'municipio'),
+                'label' => __('Content', 'municipio'),
                 'name' => '',
                 'aria-label' => '',
                 'type' => 'tab',
