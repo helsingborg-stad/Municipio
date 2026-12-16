@@ -9448,7 +9448,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:53
 msgctxt "design-builder-token-data"
-msgid "Root font size. All typographic sizes derive from this."
+msgid "Sets the body text size. Larger reading sizes also increase headings slightly."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:54
@@ -9588,32 +9588,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:81
 msgctxt "design-builder-token-data"
-msgid "Multiplier that generates all font sizes from the base."
-msgstr ""
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:82
-msgctxt "design-builder-token-data"
-msgid "Minor Second"
-msgstr ""
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:83
-msgctxt "design-builder-token-data"
-msgid "Major Second"
-msgstr ""
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:84
-msgctxt "design-builder-token-data"
-msgid "Minor Third"
-msgstr ""
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:85
-msgctxt "design-builder-token-data"
-msgid "Major Third"
-msgstr ""
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:86
-msgctxt "design-builder-token-data"
-msgid "Perfect Fourth"
+msgid "Adjust heading contrast from 1.10 to 2.00 in steps of 0.05. Balanced is 1.25. Body text stays the same size."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:87
@@ -9898,7 +9873,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:143
 msgctxt "design-builder-token-data"
-msgid "One step above base in the type scale. Equivalent to h6/subtitle."
+msgid "One step above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:144
@@ -9928,7 +9903,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:149
 msgctxt "design-builder-token-data"
-msgid "Two steps above base in the type scale. Equivalent to h5."
+msgid "Two steps above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:150
@@ -9958,7 +9933,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:155
 msgctxt "design-builder-token-data"
-msgid "Three steps above base in the type scale. Equivalent to h4."
+msgid "Three steps above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:156
@@ -9968,7 +9943,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:157
 msgctxt "design-builder-token-data"
-msgid "Four steps above base in the type scale. Equivalent to h3."
+msgid "Four steps above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:158
@@ -9978,7 +9953,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:159
 msgctxt "design-builder-token-data"
-msgid "Five steps above base in the type scale. Equivalent to h2."
+msgid "Five steps above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:160
@@ -9988,7 +9963,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:161
 msgctxt "design-builder-token-data"
-msgid "Six steps above base in the type scale. Equivalent to h1."
+msgid "Six steps above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:162
@@ -9998,7 +9973,7 @@ msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:163
 msgctxt "design-builder-token-data"
-msgid "Seven steps above base in the type scale. Larger than h1."
+msgid "Seven steps above base in the legacy type scale."
 msgstr ""
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:164

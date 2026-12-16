@@ -12670,8 +12670,8 @@ msgstr "Huvudenhet som styr skalor för radie och mellanrum."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:53
 msgctxt "design-builder-token-data"
-msgid "Root font size. All typographic sizes derive from this."
-msgstr "Rotens teckenstorlek. Alla typografiska storlekar härleds från denna."
+msgid "Sets the body text size. Larger reading sizes also increase headings slightly."
+msgstr "Anger storleken på brödtexten. Större lässtorlekar gör även rubrikerna något större."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:54
 msgctxt "design-builder-token-data"
@@ -12810,33 +12810,8 @@ msgstr "Typografisk skala"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:81
 msgctxt "design-builder-token-data"
-msgid "Multiplier that generates all font sizes from the base."
-msgstr "Multiplikator som genererar alla teckenstorlekar från basen."
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:82
-msgctxt "design-builder-token-data"
-msgid "Minor Second"
-msgstr "Liten sekund"
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:83
-msgctxt "design-builder-token-data"
-msgid "Major Second"
-msgstr "Stor sekund"
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:84
-msgctxt "design-builder-token-data"
-msgid "Minor Third"
-msgstr "Liten ters"
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:85
-msgctxt "design-builder-token-data"
-msgid "Major Third"
-msgstr "Stor ters"
-
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:86
-msgctxt "design-builder-token-data"
-msgid "Perfect Fourth"
-msgstr "Ren kvart"
+msgid "Adjust heading contrast from 1.10 to 2.00 in steps of 0.05. Balanced is 1.25. Body text stays the same size."
+msgstr "Justera rubrikernas kontrast från 1,10 till 2,00 i steg om 0,05. Balanserad är 1,25. Brödtexten behåller sin storlek."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:87
 msgctxt "design-builder-token-data"
@@ -13120,8 +13095,8 @@ msgstr "Teckenstorlek 200"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:143
 msgctxt "design-builder-token-data"
-msgid "One step above base in the type scale. Equivalent to h6/subtitle."
-msgstr "Ett steg över basen i den typografiska skalan. Motsvarar h6/underrubrik."
+msgid "One step above base in the legacy type scale."
+msgstr "Ett steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:144
 msgctxt "design-builder-token-data"
@@ -13150,8 +13125,8 @@ msgstr "Teckenstorlek 300"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:149
 msgctxt "design-builder-token-data"
-msgid "Two steps above base in the type scale. Equivalent to h5."
-msgstr "Två steg över basen i den typografiska skalan. Motsvarar h5."
+msgid "Two steps above base in the legacy type scale."
+msgstr "Två steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:150
 msgctxt "design-builder-token-data"
@@ -13180,8 +13155,8 @@ msgstr "Teckenstorlek 400"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:155
 msgctxt "design-builder-token-data"
-msgid "Three steps above base in the type scale. Equivalent to h4."
-msgstr "Tre steg över basen i den typografiska skalan. Motsvarar h4."
+msgid "Three steps above base in the legacy type scale."
+msgstr "Tre steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:156
 msgctxt "design-builder-token-data"
@@ -13190,8 +13165,8 @@ msgstr "Teckenstorlek 500"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:157
 msgctxt "design-builder-token-data"
-msgid "Four steps above base in the type scale. Equivalent to h3."
-msgstr "Fyra steg över basen i den typografiska skalan. Motsvarar h3."
+msgid "Four steps above base in the legacy type scale."
+msgstr "Fyra steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:158
 msgctxt "design-builder-token-data"
@@ -13200,8 +13175,8 @@ msgstr "Teckenstorlek 600"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:159
 msgctxt "design-builder-token-data"
-msgid "Five steps above base in the type scale. Equivalent to h2."
-msgstr "Fem steg över basen i den typografiska skalan. Motsvarar h2."
+msgid "Five steps above base in the legacy type scale."
+msgstr "Fem steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:160
 msgctxt "design-builder-token-data"
@@ -13210,8 +13185,8 @@ msgstr "Teckenstorlek 700"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:161
 msgctxt "design-builder-token-data"
-msgid "Six steps above base in the type scale. Equivalent to h1."
-msgstr "Sex steg över basen i den typografiska skalan. Motsvarar h1."
+msgid "Six steps above base in the legacy type scale."
+msgstr "Sex steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:162
 msgctxt "design-builder-token-data"
@@ -13220,8 +13195,8 @@ msgstr "Teckenstorlek 800"
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:163
 msgctxt "design-builder-token-data"
-msgid "Seven steps above base in the type scale. Larger than h1."
-msgstr "Sju steg över basen i den typografiska skalan. Större än h1."
+msgid "Seven steps above base in the legacy type scale."
+msgstr "Sju steg över basen i den äldre typografiska skalan."
 
 #: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:164
 msgctxt "design-builder-token-data"
