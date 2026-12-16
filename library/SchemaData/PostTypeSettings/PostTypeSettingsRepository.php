@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\SchemaData\PostTypeSettings;
 
+use Closure;
 use WpService\Contracts\GetOption;
 use WpService\Contracts\GetOptions;
 use wpdb;
@@ -11,8 +12,8 @@ use wpdb;
 /**
  * Reads the post type settings from their options.
  *
- * Settings of the former central settings pages are used until the V76 and V77 upgrades
- * have moved them. A setting saved on a post type's settings page wins over the legacy one.
+ * Settings of the former central settings pages are used until the V76, V77 and V78
+ * upgrades have moved them. A setting saved on a post type's settings page wins over the legacy one.
  */
 class PostTypeSettingsRepository extends AbstractPostTypeSettingsRepository
 {
@@ -28,9 +29,13 @@ class PostTypeSettingsRepository extends AbstractPostTypeSettingsRepository
      *
      * @param wpdb $wpdb Finds the stored settings, also before post types are registered.
      * @param GetOption&GetOptions $wpService
+     * @param Closure(string): string|null $sanitizeTitle Sanitizer, defaults to sanitize_title().
      */
-    public function __construct(private wpdb $wpdb, private GetOption&GetOptions $wpService)
-    {
+    public function __construct(
+        private wpdb $wpdb,
+        private GetOption&GetOptions $wpService,
+        private ?Closure $sanitizeTitle = null,
+    ) {
     }
 
     /**
@@ -44,8 +49,11 @@ class PostTypeSettingsRepository extends AbstractPostTypeSettingsRepository
             return $this->settings[$table];
         }
 
-        $settings = [];
-        $sources  = [
+        $settings               = [];
+        $customPostTypeSettings = new LegacyCustomPostTypeSettings($this->wpService, $this->sanitizeTitle);
+        $sources                = [
+            // The list of post types remains after the upgrade, so its rows are only read until then.
+            $customPostTypeSettings->isMigrated() ? [] : $customPostTypeSettings->get(),
             (new LegacyPostTypeSettings($this->wpService))->get(),
             (new LegacyPostTypeListSettings($this->wpService))->get(),
             $this->getStoredSettings(),

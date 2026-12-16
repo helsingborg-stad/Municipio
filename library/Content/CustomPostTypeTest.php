@@ -55,6 +55,64 @@ class CustomPostTypeTest extends TestCase
         );
     }
 
+    public function testTypeDefinitionHasDefaultsWithoutSettings(): void
+    {
+        $this->assertSame([
+            'post_type_name'         => 'Event',
+            'display_name'           => '',
+            'slug'                   => '',
+            'rest_base'              => '',
+            'with_front'             => true,
+            'menu_icon'              => false,
+            'menu_position'          => 25,
+            'public'                 => true,
+            'hierarchical'           => true,
+            'place_under_pages_menu' => false,
+            'supports'               => [],
+        ], CustomPostType::getTypeDefinition('Event', []));
+    }
+
+    /**
+     * Settings are read from options, so on/off settings are strings.
+     */
+    public function testTypeDefinitionConvertsStoredSettings(): void
+    {
+        $this->assertSame([
+            'post_type_name'         => 'Event',
+            'display_name'           => 'Evenemang',
+            'slug'                   => 'kalender',
+            'rest_base'              => '',
+            'with_front'             => false,
+            'menu_icon'              => ['id' => 12],
+            'menu_position'          => 5,
+            'public'                 => false,
+            'hierarchical'           => false,
+            'place_under_pages_menu' => true,
+            'supports'               => ['thumbnail'],
+        ], CustomPostType::getTypeDefinition('Event', [
+            'display_name'           => 'Evenemang',
+            'slug'                   => 'kalender',
+            'with_front'             => '0',
+            'menu_icon'              => '12',
+            'menu_position'          => '5',
+            'public'                 => '0',
+            'hierarchical'           => '',
+            'place_under_pages_menu' => '1',
+            'supports'               => ['thumbnail'],
+            'schema_type'            => 'Event',
+        ]));
+        $this->assertSame([], CustomPostType::getTypeDefinition('Event', ['supports' => ''])['supports']);
+    }
+
+    public function testOnlySavedSlugIsLocked(): void
+    {
+        $customPostType = (new \ReflectionClass(CustomPostType::class))->newInstanceWithoutConstructor();
+
+        $this->assertSame(1, $customPostType->lockSavedSlug(['value' => 'event'])['readonly']);
+        $this->assertArrayNotHasKey('readonly', $customPostType->lockSavedSlug(['value' => '']));
+        $this->assertFalse($customPostType->lockSavedSlug(false));
+    }
+
     /**
      * Simplified sanitize_title() for tests: transliterates Swedish characters,
      * lowercases and replaces everything else with dashes.

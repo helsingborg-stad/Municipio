@@ -16,7 +16,7 @@ use WpService\Contracts\GetPostTypes;
 
 /**
  * Adds a settings page to the admin menu of the post types the theme manages, for its schema type,
- * import source, dates and easy reading.
+ * import source, dates, easy reading and registration.
  *
  * Post types registered by plugins are left alone, since their settings could change how they work.
  */
@@ -68,7 +68,7 @@ class PostTypeSettingsPages implements Hookable
         $this->wpService->addFilter('acf/location/rule_match/options_page', [$this, 'matchLocation'], 10, 3);
         // Before the stored value and the field's default value are loaded.
         $this->wpService->addFilter('acf/pre_load_value', [$this, 'loadUnsavedValue'], 10, 3);
-        $this->wpService->addFilter('acf/pre_render_fields', [$this, 'removeSchemaDataFields'], 10, 2);
+        $this->wpService->addFilter('acf/pre_render_fields', [$this, 'filterFields'], 10, 2);
     }
 
     /**
@@ -120,25 +120,37 @@ class PostTypeSettingsPages implements Hookable
     }
 
     /**
-     * Shows only the General tab, with the dates and easy reading, on the settings pages of
-     * posts and pages. Schema types and imports are not offered for built in post types.
+     * Shows only the settings that a post type can have on its settings page.
+     *
+     * Posts and pages only have the dates and easy reading on the General tab. Schema types and
+     * imports are not offered for built in post types. How a post type is registered, and its age
+     * notification, can only be set for the post types registered on the post types page of the theme.
      *
      * @param array $fields The fields to render.
      * @param mixed $postId The ACF post id.
      * @return array The fields to render.
      */
-    public function removeSchemaDataFields($fields, $postId)
+    public function filterFields($fields, $postId)
     {
         $postType = PostTypeSettingsFields::tryGetPostTypeFromOptionsPostId($postId);
 
-        if (!is_array($fields) || !in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
+        if (!is_array($fields) || $postType === null) {
+            return $fields;
+        }
+
+        if (in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
+            $isShown = static fn (array $field): bool => ($field['key'] ?? null) === PostTypeSettingsFields::GENERAL_TAB_KEY
+                || in_array($field['name'] ?? null, PostTypeSettingsFields::GENERAL_FIELDS, strict: true);
+        } elseif (!in_array($postType, ($this->getThemePostTypes)(), strict: true)) {
+            $isShown = static fn (array $field): bool => ($field['key'] ?? null) !== PostTypeSettingsFields::POST_TYPE_TAB_KEY
+                && !in_array($field['name'] ?? null, PostTypeSettingsFields::THEME_POST_TYPE_FIELDS, strict: true);
+        } else {
             return $fields;
         }
 
         return array_values(array_filter($fields, static fn ($field): bool => !is_array($field)
             || ($field['parent'] ?? null) !== PostTypeSettingsFields::FIELD_GROUP_KEY
-            || ($field['key'] ?? null) === PostTypeSettingsFields::GENERAL_TAB_KEY
-            || in_array($field['name'] ?? null, PostTypeSettingsFields::GENERAL_FIELDS, strict: true)));
+            || $isShown($field)));
     }
 
     /**
