@@ -32,7 +32,7 @@ class MapPlace implements EducationEventDataMapperInterface
         }
 
         return [
-            'url' => 'https://www.google.com/maps/search/?api=1&query=' . urlencode(implode(', ', array_filter([$name, $address]))),
+            'url' => $address === '' ? null : 'https://www.google.com/maps/search/?api=1&query=' . urlencode(implode(', ', array_filter([$name, $address]))),
             'address' => implode('<br>', array_filter([htmlspecialchars($name, ENT_QUOTES), htmlspecialchars($address, ENT_QUOTES)])),
             'lat' => $place->getProperty('latitude'),
             'lng' => $place->getProperty('longitude'),

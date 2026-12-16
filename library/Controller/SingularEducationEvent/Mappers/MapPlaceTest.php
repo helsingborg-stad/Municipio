@@ -23,6 +23,17 @@ class MapPlaceTest extends TestCase
         static::assertStringStartsWith('https://www.google.com/maps/search/?api=1&query=Nicolaiskolans', $place['url']);
     }
 
+    #[TestDox('has no directions link when the place has no address')]
+    public function testNoDirectionsWithoutAddress(): void
+    {
+        $educationEvent = Schema::educationEvent()->location([Schema::place()->name('På er skola.')]);
+
+        $place = (new MapPlace())->map($educationEvent);
+
+        static::assertSame('På er skola.', $place['address']);
+        static::assertNull($place['url']);
+    }
+
     #[TestDox('returns null without a location, e.g. when the organizer comes to the school')]
     public function testNoLocation(): void
     {
