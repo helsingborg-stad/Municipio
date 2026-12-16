@@ -1038,7 +1038,7 @@ msgstr "Ja"
 #: library/AcfFields/php/options-chat.php:781
 #: library/Api/Pdf/PdfGenerator.php:135
 #: library/Customizer/Controls/Sortable/SortableControl.php:71
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:68
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:70
 #: library/Theme/Icon.php:3336
 #: Modularity/source/php/AcfFields/php/mod-fileslist.php:106
 msgid "Settings"
@@ -4170,9 +4170,9 @@ msgstr "Redigera moduler"
 msgid "Toggle visibility"
 msgstr "Synlighet"
 
-#: Modularity/source/php/App.php:355
+#: library/AcfFields/php/post-type-settings.php:120
 msgid "Import"
-msgstr "Importera"
+msgstr "Import"
 
 #: library/Customizer/Controls/MultiSelect/MultiSelectControl.php:67
 #: library/Customizer/Controls/Repeater/RepeaterControl.php:77
@@ -31619,15 +31619,11 @@ msgstr "Inställningar för posttypen"
 msgid "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source."
 msgstr "Inläggens schema.org-typ. Den lägger till schema.org-data och fält i inläggen och behövs för att importera dem från en extern källa."
 
-#: library/AcfFields/php/post-type-settings.php:120
-msgid "External content"
-msgstr "Externt innehåll"
-
 #: library/AcfFields/php/post-type-settings.php:149
 msgid "Import the posts from an external source. Only administrators can edit imported posts."
 msgstr "Importera inläggen från en extern källa. Bara administratörer kan redigera importerade inlägg."
 
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:63
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:65
 #, php-format
 msgid "%s settings"
 msgstr "Inställningar för %s"
@@ -31825,3 +31821,8 @@ msgstr "Visas efter inläggens innehåll."
 #: library/AcfFields/php/post-type-settings.php:103
 msgid "Show the easy reading field on the posts."
 msgstr "Visa fältet för lättläst på inläggen."
+
+#: Modularity/source/php/App.php:355
+msgctxt "verb"
+msgid "Import"
+msgstr "Importera"

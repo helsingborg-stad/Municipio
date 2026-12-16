@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T06:01:59+00:00\n"
+"POT-Creation-Date: 2026-12-16T06:12:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: municipio\n"
@@ -1364,7 +1364,7 @@ msgstr ""
 #: library/AcfFields/php/options-chat.php:781
 #: library/Api/Pdf/PdfGenerator.php:135
 #: library/Customizer/Controls/Sortable/SortableControl.php:71
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:68
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:70
 #: library/Theme/Icon.php:3336
 #: Modularity/source/php/AcfFields/php/mod-fileslist.php:106
 msgid "Settings"
@@ -2802,7 +2802,7 @@ msgid "Show the easy reading field on the posts."
 msgstr ""
 
 #: library/AcfFields/php/post-type-settings.php:120
-msgid "External content"
+msgid "Import"
 msgstr ""
 
 #: library/AcfFields/php/post-type-settings.php:145
@@ -6568,7 +6568,7 @@ msgstr ""
 msgid "Sync all posts from remote source"
 msgstr ""
 
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:63
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:65
 #, php-format
 msgid "%s settings"
 msgstr ""
@@ -31238,6 +31238,7 @@ msgid "Toggle visibility"
 msgstr ""
 
 #: Modularity/source/php/App.php:355
+msgctxt "verb"
 msgid "Import"
 msgstr ""
 

@@ -117,7 +117,7 @@ if (function_exists('acf_add_local_field_group')) {
             ),
             5 => array(
                 'key' => 'field_6940b7a1c3d22',
-                'label' => __('External content', 'municipio'),
+                'label' => __('Import', 'municipio'),
                 'name' => '',
                 'aria-label' => '',
                 'type' => 'tab',
