@@ -90,4 +90,36 @@ class TaxonomyDefinitionsTest extends TestCase
         $this->assertSame(['old-one', 'original'], array_keys($list->definitions->getAll()));
         $this->assertSame('Old one', TaxonomyDefinitions::getDisplayName($list->definitions->getAll()['old-one']));
     }
+
+    #[TestDox('a page opened before a shared taxonomy was changed elsewhere does not undo the change')]
+    public function testStalePageKeepsNewerChanges(): void
+    {
+        $list   = InMemoryTaxonomies::create(self::ROWS);
+        $loaded = [['taxonomy_slug' => 'tagg', 'label' => 'Tagg', 'slug' => 'tagg', 'public' => false]];
+
+        $list->definitions->saveConnected('news', [
+            ['taxonomy_slug' => 'tagg', 'label' => 'Tagg', 'slug' => 'newer', 'public' => '1'],
+            ['taxonomy_slug' => 'area'],
+        ]);
+        $list->definitions->saveConnected('page', [['taxonomy_slug' => 'tagg', 'label' => 'Tags', 'slug' => 'tagg', 'public' => '0']], $loaded);
+
+        $tagg = $list->definitions->getAll()['tagg'];
+        $this->assertSame(['newer', '1', 'Tags'], [$tagg['slug'], $tagg['public'], $tagg['label']]);
+    }
+
+    #[TestDox('a page opened before a taxonomy was added or removed elsewhere does not undo it')]
+    public function testStalePageKeepsNewerConnections(): void
+    {
+        $list   = InMemoryTaxonomies::create(self::ROWS);
+        $loaded = [['taxonomy_slug' => 'tagg', 'slug' => 'tagg'], ['taxonomy_slug' => 'removed', 'slug' => '']];
+
+        // Area is used by the post type, but was not when the page was loaded.
+        $list->definitions->saveConnected('news', $loaded, $loaded);
+        $this->assertSame(['tagg', 'area', 'unused'], array_keys($list->definitions->getAll()));
+        $this->assertSame(['tagg', 'area'], array_keys($list->definitions->getConnected('news')));
+
+        // Removing a row on the page still works.
+        $list->definitions->saveConnected('news', [], $loaded);
+        $this->assertSame(['area'], array_keys($list->definitions->getConnected('news')));
+    }
 }

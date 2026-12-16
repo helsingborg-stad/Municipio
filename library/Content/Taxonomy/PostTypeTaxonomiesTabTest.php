@@ -32,7 +32,7 @@ class PostTypeTaxonomiesTabTest extends TestCase
 
     protected function tearDown(): void
     {
-        unset($_POST['_acf_post_id']);
+        unset($_POST['_acf_post_id'], $_POST[PostTypeTaxonomiesTab::LOADED_ROWS_INPUT]);
     }
 
     #[TestDox('each taxonomy of the post type is a row that names the other post types that use it')]
@@ -64,6 +64,24 @@ class PostTypeTaxonomiesTabTest extends TestCase
         $this->assertTrue($this->tab()->save(null, ['area'], 'mun_post_type_page', ['key' => self::CONNECT]));
         $this->assertTrue($this->tab()->save(null, '', 'mun_post_type_page', ['key' => self::CONNECT]));
         $this->assertSame(['news', 'page'], $this->list->rows[1]['connected_post_types']);
+    }
+
+    #[TestDox('only what differs from the rows that were rendered is saved')]
+    public function testSavesChangesOnly(): void
+    {
+        $tab  = $this->tab();
+        $rows = $tab->loadRows(false, 'mun_post_type_page');
+
+        ob_start();
+        $tab->renderLoadedRows(['value' => $rows]);
+        preg_match('/name="([^"]+)" value="([^"]+)"/', (string) ob_get_clean(), $input);
+        $_POST[$input[1]] = htmlspecialchars_decode($input[2]);
+
+        $this->list->rows[0]['slug'] = 'changed-elsewhere';
+        $tab->save(null, [[self::LABEL => 'Tags'] + $rows[0]], 'mun_post_type_page', ['key' => self::LIST_KEY]);
+
+        $this->assertSame('Tags', $this->list->rows[0]['label']);
+        $this->assertSame('changed-elsewhere', $this->list->rows[0]['slug']);
     }
 
     #[TestDox('other fields and pages are saved by ACF')]
@@ -130,6 +148,7 @@ class PostTypeTaxonomiesTabTest extends TestCase
             },
             'taxonomyExists'    => static fn (string $taxonomy): bool => in_array($taxonomy, ['category', 'tagg'], true),
             'wpUnslash'         => static fn ($value) => $value,
+            'escAttr'           => static fn (string $text): string => htmlspecialchars($text),
             'escHtml'           => static fn (string $text): string => $text,
             '__'                => static fn (string $text): string => $text,
         ]));

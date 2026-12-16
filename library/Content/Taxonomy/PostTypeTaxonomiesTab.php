@@ -7,7 +7,9 @@ namespace Municipio\Content\Taxonomy;
 use Municipio\HooksRegistrar\Hookable;
 use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
 use WpService\Contracts\__;
+use WpService\Contracts\AddAction;
 use WpService\Contracts\AddFilter;
+use WpService\Contracts\EscAttr;
 use WpService\Contracts\EscHtml;
 use WpService\Contracts\GetPostTypeObject;
 use WpService\Contracts\TaxonomyExists;
@@ -37,6 +39,11 @@ class PostTypeTaxonomiesTab implements Hookable
     ];
 
     /**
+     * The name of the input with the rows as they were loaded.
+     */
+    public const LOADED_ROWS_INPUT = 'mun_loaded_taxonomies';
+
+    /**
      * The longest key WordPress can register a taxonomy with.
      */
     private const KEY_MAX_LENGTH = 32;
@@ -45,11 +52,11 @@ class PostTypeTaxonomiesTab implements Hookable
      * Constructor.
      *
      * @param TaxonomyDefinitions $taxonomies
-     * @param AddFilter&GetPostTypeObject&TaxonomyExists&WpUnslash&EscHtml&__ $wpService
+     * @param AddAction&AddFilter&EscAttr&GetPostTypeObject&TaxonomyExists&WpUnslash&EscHtml&__ $wpService
      */
     public function __construct(
         private TaxonomyDefinitions $taxonomies,
-        private AddFilter&GetPostTypeObject&TaxonomyExists&WpUnslash&EscHtml&__ $wpService,
+        private AddAction&AddFilter&EscAttr&GetPostTypeObject&TaxonomyExists&WpUnslash&EscHtml&__ $wpService,
     ) {
     }
 
@@ -61,6 +68,7 @@ class PostTypeTaxonomiesTab implements Hookable
         $listKey = PostTypeSettingsFields::TAXONOMY_FIELDS[PostTypeSettingsFields::TAXONOMIES];
 
         $this->wpService->addFilter("acf/load_value/key={$listKey}", [$this, 'loadRows'], 10, 2);
+        $this->wpService->addAction("acf/render_field/key={$listKey}", [$this, 'renderLoadedRows']);
         $this->wpService->addFilter("acf/validate_value/key={$listKey}", [$this, 'validateRows'], 10, 2);
         $this->wpService->addFilter('acf/pre_update_value', [$this, 'save'], 10, 4);
         $this->wpService->addFilter('acf/pre_render_fields', [$this, 'addChoices'], 10, 2);
@@ -99,6 +107,20 @@ class PostTypeTaxonomiesTab implements Hookable
     }
 
     /**
+     * Renders the rows as they were loaded, so only what is changed on the page is saved.
+     *
+     * @param array $field The field.
+     */
+    public function renderLoadedRows($field): void
+    {
+        printf(
+            '<input type="hidden" name="%s" value="%s">',
+            self::LOADED_ROWS_INPUT,
+            $this->wpService->escAttr((string) json_encode($this->getRows($field['value'] ?? [])))
+        );
+    }
+
+    /**
      * Stops taxonomies that would replace another one, or that WordPress cannot register.
      *
      * @param bool|string $isValid Whether the value is valid, or an error message.
@@ -115,6 +137,7 @@ class PostTypeTaxonomiesTab implements Hookable
 
         $all       = $this->taxonomies->getAll();
         $connected = $this->taxonomies->getConnected($postType);
+        $loaded    = $this->taxonomies->getByKey($this->getLoadedRows() ?? []);
         $submitted = [];
 
         foreach ($this->getRows($value) as $row) {
@@ -128,7 +151,8 @@ class PostTypeTaxonomiesTab implements Hookable
 
             $error = match (true) {
                 isset($submitted[$key])  => $this->wpService->__('The taxonomy "%s" is added more than once.', 'municipio'),
-                isset($connected[$key])  => null,
+                isset($connected[$key]),
+                isset($loaded[$key])     => null,
                 isset($all[$key])        => $this->wpService->__('The taxonomy "%s" already exists. Use "Connect existing taxonomies" to use it for this post type.', 'municipio'),
                 $key === '',
                 strlen($key) > self::KEY_MAX_LENGTH,
@@ -167,7 +191,7 @@ class PostTypeTaxonomiesTab implements Hookable
         $value = $this->wpService->wpUnslash($value);
 
         if ($fieldName === PostTypeSettingsFields::TAXONOMIES) {
-            $this->taxonomies->saveConnected($postType, $this->getRows($value));
+            $this->taxonomies->saveConnected($postType, $this->getRows($value), $this->getLoadedRows());
         } else {
             $this->taxonomies->connect($postType, array_filter((array) $value, is_string(...)));
         }
@@ -295,6 +319,19 @@ class PostTypeTaxonomiesTab implements Hookable
             fn (string $postType): string => $this->wpService->getPostTypeObject($postType)?->labels->name ?? $postType,
             $postTypes
         ));
+    }
+
+    /**
+     * Gets the rows as they were when the page was loaded.
+     *
+     * @return array<array<string, mixed>>|null The rows, or null if they were not submitted.
+     */
+    private function getLoadedRows(): ?array
+    {
+        $json = $_POST[self::LOADED_ROWS_INPUT] ?? null;
+        $rows = is_string($json) ? json_decode($this->wpService->wpUnslash($json), true) : null;
+
+        return is_array($rows) ? array_filter($rows, is_array(...)) : null;
     }
 
     /**

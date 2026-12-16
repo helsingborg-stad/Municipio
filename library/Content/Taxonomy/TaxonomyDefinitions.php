@@ -106,37 +106,40 @@ class TaxonomyDefinitions
     /**
      * Saves the taxonomies that a post type uses.
      *
-     * A taxonomy that is no longer among them is disconnected from the post type. It is deleted if
-     * no other post type uses it.
+     * Only what was changed since the rows were loaded is saved. A taxonomy can be changed on the
+     * page of another post type in the meantime, and that should not be undone by a page that was
+     * opened before.
+     *
+     * A taxonomy that was removed is disconnected from the post type. It is deleted if no other
+     * post type uses it.
      *
      * @param string $postType The post type.
      * @param array<array<string, mixed>> $rows The details of each taxonomy.
+     * @param array<array<string, mixed>>|null $loadedRows The rows as they were loaded, or null to save every detail.
      */
-    public function saveConnected(string $postType, array $rows): void
+    public function saveConnected(string $postType, array $rows, ?array $loadedRows = null): void
     {
         $taxonomies = $this->getAll();
-        $saved      = [];
+        $connected  = $this->getConnected($postType);
+        $rows       = $this->getByKey($rows);
+        $loaded     = $loadedRows === null ? null : $this->getByKey($loadedRows);
 
-        foreach ($rows as $row) {
-            $key = $this->getKey((string) ($row[self::SLUG] ?? ''));
-
-            if ($key === '') {
+        foreach ($rows as $key => $row) {
+            if (isset($loaded[$key]) && !isset($connected[$key])) {
+                // Removed from the post type since the rows were loaded.
                 continue;
             }
 
-            if (isset($row['label'])) {
-                $row['label'] = $this->wpService->sanitizeTextField((string) $row['label']);
-            }
-
-            $taxonomy         = $taxonomies[$key] ?? [self::SLUG => $key, 'connected_post_types' => []];
+            $taxonomy         = $taxonomies[$key] ?? [self::SLUG => (string) $key, 'connected_post_types' => []];
             $taxonomies[$key] = $this->addPostType(
-                array_merge($taxonomy, array_intersect_key($row, array_flip(self::EDITABLE))),
+                array_merge($taxonomy, $this->getChanges($row, $loaded[$key] ?? [])),
                 $postType
             );
-            $saved[$key]      = true;
         }
 
-        foreach (array_diff_key($this->getConnected($postType), $saved) as $key => $taxonomy) {
+        $removed = array_diff_key($loaded === null ? $connected : array_intersect_key($connected, $loaded), $rows);
+
+        foreach ($removed as $key => $taxonomy) {
             $taxonomy['connected_post_types'] = array_values(array_diff($taxonomy['connected_post_types'], [$postType]));
             $taxonomies[$key]                 = $taxonomy;
 
@@ -146,6 +149,57 @@ class TaxonomyDefinitions
         }
 
         $this->save($taxonomies);
+    }
+
+    /**
+     * Gets rows by the key of their taxonomy. Rows without one are left out.
+     *
+     * @param array<array<string, mixed>> $rows The rows.
+     * @return array<string, array<string, mixed>>
+     */
+    public function getByKey(array $rows): array
+    {
+        $byKey = [];
+
+        foreach ($rows as $row) {
+            $byKey[$this->getKey((string) ($row[self::SLUG] ?? ''))] = $row;
+        }
+
+        unset($byKey['']);
+
+        return $byKey;
+    }
+
+    /**
+     * Gets the details of a row that differ from when it was loaded.
+     *
+     * @param array<string, mixed> $row The row.
+     * @param array<string, mixed> $loadedRow The row as it was loaded, or an empty array for a new one.
+     * @return array<string, mixed>
+     */
+    private function getChanges(array $row, array $loadedRow): array
+    {
+        $changes = array_filter(
+            array_intersect_key($row, array_flip(self::EDITABLE)),
+            // On/off details are loaded as booleans, but submitted as 0 or 1.
+            static fn (mixed $value, string $name): bool => !array_key_exists($name, $loadedRow)
+                || self::toSubmittedValue($value) !== self::toSubmittedValue($loadedRow[$name]),
+            ARRAY_FILTER_USE_BOTH
+        );
+
+        if (isset($changes['label'])) {
+            $changes['label'] = $this->wpService->sanitizeTextField((string) $changes['label']);
+        }
+
+        return $changes;
+    }
+
+    /**
+     * Gets a value the way a form submits it.
+     */
+    private static function toSubmittedValue(mixed $value): string
+    {
+        return is_bool($value) ? (string) (int) $value : (is_scalar($value) ? (string) $value : '');
     }
 
     /**
