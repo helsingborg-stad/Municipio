@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace Municipio\Upgrade\V77;
 
+use Municipio\TestUtils\InMemoryOptions;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
-use WpService\Contracts\DeleteOption;
-use WpService\Contracts\GetOption;
-use WpService\Contracts\UpdateOption;
 
 class Version77Test extends TestCase
 {
@@ -75,33 +73,8 @@ class Version77Test extends TestCase
         $this->assertSame(self::LEGACY, $service->options);
     }
 
-    private function service(array $options, bool $failWrites = false): GetOption&UpdateOption&DeleteOption
+    private function service(array $options, bool $failWrites = false): InMemoryOptions
     {
-        return new class ($options, $failWrites) implements GetOption, UpdateOption, DeleteOption {
-            public function __construct(public array $options, private bool $failWrites)
-            {
-            }
-
-            public function getOption(string $option, mixed $defaultValue = false): mixed
-            {
-                return $this->options[$option] ?? $defaultValue;
-            }
-
-            public function updateOption(string $option, mixed $value, bool|null $autoload = null): bool
-            {
-                if ($this->failWrites) {
-                    return false;
-                }
-                $this->options[$option] = $value;
-                return true;
-            }
-
-            public function deleteOption(string $option): bool
-            {
-                $existed = array_key_exists($option, $this->options);
-                unset($this->options[$option]);
-                return $existed;
-            }
-        };
+        return new InMemoryOptions($options, $failWrites);
     }
 }

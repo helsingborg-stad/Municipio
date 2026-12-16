@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Municipio\Upgrade\V76;
 
 use Municipio\SchemaData\PostTypeSettings\LegacyPostTypeSettings;
-use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsWriter;
 use Municipio\Upgrade\VersionInterface;
 use WpService\Contracts\DeleteOption;
 use WpService\Contracts\GetOption;
@@ -46,11 +46,7 @@ class Version76 implements VersionInterface
     {
         $legacySettings = new LegacyPostTypeSettings($this->wpService);
 
-        foreach ($legacySettings->get() as $postType => $fields) {
-            foreach ($fields as $fieldName => $value) {
-                $this->migrateField((string) $postType, $fieldName, $value);
-            }
-        }
+        (new PostTypeSettingsWriter($this->wpService))->write($legacySettings->get());
 
         foreach ([...$legacySettings->getOptionNames(), ...$this->getLeftoverOptionNames()] as $name) {
             $this->wpService->deleteOption($name);
@@ -78,43 +74,5 @@ class Version76 implements VersionInterface
         }
 
         return $names;
-    }
-
-    /**
-     * Writes a setting and its field key reference, unless the setting is already stored.
-     *
-     * @param string $postType The post type.
-     * @param string $fieldName The field name.
-     * @param mixed $value The value.
-     */
-    private function migrateField(string $postType, string $fieldName, mixed $value): void
-    {
-        $fieldKey = PostTypeSettingsFields::FIELD_KEYS[$fieldName] ?? null;
-        $name     = PostTypeSettingsFields::getOptionName($postType, $fieldName);
-
-        if ($fieldKey === null || $this->wpService->getOption($name, null) !== null) {
-            return;
-        }
-
-        $this->writeOption("_{$name}", $fieldKey);
-        $this->writeOption($name, $value);
-    }
-
-    /**
-     * Writes an option, the same way ACF does (not autoloaded).
-     *
-     * @param string $name The option name.
-     * @param mixed $value The value.
-     * @throws \RuntimeException If the option could not be written.
-     */
-    private function writeOption(string $name, mixed $value): void
-    {
-        // updateOption() also returns false when the stored value is unchanged.
-        if (
-            !$this->wpService->updateOption($name, $value, false)
-            && $this->wpService->getOption($name, null) != $value
-        ) {
-            throw new \RuntimeException("Could not migrate post type setting {$name}.");
-        }
     }
 }
