@@ -43,6 +43,7 @@ class PostTypeSettingsFieldGroupTest extends TestCase
         $start  = array_search(PostTypeSettingsFields::POST_TYPE_TAB_KEY, $keys, strict: true) + 1;
         $names  = array_column(array_slice($fields, $start, count(PostTypeSettingsFields::REGISTRATION_FIELDS)), 'name');
 
+        $this->assertSame(1, $start, 'The Post type tab is first.');
         $this->assertSame(PostTypeSettingsFields::REGISTRATION_FIELDS, $names);
         $this->assertSame('tab', $fields[$start + count($names)]['type']);
     }
