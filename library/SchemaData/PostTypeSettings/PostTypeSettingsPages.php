@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Municipio\SchemaData\PostTypeSettings;
 
 use AcfService\Contracts\AddOptionsSubPage;
+use Closure;
+use Municipio\Content\CustomPostType;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
@@ -13,7 +15,10 @@ use WpService\Contracts\GetOption;
 use WpService\Contracts\GetPostTypes;
 
 /**
- * Adds a settings page to the admin menu of every post type, for its schema type and import source.
+ * Adds a settings page to the admin menu of the post types the theme manages, for its schema type,
+ * import source, dates and easy reading.
+ *
+ * Post types registered by plugins are left alone, since their settings could change how they work.
  */
 class PostTypeSettingsPages implements Hookable
 {
@@ -36,12 +41,19 @@ class PostTypeSettingsPages implements Hookable
      * @param PostTypeSettingsRepositoryInterface $postTypeSettings
      * @param AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService
      * @param AddOptionsSubPage $acfService
+     * @param Closure(): string[]|null $getThemePostTypes Gets the post types registered on the
+     *                                                    post types page of the theme.
      */
     public function __construct(
         private PostTypeSettingsRepositoryInterface $postTypeSettings,
         private AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService,
         private AddOptionsSubPage $acfService,
+        private ?Closure $getThemePostTypes = null,
     ) {
+        $this->getThemePostTypes ??= static fn (): array => array_map(
+            static fn ($definition): string => CustomPostType::getPostTypeKey((string) ($definition['post_type_name'] ?? '')),
+            CustomPostType::getTypeDefinitions()
+        );
     }
 
     /**
@@ -49,20 +61,22 @@ class PostTypeSettingsPages implements Hookable
      */
     public function addHooks(): void
     {
-        // Late, so post types registered on init are included.
-        $this->wpService->addAction('init', [$this, 'registerPages'], 99);
+        // Last on init, so post types registered on init are included, at any priority.
+        $this->wpService->addAction('init', [$this, 'registerPages'], PHP_INT_MAX);
         $this->wpService->addFilter('acf/location/rule_match/options_page', [$this, 'matchLocation'], 10, 3);
         // Before the stored value and the field's default value are loaded.
         $this->wpService->addFilter('acf/pre_load_value', [$this, 'loadUnsavedValue'], 10, 3);
     }
 
     /**
-     * Registers the settings page of every post type that has an admin menu.
+     * Registers the settings page of every post type that gets one.
      */
     public function registerPages(): void
     {
+        $themePostTypes = ($this->getThemePostTypes)();
+
         foreach ($this->wpService->getPostTypes(['show_ui' => true], 'objects') as $postType) {
-            if (!$this->hasSettingsPage($postType)) {
+            if (!$this->hasSettingsPage($postType, $themePostTypes)) {
                 continue;
             }
 
@@ -130,25 +144,28 @@ class PostTypeSettingsPages implements Hookable
     /**
      * Whether a post type gets a settings page.
      *
-     * Post types with their own admin menu get one. Post types shown in another menu, such as
-     * the modules of Modularity, and attachments only get one if they already have settings,
-     * so they can be changed.
+     * Posts, pages and the post types registered on the post types page of the theme get one,
+     * in the admin menu they are shown in. Other post types, such as those of plugins and
+     * attachments, only get one if they already have settings, so they can be changed.
+     *
+     * @param string[] $themePostTypes The post types registered on the post types page of the theme.
      */
-    private function hasSettingsPage(object $postType): bool
+    private function hasSettingsPage(object $postType, array $themePostTypes): bool
     {
         if ($postType->name === self::ATTACHMENT) {
             return $this->postTypeSettings->get($postType->name) !== [];
         }
 
-        if (($postType->_builtin ?? false) === true && !in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true)) {
+        if ($this->getParentSlug($postType) === null) {
             return false;
         }
 
-        if ($postType->show_in_menu === true) {
-            return true;
+        if (($postType->_builtin ?? false) === true) {
+            return in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true);
         }
 
-        return $this->getParentSlug($postType) !== null && $this->postTypeSettings->get($postType->name) !== [];
+        return in_array($postType->name, $themePostTypes, strict: true)
+            || $this->postTypeSettings->get($postType->name) !== [];
     }
 
     /**
