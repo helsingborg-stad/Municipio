@@ -5032,7 +5032,7 @@ msgstr "Aktivera"
 #: library/AcfFields/php/a11y-statement.php:24
 #: library/AcfFields/php/privacy-policy.php:22
 msgid "By enabling this; The page will be accessible for visitors."
-msgstr ""
+msgstr "Genom att aktivera detta blir sidan tillgänglig för besökare."
 
 #: library/AcfFields/php/a11y-statement.php:52
 #: library/AcfFields/php/privacy-policy.php:50
@@ -31086,30 +31086,30 @@ msgstr ""
 
 #: library/AcfFields/php/privacy-policy-url.php:6
 msgid "Privacy Policy Url"
-msgstr ""
+msgstr "URL till integritetspolicyn"
 
 #: library/AcfFields/php/privacy-policy-url.php:10
 msgid "View Privacy Policy"
-msgstr ""
+msgstr "Visa integritetspolicy"
 
 #: library/AcfFields/php/privacy-policy-url.php:22
 msgid "<a href=\"{{privacy_policy_page_url}}\" target=\"_blank\" class=\"button button-secondary button-large\">View Privacy Policy</a>"
-msgstr ""
+msgstr "<a href=\"{{privacy_policy_page_url}}\" target=\"_blank\" class=\"button button-secondary button-large\">Visa integritetspolicy</a>"
 
 #: library/AcfFields/php/privacy-policy.php:6
 #: library/Controller/PrivacyPolicy.php:97
 #: library/PrivacyPolicy/PrivacyPolicy.php:50
 #: library/PrivacyPolicy/PrivacyPolicy.php:51
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Integritetspolicy"
 
 #: library/AcfFields/php/privacy-policy.php:54
 msgid "A short description used by search engines for the privacy policy."
-msgstr ""
+msgstr "En kort beskrivning som används av sökmotorer för integritetspolicyn."
 
 #: library/AcfFields/php/privacy-policy.php:74
 msgid "Use {{website_name}} to display the current website's name. Use {{website_domain}} to display the current website's domain."
-msgstr ""
+msgstr "Använd {{website_name}} för att visa webbplatsens namn. Använd {{website_domain}} för att visa webbplatsens domän."
 
 #: library/Admin/Acf/PaletteColorChoices.php:77
 msgid "Use color palette"
@@ -31207,11 +31207,11 @@ msgstr ""
 
 #: library/Controller/PrivacyPolicy.php:75
 msgid "No privacy policy available."
-msgstr ""
+msgstr "Ingen integritetspolicy finns tillgänglig."
 
 #: library/Controller/PrivacyPolicy.php:111
 msgid "This privacy policy describes how we process your personal data."
-msgstr ""
+msgstr "Den här integritetspolicyn beskriver hur vi behandlar dina personuppgifter."
 
 #: library/Customizer/Sections/SingularTemplateLabels.php:47
 msgid "Detail views"
@@ -31219,11 +31219,11 @@ msgstr ""
 
 #: library/PrivacyPolicy/PrivacyPolicy.php:56
 msgid "The privacy policy has been updated."
-msgstr ""
+msgstr "Integritetspolicyn har uppdaterats."
 
 #: library/PrivacyPolicy/PrivacyPolicy.php:136
 msgid "privacy-policy"
-msgstr ""
+msgstr "integritetspolicy"
 
 #: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/TaxonomiesFromSchemaType.php:77
 msgid "Resources"
