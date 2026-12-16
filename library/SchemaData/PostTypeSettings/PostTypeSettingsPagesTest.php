@@ -11,11 +11,11 @@ use WpService\Implementations\FakeWpService;
 
 class PostTypeSettingsPagesTest extends TestCase
 {
-    #[TestDox('a settings page is added to the admin menu of every post type with its own menu, and of nested post types with settings')]
+    #[TestDox('a settings page is added to the admin menu of every post type with its own menu, and of nested post types and attachments with settings')]
     public function testRegistersPages(): void
     {
         $acfService = new FakeAcfService();
-        $pages      = $this->pages(acfService: $acfService, settings: ['nested' => ['schema_type' => 'Thing']], postTypes: [
+        $pages      = $this->pages(acfService: $acfService, settings: ['nested' => ['schema_type' => 'Thing'], 'attachment' => ['show_date_updated' => '1']], postTypes: [
             $this->postType('post', true, builtin: true),
             $this->postType('page', true, builtin: true),
             $this->postType('attachment', true, builtin: true),
@@ -30,7 +30,7 @@ class PostTypeSettingsPagesTest extends TestCase
 
         $registered = array_column(array_column($acfService->methodCalls['addOptionsSubPage'], 0), null, 'menu_slug');
         $this->assertSame(
-            ['mun-post-type-settings-post', 'mun-post-type-settings-page', 'mun-post-type-settings-event', 'mun-post-type-settings-nested'],
+            ['mun-post-type-settings-post', 'mun-post-type-settings-page', 'mun-post-type-settings-attachment', 'mun-post-type-settings-event', 'mun-post-type-settings-nested'],
             array_keys($registered)
         );
         $this->assertSame('edit.php', $registered['mun-post-type-settings-post']['parent_slug']);
@@ -41,6 +41,19 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertSame('Events settings', $registered['mun-post-type-settings-event']['page_title']);
         $this->assertSame('tools.php', $registered['mun-post-type-settings-nested']['parent_slug']);
         $this->assertSame('Nesteds settings', $registered['mun-post-type-settings-nested']['menu_title']);
+        $this->assertSame('upload.php', $registered['mun-post-type-settings-attachment']['parent_slug']);
+        $this->assertSame('Attachments settings', $registered['mun-post-type-settings-attachment']['menu_title']);
+    }
+
+    #[TestDox('attachments without settings get no settings page')]
+    public function testSkipsAttachmentsWithoutSettings(): void
+    {
+        $acfService = new FakeAcfService();
+        $pages      = $this->pages(acfService: $acfService, postTypes: [$this->postType('attachment', true, builtin: true)]);
+
+        $pages->registerPages();
+
+        $this->assertArrayNotHasKey('addOptionsSubPage', $acfService->methodCalls);
     }
 
     #[TestDox('the field group is shown on the settings page of every post type, and nowhere else')]

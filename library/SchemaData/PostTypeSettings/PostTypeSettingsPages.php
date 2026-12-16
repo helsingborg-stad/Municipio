@@ -25,6 +25,12 @@ class PostTypeSettingsPages implements Hookable
     private const BUILT_IN_POST_TYPES = ['post', 'page'];
 
     /**
+     * Attachments only get a settings page if they already have settings, since the former
+     * settings pages offered them. It is added to the Media menu.
+     */
+    private const ATTACHMENT = 'attachment';
+
+    /**
      * Constructor.
      *
      * @param PostTypeSettingsRepositoryInterface $postTypeSettings
@@ -63,7 +69,7 @@ class PostTypeSettingsPages implements Hookable
             $parentSlug = $this->getParentSlug($postType);
             $label      = (string) ($postType->labels->name ?? $postType->label ?? $postType->name);
             $title      = sprintf($this->wpService->__('%s settings', 'municipio'), $label);
-            $isOwnMenu  = $postType->show_in_menu === true;
+            $isOwnMenu  = $postType->show_in_menu === true && $postType->name !== self::ATTACHMENT;
 
             $this->acfService->addOptionsSubPage([
                 'page_title'      => $title,
@@ -125,10 +131,15 @@ class PostTypeSettingsPages implements Hookable
      * Whether a post type gets a settings page.
      *
      * Post types with their own admin menu get one. Post types shown in another menu, such as
-     * the modules of Modularity, only get one if they already have settings, so they can be changed.
+     * the modules of Modularity, and attachments only get one if they already have settings,
+     * so they can be changed.
      */
     private function hasSettingsPage(object $postType): bool
     {
+        if ($postType->name === self::ATTACHMENT) {
+            return $this->postTypeSettings->get($postType->name) !== [];
+        }
+
         if (($postType->_builtin ?? false) === true && !in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true)) {
             return false;
         }
@@ -147,6 +158,10 @@ class PostTypeSettingsPages implements Hookable
      */
     private function getParentSlug(object $postType): ?string
     {
+        if ($postType->name === self::ATTACHMENT) {
+            return 'upload.php';
+        }
+
         if ($postType->show_in_menu === true) {
             return $postType->name === 'post' ? 'edit.php' : "edit.php?post_type={$postType->name}";
         }
