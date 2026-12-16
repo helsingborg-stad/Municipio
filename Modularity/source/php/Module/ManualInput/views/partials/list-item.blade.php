@@ -10,7 +10,7 @@
 ])
     @typography([
         'element' => 'h2',
-        'variant' => 'h4',
+        'variant' => 'h5',
         'id'      => $id . '-title'
     ])
         {{ $title }}

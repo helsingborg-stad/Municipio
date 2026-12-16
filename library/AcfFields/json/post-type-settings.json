@@ -1,0 +1,472 @@
+[
+    {
+        "key": "group_6940b7a1c3d20",
+        "title": "Post type settings",
+        "fields": [
+            {
+                "key": "field_6940b7a1c3d21",
+                "label": "General",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_66da9e4dffa66",
+                "label": "Schema type",
+                "name": "schema_type",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "The schema.org type of the posts. It adds schema.org data and fields to the posts, and is needed to import them from an external source.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {},
+                "default_value": false,
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 1,
+                "allow_in_bindings": 0,
+                "ui": 0,
+                "ajax": 0,
+                "placeholder": "",
+                "allow_custom": 0,
+                "search_placeholder": "",
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_6941d2e4a7b10",
+                "label": "Date published",
+                "name": "show_date_published",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Shown after the content of the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6941d2e4a7b11",
+                "label": "Date updated",
+                "name": "show_date_updated",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Shown after the content of the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6941d2e4a7b12",
+                "label": "Easy reading",
+                "name": "easy_reading",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Show the easy reading field on the posts.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6940b7a1c3d22",
+                "label": "Import",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_66da92a003554",
+                "label": "Source type",
+                "name": "source_type",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Import the posts from an external source. Only administrators can edit imported posts.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "json": "json",
+                    "typesense": "typesense"
+                },
+                "default_value": "",
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 1,
+                "allow_in_bindings": 0,
+                "ui": 0,
+                "ajax": 0,
+                "placeholder": "None",
+                "allow_custom": 0,
+                "search_placeholder": "",
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_66da9961f781e",
+                "label": "Automatic import schedule",
+                "name": "automatic_import_schedule",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "How often the posts are imported. They can also be imported from the list of posts.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "!=empty"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {},
+                "default_value": false,
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 0,
+                "allow_in_bindings": 0,
+                "ui": 0,
+                "ajax": 0,
+                "placeholder": "",
+                "allow_custom": 0,
+                "search_placeholder": "",
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_66da92db03555",
+                "label": "File path",
+                "name": "source_json_file_path",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "==",
+                            "value": "json"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "allow_in_bindings": 0,
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_66da93814c9a4",
+                "label": "Protocol",
+                "name": "source_typesense_protocol",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "==",
+                            "value": "typesense"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "11",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "https": "https",
+                    "http": "http"
+                },
+                "default_value": "https",
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 0,
+                "allow_in_bindings": 0,
+                "ui": 0,
+                "ajax": 0,
+                "placeholder": "",
+                "allow_custom": 0,
+                "search_placeholder": "",
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_66da93a44c9a5",
+                "label": "Host",
+                "name": "source_typesense_host",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "==",
+                            "value": "typesense"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "26",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "allow_in_bindings": 0,
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_66da93cc4c9a6",
+                "label": "Port",
+                "name": "source_typesense_port",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "==",
+                            "value": "typesense"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "11",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "allow_in_bindings": 0,
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_66da93e44c9a7",
+                "label": "Collection",
+                "name": "source_typesense_collection",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "==",
+                            "value": "typesense"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "26",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "allow_in_bindings": 0,
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_66da933b4c9a3",
+                "label": "API key",
+                "name": "source_typesense_api_key",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "==",
+                            "value": "typesense"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "26",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "allow_in_bindings": 0,
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_6940a1c2e3f60",
+                "label": "Filter rules",
+                "name": "filters",
+                "aria-label": "",
+                "type": "external_content_filter_rules",
+                "instructions": "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_66da9e4dffa66",
+                            "operator": "!=empty"
+                        },
+                        {
+                            "field": "field_66da92a003554",
+                            "operator": "!=empty"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                }
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "mun-post-type-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0,
+        "display_title": ""
+    }
+]

@@ -8,7 +8,8 @@ use DateTime;
 use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostsList\ViewCallableProviders\ViewCallableProviderInterface;
 use WpService\Contracts\_x;
-use WpService\Contracts\DateI18n;
+use WpService\Contracts\WpDate;
+use WpService\Contracts\WpTimezone;
 
 /**
  * Class GetOccasionText
@@ -18,7 +19,7 @@ use WpService\Contracts\DateI18n;
 class GetOccasionText implements ViewCallableProviderInterface
 {
     public function __construct(
-        private DateI18n&_x $wpService,
+        private WpDate&WpTimezone&_x $wpService,
     ) {}
 
     /**
@@ -71,7 +72,7 @@ class GetOccasionText implements ViewCallableProviderInterface
         }
         if (is_string($value) && $value !== '') {
             try {
-                return new DateTime($value);
+                return new DateTime($value, $this->wpService->wpTimezone());
             } catch (\Exception) {
                 return null;
             }
@@ -88,7 +89,11 @@ class GetOccasionText implements ViewCallableProviderInterface
      */
     private function formatDate(DateTime $date, string $format): string
     {
-        return ucfirst($this->wpService->dateI18n($format, $date->getTimestamp()));
+        $formatted = $this->wpService->wpDate($format, $date->getTimestamp());
+        if ($formatted === false) {
+            throw new \UnexpectedValueException('Unable to format the exhibition event date.');
+        }
+        return ucfirst($formatted);
     }
 
     /**

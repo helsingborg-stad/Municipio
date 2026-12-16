@@ -11,7 +11,8 @@ use Municipio\Schema\Schema;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use WpService\Contracts\_x;
-use WpService\Contracts\DateI18n;
+use WpService\Contracts\WpDate;
+use WpService\Contracts\WpTimezone;
 
 class GetOccasionTextTest extends TestCase
 {
@@ -101,12 +102,44 @@ class GetOccasionTextTest extends TestCase
         static::assertSame('5 Apr 2024 - 5 May 2024', $callable($post));
     }
 
-    private function getWpService(): DateI18n&_x
+    /**
+     * Verifies that a UTC instant crossing midnight uses the local date.
+     */
+    public function testDisplaysLocalDateForUtcInstant(): void
     {
-        return new class implements DateI18n, _x {
-            public function dateI18n($format, $timestamp = null, $gmt = false): string
+        $schema = Schema::exhibitionEvent()
+            ->setProperty('startDate', new DateTime('2027-02-27T23:30:00Z'));
+        $post = new class($schema) extends NullPostObject {
+            public function __construct(private BaseType $schema) {}
+
+            public function getSchema(): BaseType
             {
-                return date($format, $timestamp ?? time());
+                return $this->schema;
+            }
+        };
+        $provider = new GetOccasionText($this->getWpService());
+
+        $result = $provider->getCallable()($post);
+
+        static::assertSame('28 Feb 2027 - until further notice', $result);
+    }
+
+    /**
+     * Creates a localized date formatter.
+     */
+    private function getWpService(): WpDate&WpTimezone&_x
+    {
+        return new class implements WpDate, WpTimezone, _x {
+            public function wpDate(string $format, ?int $timestamp = null, ?\DateTimeZone $timezone = null): string|false
+            {
+                return (new \DateTimeImmutable('@' . ($timestamp ?? time())))
+                    ->setTimezone($timezone ?? $this->wpTimezone())
+                    ->format($format);
+            }
+
+            public function wpTimezone(): \DateTimeZone
+            {
+                return new \DateTimeZone('Europe/Stockholm');
             }
 
             public function _x($text, $context, $domain = 'default'): string

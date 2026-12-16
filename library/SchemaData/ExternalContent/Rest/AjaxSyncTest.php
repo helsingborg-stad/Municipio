@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
 
 /**
- * Tests validation for external content progress requests.
+ * Tests validation for import progress requests.
  */
 class AjaxSyncTest extends TestCase
 {
@@ -36,7 +36,7 @@ class AjaxSyncTest extends TestCase
 
         $request->handleRequest();
 
-        static::assertSame(['You are not allowed to sync external content.'], $reporter->messages);
+        static::assertSame(['You are not allowed to import posts.'], $reporter->messages);
     }
 
     /**
@@ -60,7 +60,7 @@ class AjaxSyncTest extends TestCase
     }
 
     /**
-     * Create an external content sync request.
+     * Create an import sync request.
      *
      * @param array<string, mixed> $wpServiceMethods
      */

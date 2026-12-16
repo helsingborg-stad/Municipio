@@ -4,27 +4,32 @@ declare(strict_types=1);
 
 namespace Municipio\EasyRead\Config;
 
-use AcfService\Contracts\GetField;
+use Municipio\SchemaData\PostTypeSettings\FakePostTypeSettingsRepository;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
 class EasyReadConfigTest extends TestCase
 {
-    #[TestDox('preserves the former plugin data keys and returns configured post types')]
+    #[TestDox('preserves the former plugin data keys')]
     public function testPreservesLegacyDataKeys(): void
     {
-        $acfService = $this->createMock(GetField::class);
-        $acfService->expects(static::once())
-            ->method('getField')
-            ->with('easy_reading_posttypes', 'option')
-            ->willReturn(['page', 'post', 42]);
-
-        $config = new EasyReadConfig($acfService);
+        $config = new EasyReadConfig(new FakePostTypeSettingsRepository());
 
         static::assertSame('easy_reading_select', $config->enabledField());
         static::assertSame('easy_reading_content', $config->contentField());
-        static::assertSame('easy_reading_posttypes', $config->postTypesField());
         static::assertSame('readable', $config->readableQueryParameter());
-        static::assertSame(['page', 'post'], $config->enabledPostTypes());
+    }
+
+    #[TestDox('easy reading is enabled for the post types that have it turned on on their settings page')]
+    public function testIsEnabledForPostType(): void
+    {
+        $config = new EasyReadConfig(new FakePostTypeSettingsRepository([
+            'page' => ['easy_reading' => '1'],
+            'post' => ['easy_reading' => '0'],
+        ]));
+
+        static::assertTrue($config->isEnabledForPostType('page'));
+        static::assertFalse($config->isEnabledForPostType('post'));
+        static::assertFalse($config->isEnabledForPostType('event'));
     }
 }

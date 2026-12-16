@@ -13,7 +13,7 @@ namespace Municipio\SchemaData\ExternalContent\Cli {
     use PHPUnit\Framework\TestCase;
 
     /**
-     * Tests the external content sync command.
+     * Tests the import sync command.
      */
     class SyncExternalContentCommandTest extends TestCase
     {
@@ -38,9 +38,10 @@ namespace Municipio\SchemaData\ExternalContent\Cli {
 
             $command->register();
 
-            static::assertSame('add_command', \WP_CLI::$calls[0][0]);
-            static::assertSame('municipio external-content sync', \WP_CLI::$calls[0][1][0]);
-            static::assertSame([$command, 'sync'], \WP_CLI::$calls[0][1][1]);
+            static::assertSame([
+                ['add_command', ['municipio import sync', [$command, 'sync']]],
+                ['add_command', ['municipio external-content sync', [$command, 'sync']]],
+            ], \WP_CLI::$calls);
         }
 
         /**
@@ -59,7 +60,7 @@ namespace Municipio\SchemaData\ExternalContent\Cli {
             $command->sync(['place'], []);
 
             static::assertSame([
-                ['error', ['No external content source is configured for post type "place".']],
+                ['error', ['Post type "place" is not imported from a source.']],
             ], \WP_CLI::$calls);
         }
 

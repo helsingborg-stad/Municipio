@@ -45,7 +45,7 @@ final class AcfLocationRules
             return $match;
         }
 
-        $isSelected = in_array($postType, $this->config->enabledPostTypes(), true);
+        $isSelected = $this->config->isEnabledForPostType($postType);
         return ($rule['operator'] ?? '==') === '!=' ? !$isSelected : $isSelected;
     }
 }

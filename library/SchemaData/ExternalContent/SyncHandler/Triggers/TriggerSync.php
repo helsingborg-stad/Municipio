@@ -23,7 +23,7 @@ class TriggerSync implements TriggerSyncInterface
     public function trigger(string $postType, ?int $postId = null): void
     {
         /**
-         * Fires when external content should be synced.
+         * Fires when posts should be imported.
          *
          * @param string $postType The post type to sync.
          * @param int|null $postId The post id to sync.

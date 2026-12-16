@@ -5,8 +5,8 @@ namespace Municipio\PostObject\Date;
 use Municipio\Helper\DateFormat;
 use Municipio\PostObject\PostObjectInterface;
 use WpService\Contracts\_x;
-use WpService\Contracts\DateI18n;
 use WpService\Contracts\GetThemeMod;
+use WpService\Contracts\WpDate;
 
 class ExhibitionEventArchiveDateFormatResolver implements ArchiveDateFormatResolverInterface
 {
@@ -15,7 +15,7 @@ class ExhibitionEventArchiveDateFormatResolver implements ArchiveDateFormatResol
      */
     public function __construct(
         private PostObjectInterface $postObject,
-        private GetThemeMod&_x&DateI18n $wpService,
+        private GetThemeMod&_x&WpDate $wpService,
         private ?ArchiveDateFormatResolverInterface $archiveDateFormatSettingResolver
     ) {
     }
@@ -57,8 +57,12 @@ class ExhibitionEventArchiveDateFormatResolver implements ArchiveDateFormatResol
             return '';
         }
         $formatted = is_a($date, \DateTimeInterface::class)
-            ? $this->wpService->dateI18n($format, $date->getTimestamp())
+            ? $this->wpService->wpDate($format, $date->getTimestamp())
             : (string) $date;
+
+        if ($formatted === false) {
+            throw new \UnexpectedValueException('Unable to format the exhibition event date.');
+        }
 
         // Escape each character except spaces
         return preg_replace('/([^\s])/u', '\\\$1', $formatted);

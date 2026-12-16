@@ -69,7 +69,7 @@ class Archive extends \Municipio\Controller\BaseController
         $postsListFactory = new \Municipio\PostsList\PostsListFactory(
             $this->wpService,
             $GLOBALS['wpdb'],
-            new SchemaToPostTypeResolver($this->acfService, $this->wpService),
+            new SchemaToPostTypeResolver(\Municipio\Helper\PostTypeSettings::get(), $this->wpService),
         );
         $postsList = $postsListFactory->create($postsListConfigDTO);
 

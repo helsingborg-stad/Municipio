@@ -5,7 +5,7 @@ namespace Municipio\SchemaData\ExternalContent\SyncHandler;
 interface SyncHandlerInterface
 {
     /**
-     * Syncs external content.
+     * Imports the posts of a post type from its source.
      *
      * @param bool $force When true, re-sync every source object even if its checksum is unchanged since last sync.
      */

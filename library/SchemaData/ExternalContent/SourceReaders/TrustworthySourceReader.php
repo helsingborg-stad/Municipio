@@ -42,6 +42,6 @@ class TrustworthySourceReader implements SourceReaderInterface
         $resultCount = count($result);
         $checkCount = count($check);
         $this->logger->logError("TrustworthySourceReader: Result count: {$resultCount}, Check count: {$checkCount}");
-        throw new RuntimeException($this->wpService->__('We could not verify the external content at this time. Please try again later.', 'municipio'));
+        throw new RuntimeException($this->wpService->__('We could not verify the import source at this time. Please try again later.', 'municipio'));
     }
 }
