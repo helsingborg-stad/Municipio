@@ -14,6 +14,7 @@ use Municipio\Schema\Offer;
  *
  * Deadlines are read from date-only schedules and from the offers'
  * availabilityEnds, so the view works with both ways of passing them on.
+ * A schedule's description, e.g. "Applies to both sessions", is kept.
  */
 class MapRegistrationDeadlines implements EducationEventDataMapperInterface
 {
@@ -22,22 +23,37 @@ class MapRegistrationDeadlines implements EducationEventDataMapperInterface
     ) {}
 
     /**
-     * @return string[] Dates as Y-m-d, sorted and unique.
+     * @return array<array{date: string, description: string}> Dates as Y-m-d, sorted and
+     *     unique, each with the first description given for it.
      */
     public function map(EducationEvent $educationEvent): array
     {
-        $dates = ScheduleDates::getDeadlines($educationEvent, $this->timezone);
+        $deadlines = ScheduleDates::getDeadlines($educationEvent, $this->timezone);
 
         foreach (EnsureArrayOf::ensureArrayOf($educationEvent->getProperty('offers'), Offer::class) as $offer) {
             $date = ScheduleDates::toDateTime($offer->getProperty('availabilityEnds'), $this->timezone);
             if ($date !== null) {
-                $dates[] = $date;
+                $deadlines[] = ['date' => $date, 'description' => ''];
             }
         }
 
-        $formatted = array_unique(array_map(static fn($date) => $date->format('Y-m-d'), $dates));
-        sort($formatted);
+        $byDate = [];
 
-        return array_values($formatted);
+        foreach ($deadlines as $deadline) {
+            $date = $deadline['date']->format('Y-m-d');
+            $description = trim($deadline['description']);
+
+            if (($byDate[$date] ?? '') === '') {
+                $byDate[$date] = $description;
+            }
+        }
+
+        ksort($byDate);
+
+        return array_map(
+            static fn(string $date, string $description) => ['date' => $date, 'description' => $description],
+            array_keys($byDate),
+            array_values($byDate),
+        );
     }
 }

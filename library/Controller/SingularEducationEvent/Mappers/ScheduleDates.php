@@ -40,12 +40,12 @@ class ScheduleDates
     /**
      * Get the schedules that are registration deadlines, sorted by date.
      *
-     * @return DateTimeImmutable[]
+     * @return array<array{date: DateTimeImmutable, description: string}>
      */
     public static function getDeadlines(EducationEvent $educationEvent, ?DateTimeZone $timezone = null): array
     {
         return array_values(array_map(
-            static fn(array $schedule) => $schedule['start'],
+            static fn(array $schedule) => ['date' => $schedule['start'], 'description' => $schedule['description']],
             array_filter(self::getSchedules($educationEvent, $timezone), self::isDateOnly(...)),
         ));
     }

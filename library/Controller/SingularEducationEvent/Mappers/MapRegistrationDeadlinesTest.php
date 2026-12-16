@@ -11,18 +11,24 @@ use PHPUnit\Framework\TestCase;
 
 class MapRegistrationDeadlinesTest extends TestCase
 {
-    #[TestDox('reads deadlines from date-only schedules and offers, sorted and unique')]
+    #[TestDox('reads deadlines with their description from date-only schedules and offers, sorted and unique')]
     public function testReadsDeadlinesFromSchedulesAndOffers(): void
     {
         $educationEvent = Schema::educationEvent()
             ->eventSchedule([
-                Schema::schedule()->startDate('2026-12-15')->description('Sista ansökningsdag'),
-                Schema::schedule()->startDate('2026-06-15')->description('Sista ansökningsdag'),
+                Schema::schedule()->startDate('2026-12-15'),
+                Schema::schedule()->startDate('2026-06-15')->description('Inför hösten'),
                 Schema::schedule()->startDate('2027-02-10 08:15:00')->endDate('2027-02-10 11:45:00'),
             ])
             ->offers([Schema::offer()->availabilityEnds('2026-12-15')]);
 
-        static::assertSame(['2026-06-15', '2026-12-15'], (new MapRegistrationDeadlines())->map($educationEvent));
+        static::assertSame(
+            [
+                ['date' => '2026-06-15', 'description' => 'Inför hösten'],
+                ['date' => '2026-12-15', 'description' => ''],
+            ],
+            (new MapRegistrationDeadlines())->map($educationEvent),
+        );
     }
 
     #[TestDox('reads UTC dates from the index as deadlines in the site timezone')]
@@ -35,6 +41,6 @@ class MapRegistrationDeadlinesTest extends TestCase
 
         $mapper = new MapRegistrationDeadlines(new DateTimeZone('Europe/Stockholm'));
 
-        static::assertSame(['2026-06-15', '2026-12-15'], $mapper->map($educationEvent));
+        static::assertSame(['2026-06-15', '2026-12-15'], array_column($mapper->map($educationEvent), 'date'));
     }
 }

@@ -6,10 +6,18 @@
             @typography(['element' => 'span', 'classList' => ['u-bold']])
                 {{ $lang->registrationDeadline }}
             @endtypography
-            @listing([
-                'list' => $registrationDeadlines
-            ])
-            @endlisting
+            @foreach($registrationDeadlines as $deadline)
+                @element([])
+                    @typography(['element' => 'span', 'classList' => ['u-display--block']])
+                        {{ $deadline->date }}
+                    @endtypography
+                    @if(!empty($deadline->description))
+                        @typography(['element' => 'span', 'variant' => 'meta', 'classList' => ['u-display--block']])
+                            {{ $deadline->description }}
+                        @endtypography
+                    @endif
+                @endelement
+            @endforeach
         @endif
 
         @if(!empty($registrationInfo))

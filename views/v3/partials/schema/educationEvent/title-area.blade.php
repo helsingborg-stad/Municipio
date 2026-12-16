@@ -16,6 +16,14 @@
         @typography(['element' => 'h1', 'variant' => 'h1', 'classList' => ['u-margin__y--0']])
             {!! $post->getTitle() !!}
         @endtypography
+        @if(!empty($labels))
+            @tags([
+                'tags' => $labels,
+                'format' => false,
+                'classList' => ['u-margin__top--2']
+            ])
+            @endtags
+        @endif
     @endelement
     @element([
         'classList' => [

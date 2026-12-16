@@ -42,10 +42,11 @@ class SingularEducationEvent extends Singular
         $priceList = (new Mappers\MapPriceList($this->wpService))->map($educationEvent);
 
         $this->data = array_merge($this->data, [
+            'labels' => self::toListing((new Mappers\MapLabels())->map($educationEvent)),
             'facts' => self::toObjects((new Mappers\MapFacts($this->wpService))->map($educationEvent)),
             'occasions' => self::toObjects($occasions),
             'dateBadgeDate' => $this->getDateBadgeDate($occasions, $timezone),
-            'registrationDeadlines' => self::toListing((new Mappers\MapRegistrationDeadlines($timezone))->map($educationEvent)),
+            'registrationDeadlines' => self::toObjects((new Mappers\MapRegistrationDeadlines($timezone))->map($educationEvent)),
             'registrationUrl' => $actions['registrationUrl'],
             'registrationInfo' => $actions['registrationInfo'],
             'onlineUrl' => $actions['onlineUrl'],

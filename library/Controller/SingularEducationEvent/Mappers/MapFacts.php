@@ -29,7 +29,7 @@ class MapFacts implements EducationEventDataMapperInterface
      */
     public function map(EducationEvent $educationEvent): array
     {
-        $termsBySet = $this->getKeywordsBySet($educationEvent);
+        $termsBySet = Keywords::bySet($educationEvent);
 
         $facts = [
             $this->wpService->_x('Target groups', 'EducationEvent', 'municipio') => $termsBySet['school-form'] ?? $this->getTermNames($educationEvent->getProperty('educationalLevel')),
@@ -50,37 +50,6 @@ class MapFacts implements EducationEventDataMapperInterface
         }
 
         return $mapped;
-    }
-
-    /**
-     * @return array<string, string[]>
-     */
-    private function getKeywordsBySet(EducationEvent $educationEvent): array
-    {
-        $bySet = [];
-
-        foreach (EnsureArrayOf::ensureArrayOf($educationEvent->getProperty('keywords'), DefinedTerm::class) as $term) {
-            $name = Strings::nonEmpty($term->getProperty('name'));
-            $set = $this->getTermSetName($term->getProperty('inDefinedTermSet'));
-
-            if ($name !== null && $set !== null) {
-                $bySet[$set][] = $name;
-            }
-        }
-
-        return $bySet;
-    }
-
-    /**
-     * The name of a defined term set, given as a schema object, an array or a string.
-     */
-    private function getTermSetName(mixed $set): ?string
-    {
-        if ($set instanceof BaseType) {
-            return Strings::nonEmpty($set->getProperty('name'));
-        }
-
-        return Strings::nonEmpty(is_array($set) ? $set['name'] ?? null : $set);
     }
 
     /**
