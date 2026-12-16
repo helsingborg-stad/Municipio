@@ -42,13 +42,16 @@ class PostTypeSettingsPages implements Hookable
      * @param AddOptionsSubPage $acfService
      * @param Closure(): string[]|null $getThemePostTypes Gets the post types registered on the
      *                                                    post types page of the theme.
+     * @param Closure(): bool|null $isNestedPagesActive Whether the Nested Pages plugin is active.
      */
     public function __construct(
         private PostTypeSettingsRepositoryInterface $postTypeSettings,
         private AddAction&AddFilter&GetOption&GetPostTypes&__ $wpService,
         private AddOptionsSubPage $acfService,
         private ?Closure $getThemePostTypes = null,
+        private ?Closure $isNestedPagesActive = null,
     ) {
+        $this->isNestedPagesActive ??= static fn (): bool => defined('NESTEDPAGES_DIR');
         $this->getThemePostTypes ??= static fn (): array => array_map(
             static fn ($definition): string => CustomPostType::getPostTypeKey((string) ($definition['post_type_name'] ?? '')),
             CustomPostType::getTypeDefinitions()
@@ -195,7 +198,8 @@ class PostTypeSettingsPages implements Hookable
     private function getParentSlug(object $postType): ?string
     {
         if ($postType->show_in_menu === true) {
-            return $postType->name === 'post' ? 'edit.php' : "edit.php?post_type={$postType->name}";
+            return $this->getNestedPagesMenuSlug($postType->name)
+                ?? ($postType->name === 'post' ? 'edit.php' : "edit.php?post_type={$postType->name}");
         }
 
         if (is_string($postType->show_in_menu) && $postType->show_in_menu !== '') {
@@ -203,5 +207,29 @@ class PostTypeSettingsPages implements Hookable
         }
 
         return null;
+    }
+
+    /**
+     * Gets the menu that the Nested Pages plugin replaces the menu of a post type with.
+     *
+     * Nested Pages removes the menu of the post type and copies its submenu to its own menu,
+     * before ACF adds options pages. A settings page added to the removed menu is not shown.
+     *
+     * @return string|null The menu slug, or null if the menu of the post type is not replaced.
+     */
+    private function getNestedPagesMenuSlug(string $postType): ?string
+    {
+        if (!($this->isNestedPagesActive)()) {
+            return null;
+        }
+
+        $settings    = $this->wpService->getOption('nestedpages_posttypes', []);
+        $replaceMenu = is_array($settings) ? ($settings[$postType]['replace_menu'] ?? false) : false;
+
+        if ($replaceMenu !== true && $replaceMenu !== 'true') {
+            return null;
+        }
+
+        return $postType === 'page' ? 'nestedpages' : "nestedpages-{$postType}";
     }
 }
