@@ -1,17 +1,22 @@
-#modularity-modal .modularity-modal-close { margin-inline-start: auto; }
-#modularity-modal .modularity-modal-header [role="status"]:not(:empty) { margin-inline: 1rem; }
+#modularity-modal .modularity-modal-close {
+	margin-inline-start: auto;
+}
+#modularity-modal .modularity-modal-header [role="status"]:not(:empty) {
+	margin-inline: 1rem;
+}
 
-/* Keep token aliases local to the editor, including top-layer popovers. */
-.modularity-frontend-editor, .modularity-frontend-editor-tip, .modularity-frontend-editor-placeholder {
-    --modularity-frontend-editor-surface: var(--color--surface, Canvas);
-    --modularity-frontend-editor-ink: var(--color--surface-contrast, CanvasText);
-    --modularity-frontend-editor-line: var(--color--surface-border);
-    --modularity-frontend-editor-muted: var(--color--surface-contrast-muted);
-    --modularity-frontend-editor-accent: var(--color--primary);
-    --modularity-frontend-editor-tint: color-mix(in srgb, var(--color--primary) 10%, var(--modularity-frontend-editor-surface));
-    --modularity-frontend-editor-radius: calc(var(--border-radius) * var(--base));
-    --modularity-frontend-editor-border: calc(var(--border-width) * var(--base));
-    corner-shape: var(--corner-shape);
+.modularity-frontend-editor,
+.modularity-frontend-editor-tip,
+.modularity-frontend-editor-placeholder {
+	--modularity-frontend-editor-border-radius: calc(
+		var(--border-radius) *
+		var(--base)
+	);
+	--modularity-frontend-editor-border-width: calc(
+		var(--border-width) *
+		var(--base)
+	);
+	corner-shape: var(--corner-shape);
 }
 
 /* Styleguide normalizes :focus-visible except for inputs. */
@@ -19,303 +24,577 @@
 .modularity-frontend-editor-module:is(:hover, :focus-within),
 .modularity-frontend-editor-area:is(:hover, :focus-within),
 .modularity-frontend-editor-selected {
-    outline: 2px solid var(--color--focus, var(--color-focus-outline, #4d90fe));
-    outline-offset: 2px;
+	outline: 2px solid var(--color--focus, var(--color-focus-outline, #4d90fe));
+	outline-offset: 2px;
 }
-.modularity-frontend-editor-area { position: relative; }
-.modularity-frontend-editor-area:is(:hover, :focus-within) { outline-style: dashed; outline-offset: 4px; }
-.modularity-frontend-editor, .modularity-frontend-editor-tip {
-    box-sizing: border-box;
-    font: 500 14px/1.45 var(--font-family-base);
-    text-align: left;
-    letter-spacing: normal;
-    text-transform: none;
-    text-shadow: none;
-    accent-color: var(--color--primary);
-    border: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line);
-    border-radius: var(--modularity-frontend-editor-radius);
-    box-shadow: 0 calc(var(--base) * .5 * var(--shadow-amount)) calc(var(--base) * var(--shadow-amount)) var(--shadow-color);
+.modularity-frontend-editor-area {
+	position: relative;
+}
+.modularity-frontend-editor-area:is(:hover, :focus-within) {
+	outline-style: dashed;
+	outline-offset: 4px;
+}
+.modularity-frontend-editor,
+.modularity-frontend-editor-tip {
+	box-sizing: border-box;
+	font: 500 14px / 1.45 var(--font-family-base);
+	text-align: left;
+	letter-spacing: normal;
+	text-transform: none;
+	text-shadow: none;
+	accent-color: var(--color--primary);
+	border: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-border);
+	border-radius: var(--modularity-frontend-editor-border-radius);
+	box-shadow: 0 calc(var(--base) * 0.5 * var(--shadow-amount))
+		calc(var(--base) * var(--shadow-amount)) var(--shadow-color);
 }
 .modularity-frontend-editor-panel,
 .modularity-frontend-editor-map,
 .modularity-frontend-editor-list {
-    background-color: var(--modularity-frontend-editor-surface);
-    color: var(--modularity-frontend-editor-ink);
+	background-color: var(--color--surface, Canvas);
+	color: var(--color--surface-contrast, CanvasText);
 }
-.modularity-frontend-editor *, .modularity-frontend-editor *::before, .modularity-frontend-editor *::after { box-sizing: border-box; }
-.modularity-frontend-editor button, .modularity-frontend-editor select, .modularity-frontend-editor input[type=search], .modularity-frontend-editor a, .modularity-frontend-editor summary {
-    display: inline-flex;
-    align-items: center;
-    font: inherit;
-    line-height: 1.35;
-    text-decoration: none;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    border-radius: calc(var(--modularity-frontend-editor-radius) * .625);
-    min-height: 34px;
-    max-width: 100%;
-    margin: 0;
-    padding: 6px 10px;
-    text-align: left;
-    cursor: pointer;
-    overflow-wrap: anywhere;
+.modularity-frontend-editor *,
+.modularity-frontend-editor *::before,
+.modularity-frontend-editor *::after {
+	box-sizing: border-box;
 }
-.modularity-frontend-editor :is(button, a, summary, select):hover { background: var(--modularity-frontend-editor-tint); color: var(--modularity-frontend-editor-ink); }
-.modularity-frontend-editor button:disabled { opacity: .3; cursor: default; }
-.modularity-frontend-editor .modularity-frontend-editor-icon { font-size: 19px; justify-content: center; padding: 4px; width: 34px; }
-.modularity-frontend-editor-dock, .modularity-frontend-editor-row { display: flex; align-items: center; gap: 4px; }
-.modularity-frontend-editor-dock { padding: 4px; max-width: 100%; }
-.modularity-frontend-editor .modularity-frontend-editor-primary { background: var(--modularity-frontend-editor-accent); color: var(--color--primary-contrast); }
-.modularity-frontend-editor .modularity-frontend-editor-primary:hover { background: var(--color--primary-alt); color: var(--color--primary-contrast); }
+.modularity-frontend-editor button,
+.modularity-frontend-editor select,
+.modularity-frontend-editor input[type="search"],
+.modularity-frontend-editor a,
+.modularity-frontend-editor summary {
+	display: inline-flex;
+	align-items: center;
+	font: inherit;
+	line-height: 1.35;
+	text-decoration: none;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: calc(var(--modularity-frontend-editor-border-radius) * 0.625);
+	min-height: 34px;
+	max-width: 100%;
+	margin: 0;
+	padding: 6px 10px;
+	text-align: left;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+.modularity-frontend-editor :is(button, a, summary, select):hover {
+	background: color-mix(
+		in srgb,
+		var(--color--primary) 10%,
+		var(--color--surface, Canvas)
+	);
+	color: var(--color--surface-contrast, CanvasText);
+}
+.modularity-frontend-editor button:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+.modularity-frontend-editor .modularity-frontend-editor-icon {
+	font-size: 19px;
+	justify-content: center;
+	padding: 4px;
+	width: 34px;
+}
+.modularity-frontend-editor-dock,
+.modularity-frontend-editor-row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
 .modularity-frontend-editor-dock {
-    position: fixed;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 99990;
-    background: var(--modularity-frontend-editor-ink);
-    color: var(--modularity-frontend-editor-surface);
-    border: 0;
-    width: max-content;
-    max-width: calc(100vw - 24px);
-    flex-wrap: wrap;
-    justify-content: center;
+	padding: 4px;
+	max-width: 100%;
 }
-.modularity-frontend-editor-dock button { color: var(--modularity-frontend-editor-surface); background: var(--modularity-frontend-editor-ink); gap: 8px; }
-.modularity-frontend-editor-dock > [role="status"]:empty { position: absolute; }
-.modularity-frontend-editor-dock > span:not(:empty) { padding: 6px 12px; }
-.modularity-frontend-editor-panel, .modularity-frontend-editor-tip {
-    position: fixed;
-    margin: 0;
-    inset: auto;
+.modularity-frontend-editor .modularity-frontend-editor-primary {
+	background: var(--color--primary);
+	color: var(--color--primary-contrast);
+}
+.modularity-frontend-editor .modularity-frontend-editor-primary:hover {
+	background: var(--color--primary-alt);
+	color: var(--color--primary-contrast);
+}
+.modularity-frontend-editor-dock {
+	position: fixed;
+	bottom: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 99990;
+	background: var(--color--surface-contrast, CanvasText);
+	color: var(--color--surface, Canvas);
+	border: 0;
+	width: max-content;
+	max-width: calc(100vw - 24px);
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.modularity-frontend-editor-dock button {
+	color: var(--color--surface, Canvas);
+	background: var(--color--surface-contrast, CanvasText);
+	gap: 8px;
+}
+.modularity-frontend-editor-dock > [role="status"]:empty {
+	position: absolute;
+}
+.modularity-frontend-editor-dock > span:not(:empty) {
+	padding: 6px 12px;
+}
+.modularity-frontend-editor-panel,
+.modularity-frontend-editor-tip {
+	position: fixed;
+	margin: 0;
+	inset: auto;
 }
 .modularity-frontend-editor-panel {
-    width: min(584px, 100vw - 24px);
-    max-height: min(600px, 100dvh - 24px);
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: 18px 20px;
+	width: min(584px, 100vw - 24px);
+	max-height: min(600px, 100dvh - 24px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 18px 20px;
 }
-.modularity-frontend-editor-panel:popover-open { display: flex; flex-direction: column; gap: 12px; }
-.modularity-frontend-editor-panel > * { flex-shrink: 0; min-width: 0; }
-.modularity-frontend-editor-panel .modularity-frontend-editor-row > :first-child { margin-inline-end: auto; }
-.modularity-frontend-editor-head { align-items: flex-start; gap: 12px; }
-.modularity-frontend-editor-head > div { min-width: 0; overflow-wrap: anywhere; }
-.modularity-frontend-editor-head strong, .modularity-frontend-editor-map strong {
-    display: block;
-    font: 650 17px/1.35 var(--font-family-heading);
-    letter-spacing: -.02em;
-    text-wrap: balance;
-    color: var(--modularity-frontend-editor-ink);
+.modularity-frontend-editor-panel:popover-open {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
-.modularity-frontend-editor-head > .modularity-frontend-editor-icon, .modularity-frontend-editor-map .modularity-frontend-editor-icon { flex: none; font-size: 22px; margin: -5px -6px 0 0; }
-.modularity-frontend-editor-panel p, .modularity-frontend-editor-panel small, .modularity-frontend-editor-map small {
-    display: block;
-    font: 400 13px/1.45 var(--font-family-base);
-    color: var(--modularity-frontend-editor-muted);
-    margin: 0;
+.modularity-frontend-editor-panel > * {
+	flex-shrink: 0;
+	min-width: 0;
 }
-.modularity-frontend-editor-head small { margin-top: 3px; }
-.modularity-frontend-editor-tools { display: flex; align-items: center; gap: 2px; flex: none; }
-.modularity-frontend-editor-tools .modularity-frontend-editor-icon { flex: none; }
-.modularity-frontend-editor-tools .dashicons { font-size: 19px; line-height: 20px; }
-.modularity-frontend-editor-tools button[aria-expanded=true] { background: var(--modularity-frontend-editor-ink); color: var(--modularity-frontend-editor-surface); }
-.modularity-frontend-editor-head .modularity-frontend-editor-tools { padding-inline-end: 10px; border-inline-end: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); gap: 6px; }
-.modularity-frontend-editor-options { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); padding-top: 15px; }
-.modularity-frontend-editor-options strong { display: block; font: 650 14px/1.4 var(--font-family-base); margin-bottom: 5px; }
-.modularity-frontend-editor button[role=switch] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 36px;
-    align-items: center;
-    width: 100%;
-    min-height: 42px;
-    column-gap: 12px;
-    font-weight: 400;
-    padding: 6px 0;
+.modularity-frontend-editor-panel
+	.modularity-frontend-editor-row
+	> :first-child {
+	margin-inline-end: auto;
 }
-.modularity-frontend-editor button[role=switch]::before, .modularity-frontend-editor button[role=switch]::after {
-    content: "";
-    grid-area: 1 / 2;
-    border-radius: 20px;
+.modularity-frontend-editor-head {
+	align-items: flex-start;
+	gap: 12px;
 }
-.modularity-frontend-editor button[role=switch]::before { width: 36px; height: 21px; background: var(--modularity-frontend-editor-muted); }
-.modularity-frontend-editor button[role=switch]::after {
-    width: 15px;
-    height: 15px;
-    background: var(--modularity-frontend-editor-surface);
-    margin-inline-start: 3px;
-    box-shadow: 0 1px 2px var(--shadow-color);
+.modularity-frontend-editor-head > div {
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
-.modularity-frontend-editor button[role=switch][aria-checked=true]::before { background: var(--modularity-frontend-editor-accent); }
-.modularity-frontend-editor button[role=switch][aria-checked=true]::after { background: var(--color--primary-contrast); transform: translateX(15px); }
-.modularity-frontend-editor button[role=switch][aria-checked=true]:dir(rtl)::after { transform: translateX(-15px); }
+.modularity-frontend-editor-head strong,
+.modularity-frontend-editor-map strong {
+	display: block;
+	font: 650 17px / 1.35 var(--font-family-heading);
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	color: var(--color--surface-contrast, CanvasText);
+}
+.modularity-frontend-editor-head > .modularity-frontend-editor-icon,
+.modularity-frontend-editor-map .modularity-frontend-editor-icon {
+	flex: none;
+	font-size: 22px;
+	margin: -5px -6px 0 0;
+}
+.modularity-frontend-editor-panel p,
+.modularity-frontend-editor-panel small,
+.modularity-frontend-editor-map small {
+	display: block;
+	font: 400 13px / 1.45 var(--font-family-base);
+	color: var(--color--surface-contrast-muted);
+	margin: 0;
+}
+.modularity-frontend-editor-head small {
+	margin-top: 3px;
+}
+.modularity-frontend-editor-tools {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: none;
+}
+.modularity-frontend-editor-tools .modularity-frontend-editor-icon {
+	flex: none;
+}
+.modularity-frontend-editor-tools .dashicons {
+	font-size: 19px;
+	line-height: 20px;
+}
+.modularity-frontend-editor-tools button[aria-expanded="true"] {
+	background: var(--color--surface-contrast, CanvasText);
+	color: var(--color--surface, Canvas);
+}
+.modularity-frontend-editor-head .modularity-frontend-editor-tools {
+	padding-inline-end: 10px;
+	border-inline-end: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-border);
+	gap: 6px;
+}
+.modularity-frontend-editor-options {
+	border-top: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-border);
+	padding-top: 15px;
+}
+.modularity-frontend-editor-options strong {
+	display: block;
+	font: 650 14px / 1.4 var(--font-family-base);
+	margin-bottom: 5px;
+}
+.modularity-frontend-editor button[role="switch"] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 36px;
+	align-items: center;
+	width: 100%;
+	min-height: 42px;
+	column-gap: 12px;
+	font-weight: 400;
+	padding: 6px 0;
+}
+.modularity-frontend-editor button[role="switch"]::before,
+.modularity-frontend-editor button[role="switch"]::after {
+	content: "";
+	grid-area: 1 / 2;
+	border-radius: 20px;
+}
+.modularity-frontend-editor button[role="switch"]::before {
+	width: 36px;
+	height: 21px;
+	background: var(--color--surface-contrast-muted);
+}
+.modularity-frontend-editor button[role="switch"]::after {
+	width: 15px;
+	height: 15px;
+	background: var(--color--surface, Canvas);
+	margin-inline-start: 3px;
+	box-shadow: 0 1px 2px var(--shadow-color);
+}
+.modularity-frontend-editor button[role="switch"][aria-checked="true"]::before {
+	background: var(--color--primary);
+}
+.modularity-frontend-editor button[role="switch"][aria-checked="true"]::after {
+	background: var(--color--primary-contrast);
+	transform: translateX(15px);
+}
+.modularity-frontend-editor
+	button[role="switch"][aria-checked="true"]:dir(rtl)::after {
+	transform: translateX(-15px);
+}
 @media (prefers-reduced-motion: no-preference) {
-    .modularity-frontend-editor button[role=switch]::after { transition: transform 140ms ease-out; }
+	.modularity-frontend-editor button[role="switch"]::after {
+		transition: transform 140ms ease-out;
+	}
 }
 @media (forced-colors: active) {
-    .modularity-frontend-editor button[role=switch]::before { border: 1px solid ButtonText; }
-    .modularity-frontend-editor button[role=switch]::after { background: ButtonText; }
+	.modularity-frontend-editor button[role="switch"]::before {
+		border: 1px solid ButtonText;
+	}
+	.modularity-frontend-editor button[role="switch"]::after {
+		background: ButtonText;
+	}
 }
-.modularity-frontend-editor-panel .modularity-frontend-editor-save-note { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); padding-top: 12px; font-size: 12px; }
-.modularity-frontend-editor-item { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); padding-top: 12px; }
-.modularity-frontend-editor-item .modularity-frontend-editor-row { gap: 12px; flex-wrap: wrap; }
-.modularity-frontend-editor-info { flex: 1 1 175px; min-width: 0; overflow-wrap: anywhere; }
-.modularity-frontend-editor-item .modularity-frontend-editor-name { font-weight: 600; min-height: 24px; padding: 0; }
-.modularity-frontend-editor-item button.modularity-frontend-editor-name:hover { text-decoration: underline; background: transparent; }
-.modularity-frontend-editor-item .modularity-frontend-editor-remove { color: var(--color--danger); }
-.modularity-frontend-editor-item .modularity-frontend-editor-remove:hover { background: var(--color--danger); color: var(--color--danger-contrast); }
+.modularity-frontend-editor-panel .modularity-frontend-editor-save-note {
+	border-top: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-border);
+	padding-top: 12px;
+	font-size: 12px;
+}
+.modularity-frontend-editor-item {
+	border-top: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-border);
+	padding-top: 12px;
+}
+.modularity-frontend-editor-item .modularity-frontend-editor-row {
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.modularity-frontend-editor-info {
+	flex: 1 1 175px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.modularity-frontend-editor-item .modularity-frontend-editor-name {
+	font-weight: 600;
+	min-height: 24px;
+	padding: 0;
+}
+.modularity-frontend-editor-item button.modularity-frontend-editor-name:hover {
+	text-decoration: underline;
+	background: transparent;
+}
+.modularity-frontend-editor-item .modularity-frontend-editor-remove {
+	color: var(--color--danger);
+}
+.modularity-frontend-editor-item .modularity-frontend-editor-remove:hover {
+	background: var(--color--danger);
+	color: var(--color--danger-contrast);
+}
 .modularity-frontend-editor-setting:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: var(--color--surface-alt);
-    border-radius: calc(var(--modularity-frontend-editor-radius) * .5);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-top: 10px;
+	padding: 10px 12px;
+	background: var(--color--surface-alt);
+	border-radius: calc(var(--modularity-frontend-editor-border-radius) * 0.5);
 }
-.modularity-frontend-editor-setting select { flex: 1 1 175px; background: var(--modularity-frontend-editor-surface); }
-.modularity-frontend-editor-panel select, .modularity-frontend-editor-panel input[type=search] { border: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-muted); min-width: 0; }
-.modularity-frontend-editor-panel input[type=search] { cursor: text; width: 100%; padding: 10px; }
-.modularity-frontend-editor-list button { display: grid; width: 100%; padding: 10px; gap: 2px; }
-.modularity-frontend-editor-list .modularity-frontend-editor-type { display: flex; gap: 12px; min-height: 44px; }
-.modularity-frontend-editor-type > span { flex: none; width: 20px; height: 20px; color: var(--modularity-frontend-editor-muted); }
-.modularity-frontend-editor-type:is(:hover, :focus-visible) > span { color: inherit; }
-.modularity-frontend-editor-type-icon { background: currentColor; mask: center / contain no-repeat; }
-.modularity-frontend-editor-list button + button { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); }
+.modularity-frontend-editor-setting select {
+	flex: 1 1 175px;
+	background: var(--color--surface, Canvas);
+}
+.modularity-frontend-editor-panel select,
+.modularity-frontend-editor-panel input[type="search"] {
+	border: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-contrast-muted);
+	min-width: 0;
+}
+.modularity-frontend-editor-panel input[type="search"] {
+	cursor: text;
+	width: 100%;
+	padding: 10px;
+}
+.modularity-frontend-editor-list button {
+	display: grid;
+	width: 100%;
+	padding: 10px;
+	gap: 2px;
+}
+.modularity-frontend-editor-list .modularity-frontend-editor-type {
+	display: flex;
+	gap: 12px;
+	min-height: 44px;
+}
+.modularity-frontend-editor-type > span {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	color: var(--color--surface-contrast-muted);
+}
+.modularity-frontend-editor-type:is(:hover, :focus-visible) > span {
+	color: inherit;
+}
+.modularity-frontend-editor-type-icon {
+	background: currentColor;
+	mask: center / contain no-repeat;
+}
+.modularity-frontend-editor-list button {
+	border-radius: 0;
+}
+.modularity-frontend-editor-list button + button {
+	border-top: var(--modularity-frontend-editor-border-width) solid
+		var(--color--surface-border);
+}
 @media (max-width: 440px) {
-    .modularity-frontend-editor-panel { padding: 14px; }
-    .modularity-frontend-editor-panel select, .modularity-frontend-editor-panel input[type=search] { font-size: 16px; }
-    .modularity-frontend-editor-head { gap: 6px; }
-    .modularity-frontend-editor-head .modularity-frontend-editor-tools { gap: 2px; padding-inline-end: 4px; }
-    .modularity-frontend-editor-item .modularity-frontend-editor-tools { width: 100%; justify-content: space-between; }
-    .modularity-frontend-editor-tools .modularity-frontend-editor-icon { min-height: 40px; }
-    .modularity-frontend-editor-item .modularity-frontend-editor-row { gap: 4px; }
+	.modularity-frontend-editor-panel {
+		padding: 14px;
+	}
+	.modularity-frontend-editor-panel select,
+	.modularity-frontend-editor-panel input[type="search"] {
+		font-size: 16px;
+	}
+	.modularity-frontend-editor-head {
+		gap: 6px;
+	}
+	.modularity-frontend-editor-head .modularity-frontend-editor-tools {
+		gap: 2px;
+		padding-inline-end: 4px;
+	}
+	.modularity-frontend-editor-item .modularity-frontend-editor-tools {
+		width: 100%;
+		justify-content: space-between;
+	}
+	.modularity-frontend-editor-tools .modularity-frontend-editor-icon {
+		min-height: 40px;
+	}
+	.modularity-frontend-editor-item .modularity-frontend-editor-row {
+		gap: 4px;
+	}
 }
 .modularity-frontend-editor-tip {
-    pointer-events: none;
-    background: var(--modularity-frontend-editor-ink);
-    color: var(--modularity-frontend-editor-surface);
-    border: none;
-    font-size: 12px;
-    padding: 5px 9px;
-    border-radius: calc(var(--border-radius) * var(--base));
+	pointer-events: none;
+	background: var(--color--surface-contrast, CanvasText);
+	color: var(--color--surface, Canvas);
+	border: none;
+	font-size: 12px;
+	padding: 5px 9px;
+	border-radius: calc(var(--border-radius) * var(--base));
 }
-.modularity-frontend-editor-module { position: relative; }
+.modularity-frontend-editor-module {
+	position: relative;
+}
 .modularity-frontend-editor-inline svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
 }
-.modularity-frontend-editor-inline .modularity-frontend-editor-more svg { stroke-width: 3.5; }
+.modularity-frontend-editor-inline .modularity-frontend-editor-more svg {
+	stroke-width: 3.5;
+}
 .modularity-frontend-editor-inline {
-    position: absolute;
-    top: 0;
-    right: 4px;
-    transform: translateY(-45%);
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    max-width: 100%;
-    padding: 3px;
-    background: var(--modularity-frontend-editor-ink);
-    color: var(--modularity-frontend-editor-surface);
+	position: absolute;
+	top: 0;
+	right: 4px;
+	transform: translateY(-45%);
+	z-index: 4;
+	display: flex;
+	align-items: center;
+	max-width: 100%;
+	padding: 3px;
+	background: var(--color--surface-contrast, CanvasText);
+	color: var(--color--surface, Canvas);
 }
 @media (hover: hover) {
-    .modularity-frontend-editor-module:not(:hover, :focus-within) > .modularity-frontend-editor-inline { opacity: 0; pointer-events: none; }
+	.modularity-frontend-editor-module:not(:hover, :focus-within)
+		> .modularity-frontend-editor-inline {
+		opacity: 0;
+		pointer-events: none;
+	}
 }
 .modularity-frontend-editor-selected {
-    outline-offset: 4px;
-    border-radius: calc(var(--border-radius) * var(--base));
+	outline-offset: 4px;
+	border-radius: calc(var(--border-radius) * var(--base));
 }
 .modularity-frontend-editor-placeholder {
-    display: grid;
-    place-items: center;
-    align-self: start;
-    min-height: 84px;
-    padding: 14px;
-    box-sizing: border-box;
-    background: var(--modularity-frontend-editor-tint);
-    color: var(--modularity-frontend-editor-ink);
-    text-align: center;
-    font: 600 14px/1.4 var(--font-family-base);
-    outline-style: dashed;
+	display: grid;
+	place-items: center;
+	align-self: start;
+	min-height: 84px;
+	padding: 14px;
+	box-sizing: border-box;
+	background: color-mix(
+		in srgb,
+		var(--color--primary) 10%,
+		var(--color--surface, Canvas)
+	);
+	color: var(--color--surface-contrast, CanvasText);
+	text-align: center;
+	font: 600 14px / 1.4 var(--font-family-base);
+	outline-style: dashed;
 }
 .modularity-frontend-editor-dock button::before {
-    content: "";
-    width: 16px;
-    height: 14px;
-    border: 1.5px solid;
-    border-radius: 3px;
-    background: linear-gradient(currentColor, currentColor) 0 3px / 100% 1px no-repeat,
-        linear-gradient(currentColor, currentColor) 4px bottom / 1px calc(100% - 3px) no-repeat;
+	content: "";
+	width: 16px;
+	height: 14px;
+	border: 1.5px solid;
+	border-radius: 3px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 3px / 100% 1px no-repeat,
+		linear-gradient(currentColor, currentColor) 4px bottom / 1px
+		calc(100% - 3px) no-repeat;
 }
 .modularity-frontend-editor-map {
-    position: fixed;
-    inset: auto auto 74px 50%;
-    transform: translateX(-50%);
-    margin: 0;
-    width: min(530px, 100vw - 24px);
-    max-height: calc(100dvh - 96px);
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: 16px;
+	position: fixed;
+	inset: auto auto 74px 50%;
+	transform: translateX(-50%);
+	margin: 0;
+	width: min(530px, 100vw - 24px);
+	max-height: calc(100dvh - 96px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 16px;
 }
-.modularity-frontend-editor-map:popover-open, .modularity-frontend-editor-map-stack:not(:empty), .modularity-frontend-editor-map-side, .modularity-frontend-editor-map-center {
-    display: grid;
-    gap: 6px;
-    min-width: 0;
+.modularity-frontend-editor-map:popover-open,
+.modularity-frontend-editor-map-stack:not(:empty),
+.modularity-frontend-editor-map-side,
+.modularity-frontend-editor-map-center {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
 }
-.modularity-frontend-editor-map-stack:empty { display: none; }
-.modularity-frontend-editor-map .modularity-frontend-editor-row { justify-content: space-between; padding: 2px 4px 10px; }
-.modularity-frontend-editor-map-columns { display: flex; gap: 6px; min-width: 0; }
-.modularity-frontend-editor-map-side { flex: 1; grid-auto-rows: 1fr; }
-.modularity-frontend-editor-map-center { flex: 1.7; }
+.modularity-frontend-editor-map-stack:empty {
+	display: none;
+}
+.modularity-frontend-editor-map .modularity-frontend-editor-row {
+	justify-content: space-between;
+	padding: 2px 4px 10px;
+}
+.modularity-frontend-editor-map-columns {
+	display: flex;
+	gap: 6px;
+	min-width: 0;
+}
+.modularity-frontend-editor-map-side {
+	flex: 1;
+	grid-auto-rows: 1fr;
+}
+.modularity-frontend-editor-map-center {
+	flex: 1.7;
+}
 .modularity-frontend-editor-map-page {
-    display: grid;
-    place-content: center;
-    gap: 9px;
-    background: var(--color--surface-alt);
-    color: var(--modularity-frontend-editor-muted);
-    padding: 14px 10px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-    border-radius: calc(var(--modularity-frontend-editor-radius) * .625);
+	display: grid;
+	place-content: center;
+	gap: 9px;
+	background: var(--color--surface-alt);
+	color: var(--color--surface-contrast-muted);
+	padding: 14px 10px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+	border-radius: calc(var(--modularity-frontend-editor-border-radius) * 0.625);
 }
 .modularity-frontend-editor-map-page::after {
-    content: "";
-    height: 10px;
-    background: linear-gradient(var(--modularity-frontend-editor-line), var(--modularity-frontend-editor-line)) top / 100% 3px no-repeat,
-        linear-gradient(var(--modularity-frontend-editor-line), var(--modularity-frontend-editor-line)) bottom left / 65% 3px no-repeat;
+	content: "";
+	height: 10px;
+	background:
+		linear-gradient(var(--color--surface-border), var(--color--surface-border))
+		top / 100% 3px no-repeat,
+		linear-gradient(var(--color--surface-border), var(--color--surface-border))
+		bottom left / 65% 3px no-repeat;
 }
 .modularity-frontend-editor-map .modularity-frontend-editor-map-tile {
-    border: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-accent);
-    background: var(--modularity-frontend-editor-tint);
-    color: var(--modularity-frontend-editor-ink);
-    min-height: 42px;
-    min-width: 0;
-    justify-content: center;
-    text-align: center;
-    gap: 5px;
-    padding: 7px;
-    font-size: 13px;
-    font-weight: 500;
-    flex-wrap: wrap;
+	border: var(--modularity-frontend-editor-border-width) solid
+		var(--color--primary);
+	background: color-mix(
+		in srgb,
+		var(--color--primary) 10%,
+		var(--color--surface, Canvas)
+	);
+	color: var(--color--surface-contrast, CanvasText);
+	min-height: 42px;
+	min-width: 0;
+	justify-content: center;
+	text-align: center;
+	gap: 5px;
+	padding: 7px;
+	font-size: 13px;
+	font-weight: 500;
+	flex-wrap: wrap;
 }
-.modularity-frontend-editor-map .modularity-frontend-editor-map-empty { border: var(--modularity-frontend-editor-border) dashed var(--modularity-frontend-editor-muted); background: var(--modularity-frontend-editor-surface); color: var(--modularity-frontend-editor-ink); }
-.modularity-frontend-editor-map .modularity-frontend-editor-map-tile:is(:hover, :focus-visible) { background: var(--modularity-frontend-editor-accent); color: var(--color--primary-contrast); border-color: var(--modularity-frontend-editor-accent); }
-.modularity-frontend-editor-map-tile span { border-radius: 20px; background: var(--modularity-frontend-editor-surface); color: var(--modularity-frontend-editor-ink); padding: 1px 6px; font-size: 12px; }
-.modularity-frontend-editor-map small { padding: 8px 0 0; font-size: 12px; }
+.modularity-frontend-editor-map .modularity-frontend-editor-map-empty {
+	border: var(--modularity-frontend-editor-border-width) dashed
+		var(--color--surface-contrast-muted);
+	background: var(--color--surface, Canvas);
+	color: var(--color--surface-contrast, CanvasText);
+}
+.modularity-frontend-editor-map
+	.modularity-frontend-editor-map-tile:is(:hover, :focus-visible) {
+	background: var(--color--primary);
+	color: var(--color--primary-contrast);
+	border-color: var(--color--primary);
+}
+.modularity-frontend-editor-map-tile span {
+	border-radius: 20px;
+	background: var(--color--surface, Canvas);
+	color: var(--color--surface-contrast, CanvasText);
+	padding: 1px 6px;
+	font-size: 12px;
+}
+.modularity-frontend-editor-map small {
+	padding: 8px 0 0;
+	font-size: 12px;
+}
 @media (max-width: 440px) {
-    .modularity-frontend-editor-map { padding: 9px; }
-    .modularity-frontend-editor-map .modularity-frontend-editor-map-tile { font-size: 12px; padding: 5px 3px; hyphens: auto; }
-    .modularity-frontend-editor-map-center { flex: 1.25; }
+	.modularity-frontend-editor-map {
+		padding: 9px;
+	}
+	.modularity-frontend-editor-map .modularity-frontend-editor-map-tile {
+		font-size: 12px;
+		padding: 5px 3px;
+		hyphens: auto;
+	}
+	.modularity-frontend-editor-map-center {
+		flex: 1.25;
+	}
 }

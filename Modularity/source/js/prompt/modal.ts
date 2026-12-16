@@ -21,7 +21,10 @@ class Modal {
 			<div class="modularity-modal-header">
 				<strong id="modularity-modal-title"></strong>
 				<button type="button" class="modularity-modal-close" autofocus>
-					<span aria-hidden="true">×</span>
+					<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+						<path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+					</svg>
+					<span></span>
 				</button>
 			</div>
 			<div class="modularity-modal-wrapper">
@@ -65,7 +68,7 @@ class Modal {
 		frame.src = editorUrl.href;
 
 		const button = dialog.querySelector("button")!;
-		button.append(labels?.close ?? "Close");
+		button.querySelector("span")!.textContent = labels?.close ?? "Close";
 		button.addEventListener("click", () => this.close());
 		dialog.addEventListener("close", () => {
 			if (this.modalContainer === dialog) this.close();

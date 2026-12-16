@@ -69,8 +69,10 @@ dialog#modularity-modal {
         color: inherit;
         background: transparent;
         font: inherit;
+        line-height: 20px;
 
-        span { font-size: 20px; line-height: 24px; }
+        svg { display: block; flex: none; }
+        span { line-height: inherit; }
         &:hover { background: var(--color--surface-alt, #f0f0f1); }
         &:focus-visible {
             outline: 2px solid var(--color--focus, var(--color-focus-outline, var(--wp-admin-theme-color, #2271b1)));
