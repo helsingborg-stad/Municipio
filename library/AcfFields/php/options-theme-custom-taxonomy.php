@@ -27,12 +27,12 @@ if (function_exists('acf_add_local_field_group')) {
                 'rows_per_page' => 20,
                 'sub_fields' => array(
                     0 => array(
-                        'key' => 'field_56c5e5d43eb50',
-                        'label' => __('Label', 'municipio'),
-                        'name' => 'label',
+                        'key' => 'field_6942d3f1a4c49',
+                        'label' => __('Taxonomy slug', 'municipio'),
+                        'name' => 'taxonomy_slug',
                         'aria-label' => '',
                         'type' => 'text',
-                        'instructions' => __('<span style="color: #ff0000;">Once you have published a post type the name cannot be changed!</span>', 'municipio'),
+                        'instructions' => '',
                         'required' => 1,
                         'conditional_logic' => 0,
                         'wrapper' => array(
@@ -50,6 +50,29 @@ if (function_exists('acf_add_local_field_group')) {
                         'parent_repeater' => 'field_56c5e243a1c79',
                     ),
                     1 => array(
+                        'key' => 'field_56c5e5d43eb50',
+                        'label' => __('Display name', 'municipio'),
+                        'name' => 'label',
+                        'aria-label' => '',
+                        'type' => 'text',
+                        'instructions' => '',
+                        'required' => 0,
+                        'conditional_logic' => 0,
+                        'wrapper' => array(
+                            'width' => 50,
+                            'class' => '',
+                            'id' => '',
+                        ),
+                        'default_value' => '',
+                        'maxlength' => '',
+                        'placeholder' => '',
+                        'prepend' => '',
+                        'append' => '',
+                        'readonly' => 0,
+                        'disabled' => 0,
+                        'parent_repeater' => 'field_56c5e243a1c79',
+                    ),
+                    2 => array(
                         'key' => 'field_56c5e580621be',
                         'label' => __('Permalänk', 'municipio'),
                         'name' => 'slug',
@@ -70,7 +93,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'append' => '',
                         'parent_repeater' => 'field_56c5e243a1c79',
                     ),
-                    2 => array(
+                    3 => array(
                         'key' => 'field_652e1f271c4e6',
                         'label' => __('API Source URL', 'municipio'),
                         'name' => 'api_source_url',
@@ -88,7 +111,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'placeholder' => '',
                         'parent_repeater' => 'field_56c5e243a1c79',
                     ),
-                    3 => array(
+                    4 => array(
                         'key' => 'field_56c5e44ea1c7d',
                         'label' => __('Type of taxonomy', 'municipio'),
                         'name' => 'hierarchical',
@@ -114,7 +137,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'return_format' => 'value',
                         'parent_repeater' => 'field_56c5e243a1c79',
                     ),
-                    4 => array(
+                    5 => array(
                         'key' => 'field_56c5e67222b8b',
                         'label' => __('Connect to post type(s)', 'municipio'),
                         'name' => 'connected_post_types',
@@ -142,7 +165,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'readonly' => 0,
                         'parent_repeater' => 'field_56c5e243a1c79',
                     ),
-                    5 => array(
+                    6 => array(
                         'key' => 'field_56c5e2c4a1c7a',
                         'label' => __('Offentlig', 'municipio'),
                         'name' => 'public',
@@ -163,7 +186,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'ui_off_text' => '',
                         'parent_repeater' => 'field_56c5e243a1c79',
                     ),
-                    6 => array(
+                    7 => array(
                         'key' => 'field_56c5e2d3a1c7b',
                         'label' => __('Admin user interface', 'municipio'),
                         'name' => 'show_ui',

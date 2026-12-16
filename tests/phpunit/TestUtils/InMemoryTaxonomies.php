@@ -20,6 +20,7 @@ final class InMemoryTaxonomies
         $this->definitions = new TaxonomyDefinitions(
             new FakeWpService([
                 'sanitizeTitle' => static fn (string $title): string => str_replace(' ', '-', strtolower(trim($title))),
+                'sanitizeTextField' => static fn (string $text): string => trim($text),
                 'wpSlash'       => static fn ($value) => $value,
             ]),
             new FakeAcfService([

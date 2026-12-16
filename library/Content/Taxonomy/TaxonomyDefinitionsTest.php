@@ -35,14 +35,15 @@ class TaxonomyDefinitionsTest extends TestCase
         $this->assertSame(['area', 'unused'], array_keys($definitions->getUnconnected('page')));
     }
 
-    #[TestDox('changing a shared taxonomy keeps its label and other post types')]
+    #[TestDox('changing a shared taxonomy keeps its slug and other post types')]
     public function testChangeShared(): void
     {
         $list = InMemoryTaxonomies::create(self::ROWS);
 
-        $list->definitions->saveConnected('page', [['label' => 'TAGG', 'slug' => 'new', 'public' => '1', 'connected_post_types' => ['x']]]);
+        $list->definitions->saveConnected('page', [['taxonomy_slug' => 'tagg', 'label' => ' Tags ', 'slug' => 'new', 'public' => '1', 'connected_post_types' => ['x']]]);
 
-        $this->assertSame(['label' => 'Tagg', 'slug' => 'new', 'public' => '1', 'connected_post_types' => ['news', 'page']], $list->rows[0]);
+        $this->assertEquals(['taxonomy_slug' => 'tagg', 'label' => 'Tags', 'slug' => 'new', 'public' => '1', 'connected_post_types' => ['news', 'page']], $list->rows[0]);
+        $this->assertSame('Tags', $list->definitions->getAll()['tagg']['label'], 'The key stays the same with a new display name.');
         $this->assertCount(3, $list->rows);
     }
 
@@ -51,9 +52,10 @@ class TaxonomyDefinitionsTest extends TestCase
     {
         $list = InMemoryTaxonomies::create([]);
 
-        $list->definitions->saveConnected('page', [['label' => ' New ', 'slug' => 'new'], ['label' => '']]);
+        $list->definitions->saveConnected('page', [['taxonomy_slug' => 'My New', 'label' => '', 'slug' => 'new'], ['label' => 'No slug']]);
 
-        $this->assertSame([['label' => 'New', 'connected_post_types' => ['page'], 'slug' => 'new']], $list->rows);
+        $this->assertEquals([['taxonomy_slug' => 'my-new', 'label' => '', 'connected_post_types' => ['page'], 'slug' => 'new']], $list->rows);
+        $this->assertSame('my-new', TaxonomyDefinitions::getDisplayName($list->rows[0]));
     }
 
     #[TestDox('a removed taxonomy is disconnected if other post types use it, and deleted otherwise')]
@@ -75,5 +77,17 @@ class TaxonomyDefinitionsTest extends TestCase
         $list->definitions->connect('page', ['unused', 'area', 'unknown']);
 
         $this->assertSame([['news', 'page'], ['news', 'page'], ['page']], array_column($list->rows, 'connected_post_types'));
+    }
+
+    #[TestDox('the key is made from the label until a slug is stored')]
+    public function testKey(): void
+    {
+        $list = InMemoryTaxonomies::create([
+            ['label' => 'Old one'],
+            ['label' => 'Renamed', 'taxonomy_slug' => 'original'],
+        ]);
+
+        $this->assertSame(['old-one', 'original'], array_keys($list->definitions->getAll()));
+        $this->assertSame('Old one', TaxonomyDefinitions::getDisplayName($list->definitions->getAll()['old-one']));
     }
 }

@@ -9,6 +9,8 @@ use Municipio\Helper\WpService;
 
 class CustomTaxonomy
 {
+    private TaxonomyDefinitions $taxonomies;
+
     public function __construct()
     {
         //Registration of Custom Post Types
@@ -19,10 +21,9 @@ class CustomTaxonomy
             return sanitize_title($value, $value);
         }, 10, 3);
 
-        (new PostTypeTaxonomiesTab(
-            new TaxonomyDefinitions(WpService::get(), AcfService::get()),
-            WpService::get()
-        ))->addHooks();
+        $this->taxonomies = new TaxonomyDefinitions(WpService::get(), AcfService::get());
+
+        (new PostTypeTaxonomiesTab($this->taxonomies, WpService::get()))->addHooks();
     }
 
     /**
@@ -31,18 +32,16 @@ class CustomTaxonomy
      */
     public function registerTaxonomy()
     {
-        $type_definitions = self::getTypeDefinitions();
-
-        foreach ($type_definitions as $type_definition_key => $type_definition) {
+        foreach ($this->taxonomies->getAll() as $taxonomy => $type_definition) {
             $rewrite = !empty($type_definition['slug'])
             ? ['slug' => $type_definition['slug']]
             : [];
 
             register_taxonomy(
-                sanitize_title($type_definition['label']),
+                $taxonomy,
                 $type_definition['connected_post_types'],
                 array(
-                    'label'             => $type_definition['label'],
+                    'label'             => TaxonomyDefinitions::getDisplayName($type_definition),
                     'rewrite'           => $rewrite,
                     'hierarchical'      => (bool) $type_definition['hierarchical'],
                     'show_admin_column' => (bool) $type_definition['show_ui'],

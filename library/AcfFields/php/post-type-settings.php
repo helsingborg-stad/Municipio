@@ -450,7 +450,7 @@ if (function_exists('acf_add_local_field_group')) {
                 'max' => 0,
                 'layout' => 'block',
                 'button_label' => __('Add taxonomy', 'municipio'),
-                'collapsed' => 'field_6942d3f1a4c42',
+                'collapsed' => 'field_6942d3f1a4c4a',
                 'rows_per_page' => 20,
                 'sub_fields' => array(
                     0 => array(
@@ -473,16 +473,16 @@ if (function_exists('acf_add_local_field_group')) {
                         'parent_repeater' => 'field_6942d3f1a4c41',
                     ),
                     1 => array(
-                        'key' => 'field_6942d3f1a4c42',
-                        'label' => __('Label', 'municipio'),
-                        'name' => 'label',
+                        'key' => 'field_6942d3f1a4c4a',
+                        'label' => __('Taxonomy slug', 'municipio'),
+                        'name' => 'taxonomy_slug',
                         'aria-label' => '',
                         'type' => 'text',
-                        'instructions' => __('Cannot be changed once saved.', 'municipio'),
+                        'instructions' => __('Identifies the taxonomy, in lowercase letters, numbers and dashes. Cannot be changed once saved.', 'municipio'),
                         'required' => 1,
                         'conditional_logic' => 0,
                         'wrapper' => array(
-                            'width' => '50',
+                            'width' => '33',
                             'class' => '',
                             'id' => '',
                         ),
@@ -497,6 +497,30 @@ if (function_exists('acf_add_local_field_group')) {
                         'allow_in_bindings' => 0,
                     ),
                     2 => array(
+                        'key' => 'field_6942d3f1a4c42',
+                        'label' => __('Display name', 'municipio'),
+                        'name' => 'label',
+                        'aria-label' => '',
+                        'type' => 'text',
+                        'instructions' => __('Optional. Name shown to visitors and editors. Leave empty to use the taxonomy slug.', 'municipio'),
+                        'required' => 0,
+                        'conditional_logic' => 0,
+                        'wrapper' => array(
+                            'width' => '33',
+                            'class' => '',
+                            'id' => '',
+                        ),
+                        'default_value' => '',
+                        'maxlength' => '',
+                        'placeholder' => '',
+                        'prepend' => '',
+                        'append' => '',
+                        'readonly' => 0,
+                        'disabled' => 0,
+                        'parent_repeater' => 'field_6942d3f1a4c41',
+                        'allow_in_bindings' => 0,
+                    ),
+                    3 => array(
                         'key' => 'field_6942d3f1a4c43',
                         'label' => __('Permalänk', 'municipio'),
                         'name' => 'slug',
@@ -506,7 +530,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'required' => 0,
                         'conditional_logic' => 0,
                         'wrapper' => array(
-                            'width' => '50',
+                            'width' => '33',
                             'class' => '',
                             'id' => '',
                         ),
@@ -518,7 +542,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'parent_repeater' => 'field_6942d3f1a4c41',
                         'allow_in_bindings' => 0,
                     ),
-                    3 => array(
+                    4 => array(
                         'key' => 'field_6942d3f1a4c44',
                         'label' => __('Type of taxonomy', 'municipio'),
                         'name' => 'hierarchical',
@@ -545,7 +569,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'parent_repeater' => 'field_6942d3f1a4c41',
                         'allow_in_bindings' => 0,
                     ),
-                    4 => array(
+                    5 => array(
                         'key' => 'field_6942d3f1a4c45',
                         'label' => __('Offentlig', 'municipio'),
                         'name' => 'public',
@@ -567,7 +591,7 @@ if (function_exists('acf_add_local_field_group')) {
                         'parent_repeater' => 'field_6942d3f1a4c41',
                         'allow_in_bindings' => 0,
                     ),
-                    5 => array(
+                    6 => array(
                         'key' => 'field_6942d3f1a4c46',
                         'label' => __('Admin user interface', 'municipio'),
                         'name' => 'show_ui',

@@ -6,6 +6,7 @@ namespace Municipio\Content\Taxonomy;
 
 use AcfService\Contracts\GetField;
 use AcfService\Contracts\UpdateField;
+use WpService\Contracts\SanitizeTextField;
 use WpService\Contracts\SanitizeTitle;
 use WpService\Contracts\WpSlash;
 
@@ -21,15 +22,21 @@ class TaxonomyDefinitions
     /**
      * The details that can be changed after a taxonomy has been added.
      */
-    private const EDITABLE = ['slug', 'hierarchical', 'public', 'show_ui'];
+    private const EDITABLE = ['label', 'slug', 'hierarchical', 'public', 'show_ui'];
+
+    /**
+     * The key a taxonomy is registered with. It is missing for taxonomies that were added when
+     * their key was made from their label, and have not been saved since.
+     */
+    public const SLUG = 'taxonomy_slug';
 
     /**
      * Constructor.
      *
-     * @param SanitizeTitle&WpSlash $wpService
+     * @param SanitizeTitle&SanitizeTextField&WpSlash $wpService
      * @param GetField&UpdateField $acfService
      */
-    public function __construct(private SanitizeTitle&WpSlash $wpService, private GetField&UpdateField $acfService)
+    public function __construct(private SanitizeTitle&SanitizeTextField&WpSlash $wpService, private GetField&UpdateField $acfService)
     {
     }
 
@@ -46,8 +53,9 @@ class TaxonomyDefinitions
         foreach (is_array($rows) ? $rows : [] as $row) {
             $postTypes                   = $row['connected_post_types'] ?? [];
             $row['connected_post_types'] = is_array($postTypes) ? array_values($postTypes) : [];
+            $row[self::SLUG]             = $this->getKey((string) (($row[self::SLUG] ?? '') ?: ($row['label'] ?? '')));
 
-            $taxonomies[$this->getKey((string) ($row['label'] ?? ''))] = $row;
+            $taxonomies[$row[self::SLUG]] = $row;
         }
 
         unset($taxonomies['']);
@@ -76,11 +84,23 @@ class TaxonomyDefinitions
     }
 
     /**
-     * Gets the key that a taxonomy with a label is registered with.
+     * Makes the key of a taxonomy from a slug or label. Applying it to a key returns the same key.
      */
-    public function getKey(string $label): string
+    public function getKey(string $slugOrLabel): string
     {
-        return $this->wpService->sanitizeTitle($label);
+        return $this->wpService->sanitizeTitle($slugOrLabel);
+    }
+
+    /**
+     * Gets the name of a taxonomy that is shown to visitors and editors.
+     *
+     * @param array<string, mixed> $taxonomy The taxonomy.
+     */
+    public static function getDisplayName(array $taxonomy): string
+    {
+        $label = trim((string) ($taxonomy['label'] ?? ''));
+
+        return $label !== '' ? $label : (string) ($taxonomy[self::SLUG] ?? '');
     }
 
     /**
@@ -98,14 +118,17 @@ class TaxonomyDefinitions
         $saved      = [];
 
         foreach ($rows as $row) {
-            $label = trim((string) ($row['label'] ?? ''));
-            $key   = $this->getKey($label);
+            $key = $this->getKey((string) ($row[self::SLUG] ?? ''));
 
             if ($key === '') {
                 continue;
             }
 
-            $taxonomy         = $taxonomies[$key] ?? ['label' => $label, 'connected_post_types' => []];
+            if (isset($row['label'])) {
+                $row['label'] = $this->wpService->sanitizeTextField((string) $row['label']);
+            }
+
+            $taxonomy         = $taxonomies[$key] ?? [self::SLUG => $key, 'connected_post_types' => []];
             $taxonomies[$key] = $this->addPostType(
                 array_merge($taxonomy, array_intersect_key($row, array_flip(self::EDITABLE))),
                 $postType

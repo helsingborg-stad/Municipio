@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T10:56:43+00:00\n"
+"POT-Creation-Date: 2026-12-16T11:04:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: municipio\n"
@@ -315,8 +315,6 @@ msgstr ""
 #: library/AcfFields/php/a11y-statement.php:213
 #: library/AcfFields/php/block-button.php:24
 #: library/AcfFields/php/options-app-settings.php:95
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:31
-#: library/AcfFields/php/post-type-settings.php:477
 #: library/AcfFields/php/search-index-settings.php:155
 #: library/Theme/Icon.php:2141
 msgid "Label"
@@ -1829,68 +1827,75 @@ msgstr ""
 msgid "Add taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:35
-msgid "<span style=\"color: #ff0000;\">Once you have published a post type the name cannot be changed!</span>"
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:31
+#: library/AcfFields/php/post-type-settings.php:477
+msgid "Taxonomy slug"
 msgstr ""
 
 #: library/AcfFields/php/options-theme-custom-taxonomy.php:54
-#: library/AcfFields/php/post-type-settings.php:211
+#: library/AcfFields/php/post-type-settings.php:190
 #: library/AcfFields/php/post-type-settings.php:501
+msgid "Display name"
+msgstr ""
+
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:77
+#: library/AcfFields/php/post-type-settings.php:211
+#: library/AcfFields/php/post-type-settings.php:525
 msgid "Permalänk"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:58
-#: library/AcfFields/php/post-type-settings.php:505
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:81
+#: library/AcfFields/php/post-type-settings.php:529
 msgid "Only applies if you enable the option to publish your taxonomy."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:75
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:98
 msgid "API Source URL"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:79
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:102
 msgid "API Source for the taxonomy. If this is supplied and responds with a WordPress REST API endpoint for a taxonomy collection; the terms for this taxonomy will be served from the supplied endpoint."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:93
-#: library/AcfFields/php/post-type-settings.php:523
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:116
+#: library/AcfFields/php/post-type-settings.php:547
 msgid "Type of taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:107
-#: library/AcfFields/php/post-type-settings.php:537
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:130
+#: library/AcfFields/php/post-type-settings.php:561
 #: library/Customizer/PanelsRegistry.php:319
 msgid "Tags"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:108
-#: library/AcfFields/php/post-type-settings.php:538
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:131
+#: library/AcfFields/php/post-type-settings.php:562
 #: Modularity/source/php/AcfFields/php/mod-wpwidget.php:15
 #: Modularity/source/php/AcfFields/php/mod-wpwidget.php:511
 msgid "Kategorier"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:119
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:142
 msgid "Connect to post type(s)"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:147
-#: library/AcfFields/php/post-type-settings.php:550
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:170
+#: library/AcfFields/php/post-type-settings.php:574
 msgid "Offentlig"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:160
-#: library/AcfFields/php/post-type-settings.php:563
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:183
+#: library/AcfFields/php/post-type-settings.php:587
 msgid "Enable visitors to browse this taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:168
-#: library/AcfFields/php/post-type-settings.php:572
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:191
+#: library/AcfFields/php/post-type-settings.php:596
 msgid "Admin user interface"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:181
-#: library/AcfFields/php/post-type-settings.php:585
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:204
+#: library/AcfFields/php/post-type-settings.php:609
 msgid "Enable administration UI"
 msgstr ""
 
@@ -2371,10 +2376,6 @@ msgstr ""
 msgid "Post type"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:190
-msgid "Display name"
-msgstr ""
-
 #: library/AcfFields/php/post-type-settings.php:194
 msgid "Optional. Name shown to visitors and editors, for example in breadcrumbs, page titles and the admin menu. Leave empty to use the post type slug. Can be changed at any time without affecting existing posts."
 msgstr ""
@@ -2527,38 +2528,42 @@ msgid "The categories and tags that the posts can have."
 msgstr ""
 
 #: library/AcfFields/php/post-type-settings.php:481
-msgid "Cannot be changed once saved."
+msgid "Identifies the taxonomy, in lowercase letters, numbers and dashes. Cannot be changed once saved."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:597
+#: library/AcfFields/php/post-type-settings.php:505
+msgid "Optional. Name shown to visitors and editors. Leave empty to use the taxonomy slug."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:621
 msgid "Connect existing taxonomies"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:601
+#: library/AcfFields/php/post-type-settings.php:625
 msgid "Taxonomies that have already been added. They are shown above, with their details, after saving."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:625
+#: library/AcfFields/php/post-type-settings.php:649
 msgid "Import"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:650
+#: library/AcfFields/php/post-type-settings.php:674
 msgid "Source type"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:654
+#: library/AcfFields/php/post-type-settings.php:678
 msgid "Import the posts from an external source. Only administrators can edit imported posts."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:670
+#: library/AcfFields/php/post-type-settings.php:694
 msgid "json"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:671
+#: library/AcfFields/php/post-type-settings.php:695
 msgid "typesense"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:680
+#: library/AcfFields/php/post-type-settings.php:704
 #: library/Admin/Acf/PaletteColorChoices.php:62
 #: library/Admin/Acf/PaletteColorChoicesTest.php:30
 #: library/Api/Pdf/PdfGenerator.php:473
@@ -2572,54 +2577,54 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:688
+#: library/AcfFields/php/post-type-settings.php:712
 msgid "Automatic import schedule"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:692
+#: library/AcfFields/php/post-type-settings.php:716
 msgid "How often the posts are imported. They can also be imported from the list of posts."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:728
+#: library/AcfFields/php/post-type-settings.php:752
 msgid "File path"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:761
+#: library/AcfFields/php/post-type-settings.php:785
 msgid "Protocol"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:786
+#: library/AcfFields/php/post-type-settings.php:810
 msgid "https"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:787
+#: library/AcfFields/php/post-type-settings.php:811
 msgid "http"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:804
+#: library/AcfFields/php/post-type-settings.php:828
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:837
+#: library/AcfFields/php/post-type-settings.php:861
 msgid "Port"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:870
+#: library/AcfFields/php/post-type-settings.php:894
 #: library/Customizer/Sections/Archive.php:460
 #: assets/dist/blocks/js/blocks.js:1
 msgid "Collection"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:903
+#: library/AcfFields/php/post-type-settings.php:927
 msgid "API key"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:936
+#: library/AcfFields/php/post-type-settings.php:960
 msgid "Filter rules"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:940
+#: library/AcfFields/php/post-type-settings.php:964
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr ""
 
@@ -3669,39 +3674,39 @@ msgstr ""
 msgid "No %s found in trash"
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:123
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:124
 #, php-format
 msgid "The taxonomy \"%s\" is added more than once."
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:125
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:126
 #, php-format
 msgid "The taxonomy \"%s\" already exists. Use \"Connect existing taxonomies\" to use it for this post type."
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:128
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:129
 #, php-format
-msgid "The label \"%s\" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin."
+msgid "The slug \"%s\" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin."
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:245
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:248
 msgid "Only used by this post type. Removing it here deletes the taxonomy, but its terms are kept in the database."
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:254
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:257
 #, php-format
 msgid "Also used by: %s."
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:257
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:260
 msgid "Changes here apply to them too. Removing it here only disconnects it from this post type."
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:272
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:275
 msgid "not used"
 msgstr ""
 
-#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:273
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:276
 #, php-format
 msgid "used by: %s"
 msgstr ""

@@ -21,18 +21,19 @@ use WpService\Contracts\WpUnslash;
  */
 class PostTypeTaxonomiesTab implements Hookable
 {
-    public const LABEL_FIELD_KEY   = 'field_6942d3f1a4c42';
+    public const SLUG_FIELD_KEY    = 'field_6942d3f1a4c4a';
     public const USED_BY_FIELD_KEY = 'field_6942d3f1a4c47';
 
     /**
      * The fields of a row, by the name of the detail in the list of taxonomies.
      */
     public const ROW_FIELDS = [
-        'label'        => self::LABEL_FIELD_KEY,
-        'slug'         => 'field_6942d3f1a4c43',
-        'hierarchical' => 'field_6942d3f1a4c44',
-        'public'       => 'field_6942d3f1a4c45',
-        'show_ui'      => 'field_6942d3f1a4c46',
+        'taxonomy_slug' => self::SLUG_FIELD_KEY,
+        'label'         => 'field_6942d3f1a4c42',
+        'slug'          => 'field_6942d3f1a4c43',
+        'hierarchical'  => 'field_6942d3f1a4c44',
+        'public'        => 'field_6942d3f1a4c45',
+        'show_ui'       => 'field_6942d3f1a4c46',
     ];
 
     /**
@@ -63,7 +64,7 @@ class PostTypeTaxonomiesTab implements Hookable
         $this->wpService->addFilter("acf/validate_value/key={$listKey}", [$this, 'validateRows'], 10, 2);
         $this->wpService->addFilter('acf/pre_update_value', [$this, 'save'], 10, 4);
         $this->wpService->addFilter('acf/pre_render_fields', [$this, 'addChoices'], 10, 2);
-        $this->wpService->addFilter('acf/prepare_field/key=' . self::LABEL_FIELD_KEY, [$this, 'lockSavedLabel']);
+        $this->wpService->addFilter('acf/prepare_field/key=' . self::SLUG_FIELD_KEY, [$this, 'lockSavedSlug']);
         $this->wpService->addFilter('acf/prepare_field/key=' . self::USED_BY_FIELD_KEY, [$this, 'showUsedBy']);
     }
 
@@ -117,20 +118,26 @@ class PostTypeTaxonomiesTab implements Hookable
         $submitted = [];
 
         foreach ($this->getRows($value) as $row) {
-            $label = (string) ($row['label'] ?? '');
-            $key   = $this->taxonomies->getKey($label);
+            $slug  = (string) ($row[TaxonomyDefinitions::SLUG] ?? '');
+            $key   = $this->taxonomies->getKey($slug);
+
+            // ACF stops an empty slug, since the field is required.
+            if ($slug === '') {
+                continue;
+            }
+
             $error = match (true) {
                 isset($submitted[$key])  => $this->wpService->__('The taxonomy "%s" is added more than once.', 'municipio'),
                 isset($connected[$key])  => null,
                 isset($all[$key])        => $this->wpService->__('The taxonomy "%s" already exists. Use "Connect existing taxonomies" to use it for this post type.', 'municipio'),
                 $key === '',
                 strlen($key) > self::KEY_MAX_LENGTH,
-                $this->wpService->taxonomyExists($key) => $this->wpService->__('The label "%s" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin.', 'municipio'),
+                $this->wpService->taxonomyExists($key) => $this->wpService->__('The slug "%s" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin.', 'municipio'),
                 default                  => null,
             };
 
             if ($error !== null) {
-                return sprintf($error, $this->wpService->escHtml($label));
+                return sprintf($error, $this->wpService->escHtml($slug));
             }
 
             $submitted[$key] = true;
@@ -199,15 +206,17 @@ class PostTypeTaxonomiesTab implements Hookable
     }
 
     /**
-     * Makes the label of a saved taxonomy read-only, since its key is made from it.
+     * Makes the slug of a saved taxonomy read-only, since it decides which terms belong to it.
      *
      * @param array|false $field The field, or false if it is hidden.
      * @return array|false
      */
-    public function lockSavedLabel($field)
+    public function lockSavedSlug($field)
     {
         if (is_array($field) && !empty($field['value'])) {
             $field['readonly'] = 1;
+        } elseif (is_array($field)) {
+            $field['maxlength'] = self::KEY_MAX_LENGTH;
         }
 
         return $field;
@@ -272,7 +281,7 @@ class PostTypeTaxonomiesTab implements Hookable
             ? $this->wpService->__('not used', 'municipio')
             : sprintf($this->wpService->__('used by: %s', 'municipio'), $this->getPostTypeNames($taxonomy['connected_post_types']));
 
-        return "{$taxonomy['label']} ({$usedBy})";
+        return TaxonomyDefinitions::getDisplayName($taxonomy) . " ({$usedBy})";
     }
 
     /**

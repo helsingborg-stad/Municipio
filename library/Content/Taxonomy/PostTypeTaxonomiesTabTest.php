@@ -12,7 +12,8 @@ use WpService\Implementations\FakeWpService;
 
 class PostTypeTaxonomiesTabTest extends TestCase
 {
-    private const LABEL    = PostTypeTaxonomiesTab::LABEL_FIELD_KEY;
+    private const KEY      = PostTypeTaxonomiesTab::SLUG_FIELD_KEY;
+    private const LABEL    = PostTypeTaxonomiesTab::ROW_FIELDS['label'];
     private const SLUG     = PostTypeTaxonomiesTab::ROW_FIELDS['slug'];
     private const USED_BY  = PostTypeTaxonomiesTab::USED_BY_FIELD_KEY;
     private const LIST_KEY = PostTypeSettingsFields::TAXONOMY_FIELDS['taxonomies'];
@@ -39,6 +40,7 @@ class PostTypeTaxonomiesTabTest extends TestCase
     {
         $rows = $this->tab()->loadRows(false, 'mun_post_type_news');
 
+        $this->assertSame(['tagg', 'area'], array_column($rows, self::KEY));
         $this->assertSame(['Tagg', 'Area'], array_column($rows, self::LABEL));
         $this->assertStringContainsString('Also used by: Pages, gone.', $rows[0][self::USED_BY]);
         $this->assertStringContainsString('only disconnects', $rows[0][self::USED_BY]);
@@ -49,10 +51,10 @@ class PostTypeTaxonomiesTabTest extends TestCase
     #[TestDox('rows are saved to the shared list, and not to the post type')]
     public function testSaveRows(): void
     {
-        $value = ['row-0' => [self::LABEL => 'Tagg', self::SLUG => 'new'], 'acfcloneindex' => [self::LABEL => 'Clone']];
+        $value = ['row-0' => [self::KEY => 'tagg', self::LABEL => 'Tags', self::SLUG => 'new'], 'acfcloneindex' => [self::KEY => 'Clone']];
 
         $this->assertTrue($this->tab()->save(null, $value, 'mun_post_type_news', ['key' => self::LIST_KEY]));
-        $this->assertSame(['Tagg', 'Unused'], array_column($this->list->rows, 'label'));
+        $this->assertSame(['Tags', 'Unused'], array_column($this->list->rows, 'label'));
         $this->assertSame('new', $this->list->rows[0]['slug']);
     }
 
@@ -91,9 +93,10 @@ class PostTypeTaxonomiesTabTest extends TestCase
     public function testValidation(): void
     {
         $_POST['_acf_post_id'] = 'mun_post_type_page';
-        $validate              = fn (string ...$labels) => $this->tab()->validateRows(true, array_map(fn ($label) => [self::LABEL => $label], $labels));
+        $validate              = fn (string ...$labels) => $this->tab()->validateRows(true, array_map(fn ($label) => [self::KEY => $label], $labels));
 
         $this->assertTrue($validate('Tagg', 'New'));
+        $this->assertTrue($validate('', ''), 'ACF stops an empty slug.');
         $this->assertStringContainsString('more than once', $validate('New', 'new'));
         $this->assertStringContainsString('"Area" already exists', $validate('Area'));
         $this->assertStringContainsString('cannot be used', $validate('Category'));
@@ -101,11 +104,11 @@ class PostTypeTaxonomiesTabTest extends TestCase
         $this->assertTrue($this->tab()->validateRows(true, ''));
     }
 
-    #[TestDox('the label of a saved taxonomy is locked, and a new row has no notice')]
+    #[TestDox('the slug of a saved taxonomy is locked, and a new row has no notice')]
     public function testPreparedFields(): void
     {
-        $this->assertSame(1, $this->tab()->lockSavedLabel(['value' => 'Tagg'])['readonly']);
-        $this->assertArrayNotHasKey('readonly', $this->tab()->lockSavedLabel(['value' => '']));
+        $this->assertSame(1, $this->tab()->lockSavedSlug(['value' => 'Tagg'])['readonly']);
+        $this->assertArrayNotHasKey('readonly', $this->tab()->lockSavedSlug(['value' => '']));
         $this->assertSame('Notice', $this->tab()->showUsedBy(['value' => 'Notice'])['message']);
         $this->assertFalse($this->tab()->showUsedBy(['value' => '']));
     }
