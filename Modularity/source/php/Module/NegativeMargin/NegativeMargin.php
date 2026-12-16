@@ -22,9 +22,7 @@ class NegativeMargin extends \Modularity\Module
 
         return [
             'amount' => $this->normalizeAmount($fields['negative_margin_amount'] ?? 4),
-            // Separate flag, since view data turns an amount of 0 into null.
-            'hasSmallScreenAmount' => !empty($fields['negative_margin_has_small_screen_amount']),
-            'smallScreenAmount' => $this->normalizeAmount($fields['negative_margin_small_screen_amount'] ?? 0),
+            'disableOnSmallScreens' => !empty($fields['negative_margin_disable_on_small_screens']),
         ];
     }
 
@@ -36,8 +34,8 @@ class NegativeMargin extends \Modularity\Module
         $amount = $this->normalizeAmount($this->data['amount'] ?? 4);
         $classes = ['modularity-negative-margin--' . $amount];
 
-        if (!empty($this->data['hasSmallScreenAmount'])) {
-            $classes[] = 'modularity-negative-margin--small-screen-' . $this->normalizeAmount($this->data['smallScreenAmount'] ?? 0);
+        if (!empty($this->data['disableOnSmallScreens'])) {
+            $classes[] = 'modularity-negative-margin--disabled-on-small-screens';
         }
 
         return $classes;

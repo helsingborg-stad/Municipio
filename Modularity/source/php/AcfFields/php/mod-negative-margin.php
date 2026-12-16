@@ -28,11 +28,11 @@ if (function_exists('acf_add_local_field_group')) {
                 'append' => '',
             ],
             1 => [
-                'key' => 'field_mod_negative_margin_has_small_screen_amount',
-                'label' => __('Different amount on small screens', 'municipio'),
-                'name' => 'negative_margin_has_small_screen_amount',
+                'key' => 'field_mod_negative_margin_disable_on_small_screens',
+                'label' => __('Turn off on small screens', 'municipio'),
+                'name' => 'negative_margin_disable_on_small_screens',
                 'type' => 'true_false',
-                'instructions' => __('Use a different negative margin on small screens.', 'municipio'),
+                'instructions' => __('Below 896 pixels, the following content is placed below instead of overlapping.', 'municipio'),
                 'required' => 0,
                 'conditional_logic' => 0,
                 'wrapper' => [
@@ -45,34 +45,6 @@ if (function_exists('acf_add_local_field_group')) {
                 'ui_on_text' => '',
                 'ui_off_text' => '',
                 'ui' => 1,
-            ],
-            2 => [
-                'key' => 'field_mod_negative_margin_small_screen_amount',
-                'label' => __('Amount of negative margin on small screens', 'municipio'),
-                'name' => 'negative_margin_small_screen_amount',
-                'type' => 'range',
-                'instructions' => __('Used on small screens, below 896 pixels. Set to 0 to place the following content below instead of overlapping.', 'municipio'),
-                'required' => 0,
-                'conditional_logic' => [
-                    0 => [
-                        0 => [
-                            'field' => 'field_mod_negative_margin_has_small_screen_amount',
-                            'operator' => '==',
-                            'value' => '1',
-                        ],
-                    ],
-                ],
-                'wrapper' => [
-                    'width' => '',
-                    'class' => '',
-                    'id' => '',
-                ],
-                'default_value' => 0,
-                'min' => 0,
-                'max' => 24,
-                'step' => 2,
-                'prepend' => '',
-                'append' => '',
             ],
         ],
         'location' => [

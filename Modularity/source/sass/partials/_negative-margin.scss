@@ -14,12 +14,10 @@
   }
 }
 
-// Optional amount for small screens, overriding the amount above.
+// Optionally place the following content below instead of overlapping on small screens.
 @include mq.mq($until: md) {
-  @for $amount from 0 through 24 {
-    body:not(.wp-admin) .modularity-negative-margin--small-screen-#{$amount} + * {
-      margin-block-start: calc(-1 * var(--base, 8px) * #{$amount}) !important;
-    }
+  body:not(.wp-admin) .modularity-negative-margin--disabled-on-small-screens + * {
+    margin-block-start: 0 !important;
   }
 }
 

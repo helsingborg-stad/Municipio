@@ -31663,17 +31663,9 @@ msgid "Number of sub items shown under each heading. The rest are hidden behind 
 msgstr "Antal underrubriker som visas under varje rubrik. Resten döljs bakom knappen \"Visa alla\"."
 
 #: Modularity/source/php/AcfFields/php/mod-negative-margin.php
-msgid "Different amount on small screens"
-msgstr "Annan marginal på små skärmar"
+msgid "Turn off on small screens"
+msgstr "Stäng av på små skärmar"
 
 #: Modularity/source/php/AcfFields/php/mod-negative-margin.php
-msgid "Use a different negative margin on small screens."
-msgstr "Använd en annan negativ marginal på små skärmar."
-
-#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
-msgid "Amount of negative margin on small screens"
-msgstr "Negativ marginal på små skärmar"
-
-#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
-msgid "Used on small screens, below 896 pixels. Set to 0 to place the following content below instead of overlapping."
-msgstr "Används på små skärmar, under 896 pixlar. Välj 0 för att lägga efterföljande innehåll nedanför i stället för att överlappa."
+msgid "Below 896 pixels, the following content is placed below instead of overlapping."
+msgstr "Under 896 pixlar läggs efterföljande innehåll nedanför i stället för att överlappa."

@@ -31,29 +31,24 @@ class NegativeMarginTest extends TestCase
         ];
     }
 
-    #[DataProvider('smallScreenAmountProvider')]
-    public function testWrapperClassesAddAClampedSmallScreenAmount(
-        bool $hasSmallScreenAmount,
-        mixed $smallScreenAmount,
-        array $expectedClasses
-    ): void {
+    #[DataProvider('disableOnSmallScreensProvider')]
+    public function testWrapperClassesCanTurnOffTheMarginOnSmallScreens(mixed $disableOnSmallScreens, array $expectedClasses): void
+    {
         $module = (new \ReflectionClass(NegativeMargin::class))->newInstanceWithoutConstructor();
-        $module->data = ['amount' => 6, 'hasSmallScreenAmount' => $hasSmallScreenAmount, 'smallScreenAmount' => $smallScreenAmount];
+        $module->data = ['amount' => 6, 'disableOnSmallScreens' => $disableOnSmallScreens];
 
         static::assertSame($expectedClasses, $module->wrapperClasses());
     }
 
     /**
-     * @return array<string, array{bool, mixed, array<int, string>}>
+     * @return array<string, array{mixed, array<int, string>}>
      */
-    public static function smallScreenAmountProvider(): array
+    public static function disableOnSmallScreensProvider(): array
     {
         return [
-            'small screen amount turned off' => [false, 2, ['modularity-negative-margin--6']],
-            'zero on small screens' => [true, 0, ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-0']],
-            'zero nulled by view data' => [true, null, ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-0']],
-            'numeric ACF value' => [true, '2', ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-2']],
-            'upper bound' => [true, 30, ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-24']],
+            'turned on' => [true, ['modularity-negative-margin--6', 'modularity-negative-margin--disabled-on-small-screens']],
+            'turned off' => [false, ['modularity-negative-margin--6']],
+            'false nulled by view data' => [null, ['modularity-negative-margin--6']],
         ];
     }
 }
