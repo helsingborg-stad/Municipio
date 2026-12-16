@@ -14,9 +14,10 @@ dialog#modularity-modal {
     max-height: none;
     overflow: hidden;
     border: 0;
-    border-radius: 12px;
-    background: #fff;
-    color: #1d2327;
+    border-radius: calc(var(--border-radius, 1.5) * var(--base, 8px));
+    corner-shape: var(--corner-shape, round);
+    background: var(--color--surface, #fff);
+    color: var(--color--surface-contrast, #1d2327);
     box-shadow: 0 18px 70px rgb(0 0 0 / 24%);
 
     &[open] {
@@ -26,7 +27,7 @@ dialog#modularity-modal {
 
     &::backdrop {
         backdrop-filter: blur(6px);
-        background: rgb(16 24 32 / 52%);
+        background: var(--color--alpha, rgb(16 24 32 / 52%));
     }
 
     &[open],
@@ -53,8 +54,8 @@ dialog#modularity-modal {
         align-items: center;
         justify-content: space-between;
         padding: 6px 12px 6px 20px;
-        border-bottom: 1px solid #ddd;
-        font: 14px/1.4 system-ui, sans-serif;
+        border-bottom: 1px solid var(--color--surface-border, #ddd);
+        font: 14px/1.4 var(--font-family-base, system-ui, sans-serif);
     }
 
     .modularity-modal-close {
@@ -70,8 +71,11 @@ dialog#modularity-modal {
         font: inherit;
 
         span { font-size: 20px; line-height: 24px; }
-        &:hover { background: #f0f0f1; }
-        &:focus-visible { outline: 2px solid #2271b1; }
+        &:hover { background: var(--color--surface-alt, #f0f0f1); }
+        &:focus-visible {
+            outline: 2px solid var(--color--focus, var(--color-focus-outline, var(--wp-admin-theme-color, #2271b1)));
+            outline-offset: 2px;
+        }
     }
 
     .modularity-modal-wrapper {

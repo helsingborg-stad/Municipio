@@ -1,24 +1,46 @@
 #modularity-modal .modularity-modal-close { margin-inline-start: auto; }
 #modularity-modal .modularity-modal-header [role="status"]:not(:empty) { margin-inline: 1rem; }
 
+/* Keep token aliases local to the editor, including top-layer popovers. */
+.modularity-frontend-editor, .modularity-frontend-editor-tip, .modularity-frontend-editor-placeholder {
+    --modularity-frontend-editor-surface: var(--color--surface, Canvas);
+    --modularity-frontend-editor-ink: var(--color--surface-contrast, CanvasText);
+    --modularity-frontend-editor-line: var(--color--surface-border);
+    --modularity-frontend-editor-muted: var(--color--surface-contrast-muted);
+    --modularity-frontend-editor-accent: var(--color--primary);
+    --modularity-frontend-editor-tint: color-mix(in srgb, var(--color--primary) 10%, var(--modularity-frontend-editor-surface));
+    --modularity-frontend-editor-radius: calc(var(--border-radius) * var(--base));
+    --modularity-frontend-editor-border: calc(var(--border-width) * var(--base));
+    corner-shape: var(--corner-shape);
+}
+
+/* Styleguide normalizes :focus-visible except for inputs. */
+.modularity-frontend-editor input:focus-visible,
+.modularity-frontend-editor-module:is(:hover, :focus-within),
+.modularity-frontend-editor-area:is(:hover, :focus-within),
+.modularity-frontend-editor-selected {
+    outline: 2px solid var(--color--focus, var(--color-focus-outline, #4d90fe));
+    outline-offset: 2px;
+}
 .modularity-frontend-editor-area { position: relative; }
-.modularity-frontend-editor-area:is(:hover, :focus-within) { outline: 1px dashed #2271b1; outline-offset: 4px; }
+.modularity-frontend-editor-area:is(:hover, :focus-within) { outline-style: dashed; outline-offset: 4px; }
 .modularity-frontend-editor, .modularity-frontend-editor-tip {
-    --modularity-frontend-editor-ink: #1d2327;
-    --modularity-frontend-editor-line: #dcdcde;
-    --modularity-frontend-editor-muted: #50575e;
-    --modularity-frontend-editor-accent: #18679f;
     box-sizing: border-box;
-    font: 500 14px/1.45 system-ui, sans-serif;
+    font: 500 14px/1.45 var(--font-family-base);
     text-align: left;
     letter-spacing: normal;
     text-transform: none;
+    text-shadow: none;
+    accent-color: var(--color--primary);
+    border: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line);
+    border-radius: var(--modularity-frontend-editor-radius);
+    box-shadow: 0 calc(var(--base) * .5 * var(--shadow-amount)) calc(var(--base) * var(--shadow-amount)) var(--shadow-color);
+}
+.modularity-frontend-editor-panel,
+.modularity-frontend-editor-map,
+.modularity-frontend-editor-list {
+    background-color: var(--modularity-frontend-editor-surface);
     color: var(--modularity-frontend-editor-ink);
-    background: #fff;
-    border: 1px solid var(--modularity-frontend-editor-line);
-    border-radius: 10px;
-    box-shadow: 0 8px 32px #0002, 0 2px 5px #0001;
-    color-scheme: light;
 }
 .modularity-frontend-editor *, .modularity-frontend-editor *::before, .modularity-frontend-editor *::after { box-sizing: border-box; }
 .modularity-frontend-editor button, .modularity-frontend-editor select, .modularity-frontend-editor input[type=search], .modularity-frontend-editor a, .modularity-frontend-editor summary {
@@ -30,7 +52,7 @@
     color: inherit;
     background: transparent;
     border: 0;
-    border-radius: 5px;
+    border-radius: calc(var(--modularity-frontend-editor-radius) * .625);
     min-height: 34px;
     max-width: 100%;
     margin: 0;
@@ -39,14 +61,13 @@
     cursor: pointer;
     overflow-wrap: anywhere;
 }
-.modularity-frontend-editor :is(button, a, summary, select):hover { background: #f0f6fc; color: #135e96; }
-.modularity-frontend-editor :focus-visible { outline: 2px solid #2271b1; outline-offset: 1px; }
+.modularity-frontend-editor :is(button, a, summary, select):hover { background: var(--modularity-frontend-editor-tint); color: var(--modularity-frontend-editor-ink); }
 .modularity-frontend-editor button:disabled { opacity: .3; cursor: default; }
 .modularity-frontend-editor .modularity-frontend-editor-icon { font-size: 19px; justify-content: center; padding: 4px; width: 34px; }
 .modularity-frontend-editor-dock, .modularity-frontend-editor-row { display: flex; align-items: center; gap: 4px; }
 .modularity-frontend-editor-dock { padding: 4px; max-width: 100%; }
-.modularity-frontend-editor .modularity-frontend-editor-primary { background: var(--modularity-frontend-editor-accent); color: white; }
-.modularity-frontend-editor .modularity-frontend-editor-primary:hover { background: #135680; color: white; }
+.modularity-frontend-editor .modularity-frontend-editor-primary { background: var(--modularity-frontend-editor-accent); color: var(--color--primary-contrast); }
+.modularity-frontend-editor .modularity-frontend-editor-primary:hover { background: var(--color--primary-alt); color: var(--color--primary-contrast); }
 .modularity-frontend-editor-dock {
     position: fixed;
     bottom: 18px;
@@ -54,14 +75,14 @@
     transform: translateX(-50%);
     z-index: 99990;
     background: var(--modularity-frontend-editor-ink);
-    color: white;
+    color: var(--modularity-frontend-editor-surface);
     border: 0;
     width: max-content;
     max-width: calc(100vw - 24px);
     flex-wrap: wrap;
     justify-content: center;
 }
-.modularity-frontend-editor-dock button { color: white; background: #343b40; gap: 8px; }
+.modularity-frontend-editor-dock button { color: var(--modularity-frontend-editor-surface); background: var(--modularity-frontend-editor-ink); gap: 8px; }
 .modularity-frontend-editor-dock > [role="status"]:empty { position: absolute; }
 .modularity-frontend-editor-dock > span:not(:empty) { padding: 6px 12px; }
 .modularity-frontend-editor-panel, .modularity-frontend-editor-tip {
@@ -83,7 +104,7 @@
 .modularity-frontend-editor-head > div { min-width: 0; overflow-wrap: anywhere; }
 .modularity-frontend-editor-head strong, .modularity-frontend-editor-map strong {
     display: block;
-    font: 650 17px/1.35 system-ui, sans-serif;
+    font: 650 17px/1.35 var(--font-family-heading);
     letter-spacing: -.02em;
     text-wrap: balance;
     color: var(--modularity-frontend-editor-ink);
@@ -91,7 +112,7 @@
 .modularity-frontend-editor-head > .modularity-frontend-editor-icon, .modularity-frontend-editor-map .modularity-frontend-editor-icon { flex: none; font-size: 22px; margin: -5px -6px 0 0; }
 .modularity-frontend-editor-panel p, .modularity-frontend-editor-panel small, .modularity-frontend-editor-map small {
     display: block;
-    font: 400 13px/1.45 system-ui, sans-serif;
+    font: 400 13px/1.45 var(--font-family-base);
     color: var(--modularity-frontend-editor-muted);
     margin: 0;
 }
@@ -99,10 +120,10 @@
 .modularity-frontend-editor-tools { display: flex; align-items: center; gap: 2px; flex: none; }
 .modularity-frontend-editor-tools .modularity-frontend-editor-icon { flex: none; }
 .modularity-frontend-editor-tools .dashicons { font-size: 19px; line-height: 20px; }
-.modularity-frontend-editor-tools button[aria-expanded=true] { background: var(--modularity-frontend-editor-ink); color: white; }
-.modularity-frontend-editor-head .modularity-frontend-editor-tools { padding-inline-end: 10px; border-inline-end: 1px solid var(--modularity-frontend-editor-line); gap: 6px; }
-.modularity-frontend-editor-options { border-top: 1px solid var(--modularity-frontend-editor-line); padding-top: 15px; }
-.modularity-frontend-editor-options strong { display: block; font: 650 14px/1.4 system-ui, sans-serif; margin-bottom: 5px; }
+.modularity-frontend-editor-tools button[aria-expanded=true] { background: var(--modularity-frontend-editor-ink); color: var(--modularity-frontend-editor-surface); }
+.modularity-frontend-editor-head .modularity-frontend-editor-tools { padding-inline-end: 10px; border-inline-end: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); gap: 6px; }
+.modularity-frontend-editor-options { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); padding-top: 15px; }
+.modularity-frontend-editor-options strong { display: block; font: 650 14px/1.4 var(--font-family-base); margin-bottom: 5px; }
 .modularity-frontend-editor button[role=switch] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 36px;
@@ -118,16 +139,16 @@
     grid-area: 1 / 2;
     border-radius: 20px;
 }
-.modularity-frontend-editor button[role=switch]::before { width: 36px; height: 21px; background: #71767b; }
+.modularity-frontend-editor button[role=switch]::before { width: 36px; height: 21px; background: var(--modularity-frontend-editor-muted); }
 .modularity-frontend-editor button[role=switch]::after {
     width: 15px;
     height: 15px;
-    background: white;
+    background: var(--modularity-frontend-editor-surface);
     margin-inline-start: 3px;
-    box-shadow: 0 1px 2px #0003;
+    box-shadow: 0 1px 2px var(--shadow-color);
 }
 .modularity-frontend-editor button[role=switch][aria-checked=true]::before { background: var(--modularity-frontend-editor-accent); }
-.modularity-frontend-editor button[role=switch][aria-checked=true]::after { transform: translateX(15px); }
+.modularity-frontend-editor button[role=switch][aria-checked=true]::after { background: var(--color--primary-contrast); transform: translateX(15px); }
 .modularity-frontend-editor button[role=switch][aria-checked=true]:dir(rtl)::after { transform: translateX(-15px); }
 @media (prefers-reduced-motion: no-preference) {
     .modularity-frontend-editor button[role=switch]::after { transition: transform 140ms ease-out; }
@@ -136,14 +157,14 @@
     .modularity-frontend-editor button[role=switch]::before { border: 1px solid ButtonText; }
     .modularity-frontend-editor button[role=switch]::after { background: ButtonText; }
 }
-.modularity-frontend-editor-panel .modularity-frontend-editor-save-note { border-top: 1px solid var(--modularity-frontend-editor-line); padding-top: 12px; font-size: 12px; }
-.modularity-frontend-editor-item { border-top: 1px solid var(--modularity-frontend-editor-line); padding-top: 12px; }
+.modularity-frontend-editor-panel .modularity-frontend-editor-save-note { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); padding-top: 12px; font-size: 12px; }
+.modularity-frontend-editor-item { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); padding-top: 12px; }
 .modularity-frontend-editor-item .modularity-frontend-editor-row { gap: 12px; flex-wrap: wrap; }
 .modularity-frontend-editor-info { flex: 1 1 175px; min-width: 0; overflow-wrap: anywhere; }
 .modularity-frontend-editor-item .modularity-frontend-editor-name { font-weight: 600; min-height: 24px; padding: 0; }
 .modularity-frontend-editor-item button.modularity-frontend-editor-name:hover { text-decoration: underline; background: transparent; }
-.modularity-frontend-editor-item .modularity-frontend-editor-remove { color: #a42637; }
-.modularity-frontend-editor-item .modularity-frontend-editor-remove:hover { background: #fcf0f1; color: #8a2424; }
+.modularity-frontend-editor-item .modularity-frontend-editor-remove { color: var(--color--danger); }
+.modularity-frontend-editor-item .modularity-frontend-editor-remove:hover { background: var(--color--danger); color: var(--color--danger-contrast); }
 .modularity-frontend-editor-setting:not([hidden]) {
     display: flex;
     align-items: center;
@@ -151,18 +172,18 @@
     flex-wrap: wrap;
     margin-top: 10px;
     padding: 10px 12px;
-    background: #f6f7f7;
-    border-radius: 4px;
+    background: var(--color--surface-alt);
+    border-radius: calc(var(--modularity-frontend-editor-radius) * .5);
 }
-.modularity-frontend-editor-setting select { flex: 1 1 175px; background: white; }
-.modularity-frontend-editor-panel select, .modularity-frontend-editor-panel input[type=search] { border: 1px solid #858a90; min-width: 0; }
+.modularity-frontend-editor-setting select { flex: 1 1 175px; background: var(--modularity-frontend-editor-surface); }
+.modularity-frontend-editor-panel select, .modularity-frontend-editor-panel input[type=search] { border: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-muted); min-width: 0; }
 .modularity-frontend-editor-panel input[type=search] { cursor: text; width: 100%; padding: 10px; }
 .modularity-frontend-editor-list button { display: grid; width: 100%; padding: 10px; gap: 2px; }
 .modularity-frontend-editor-list .modularity-frontend-editor-type { display: flex; gap: 12px; min-height: 44px; }
 .modularity-frontend-editor-type > span { flex: none; width: 20px; height: 20px; color: var(--modularity-frontend-editor-muted); }
 .modularity-frontend-editor-type:is(:hover, :focus-visible) > span { color: inherit; }
 .modularity-frontend-editor-type-icon { background: currentColor; mask: center / contain no-repeat; }
-.modularity-frontend-editor-list button + button { border-top: 1px solid var(--modularity-frontend-editor-line); }
+.modularity-frontend-editor-list button + button { border-top: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-line); }
 @media (max-width: 440px) {
     .modularity-frontend-editor-panel { padding: 14px; }
     .modularity-frontend-editor-panel select, .modularity-frontend-editor-panel input[type=search] { font-size: 16px; }
@@ -175,14 +196,13 @@
 .modularity-frontend-editor-tip {
     pointer-events: none;
     background: var(--modularity-frontend-editor-ink);
-    color: white;
+    color: var(--modularity-frontend-editor-surface);
     border: none;
     font-size: 12px;
     padding: 5px 9px;
-    border-radius: 6px;
+    border-radius: calc(var(--border-radius) * var(--base));
 }
 .modularity-frontend-editor-module { position: relative; }
-.modularity-frontend-editor-module:is(:hover, :focus-within) { outline: 2px solid #2271b1; outline-offset: 2px; }
 .modularity-frontend-editor-inline svg {
     width: 18px;
     height: 18px;
@@ -205,15 +225,14 @@
     max-width: 100%;
     padding: 3px;
     background: var(--modularity-frontend-editor-ink);
-    color: white;
+    color: var(--modularity-frontend-editor-surface);
 }
 @media (hover: hover) {
     .modularity-frontend-editor-module:not(:hover, :focus-within) > .modularity-frontend-editor-inline { opacity: 0; pointer-events: none; }
 }
 .modularity-frontend-editor-selected {
-    outline: 2px solid #2271b1;
     outline-offset: 4px;
-    border-radius: 6px;
+    border-radius: calc(var(--border-radius) * var(--base));
 }
 .modularity-frontend-editor-placeholder {
     display: grid;
@@ -222,10 +241,10 @@
     min-height: 84px;
     padding: 14px;
     box-sizing: border-box;
-    background: #f0f6fc;
-    color: #135e96;
+    background: var(--modularity-frontend-editor-tint);
+    color: var(--modularity-frontend-editor-ink);
     text-align: center;
-    font: 600 14px/1.4 system-ui, sans-serif;
+    font: 600 14px/1.4 var(--font-family-base);
     outline-style: dashed;
 }
 .modularity-frontend-editor-dock button::before {
@@ -262,25 +281,25 @@
     display: grid;
     place-content: center;
     gap: 9px;
-    background: #f0f0f1;
+    background: var(--color--surface-alt);
     color: var(--modularity-frontend-editor-muted);
     padding: 14px 10px;
     text-align: center;
     font-size: 13px;
     font-weight: 600;
     overflow-wrap: anywhere;
-    border-radius: 5px;
+    border-radius: calc(var(--modularity-frontend-editor-radius) * .625);
 }
 .modularity-frontend-editor-map-page::after {
     content: "";
     height: 10px;
-    background: linear-gradient(#c3c4c7, #c3c4c7) top / 100% 3px no-repeat,
-        linear-gradient(#c3c4c7, #c3c4c7) bottom left / 65% 3px no-repeat;
+    background: linear-gradient(var(--modularity-frontend-editor-line), var(--modularity-frontend-editor-line)) top / 100% 3px no-repeat,
+        linear-gradient(var(--modularity-frontend-editor-line), var(--modularity-frontend-editor-line)) bottom left / 65% 3px no-repeat;
 }
 .modularity-frontend-editor-map .modularity-frontend-editor-map-tile {
-    border: 1px solid #72aee6;
-    background: #eaf4fc;
-    color: #135e96;
+    border: var(--modularity-frontend-editor-border) solid var(--modularity-frontend-editor-accent);
+    background: var(--modularity-frontend-editor-tint);
+    color: var(--modularity-frontend-editor-ink);
     min-height: 42px;
     min-width: 0;
     justify-content: center;
@@ -291,9 +310,9 @@
     font-weight: 500;
     flex-wrap: wrap;
 }
-.modularity-frontend-editor-map .modularity-frontend-editor-map-empty { border: 1px dashed #858a90; background: white; color: #3c434a; }
-.modularity-frontend-editor-map .modularity-frontend-editor-map-tile:is(:hover, :focus-visible) { background: var(--modularity-frontend-editor-accent); color: white; border-color: var(--modularity-frontend-editor-accent); }
-.modularity-frontend-editor-map-tile span { border-radius: 20px; background: white; color: #135e96; padding: 1px 6px; font-size: 12px; }
+.modularity-frontend-editor-map .modularity-frontend-editor-map-empty { border: var(--modularity-frontend-editor-border) dashed var(--modularity-frontend-editor-muted); background: var(--modularity-frontend-editor-surface); color: var(--modularity-frontend-editor-ink); }
+.modularity-frontend-editor-map .modularity-frontend-editor-map-tile:is(:hover, :focus-visible) { background: var(--modularity-frontend-editor-accent); color: var(--color--primary-contrast); border-color: var(--modularity-frontend-editor-accent); }
+.modularity-frontend-editor-map-tile span { border-radius: 20px; background: var(--modularity-frontend-editor-surface); color: var(--modularity-frontend-editor-ink); padding: 1px 6px; font-size: 12px; }
 .modularity-frontend-editor-map small { padding: 8px 0 0; font-size: 12px; }
 @media (max-width: 440px) {
     .modularity-frontend-editor-map { padding: 9px; }
