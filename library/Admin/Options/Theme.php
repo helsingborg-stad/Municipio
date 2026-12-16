@@ -86,14 +86,6 @@ class Theme
             ));
 
             acf_add_options_sub_page(array(
-                'page_title' => __('Custom Taxonomies', 'municipio'),
-                'menu_title' => __('Taxonomies', 'municipio'),
-                'parent_slug' => $themeOptionsParent,
-                'capability' => $themeOptionsCapability,
-                'menu_slug' => 'acf-options-taxonomies',
-            ));
-
-            acf_add_options_sub_page(array(
                 'page_title' => __('Custom JavaScript Editor', 'municipio'),
                 'menu_title' => __('Custom JavaScript', 'municipio'),
                 'parent_slug' => $themeOptionsParent,

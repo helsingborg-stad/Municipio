@@ -74,6 +74,23 @@ final class PostTypeSettingsFields
     ];
 
     /**
+     * The key of the Taxonomies tab.
+     */
+    public const TAXONOMIES_TAB_KEY = 'field_6942d3f1a4c40';
+
+    public const TAXONOMIES         = 'taxonomies';
+    public const CONNECT_TAXONOMIES = 'connect_taxonomies';
+
+    /**
+     * ACF field keys of the Taxonomies tab, by field name. They are not settings of the post type,
+     * but change the list of taxonomies that all post types share.
+     */
+    public const TAXONOMY_FIELDS = [
+        self::TAXONOMIES         => 'field_6942d3f1a4c41',
+        self::CONNECT_TAXONOMIES => 'field_6942d3f1a4c48',
+    ];
+
+    /**
      * The settings of the import source, without the post type.
      */
     public const SOURCE_FIELDS = [

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T10:29:19+00:00\n"
+"POT-Creation-Date: 2026-12-16T10:56:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: municipio\n"
@@ -315,7 +315,8 @@ msgstr ""
 #: library/AcfFields/php/a11y-statement.php:213
 #: library/AcfFields/php/block-button.php:24
 #: library/AcfFields/php/options-app-settings.php:95
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:33
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:31
+#: library/AcfFields/php/post-type-settings.php:477
 #: library/AcfFields/php/search-index-settings.php:155
 #: library/Theme/Icon.php:2141
 msgid "Label"
@@ -1368,7 +1369,7 @@ msgstr ""
 #: library/Api/Pdf/PdfGenerator.php:135
 #: library/Customizer/Controls/Sortable/SortableControl.php:71
 #: library/SchemaData/PostTypeSettings/PostTypeSettingsLinks.php:63
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:93
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:101
 #: library/Theme/Icon.php:3336
 #: Modularity/source/php/AcfFields/php/mod-fileslist.php:106
 msgid "Settings"
@@ -1815,355 +1816,81 @@ msgstr ""
 msgid "Identifies the post type, in lowercase letters, numbers and dashes. Cannot be changed once saved. The name shown to visitors and editors is set in the settings."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:8
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:6
 msgid "Manage taxonomies"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:12
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:10
 msgid "Available dynamic taxonomies"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:27
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:25
+#: library/AcfFields/php/post-type-settings.php:452
 msgid "Add taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:37
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:35
 msgid "<span style=\"color: #ff0000;\">Once you have published a post type the name cannot be changed!</span>"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:56
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:54
 #: library/AcfFields/php/post-type-settings.php:211
+#: library/AcfFields/php/post-type-settings.php:501
 msgid "Permalänk"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:60
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:58
+#: library/AcfFields/php/post-type-settings.php:505
 msgid "Only applies if you enable the option to publish your taxonomy."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:77
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:75
 msgid "API Source URL"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:81
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:79
 msgid "API Source for the taxonomy. If this is supplied and responds with a WordPress REST API endpoint for a taxonomy collection; the terms for this taxonomy will be served from the supplied endpoint."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:95
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:93
+#: library/AcfFields/php/post-type-settings.php:523
 msgid "Type of taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:109
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:107
+#: library/AcfFields/php/post-type-settings.php:537
 #: library/Customizer/PanelsRegistry.php:319
 msgid "Tags"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:110
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:108
+#: library/AcfFields/php/post-type-settings.php:538
 #: Modularity/source/php/AcfFields/php/mod-wpwidget.php:15
 #: Modularity/source/php/AcfFields/php/mod-wpwidget.php:511
 msgid "Kategorier"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:121
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:119
 msgid "Connect to post type(s)"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:136
-msgid "post"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:137
-msgid "page"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:138
-msgid "attachment"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:139
-msgid "custom_css"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:140
-msgid "customize_changeset"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:141
-msgid "customer-feedback"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:142
-msgid "np-redirect"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:143
-msgid "mod-text"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:144
-msgid "mod-contacts"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:145
-msgid "mod-fileslist"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:146
-msgid "mod-gallery"
-msgstr ""
-
 #: library/AcfFields/php/options-theme-custom-taxonomy.php:147
-msgid "mod-iframe"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:148
-msgid "mod-image"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:149
-msgid "mod-index"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:150
-msgid "mod-inheritpost"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:151
-msgid "mod-inlaylist"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:152
-msgid "mod-notice"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:153
-msgid "mod-posts"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:154
-msgid "mod-script"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:155
-msgid "mod-slider"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:156
-msgid "mod-social"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:157
-msgid "mod-table"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:158
-msgid "mod-video"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:159
-msgid "mod-wpwidget"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:160
-msgid "listing"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:161
-msgid "oembed_cache"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:162
-msgid "user_request"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:163
-msgid "wp_block"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:164
-msgid "wp_template"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:165
-msgid "wp_template_part"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:166
-msgid "wp_global_styles"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:167
-msgid "wp_navigation"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:168
-msgid "acf-taxonomy"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:169
-msgid "acf-post-type"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:170
-msgid "acf-ui-options-page"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:171
-msgid "custom-short-link"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:172
-msgid "mod-breadcrumbs"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:173
-msgid "mod-curator"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:174
-msgid "mod-divider"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:175
-msgid "mod-hero"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:176
-msgid "mod-logogrid"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:177
-msgid "mod-map"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:178
-msgid "mod-modal"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:179
-msgid "mod-rss"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:180
-msgid "mod-sites"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:181
-msgid "mod-spacer"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:182
-msgid "mod-negative-margin"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:183
-msgid "mod-subscribe"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:184
-msgid "mod-contact-banner"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:185
-msgid "mod-form"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:186
-msgid "mod-open-street-map"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:187
-msgid "mod-products"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:188
-msgid "mod-recommend"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:189
-msgid "mod-section-split"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:190
-msgid "mod-section-full"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:191
-msgid "mod-section-featured"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:192
-msgid "mod-section-card"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:193
-msgid "mod-testimonial-card"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:194
-msgid "mod-timeline"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:195
-msgid "news"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:196
-msgid "pre-school"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:197
-msgid "person"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:198
-msgid "elementary-school"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:199
-msgid "school-media"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:200
-msgid "acfe-dbt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:201
-msgid "acfe-form"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:202
-msgid "acfe-dop"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:203
-msgid "acfe-dpt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:204
-msgid "acfe-dt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:205
-msgid "form-submissions"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:206
-msgid "modal-content"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:220
+#: library/AcfFields/php/post-type-settings.php:550
 msgid "Offentlig"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:233
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:160
+#: library/AcfFields/php/post-type-settings.php:563
 msgid "Enable visitors to browse this taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:241
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:168
+#: library/AcfFields/php/post-type-settings.php:572
 msgid "Admin user interface"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:254
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:181
+#: library/AcfFields/php/post-type-settings.php:585
 msgid "Enable administration UI"
 msgstr ""
 
@@ -2791,26 +2518,47 @@ msgid "Add new choice"
 msgstr ""
 
 #: library/AcfFields/php/post-type-settings.php:419
+#: library/AcfFields/php/post-type-settings.php:437
+msgid "Taxonomies"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:441
+msgid "The categories and tags that the posts can have."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:481
+msgid "Cannot be changed once saved."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:597
+msgid "Connect existing taxonomies"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:601
+msgid "Taxonomies that have already been added. They are shown above, with their details, after saving."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:625
 msgid "Import"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:444
+#: library/AcfFields/php/post-type-settings.php:650
 msgid "Source type"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:448
+#: library/AcfFields/php/post-type-settings.php:654
 msgid "Import the posts from an external source. Only administrators can edit imported posts."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:464
+#: library/AcfFields/php/post-type-settings.php:670
 msgid "json"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:465
+#: library/AcfFields/php/post-type-settings.php:671
 msgid "typesense"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:474
+#: library/AcfFields/php/post-type-settings.php:680
 #: library/Admin/Acf/PaletteColorChoices.php:62
 #: library/Admin/Acf/PaletteColorChoicesTest.php:30
 #: library/Api/Pdf/PdfGenerator.php:473
@@ -2824,54 +2572,54 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:482
+#: library/AcfFields/php/post-type-settings.php:688
 msgid "Automatic import schedule"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:486
+#: library/AcfFields/php/post-type-settings.php:692
 msgid "How often the posts are imported. They can also be imported from the list of posts."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:522
+#: library/AcfFields/php/post-type-settings.php:728
 msgid "File path"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:555
+#: library/AcfFields/php/post-type-settings.php:761
 msgid "Protocol"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:580
+#: library/AcfFields/php/post-type-settings.php:786
 msgid "https"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:581
+#: library/AcfFields/php/post-type-settings.php:787
 msgid "http"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:598
+#: library/AcfFields/php/post-type-settings.php:804
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:631
+#: library/AcfFields/php/post-type-settings.php:837
 msgid "Port"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:664
+#: library/AcfFields/php/post-type-settings.php:870
 #: library/Customizer/Sections/Archive.php:460
 #: assets/dist/blocks/js/blocks.js:1
 msgid "Collection"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:697
+#: library/AcfFields/php/post-type-settings.php:903
 msgid "API key"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:730
+#: library/AcfFields/php/post-type-settings.php:936
 msgid "Filter rules"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:734
+#: library/AcfFields/php/post-type-settings.php:940
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr ""
 
@@ -3333,23 +3081,15 @@ msgid "Post Types"
 msgstr ""
 
 #: library/Admin/Options/Theme.php:89
-msgid "Custom Taxonomies"
-msgstr ""
-
-#: library/Admin/Options/Theme.php:90
-msgid "Taxonomies"
-msgstr ""
-
-#: library/Admin/Options/Theme.php:97
 msgid "Custom JavaScript Editor"
 msgstr ""
 
-#: library/Admin/Options/Theme.php:98
+#: library/Admin/Options/Theme.php:90
 msgid "Custom JavaScript"
 msgstr ""
 
-#: library/Admin/Options/Theme.php:105
-#: library/Admin/Options/Theme.php:106
+#: library/Admin/Options/Theme.php:97
+#: library/Admin/Options/Theme.php:98
 msgid "PDF Generator Settings"
 msgstr ""
 
@@ -3872,61 +3612,98 @@ msgstr ""
 msgid "Common field groups settings has been saved."
 msgstr ""
 
-#: library/Content/CustomPostType.php:73
+#: library/Content/CustomPostType.php:75
 msgid "Add new"
 msgstr ""
 
-#: library/Content/CustomPostType.php:74
+#: library/Content/CustomPostType.php:76
 #: Modularity/source/php/ModuleManager.php:198
 #, php-format
 msgid "Add new %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:75
+#: library/Content/CustomPostType.php:77
 #: Modularity/source/php/ModuleManager.php:199
 #, php-format
 msgid "New %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:76
+#: library/Content/CustomPostType.php:78
 #: Modularity/source/php/ModuleManager.php:200
 #: Modularity/source/php/ModuleManager.php:202
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:77
+#: library/Content/CustomPostType.php:79
 #: Modularity/source/php/ModuleManager.php:201
 #, php-format
 msgid "View %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:78
+#: library/Content/CustomPostType.php:80
 #, php-format
 msgid "All %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:79
+#: library/Content/CustomPostType.php:81
 #: library/PostsList/ViewCallableProviders/Filter/GetTextSearchFieldArguments.php:97
 #: Modularity/source/php/ModuleManager.php:203
 #, php-format
 msgid "Search %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:80
+#: library/Content/CustomPostType.php:82
 #: Modularity/source/php/ModuleManager.php:204
 #, php-format
 msgid "Parent %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:81
+#: library/Content/CustomPostType.php:83
 #, php-format
 msgid "No %s found"
 msgstr ""
 
-#: library/Content/CustomPostType.php:82
+#: library/Content/CustomPostType.php:84
 #, php-format
 msgid "No %s found in trash"
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:123
+#, php-format
+msgid "The taxonomy \"%s\" is added more than once."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:125
+#, php-format
+msgid "The taxonomy \"%s\" already exists. Use \"Connect existing taxonomies\" to use it for this post type."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:128
+#, php-format
+msgid "The label \"%s\" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:245
+msgid "Only used by this post type. Removing it here deletes the taxonomy, but its terms are kept in the database."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:254
+#, php-format
+msgid "Also used by: %s."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:257
+msgid "Changes here apply to them too. Removing it here only disconnects it from this post type."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:272
+msgid "not used"
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:273
+#, php-format
+msgid "used by: %s"
 msgstr ""
 
 #: library/Controller/A11y.php:32
@@ -6576,7 +6353,7 @@ msgstr ""
 msgid "Save to edit the settings."
 msgstr ""
 
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:88
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:96
 #, php-format
 msgid "%s settings"
 msgstr ""

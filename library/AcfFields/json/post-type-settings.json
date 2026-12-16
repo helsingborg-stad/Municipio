@@ -411,6 +411,210 @@
                 "allow_in_bindings": 0
             },
             {
+                "key": "field_6942d3f1a4c40",
+                "label": "Taxonomies",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6942d3f1a4c41",
+                "label": "Taxonomies",
+                "name": "taxonomies",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "The categories and tags that the posts can have.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "block",
+                "button_label": "Add taxonomy",
+                "collapsed": "field_6942d3f1a4c42",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_6942d3f1a4c47",
+                        "label": "",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "",
+                        "new_lines": "",
+                        "esc_html": 0,
+                        "parent_repeater": "field_6942d3f1a4c41"
+                    },
+                    {
+                        "key": "field_6942d3f1a4c42",
+                        "label": "Label",
+                        "name": "label",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Cannot be changed once saved.",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "readonly": 0,
+                        "disabled": 0,
+                        "parent_repeater": "field_6942d3f1a4c41",
+                        "allow_in_bindings": 0
+                    },
+                    {
+                        "key": "field_6942d3f1a4c43",
+                        "label": "Permalänk",
+                        "name": "slug",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Only applies if you enable the option to publish your taxonomy.",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_6942d3f1a4c41",
+                        "allow_in_bindings": 0
+                    },
+                    {
+                        "key": "field_6942d3f1a4c44",
+                        "label": "Type of taxonomy",
+                        "name": "hierarchical",
+                        "aria-label": "",
+                        "type": "radio",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "33",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "horizontal",
+                        "choices": [
+                            "Tags",
+                            "Kategorier"
+                        ],
+                        "default_value": 1,
+                        "other_choice": 0,
+                        "save_other_choice": 0,
+                        "allow_null": 0,
+                        "return_format": "value",
+                        "parent_repeater": "field_6942d3f1a4c41",
+                        "allow_in_bindings": 0
+                    },
+                    {
+                        "key": "field_6942d3f1a4c45",
+                        "label": "Offentlig",
+                        "name": "public",
+                        "aria-label": "",
+                        "type": "true_false",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "33",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 1,
+                        "message": "Enable visitors to browse this taxonomy",
+                        "ui": 1,
+                        "ui_on_text": "",
+                        "ui_off_text": "",
+                        "parent_repeater": "field_6942d3f1a4c41",
+                        "allow_in_bindings": 0
+                    },
+                    {
+                        "key": "field_6942d3f1a4c46",
+                        "label": "Admin user interface",
+                        "name": "show_ui",
+                        "aria-label": "",
+                        "type": "true_false",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "33",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 1,
+                        "message": "Enable administration UI",
+                        "ui": 1,
+                        "ui_on_text": "",
+                        "ui_off_text": "",
+                        "parent_repeater": "field_6942d3f1a4c41",
+                        "allow_in_bindings": 0
+                    }
+                ],
+                "allow_in_bindings": 0
+            },
+            {
+                "key": "field_6942d3f1a4c48",
+                "label": "Connect existing taxonomies",
+                "name": "connect_taxonomies",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Taxonomies that have already been added. They are shown above, with their details, after saving.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "multiple": 1,
+                "allow_null": 0,
+                "choices": {},
+                "default_value": [],
+                "ui": 1,
+                "ajax": 0,
+                "placeholder": "",
+                "return_format": "value",
+                "disabled": 0,
+                "readonly": 0,
+                "allow_in_bindings": 0
+            },
+            {
                 "key": "field_6940b7a1c3d22",
                 "label": "Import",
                 "name": "",
