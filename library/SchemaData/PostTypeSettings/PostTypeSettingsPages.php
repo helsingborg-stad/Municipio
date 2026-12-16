@@ -122,7 +122,7 @@ class PostTypeSettingsPages implements Hookable
     /**
      * Shows only the settings that a post type can have on its settings page.
      *
-     * Posts and pages only have the dates and easy reading on the General tab. Schema types and
+     * Posts and pages only have the dates and easy reading on the Content tab. Schema types and
      * imports are not offered for built in post types. How a post type is registered, and its age
      * notification, can only be set for the post types registered on the post types page of the theme.
      *
@@ -139,8 +139,8 @@ class PostTypeSettingsPages implements Hookable
         }
 
         if (in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
-            $isShown = static fn (array $field): bool => ($field['key'] ?? null) === PostTypeSettingsFields::GENERAL_TAB_KEY
-                || in_array($field['name'] ?? null, PostTypeSettingsFields::GENERAL_FIELDS, strict: true);
+            $isShown = static fn (array $field): bool => ($field['key'] ?? null) === PostTypeSettingsFields::CONTENT_TAB_KEY
+                || in_array($field['name'] ?? null, PostTypeSettingsFields::CONTENT_FIELDS, strict: true);
         } elseif (!in_array($postType, ($this->getThemePostTypes)(), strict: true)) {
             $isShown = static fn (array $field): bool => ($field['key'] ?? null) !== PostTypeSettingsFields::POST_TYPE_TAB_KEY
                 && !in_array($field['name'] ?? null, PostTypeSettingsFields::THEME_POST_TYPE_FIELDS, strict: true);

@@ -158,13 +158,13 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertTrue($pages->matchLocation(true, ['value' => 'other'] + $rule, ['options_page' => 'other']));
     }
 
-    #[TestDox('the settings pages of posts and pages only show the General tab, with the dates and easy reading')]
+    #[TestDox('the settings pages of posts and pages only show the Content tab, with the dates and easy reading')]
     public function testFilterFieldsOfBuiltInPostTypes(): void
     {
         $pages  = $this->pages(themePostTypes: ['event']);
         $group  = PostTypeSettingsFields::FIELD_GROUP_KEY;
         $fields = [
-            ['key' => PostTypeSettingsFields::GENERAL_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ['key' => PostTypeSettingsFields::CONTENT_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
             ['key' => 'schema', 'name' => 'schema_type', 'parent' => $group],
             ['key' => 'published', 'name' => 'show_date_published', 'parent' => $group],
             ['key' => 'updated', 'name' => 'show_date_updated', 'parent' => $group],
@@ -180,7 +180,7 @@ class PostTypeSettingsPagesTest extends TestCase
 
         foreach (['mun_post_type_post', 'mun_post_type_page'] as $postId) {
             $this->assertSame(
-                [PostTypeSettingsFields::GENERAL_TAB_KEY, 'published', 'updated', 'easy', 'other'],
+                [PostTypeSettingsFields::CONTENT_TAB_KEY, 'published', 'updated', 'easy', 'other'],
                 array_column($pages->filterFields($fields, $postId), 'key'),
                 $postId
             );

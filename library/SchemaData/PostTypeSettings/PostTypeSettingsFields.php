@@ -28,14 +28,14 @@ final class PostTypeSettingsFields
     public const EASY_READING        = 'easy_reading';
 
     /**
-     * The key of the General tab.
+     * The key of the Content tab.
      */
-    public const GENERAL_TAB_KEY = 'field_6940b7a1c3d21';
+    public const CONTENT_TAB_KEY = 'field_6940b7a1c3d21';
 
     /**
-     * The settings on the General tab that are not about schema data.
+     * The settings on the Content tab that are not about schema data.
      */
-    public const GENERAL_FIELDS = [
+    public const CONTENT_FIELDS = [
         self::SHOW_DATE_PUBLISHED,
         self::SHOW_DATE_UPDATED,
         self::EASY_READING,
