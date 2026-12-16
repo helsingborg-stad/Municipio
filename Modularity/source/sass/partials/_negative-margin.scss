@@ -17,7 +17,7 @@
 // Optional amount for small screens, overriding the amount above.
 @include mq.mq($until: md) {
   @for $amount from 0 through 24 {
-    body:not(.wp-admin) .modularity-negative-margin--mobile-#{$amount} + * {
+    body:not(.wp-admin) .modularity-negative-margin--small-screen-#{$amount} + * {
       margin-block-start: calc(-1 * var(--base, 8px) * #{$amount}) !important;
     }
   }

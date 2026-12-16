@@ -28,9 +28,9 @@ if (function_exists('acf_add_local_field_group')) {
                 'append' => '',
             ],
             1 => [
-                'key' => 'field_mod_negative_margin_has_mobile_amount',
-                'label' => __('Different amount on mobile', 'municipio'),
-                'name' => 'negative_margin_has_mobile_amount',
+                'key' => 'field_mod_negative_margin_has_small_screen_amount',
+                'label' => __('Different amount on small screens', 'municipio'),
+                'name' => 'negative_margin_has_small_screen_amount',
                 'type' => 'true_false',
                 'instructions' => __('Use a different negative margin on small screens.', 'municipio'),
                 'required' => 0,
@@ -47,16 +47,16 @@ if (function_exists('acf_add_local_field_group')) {
                 'ui' => 1,
             ],
             2 => [
-                'key' => 'field_mod_negative_margin_mobile_amount',
-                'label' => __('Amount of negative margin on mobile', 'municipio'),
-                'name' => 'negative_margin_mobile_amount',
+                'key' => 'field_mod_negative_margin_small_screen_amount',
+                'label' => __('Amount of negative margin on small screens', 'municipio'),
+                'name' => 'negative_margin_small_screen_amount',
                 'type' => 'range',
                 'instructions' => __('Used on small screens, below 896 pixels. Set to 0 to place the following content below instead of overlapping.', 'municipio'),
                 'required' => 0,
                 'conditional_logic' => [
                     0 => [
                         0 => [
-                            'field' => 'field_mod_negative_margin_has_mobile_amount',
+                            'field' => 'field_mod_negative_margin_has_small_screen_amount',
                             'operator' => '==',
                             'value' => '1',
                         ],

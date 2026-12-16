@@ -37,10 +37,7 @@ class Listing implements DataDecoratorInterface
         $data['wrapped'] = !empty($this->fields['mod_menu_wrapped']);
 
         $data['wrapperClasses'] = $this->getWrapperClasses($data);
-        $data['slidesPerPage'] = $this->getLargeBreakpointColumns(
-            !empty($data['menu']['items']) ? count($data['menu']['items']) : 0,
-            $data['spaced'] ? 3 : 4
-        );
+        $data['slider'] = $this->getSliderSettings($data);
         $data['classList'] = $data['classList'] ?? [];
         $data['classList'][] = 'mod-menu__listing';
 
@@ -65,13 +62,37 @@ class Listing implements DataDecoratorInterface
 
     private function getWrapperClasses(array $data): array
     {
-        $classes = ['mod-menu__wrapper', 'mod-menu__slider'];
+        $classes = ['mod-menu__wrapper'];
 
         if ($data['wrapped'] && !$data['spaced']) {
             $classes[] = 'u-shadow--1';
         }
 
         return $classes;
+    }
+
+    /**
+     * Settings for the slider that shows the items on small screens and as a grid on larger ones.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
+    private function getSliderSettings(array $data): array
+    {
+        $amountOfItems = !empty($data['menu']['items']) ? count($data['menu']['items']) : 0;
+
+        return [
+            'narrowOnly' => true,
+            'autoSlide' => false,
+            'repeatSlide' => false,
+            'peekSlides' => true,
+            'shadow' => false,
+            'showNavigation' => false,
+            'navigationHover' => false,
+            'compactNavigation' => false,
+            'slidesPerPage' => $this->getLargeBreakpointColumns($amountOfItems, $data['spaced'] ? 3 : 4),
+        ];
     }
 
     private function structureMenu(array $menu): array

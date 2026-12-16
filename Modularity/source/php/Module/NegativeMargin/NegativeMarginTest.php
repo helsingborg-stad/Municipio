@@ -31,14 +31,14 @@ class NegativeMarginTest extends TestCase
         ];
     }
 
-    #[DataProvider('mobileAmountProvider')]
-    public function testWrapperClassesAddAClampedMobileAmount(
-        bool $hasMobileAmount,
-        mixed $mobileAmount,
+    #[DataProvider('smallScreenAmountProvider')]
+    public function testWrapperClassesAddAClampedSmallScreenAmount(
+        bool $hasSmallScreenAmount,
+        mixed $smallScreenAmount,
         array $expectedClasses
     ): void {
         $module = (new \ReflectionClass(NegativeMargin::class))->newInstanceWithoutConstructor();
-        $module->data = ['amount' => 6, 'hasMobileAmount' => $hasMobileAmount, 'mobileAmount' => $mobileAmount];
+        $module->data = ['amount' => 6, 'hasSmallScreenAmount' => $hasSmallScreenAmount, 'smallScreenAmount' => $smallScreenAmount];
 
         static::assertSame($expectedClasses, $module->wrapperClasses());
     }
@@ -46,14 +46,14 @@ class NegativeMarginTest extends TestCase
     /**
      * @return array<string, array{bool, mixed, array<int, string>}>
      */
-    public static function mobileAmountProvider(): array
+    public static function smallScreenAmountProvider(): array
     {
         return [
-            'mobile amount turned off' => [false, 2, ['modularity-negative-margin--6']],
-            'zero on mobile' => [true, 0, ['modularity-negative-margin--6', 'modularity-negative-margin--mobile-0']],
-            'zero nulled by view data' => [true, null, ['modularity-negative-margin--6', 'modularity-negative-margin--mobile-0']],
-            'numeric ACF value' => [true, '2', ['modularity-negative-margin--6', 'modularity-negative-margin--mobile-2']],
-            'upper bound' => [true, 30, ['modularity-negative-margin--6', 'modularity-negative-margin--mobile-24']],
+            'small screen amount turned off' => [false, 2, ['modularity-negative-margin--6']],
+            'zero on small screens' => [true, 0, ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-0']],
+            'zero nulled by view data' => [true, null, ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-0']],
+            'numeric ACF value' => [true, '2', ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-2']],
+            'upper bound' => [true, 30, ['modularity-negative-margin--6', 'modularity-negative-margin--small-screen-24']],
         ];
     }
 }

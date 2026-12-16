@@ -24,7 +24,7 @@ class ListingTest extends TestCase
             ],
         ]);
 
-        $this->assertSame($expectedSlidesPerPage, $result['slidesPerPage']);
+        $this->assertSame($expectedSlidesPerPage, $result['slider']['slidesPerPage']);
     }
 
     public static function provideSlidesPerPage(): array
@@ -40,13 +40,23 @@ class ListingTest extends TestCase
         ];
     }
 
-    public function testDecorateAddsShadowToWrappedListingWithoutSpacing(): void
+    public function testDecorateFramesWrappedListingWithoutSpacing(): void
     {
         $listing = new Listing(['mod_menu_wrapped' => true], null);
 
         $result = $listing->decorate(['menu' => ['items' => [['id' => 1]]]]);
 
-        $this->assertSame(['mod-menu__wrapper', 'mod-menu__slider', 'u-shadow--1'], $result['wrapperClasses']);
+        $this->assertSame(['mod-menu__wrapper', 'u-shadow--1'], $result['wrapperClasses']);
+    }
+
+    public function testDecorateUsesNarrowOnlySliderForSpacedListing(): void
+    {
+        $listing = new Listing(['mod_menu_wrapped' => true, 'mod_menu_spaced' => true], null);
+
+        $result = $listing->decorate(['menu' => ['items' => [['id' => 1]]]]);
+
+        $this->assertSame(['mod-menu__wrapper'], $result['wrapperClasses']);
+        $this->assertTrue($result['slider']['narrowOnly']);
     }
 
     #[DataProvider('provideVisibleChildren')]

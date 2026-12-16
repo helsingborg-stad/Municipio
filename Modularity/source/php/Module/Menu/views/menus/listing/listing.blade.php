@@ -4,20 +4,13 @@
         'o-layout-grid--cq'
     ], $classList)
 ])
-    @slider([
-        'narrowOnly' => true,
-        'autoSlide' => false,
-        'repeatSlide' => false,
-        'peekSlides' => true,
-        'shadow' => false,
-        'showNavigation' => false,
-        'navigationHover' => false,
-        'compactNavigation' => false,
-        'slidesPerPage' => $slidesPerPage,
+    @element([
         'classList' => $wrapperClasses
     ])
-        @foreach ($menu['items'] as $index => $menuItem)
-            @include('menus.listing.components.menuItem')
-        @endforeach
-    @endslider
+        @slider($slider)
+            @foreach ($menu['items'] as $index => $menuItem)
+                @include('menus.listing.components.menuItem')
+            @endforeach
+        @endslider
+    @endelement
 @endelement
