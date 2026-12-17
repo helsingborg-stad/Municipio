@@ -11,7 +11,7 @@
             'color' => 'primary',
             'href' => $wallet['apple'],
             'text' => $lang['appleWallet'],
-            'classList' => ['kulturkortet-wallet-buttons__button'],
+            'classList' => ['kulturkortet-wallet-buttons__button', 'u-margin__left--0'],
             'attributeList' => [
                 'data-no-instant' => 'true',
                 'data-kulturkortet-apple-wallet' => 'true',
@@ -24,7 +24,7 @@
             'color' => 'primary',
             'href' => $wallet['google'],
             'text' => $lang['googleWallet'],
-            'classList' => ['kulturkortet-wallet-buttons__button'],
+            'classList' => ['kulturkortet-wallet-buttons__button', 'u-margin__left--0'],
         ])
         @endbutton
         @endif
