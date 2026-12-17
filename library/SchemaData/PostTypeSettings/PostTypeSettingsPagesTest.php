@@ -28,11 +28,13 @@ class PostTypeSettingsPagesTest extends TestCase
                 $this->postType('nested-pages', 'nestedpages'),
                 $this->postType('hidden', false),
                 $this->postType('plugin', true),
+                $this->postType('plugin-with-taxonomy', true),
                 $this->postType('plugin-with-settings', 'tools.php'),
                 $this->postType('mod-text', 'modularity'),
                 $this->postType('mod-image', 'modularity'),
             ],
             themePostTypes: ['event', 'under-pages', 'nested-pages', 'hidden'],
+            taxonomyPostTypes: ['event', 'plugin-with-taxonomy', 'attachment'],
         );
 
         $pages->registerPages();
@@ -45,6 +47,7 @@ class PostTypeSettingsPagesTest extends TestCase
                 'mun-post-type-settings-event',
                 'mun-post-type-settings-under-pages',
                 'mun-post-type-settings-nested-pages',
+                'mun-post-type-settings-plugin-with-taxonomy',
                 'mun-post-type-settings-plugin-with-settings',
                 'mun-post-type-settings-mod-text',
             ],
@@ -158,17 +161,22 @@ class PostTypeSettingsPagesTest extends TestCase
         $this->assertTrue($pages->matchLocation(true, ['value' => 'other'] + $rule, ['options_page' => 'other']));
     }
 
-    #[TestDox('the settings pages of posts and pages only show the General tab, with the dates and easy reading')]
-    public function testRemoveSchemaDataFields(): void
+    #[TestDox('the settings pages of posts and pages only show the dates and easy reading, and the taxonomies')]
+    public function testFilterFieldsOfBuiltInPostTypes(): void
     {
-        $pages  = $this->pages();
+        $pages  = $this->pages(themePostTypes: ['event']);
         $group  = PostTypeSettingsFields::FIELD_GROUP_KEY;
         $fields = [
-            ['key' => PostTypeSettingsFields::GENERAL_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ['key' => PostTypeSettingsFields::CONTENT_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
             ['key' => 'schema', 'name' => 'schema_type', 'parent' => $group],
             ['key' => 'published', 'name' => 'show_date_published', 'parent' => $group],
             ['key' => 'updated', 'name' => 'show_date_updated', 'parent' => $group],
             ['key' => 'easy', 'name' => 'easy_reading', 'parent' => $group],
+            ['key' => 'age', 'name' => 'display_age_notification_on_posts', 'parent' => $group],
+            ['key' => PostTypeSettingsFields::POST_TYPE_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ['key' => 'slug', 'name' => 'slug', 'parent' => $group],
+            ['key' => PostTypeSettingsFields::TAXONOMIES_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ['key' => PostTypeSettingsFields::TAXONOMY_FIELDS['taxonomies'], 'name' => 'taxonomies', 'parent' => $group],
             ['key' => 'import', 'name' => '', 'type' => 'tab', 'parent' => $group],
             ['key' => 'source', 'name' => 'source_type', 'parent' => $group],
             ['key' => 'filters', 'name' => 'filters', 'parent' => $group],
@@ -177,15 +185,37 @@ class PostTypeSettingsPagesTest extends TestCase
 
         foreach (['mun_post_type_post', 'mun_post_type_page'] as $postId) {
             $this->assertSame(
-                [PostTypeSettingsFields::GENERAL_TAB_KEY, 'published', 'updated', 'easy', 'other'],
-                array_column($pages->removeSchemaDataFields($fields, $postId), 'key'),
+                [PostTypeSettingsFields::CONTENT_TAB_KEY, 'published', 'updated', 'easy', PostTypeSettingsFields::TAXONOMIES_TAB_KEY, PostTypeSettingsFields::TAXONOMY_FIELDS['taxonomies'], 'other'],
+                array_column($pages->filterFields($fields, $postId), 'key'),
                 $postId
             );
         }
 
-        $this->assertSame($fields, $pages->removeSchemaDataFields($fields, 'mun_post_type_event'));
-        $this->assertSame($fields, $pages->removeSchemaDataFields($fields, 'options'));
-        $this->assertSame($fields, $pages->removeSchemaDataFields($fields, 12));
+        $this->assertSame($fields, $pages->filterFields($fields, 'mun_post_type_event'));
+        $this->assertSame($fields, $pages->filterFields($fields, 'options'));
+        $this->assertSame($fields, $pages->filterFields($fields, 12));
+    }
+
+    #[TestDox('only post types of the theme have the Post type tab and the age notification')]
+    public function testFilterFieldsOfPluginPostTypes(): void
+    {
+        $pages  = $this->pages(themePostTypes: ['event']);
+        $group  = PostTypeSettingsFields::FIELD_GROUP_KEY;
+        $fields = [
+            ['key' => 'schema', 'name' => 'schema_type', 'parent' => $group],
+            ['key' => 'age', 'name' => 'display_age_notification_on_posts', 'parent' => $group],
+            ['key' => 'days', 'name' => 'post_age_days', 'parent' => $group],
+            ['key' => PostTypeSettingsFields::POST_TYPE_TAB_KEY, 'name' => '', 'type' => 'tab', 'parent' => $group],
+            ...array_map(
+                fn($name) => ['key' => $name, 'name' => $name, 'parent' => $group],
+                PostTypeSettingsFields::REGISTRATION_FIELDS
+            ),
+            ['key' => 'source', 'name' => 'source_type', 'parent' => $group],
+            ['key' => 'other', 'name' => 'slug', 'parent' => 'group_other'],
+        ];
+
+        $this->assertSame(['schema', 'source', 'other'], array_column($pages->filterFields($fields, 'mun_post_type_plugin'), 'key'));
+        $this->assertSame($fields, $pages->filterFields($fields, 'mun_post_type_event'));
     }
 
     #[TestDox('a setting that has not been saved on the settings page is loaded from the repository, before the default value')]
@@ -228,6 +258,7 @@ class PostTypeSettingsPagesTest extends TestCase
         array $options = [],
         array|\Closure $themePostTypes = [],
         bool $isNestedPagesActive = false,
+        array $taxonomyPostTypes = [],
     ): PostTypeSettingsPages {
         $wpService = new FakeWpService([
             'getPostTypes' => fn() => $postTypes,
@@ -241,6 +272,7 @@ class PostTypeSettingsPagesTest extends TestCase
             $acfService ?? new FakeAcfService(),
             $themePostTypes instanceof \Closure ? $themePostTypes : static fn () => $themePostTypes,
             static fn () => $isNestedPagesActive,
+            static fn () => $taxonomyPostTypes,
         );
     }
 

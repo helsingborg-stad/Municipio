@@ -13,6 +13,7 @@ use Municipio\PostObject\Factory\PostObjectFromWpPostFactoryInterface;
 use Municipio\SchemaData\Config\SchemaDataConfigInterface;
 use Municipio\SchemaData\ExternalContent\ExternalContentFeature;
 use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsLinks;
 use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsPages;
 use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 use Municipio\SchemaData\SchemaObjectFromPost\SchemaObjectFromPostFactory;
@@ -103,6 +104,7 @@ class SchemaDataFeature
     private function setupPostTypeSettingsPages(): void
     {
         (new PostTypeSettingsPages($this->postTypeSettings, $this->wpService, $this->acfService))->addHooks();
+        (new PostTypeSettingsLinks($this->wpService))->addHooks();
     }
 
     /**

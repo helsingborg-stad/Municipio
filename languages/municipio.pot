@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Municipio 1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wt\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/municipio\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T06:15:20+00:00\n"
+"POT-Creation-Date: 2026-12-16T11:04:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: municipio\n"
@@ -122,7 +122,7 @@ msgstr ""
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/SpecialAnnouncementFormFactory.php:33
 #: Modularity/source/php/AcfFields/php/mod-logogrid.php:55
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:53
-#: Modularity/source/php/Module/Posts/Posts.php:254
+#: Modularity/source/php/Module/Posts/Posts.php:253
 msgid "Name"
 msgstr ""
 
@@ -190,6 +190,7 @@ msgstr ""
 #: Modularity/source/php/AcfFields/php/mod-slider.php:293
 #: Modularity/source/php/AcfFields/php/mod-slider.php:607
 #: Modularity/source/php/Module/ManualInput/ManualInput.php:325
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Title"
 msgstr ""
 
@@ -314,7 +315,6 @@ msgstr ""
 #: library/AcfFields/php/a11y-statement.php:213
 #: library/AcfFields/php/block-button.php:24
 #: library/AcfFields/php/options-app-settings.php:95
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:33
 #: library/AcfFields/php/search-index-settings.php:155
 #: library/Theme/Icon.php:2141
 msgid "Label"
@@ -703,6 +703,7 @@ msgstr ""
 #: library/AcfFields/php/options-chat.php:776
 #: library/AcfFields/php/user-author-image.php:131
 #: Modularity/source/php/AcfFields/php/mod-video.php:147
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Add Row"
 msgstr ""
 
@@ -1362,9 +1363,11 @@ msgid "Assistants"
 msgstr ""
 
 #: library/AcfFields/php/options-chat.php:781
+#: library/AcfFields/php/options-theme-custom-post-type.php:53
 #: library/Api/Pdf/PdfGenerator.php:135
 #: library/Customizer/Controls/Sortable/SortableControl.php:71
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:70
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsLinks.php:63
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:101
 #: library/Theme/Icon.php:3336
 #: Modularity/source/php/AcfFields/php/mod-fileslist.php:106
 msgid "Settings"
@@ -1550,7 +1553,7 @@ msgid "Popup heading"
 msgstr ""
 
 #: library/AcfFields/php/options-menu-icon.php:8
-#: library/AcfFields/php/options-theme-custom-post-type.php:118
+#: library/AcfFields/php/post-type-settings.php:253
 msgid "Menu icon"
 msgstr ""
 
@@ -1791,559 +1794,108 @@ msgstr ""
 msgid "Disable script"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:8
+#: library/AcfFields/php/options-theme-custom-post-type.php:6
 msgid "Manage post types"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:12
+#: library/AcfFields/php/options-theme-custom-post-type.php:10
 msgid "Available post types"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:27
+#: library/AcfFields/php/options-theme-custom-post-type.php:25
 msgid "Add post type"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:34
-msgid "Post type name"
+#: library/AcfFields/php/options-theme-custom-post-type.php:32
+msgid "Post type slug"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:38
-msgid "<span style=\"color: #ff0000;\">Will generate the post type name, select a name with care! Cannot be changed! </span>"
+#: library/AcfFields/php/options-theme-custom-post-type.php:36
+msgid "Identifies the post type, in lowercase letters, numbers and dashes. Cannot be changed once saved. The name shown to visitors and editors is set in the settings."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-post-type.php:55
-msgid "Display name"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:59
-msgid "Optional. Name shown to visitors and editors, for example in breadcrumbs, page titles and the admin menu. Leave empty to use the post type name. Can be changed at any time without affecting existing posts."
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:76
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:56
-msgid "Permalänk"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:80
-msgid "Public URL slug for the archive, without leading or trailing slashes."
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:97
-msgid "Rewrite with front"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:101
-msgid "Check if you would like to prefix the slug with blogfront"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:110
-msgid "Prefix slug with blog front"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:146
-msgid "Menu position"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:150
-msgid "Select where to place this custom post type admin section."
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:161
-msgid "Below Posts"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:162
-msgid "Below Media"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:163
-msgid "Below Links"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:164
-msgid "Below Pages"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:165
-msgid "Below comments"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:166
-msgid "Below first separator"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:167
-msgid "Below Plugins"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:168
-msgid "Below Users"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:169
-msgid "Below Tools"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:170
-msgid "Below Settings"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:171
-msgid "Below second separator"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:186
-msgid "Public?"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:198
-msgid "Controls how the type is visible to authors"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:207
-msgid "Exclude from search?"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:219
-msgid "Whether to exclude posts with this post type from front end search results."
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:228
-msgid "Avabile in nav menus?"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:240
-msgid "Make post type available for selection in navigation menus."
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:249
-msgid "Hierarchical"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:261
-msgid "Whether the post type is hierarchical (e.g. page). Allows Parent to be specified."
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:270
-msgid "Place under pages menu?"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:282
-msgid "Place this post type under \"Pages\" in the admin panel?"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:291
-#: library/Theme/Icon.php:2583
-msgid "Navigation"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:312
-msgid "Show posts in sidebar menu (only ofr automatically generated menus)"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:320
-msgid "Post type functions"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:340
-#: library/Admin/Options/Theme.php:73
-#: library/Admin/Options/Theme.php:74
-msgid "Content editor"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:341
-msgid "Author Select"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:342
-msgid "Featured Image"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:343
-msgid "Excerpt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:344
-msgid "Trackbacks"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:345
-msgid "Comments"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:346
-msgid "Page Attributes"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:347
-msgid "Post Formats"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:348
-msgid "Revisions"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:362
-msgid "Display age notification on posts"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:374
-msgid "Wether to display an information notice on posts after X amount of days"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:383
-msgid "Display the notice after this many days"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-post-type.php:409
-#: library/Helper/TranslatedLabels.php:36
-msgid "days"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:8
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:6
 msgid "Manage taxonomies"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:12
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:10
 msgid "Available dynamic taxonomies"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:27
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:25
+#: library/AcfFields/php/post-type-settings.php:452
 msgid "Add taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:37
-msgid "<span style=\"color: #ff0000;\">Once you have published a post type the name cannot be changed!</span>"
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:31
+#: library/AcfFields/php/post-type-settings.php:477
+msgid "Taxonomy slug"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:60
-msgid "Only applies if you enable the option to publish your taxonomy."
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:54
+#: library/AcfFields/php/post-type-settings.php:190
+#: library/AcfFields/php/post-type-settings.php:501
+msgid "Display name"
 msgstr ""
 
 #: library/AcfFields/php/options-theme-custom-taxonomy.php:77
-msgid "API Source URL"
+#: library/AcfFields/php/post-type-settings.php:211
+#: library/AcfFields/php/post-type-settings.php:525
+msgid "Permalänk"
 msgstr ""
 
 #: library/AcfFields/php/options-theme-custom-taxonomy.php:81
+#: library/AcfFields/php/post-type-settings.php:529
+msgid "Only applies if you enable the option to publish your taxonomy."
+msgstr ""
+
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:98
+msgid "API Source URL"
+msgstr ""
+
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:102
 msgid "API Source for the taxonomy. If this is supplied and responds with a WordPress REST API endpoint for a taxonomy collection; the terms for this taxonomy will be served from the supplied endpoint."
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:95
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:116
+#: library/AcfFields/php/post-type-settings.php:547
 msgid "Type of taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:109
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:130
+#: library/AcfFields/php/post-type-settings.php:561
 #: library/Customizer/PanelsRegistry.php:319
 msgid "Tags"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:110
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:131
+#: library/AcfFields/php/post-type-settings.php:562
 #: Modularity/source/php/AcfFields/php/mod-wpwidget.php:15
 #: Modularity/source/php/AcfFields/php/mod-wpwidget.php:511
 msgid "Kategorier"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:121
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:142
 msgid "Connect to post type(s)"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:136
-msgid "post"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:137
-msgid "page"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:138
-msgid "attachment"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:139
-msgid "custom_css"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:140
-msgid "customize_changeset"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:141
-msgid "customer-feedback"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:142
-msgid "np-redirect"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:143
-msgid "mod-text"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:144
-msgid "mod-contacts"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:145
-msgid "mod-fileslist"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:146
-msgid "mod-gallery"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:147
-msgid "mod-iframe"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:148
-msgid "mod-image"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:149
-msgid "mod-index"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:150
-msgid "mod-inheritpost"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:151
-msgid "mod-inlaylist"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:152
-msgid "mod-notice"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:153
-msgid "mod-posts"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:154
-msgid "mod-script"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:155
-msgid "mod-slider"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:156
-msgid "mod-social"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:157
-msgid "mod-table"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:158
-msgid "mod-video"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:159
-msgid "mod-wpwidget"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:160
-msgid "listing"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:161
-msgid "oembed_cache"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:162
-msgid "user_request"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:163
-msgid "wp_block"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:164
-msgid "wp_template"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:165
-msgid "wp_template_part"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:166
-msgid "wp_global_styles"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:167
-msgid "wp_navigation"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:168
-msgid "acf-taxonomy"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:169
-msgid "acf-post-type"
-msgstr ""
-
 #: library/AcfFields/php/options-theme-custom-taxonomy.php:170
-msgid "acf-ui-options-page"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:171
-msgid "custom-short-link"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:172
-msgid "mod-breadcrumbs"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:173
-msgid "mod-curator"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:174
-msgid "mod-divider"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:175
-msgid "mod-hero"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:176
-msgid "mod-logogrid"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:177
-msgid "mod-map"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:178
-msgid "mod-modal"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:179
-msgid "mod-rss"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:180
-msgid "mod-sites"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:181
-msgid "mod-spacer"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:182
-msgid "mod-negative-margin"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:183
-msgid "mod-subscribe"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:184
-msgid "mod-contact-banner"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:185
-msgid "mod-form"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:186
-msgid "mod-open-street-map"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:187
-msgid "mod-products"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:188
-msgid "mod-recommend"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:189
-msgid "mod-section-split"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:190
-msgid "mod-section-full"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:191
-msgid "mod-section-featured"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:192
-msgid "mod-section-card"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:193
-msgid "mod-testimonial-card"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:194
-msgid "mod-timeline"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:195
-msgid "news"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:196
-msgid "pre-school"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:197
-msgid "person"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:198
-msgid "elementary-school"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:199
-msgid "school-media"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:200
-msgid "acfe-dbt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:201
-msgid "acfe-form"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:202
-msgid "acfe-dop"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:203
-msgid "acfe-dpt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:204
-msgid "acfe-dt"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:205
-msgid "form-submissions"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:206
-msgid "modal-content"
-msgstr ""
-
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:220
+#: library/AcfFields/php/post-type-settings.php:574
 msgid "Offentlig"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:233
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:183
+#: library/AcfFields/php/post-type-settings.php:587
 msgid "Enable visitors to browse this taxonomy"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:241
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:191
+#: library/AcfFields/php/post-type-settings.php:596
 msgid "Admin user interface"
 msgstr ""
 
-#: library/AcfFields/php/options-theme-custom-taxonomy.php:254
+#: library/AcfFields/php/options-theme-custom-taxonomy.php:204
+#: library/AcfFields/php/post-type-settings.php:609
 msgid "Enable administration UI"
 msgstr ""
 
@@ -2515,6 +2067,7 @@ msgstr ""
 #: library/Theme/Icon.php:3792
 #: Modularity/source/php/AcfFields/php/mod-table-block.php:93
 #: Modularity/source/php/AcfFields/php/mod-table.php:95
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Table"
 msgstr ""
 
@@ -2758,7 +2311,8 @@ msgstr ""
 #: Modularity/source/php/AcfFields/php/mod-slider.php:503
 #: Modularity/source/php/AcfFields/php/mod-slider.php:904
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:52
-#: Modularity/source/php/Module/Posts/Posts.php:253
+#: Modularity/source/php/Module/Posts/Posts.php:252
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Description"
 msgstr ""
 
@@ -2802,26 +2356,214 @@ msgid "Show the easy reading field on the posts."
 msgstr ""
 
 #: library/AcfFields/php/post-type-settings.php:120
+msgid "Display age notification on posts"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:132
+msgid "Wether to display an information notice on posts after X amount of days"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:141
+msgid "Display the notice after this many days"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:167
+#: library/Helper/TranslatedLabels.php:36
+msgid "days"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:172
+msgid "Post type"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:194
+msgid "Optional. Name shown to visitors and editors, for example in breadcrumbs, page titles and the admin menu. Leave empty to use the post type slug. Can be changed at any time without affecting existing posts."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:215
+msgid "Public URL slug for the archive, without leading or trailing slashes."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:232
+msgid "Rewrite with front"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:236
+msgid "Check if you would like to prefix the slug with blogfront"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:245
+msgid "Prefix slug with blog front"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:281
+msgid "Menu position"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:285
+msgid "Select where to place this custom post type admin section."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:296
+msgid "Below Posts"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:297
+msgid "Below Media"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:298
+msgid "Below Links"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:299
+msgid "Below Pages"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:300
+msgid "Below comments"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:301
+msgid "Below first separator"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:302
+msgid "Below Plugins"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:303
+msgid "Below Users"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:304
+msgid "Below Tools"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:305
+msgid "Below Settings"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:306
+msgid "Below second separator"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:321
+msgid "Public?"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:333
+msgid "Whether visitors can see the posts. Post types that are not public are still shown in the admin menu."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:342
+msgid "Hierarchical"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:354
+msgid "Whether the post type is hierarchical (e.g. page). Allows Parent to be specified."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:363
+msgid "Place under pages menu?"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:375
+msgid "Place this post type under \"Pages\" in the admin panel?"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:384
+msgid "Post type functions"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:397
+#: library/Admin/Options/Theme.php:73
+#: library/Admin/Options/Theme.php:74
+msgid "Content editor"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:398
+msgid "Author Select"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:399
+msgid "Featured Image"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:400
+msgid "Excerpt"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:401
+msgid "Trackbacks"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:402
+msgid "Comments"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:403
+msgid "Page Attributes"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:404
+msgid "Post Formats"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:405
+msgid "Revisions"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:414
+msgid "Add new choice"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:419
+#: library/AcfFields/php/post-type-settings.php:437
+msgid "Taxonomies"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:441
+msgid "The categories and tags that the posts can have."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:481
+msgid "Identifies the taxonomy, in lowercase letters, numbers and dashes. Cannot be changed once saved."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:505
+msgid "Optional. Name shown to visitors and editors. Leave empty to use the taxonomy slug."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:621
+msgid "Connect existing taxonomies"
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:625
+msgid "Taxonomies that have already been added. They are shown above, with their details, after saving."
+msgstr ""
+
+#: library/AcfFields/php/post-type-settings.php:649
 msgid "Import"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:145
+#: library/AcfFields/php/post-type-settings.php:674
 msgid "Source type"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:149
+#: library/AcfFields/php/post-type-settings.php:678
 msgid "Import the posts from an external source. Only administrators can edit imported posts."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:165
+#: library/AcfFields/php/post-type-settings.php:694
 msgid "json"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:166
+#: library/AcfFields/php/post-type-settings.php:695
 msgid "typesense"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:175
+#: library/AcfFields/php/post-type-settings.php:704
 #: library/Admin/Acf/PaletteColorChoices.php:62
 #: library/Admin/Acf/PaletteColorChoicesTest.php:30
 #: library/Api/Pdf/PdfGenerator.php:473
@@ -2835,53 +2577,54 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:183
+#: library/AcfFields/php/post-type-settings.php:712
 msgid "Automatic import schedule"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:187
+#: library/AcfFields/php/post-type-settings.php:716
 msgid "How often the posts are imported. They can also be imported from the list of posts."
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:223
+#: library/AcfFields/php/post-type-settings.php:752
 msgid "File path"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:256
+#: library/AcfFields/php/post-type-settings.php:785
 msgid "Protocol"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:281
+#: library/AcfFields/php/post-type-settings.php:810
 msgid "https"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:282
+#: library/AcfFields/php/post-type-settings.php:811
 msgid "http"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:299
+#: library/AcfFields/php/post-type-settings.php:828
 #: library/Theme/Icon.php:1980
 msgid "Host"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:332
+#: library/AcfFields/php/post-type-settings.php:861
 msgid "Port"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:365
+#: library/AcfFields/php/post-type-settings.php:894
 #: library/Customizer/Sections/Archive.php:460
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Collection"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:398
+#: library/AcfFields/php/post-type-settings.php:927
 msgid "API key"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:431
+#: library/AcfFields/php/post-type-settings.php:960
 msgid "Filter rules"
 msgstr ""
 
-#: library/AcfFields/php/post-type-settings.php:435
+#: library/AcfFields/php/post-type-settings.php:964
 msgid "Leave empty to import every object. Contains matches words without regard to case or order. JSON sources match all words in one string or array element; words consist of letters, numbers and combining marks. Typesense matching depends on its collection's tokenization settings."
 msgstr ""
 
@@ -3149,6 +2892,7 @@ msgstr ""
 
 #: library/AcfFields/php/user-group-url.php:49
 #: library/AcfFields/php/user-group-url.php:89
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Post Type"
 msgstr ""
 
@@ -3301,7 +3045,7 @@ msgstr ""
 #: library/Kulturkortet/ProfileEditor/KulturkortetProfileEditorAuthViewFactory.php:64
 #: library/Theme/Icon.php:3230
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:50
-#: Modularity/source/php/Module/Posts/Posts.php:251
+#: Modularity/source/php/Module/Posts/Posts.php:250
 msgid "Save"
 msgstr ""
 
@@ -3342,23 +3086,15 @@ msgid "Post Types"
 msgstr ""
 
 #: library/Admin/Options/Theme.php:89
-msgid "Custom Taxonomies"
-msgstr ""
-
-#: library/Admin/Options/Theme.php:90
-msgid "Taxonomies"
-msgstr ""
-
-#: library/Admin/Options/Theme.php:97
 msgid "Custom JavaScript Editor"
 msgstr ""
 
-#: library/Admin/Options/Theme.php:98
+#: library/Admin/Options/Theme.php:90
 msgid "Custom JavaScript"
 msgstr ""
 
-#: library/Admin/Options/Theme.php:105
-#: library/Admin/Options/Theme.php:106
+#: library/Admin/Options/Theme.php:97
+#: library/Admin/Options/Theme.php:98
 msgid "PDF Generator Settings"
 msgstr ""
 
@@ -3768,7 +3504,7 @@ msgstr ""
 #: library/Chat/Render/ChatRenderConfig.php:73
 #: library/Theme/Icon.php:781
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:51
-#: Modularity/source/php/Module/Posts/Posts.php:252
+#: Modularity/source/php/Module/Posts/Posts.php:251
 msgid "Cancel"
 msgstr ""
 
@@ -3881,61 +3617,98 @@ msgstr ""
 msgid "Common field groups settings has been saved."
 msgstr ""
 
-#: library/Content/CustomPostType.php:70
+#: library/Content/CustomPostType.php:75
 msgid "Add new"
 msgstr ""
 
-#: library/Content/CustomPostType.php:71
+#: library/Content/CustomPostType.php:76
 #: Modularity/source/php/ModuleManager.php:198
 #, php-format
 msgid "Add new %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:72
+#: library/Content/CustomPostType.php:77
 #: Modularity/source/php/ModuleManager.php:199
 #, php-format
 msgid "New %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:73
+#: library/Content/CustomPostType.php:78
 #: Modularity/source/php/ModuleManager.php:200
 #: Modularity/source/php/ModuleManager.php:202
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:74
+#: library/Content/CustomPostType.php:79
 #: Modularity/source/php/ModuleManager.php:201
 #, php-format
 msgid "View %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:75
+#: library/Content/CustomPostType.php:80
 #, php-format
 msgid "All %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:76
+#: library/Content/CustomPostType.php:81
 #: library/PostsList/ViewCallableProviders/Filter/GetTextSearchFieldArguments.php:97
 #: Modularity/source/php/ModuleManager.php:203
 #, php-format
 msgid "Search %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:77
+#: library/Content/CustomPostType.php:82
 #: Modularity/source/php/ModuleManager.php:204
 #, php-format
 msgid "Parent %s"
 msgstr ""
 
-#: library/Content/CustomPostType.php:78
+#: library/Content/CustomPostType.php:83
 #, php-format
 msgid "No %s found"
 msgstr ""
 
-#: library/Content/CustomPostType.php:79
+#: library/Content/CustomPostType.php:84
 #, php-format
 msgid "No %s found in trash"
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:124
+#, php-format
+msgid "The taxonomy \"%s\" is added more than once."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:126
+#, php-format
+msgid "The taxonomy \"%s\" already exists. Use \"Connect existing taxonomies\" to use it for this post type."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:129
+#, php-format
+msgid "The slug \"%s\" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:248
+msgid "Only used by this post type. Removing it here deletes the taxonomy, but its terms are kept in the database."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:257
+#, php-format
+msgid "Also used by: %s."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:260
+msgid "Changes here apply to them too. Removing it here only disconnects it from this post type."
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:275
+msgid "not used"
+msgstr ""
+
+#: library/Content/Taxonomy/PostTypeTaxonomiesTab.php:276
+#, php-format
+msgid "used by: %s"
 msgstr ""
 
 #: library/Controller/A11y.php:32
@@ -4005,6 +3778,7 @@ msgid "Go to homepage"
 msgstr ""
 
 #: library/Controller/BaseController.php:701
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Design"
 msgstr ""
 
@@ -4133,7 +3907,7 @@ msgstr ""
 msgid "View page"
 msgstr ""
 
-#: library/Controller/Singular.php:323
+#: library/Controller/Singular.php:318
 #, php-format
 msgid "This content was published more than %s day ago."
 msgid_plural "This content was published more than %s days ago."
@@ -4234,7 +4008,7 @@ msgstr ""
 #: library/Theme/Enqueue.php:146
 #: Modularity/source/php/AcfFields/php/mod-slider.php:842
 #: Modularity/source/php/Module/ManualInput/ManualInput.php:168
-#: Modularity/source/php/Module/Posts/Posts.php:250
+#: Modularity/source/php/Module/Posts/Posts.php:249
 msgid "Read more"
 msgstr ""
 
@@ -4646,6 +4420,7 @@ msgid "Tailor"
 msgstr ""
 
 #: library/Customizer/CustomizerField.php:44
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Disable"
 msgstr ""
 
@@ -4886,14 +4661,17 @@ msgid "What field type to use for the %s filter."
 msgstr ""
 
 #: library/Customizer/Sections/Archive.php:250
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Multiselect"
 msgstr ""
 
 #: library/Customizer/Sections/Archive.php:251
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Single select"
 msgstr ""
 
 #: library/Customizer/Sections/Archive.php:252
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Checkboxes"
 msgstr ""
 
@@ -4955,6 +4733,7 @@ msgstr ""
 #: library/Customizer/Sections/Archive.php:361
 #: Modularity/source/php/AcfFields/php/mod-posts-sorting.php:60
 #: Modularity/source/php/AcfFields/php/mod-rss.php:62
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Ascending"
 msgstr ""
 
@@ -4967,6 +4746,7 @@ msgstr ""
 #: library/Helper/TranslatedLabels.php:81
 #: Modularity/source/php/AcfFields/php/mod-inlaylist.php:175
 #: Modularity/source/php/AcfFields/php/mod-rss.php:87
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Date"
 msgstr ""
 
@@ -4979,6 +4759,7 @@ msgid "Hide date"
 msgstr ""
 
 #: library/Customizer/Sections/Archive.php:403
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Date format"
 msgstr ""
 
@@ -4991,6 +4772,7 @@ msgid "Date, Time"
 msgstr ""
 
 #: library/Customizer/Sections/Archive.php:410
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Date badge"
 msgstr ""
 
@@ -5003,6 +4785,7 @@ msgid "Wether to display the estimated reading time for each post"
 msgstr ""
 
 #: library/Customizer/Sections/Archive.php:455
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Compressed"
 msgstr ""
 
@@ -5023,6 +4806,7 @@ msgstr ""
 
 #: library/Customizer/Sections/Archive.php:466
 #: library/Theme/Icon.php:3243
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Schema"
 msgstr ""
 
@@ -5030,6 +4814,7 @@ msgstr ""
 #: Modularity/source/php/AcfFields/php/mod-curator.php:47
 #: Modularity/source/php/AcfFields/php/mod-posts-displau.php:372
 #: Modularity/source/php/AcfFields/php/mod-script.php:46
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Card"
 msgstr ""
 
@@ -5703,6 +5488,7 @@ msgid "Quicklinks item direction"
 msgstr ""
 
 #: library/Customizer/Sections/Menu/Quicklinks.php:77
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Row"
 msgstr ""
 
@@ -6568,7 +6354,11 @@ msgstr ""
 msgid "Sync all posts from remote source"
 msgstr ""
 
-#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:65
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsLinks.php:59
+msgid "Save to edit the settings."
+msgstr ""
+
+#: library/SchemaData/PostTypeSettings/PostTypeSettingsPages.php:96
 #, php-format
 msgid "%s settings"
 msgstr ""
@@ -6655,6 +6445,7 @@ msgstr ""
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/EventFormFactory.php:73
 #: library/SchemaData/SchemaPropertiesForm/FormBuilder/FormFactory/PlaceFormFactory.php:35
 #: Modularity/source/php/AcfFields/php/mod-contacts.php:371
+#: assets/dist/blocks/js/blocks.js:1
 msgid "URL"
 msgstr ""
 
@@ -9764,987 +9555,987 @@ msgctxt "design-builder-token-data"
 msgid "Adjust heading contrast from 1.10 to 2.00 in steps of 0.05. Balanced is 1.25. Body text stays the same size."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:87
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:82
 msgctxt "design-builder-token-data"
 msgid "Normal Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:88
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:83
 msgctxt "design-builder-token-data"
 msgid "Thin (100)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:89
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:84
 msgctxt "design-builder-token-data"
 msgid "Extra Light (200)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:90
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:85
 msgctxt "design-builder-token-data"
 msgid "Light (300)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:91
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:86
 msgctxt "design-builder-token-data"
 msgid "Regular (400)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:92
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:87
 msgctxt "design-builder-token-data"
 msgid "Medium (500)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:93
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:88
 msgctxt "design-builder-token-data"
 msgid "Semi Bold (600)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:94
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:89
 msgctxt "design-builder-token-data"
 msgid "Bold (700)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:95
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:90
 msgctxt "design-builder-token-data"
 msgid "Extra Bold (800)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:96
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:91
 msgctxt "design-builder-token-data"
 msgid "Black (900)"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:97
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:92
 msgctxt "design-builder-token-data"
 msgid "Palette 1 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:98
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:93
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 1 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:99
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:94
 msgctxt "design-builder-token-data"
 msgid "Palette 1 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:100
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:95
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 1 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:101
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:96
 msgctxt "design-builder-token-data"
 msgid "Medium Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:102
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:97
 msgctxt "design-builder-token-data"
 msgid "Bold Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:103
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:98
 msgctxt "design-builder-token-data"
 msgid "Palette 2 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:104
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:99
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 2 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:105
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:100
 msgctxt "design-builder-token-data"
 msgid "Palette 2 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:106
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:101
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 2 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:107
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:102
 msgctxt "design-builder-token-data"
 msgid "Heading Weight"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:108
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:103
 msgctxt "design-builder-token-data"
 msgid "Body Line Height"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:109
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:104
 msgctxt "design-builder-token-data"
 msgid "Palette 3 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:110
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:105
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 3 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:111
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:106
 msgctxt "design-builder-token-data"
 msgid "Palette 3 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:112
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:107
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 3 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:113
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:108
 msgctxt "design-builder-token-data"
 msgid "Heading Line Height"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:114
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:109
 msgctxt "design-builder-token-data"
 msgid "Palette 4 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:115
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:110
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 4 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:116
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:111
 msgctxt "design-builder-token-data"
 msgid "Palette 4 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:117
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:112
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 4 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:118
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:113
 msgctxt "design-builder-token-data"
 msgid "Font Sizes"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:119
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:114
 msgctxt "design-builder-token-data"
 msgid "Computed font size scale derived from base font size and type scale ratio."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:120
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:115
 msgctxt "design-builder-token-data"
 msgid "Palette 5 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:121
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:116
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 5 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:122
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:117
 msgctxt "design-builder-token-data"
 msgid "Palette 5 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:123
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:118
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 5 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:124
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:119
 msgctxt "design-builder-token-data"
 msgid "Font Size 80"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:125
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:120
 msgctxt "design-builder-token-data"
 msgid "Two steps below base in the type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:126
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:121
 msgctxt "design-builder-token-data"
 msgid "Palette 6 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:127
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:122
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 6 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:128
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:123
 msgctxt "design-builder-token-data"
 msgid "Palette 6 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:129
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:124
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 6 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:130
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:125
 msgctxt "design-builder-token-data"
 msgid "Font Size 90"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:131
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:126
 msgctxt "design-builder-token-data"
 msgid "One step below base in the type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:132
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:127
 msgctxt "design-builder-token-data"
 msgid "Palette 7 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:133
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:128
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 7 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:134
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:129
 msgctxt "design-builder-token-data"
 msgid "Palette 7 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:135
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:130
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 7 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:136
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:131
 msgctxt "design-builder-token-data"
 msgid "Font Size 100"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:137
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:132
 msgctxt "design-builder-token-data"
 msgid "Base font size."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:138
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:133
 msgctxt "design-builder-token-data"
 msgid "Palette 8 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:139
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:134
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 8 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:140
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:135
 msgctxt "design-builder-token-data"
 msgid "Palette 8 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:141
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:136
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 8 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:142
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:137
 msgctxt "design-builder-token-data"
 msgid "Font Size 200"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:143
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:138
 msgctxt "design-builder-token-data"
 msgid "One step above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:144
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:139
 msgctxt "design-builder-token-data"
 msgid "Palette 9 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:145
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:140
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 9 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:146
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:141
 msgctxt "design-builder-token-data"
 msgid "Palette 9 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:147
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:142
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 9 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:148
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:143
 msgctxt "design-builder-token-data"
 msgid "Font Size 300"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:149
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:144
 msgctxt "design-builder-token-data"
 msgid "Two steps above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:150
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:145
 msgctxt "design-builder-token-data"
 msgid "Palette 10 Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:151
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:146
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for palette 10 border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:152
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:147
 msgctxt "design-builder-token-data"
 msgid "Palette 10 Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:153
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:148
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle palette 10 surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:154
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:149
 msgctxt "design-builder-token-data"
 msgid "Font Size 400"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:155
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:150
 msgctxt "design-builder-token-data"
 msgid "Three steps above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:156
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:151
 msgctxt "design-builder-token-data"
 msgid "Font Size 500"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:157
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:152
 msgctxt "design-builder-token-data"
 msgid "Four steps above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:158
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:153
 msgctxt "design-builder-token-data"
 msgid "Font Size 600"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:159
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:154
 msgctxt "design-builder-token-data"
 msgid "Five steps above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:160
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:155
 msgctxt "design-builder-token-data"
 msgid "Font Size 700"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:161
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:156
 msgctxt "design-builder-token-data"
 msgid "Six steps above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:162
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:157
 msgctxt "design-builder-token-data"
 msgid "Font Size 800"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:163
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:158
 msgctxt "design-builder-token-data"
 msgid "Seven steps above base in the legacy type scale."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:164
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:159
 msgctxt "design-builder-token-data"
 msgid "Borders"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:165
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:160
 msgctxt "design-builder-token-data"
 msgid "Border width tokens for UI elements."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:166
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:161
 msgctxt "design-builder-token-data"
 msgid "Size"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:167
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:162
 msgctxt "design-builder-token-data"
 msgid "Border Mix Amount"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:168
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:163
 msgctxt "design-builder-token-data"
 msgid "Controls contrast intensity used when generating companion border colors."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:169
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:164
 msgctxt "design-builder-token-data"
 msgid "Spacing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:170
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:165
 msgctxt "design-builder-token-data"
 msgid "Spacing tokens for UI elements."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:171
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:166
 msgctxt "design-builder-token-data"
 msgid "Outer Space"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:172
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:167
 msgctxt "design-builder-token-data"
 msgid "Spacing between components. Use --space for spacing inside components."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:173
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:168
 msgctxt "design-builder-token-data"
 msgid "Shadows"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:174
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:169
 msgctxt "design-builder-token-data"
 msgid "Global shadow multipliers and color."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:175
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:170
 msgctxt "design-builder-token-data"
 msgid "Shadow Color"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:176
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:171
 msgctxt "design-builder-token-data"
 msgid "Drop Shadow Intensity"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:177
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:172
 msgctxt "design-builder-token-data"
 msgid "Multiplier for elevation shadows. 0 = none, 1 = default."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:178
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:173
 msgctxt "design-builder-token-data"
 msgid "Brand Colors"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:179
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:174
 msgctxt "design-builder-token-data"
 msgid "Primary, secondary, and accent brand colors with contrast pairs."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:180
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:175
 msgctxt "design-builder-token-data"
 msgid "Primary"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:181
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:176
 msgctxt "design-builder-token-data"
 msgid "Primary Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:182
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:177
 msgctxt "design-builder-token-data"
 msgid "Primary Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:183
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:178
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for primary border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:184
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:179
 msgctxt "design-builder-token-data"
 msgid "Primary Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:185
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:180
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle primary surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:186
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:181
 msgctxt "design-builder-token-data"
 msgid "Secondary"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:187
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:182
 msgctxt "design-builder-token-data"
 msgid "Secondary Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:188
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:183
 msgctxt "design-builder-token-data"
 msgid "Secondary Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:189
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:184
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for secondary border and hover states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:190
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:185
 msgctxt "design-builder-token-data"
 msgid "Secondary Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:191
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:186
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle secondary surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:192
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:187
 msgctxt "design-builder-token-data"
 msgid "Layout Colors"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:193
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:188
 msgctxt "design-builder-token-data"
 msgid "Background and surface colors."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:194
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:189
 msgctxt "design-builder-token-data"
 msgid "Alt Mix Amount"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:195
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:190
 msgctxt "design-builder-token-data"
 msgid "Controls contrast intensity used when generating companion alt colors."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:196
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:191
 msgctxt "design-builder-token-data"
 msgid "Background"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:197
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:192
 msgctxt "design-builder-token-data"
 msgid "Background Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:198
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:193
 msgctxt "design-builder-token-data"
 msgid "Used for text and icons on background with less contrast."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:199
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:194
 msgctxt "design-builder-token-data"
 msgid "Background Contrast Muted"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:200
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:195
 msgctxt "design-builder-token-data"
 msgid "Derived muted contrast for text and icons on background surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:201
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:196
 msgctxt "design-builder-token-data"
 msgid "Background Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:202
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:197
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for borders on background surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:203
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:198
 msgctxt "design-builder-token-data"
 msgid "Surface"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:204
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:199
 msgctxt "design-builder-token-data"
 msgid "Surface Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:205
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:200
 msgctxt "design-builder-token-data"
 msgid "Used for text and icons on surface backgrounds with less contrast."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:206
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:201
 msgctxt "design-builder-token-data"
 msgid "Surface Contrast Muted"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:207
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:202
 msgctxt "design-builder-token-data"
 msgid "Derived muted contrast for text and icons on surface backgrounds."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:208
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:203
 msgctxt "design-builder-token-data"
 msgid "Surface Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:209
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:204
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for borders on surface elements."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:210
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:205
 msgctxt "design-builder-token-data"
 msgid "Surface Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:211
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:206
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle surface backgrounds."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:212
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:207
 msgctxt "design-builder-token-data"
 msgid "UI Colors"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:213
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:208
 msgctxt "design-builder-token-data"
 msgid "Borders, focus, and interactive states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:214
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:209
 msgctxt "design-builder-token-data"
 msgid "Focus"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:215
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:210
 msgctxt "design-builder-token-data"
 msgid "Alpha Color"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:216
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:211
 msgctxt "design-builder-token-data"
 msgid "Used for overlays. Includes opacity — set both color and alpha together."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:217
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:212
 msgctxt "design-builder-token-data"
 msgid "Alpha Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:218
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:213
 msgctxt "design-builder-token-data"
 msgid "Used for text and icons on alpha overlays."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:219
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:214
 msgctxt "design-builder-token-data"
 msgid "Alpha Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:220
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:215
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for alpha overlay border states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:221
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:216
 msgctxt "design-builder-token-data"
 msgid "State Colors"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:222
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:217
 msgctxt "design-builder-token-data"
 msgid "Feedback colors for success, warning, error, and info."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:223
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:218
 msgctxt "design-builder-token-data"
 msgid "Success"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:224
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:219
 msgctxt "design-builder-token-data"
 msgid "Success Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:225
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:220
 msgctxt "design-builder-token-data"
 msgid "Success Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:226
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:221
 msgctxt "design-builder-token-data"
 msgid "Auto-generated companion token for success border and emphasis states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:227
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:222
 msgctxt "design-builder-token-data"
 msgid "Warning"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:228
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:223
 msgctxt "design-builder-token-data"
 msgid "Warning Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:229
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:224
 msgctxt "design-builder-token-data"
 msgid "Warning Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:230
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:225
 msgctxt "design-builder-token-data"
 msgid "Auto-generated companion token for warning border and emphasis states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:231
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:226
 msgctxt "design-builder-token-data"
 msgid "Danger"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:232
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:227
 msgctxt "design-builder-token-data"
 msgid "Danger Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:233
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:228
 msgctxt "design-builder-token-data"
 msgid "Danger Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:234
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:229
 msgctxt "design-builder-token-data"
 msgid "Info"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:235
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:230
 msgctxt "design-builder-token-data"
 msgid "Info Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:236
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:231
 msgctxt "design-builder-token-data"
 msgid "Info Border"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:237
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:232
 msgctxt "design-builder-token-data"
 msgid "Auto-generated companion token for info border and emphasis states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:238
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:233
 msgctxt "design-builder-token-data"
 msgid "Container Wide Width Multiplier"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:239
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:234
 msgctxt "design-builder-token-data"
 msgid "Container Wide Width"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:240
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:235
 msgctxt "design-builder-token-data"
 msgid "Base spacing unit. Used for padding and margin inside components."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:241
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:236
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for danger border and emphasis states."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:242
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:237
 msgctxt "design-builder-token-data"
 msgid "Brand Palette"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:243
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:238
 msgctxt "design-builder-token-data"
 msgid "Optional brand palette slots for reusable campaign and accent colors."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:244
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:239
 msgctxt "design-builder-token-data"
 msgid "Palette 1"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:245
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:240
 msgctxt "design-builder-token-data"
 msgid "Palette 1 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:246
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:241
 msgctxt "design-builder-token-data"
 msgid "Palette 2"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:247
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:242
 msgctxt "design-builder-token-data"
 msgid "Palette 2 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:248
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:243
 msgctxt "design-builder-token-data"
 msgid "Palette 3"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:249
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:244
 msgctxt "design-builder-token-data"
 msgid "Palette 3 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:250
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:245
 msgctxt "design-builder-token-data"
 msgid "Palette 4"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:251
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:246
 msgctxt "design-builder-token-data"
 msgid "Palette 4 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:252
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:247
 msgctxt "design-builder-token-data"
 msgid "Palette 5"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:253
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:248
 msgctxt "design-builder-token-data"
 msgid "Palette 5 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:254
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:249
 msgctxt "design-builder-token-data"
 msgid "Palette 6"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:255
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:250
 msgctxt "design-builder-token-data"
 msgid "Palette 6 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:256
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:251
 msgctxt "design-builder-token-data"
 msgid "Palette 7"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:257
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:252
 msgctxt "design-builder-token-data"
 msgid "Palette 7 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:258
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:253
 msgctxt "design-builder-token-data"
 msgid "Palette 8"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:259
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:254
 msgctxt "design-builder-token-data"
 msgid "Palette 8 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:260
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:255
 msgctxt "design-builder-token-data"
 msgid "Palette 9"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:261
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:256
 msgctxt "design-builder-token-data"
 msgid "Palette 9 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:262
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:257
 msgctxt "design-builder-token-data"
 msgid "Palette 10"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:263
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:258
 msgctxt "design-builder-token-data"
 msgid "Palette 10 Contrast"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:264
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:259
 msgctxt "design-builder-token-data"
 msgid "Background Alt"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:265
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:260
 msgctxt "design-builder-token-data"
 msgid "Manual companion token for subtle background surfaces."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:266
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:261
 msgctxt "design-builder-token-data"
 msgid "Body Letter Spacing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:267
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:262
 msgctxt "design-builder-token-data"
 msgid "Heading Letter Spacing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:268
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:263
 msgctxt "design-builder-token-data"
 msgid "Motion"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:269
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:264
 msgctxt "design-builder-token-data"
 msgid "Shared durations and easing curves for interface feedback and state changes."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:270
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:265
 msgctxt "design-builder-token-data"
 msgid "100ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:271
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:266
 msgctxt "design-builder-token-data"
 msgid "For the most immediate feedback, such as a small selected-state change."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:272
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:267
 msgctxt "design-builder-token-data"
 msgid "120ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:273
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:268
 msgctxt "design-builder-token-data"
 msgid "For press feedback that should feel immediate."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:274
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:269
 msgctxt "design-builder-token-data"
 msgid "160ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:275
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:270
 msgctxt "design-builder-token-data"
 msgid "For compact controls and icon changes."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:276
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:271
 msgctxt "design-builder-token-data"
 msgid "180ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:277
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:272
 msgctxt "design-builder-token-data"
 msgid "Default duration for nearby layers and component state changes."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:278
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:273
 msgctxt "design-builder-token-data"
 msgid "300ms Duration"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:279
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:274
 msgctxt "design-builder-token-data"
 msgid "For larger context shifts such as drawers."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:280
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:275
 msgctxt "design-builder-token-data"
 msgid "Enter Easing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:281
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:276
 msgctxt "design-builder-token-data"
 msgid "Default deceleration curve for entering and settling interface elements."
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:282
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:277
 msgctxt "design-builder-token-data"
 msgid "Exit Easing"
 msgstr ""
 
-#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:283
+#: library/Styleguide/Customize/TokenData/Decorators/ApplyI18n.php:278
 msgctxt "design-builder-token-data"
 msgid "A quicker exit curve for elements fading away after an intentional action."
 msgstr ""
@@ -12932,6 +12723,7 @@ msgstr ""
 #: library/Theme/Icon.php:621
 #: Modularity/source/php/AcfFields/php/mod-curator.php:48
 #: Modularity/source/php/AcfFields/php/mod-posts-displau.php:371
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Block"
 msgstr ""
 
@@ -20693,6 +20485,10 @@ msgstr ""
 msgid "Navigate Next"
 msgstr ""
 
+#: library/Theme/Icon.php:2583
+msgid "Navigation"
+msgstr ""
+
 #: library/Theme/Icon.php:2584
 msgid "Near Me"
 msgstr ""
@@ -27894,17 +27690,17 @@ msgstr ""
 msgid "Sidebar that sits just before the columns grid."
 msgstr ""
 
-#: library/Upgrade.php:1615
+#: library/Upgrade.php:1628
 #: Modularity/source/php/Upgrade.php:78
 msgid "To be installed database version must be a number."
 msgstr ""
 
-#: library/Upgrade.php:1619
+#: library/Upgrade.php:1632
 #: Modularity/source/php/Upgrade.php:83
 msgid "Current database version must be a number."
 msgstr ""
 
-#: library/Upgrade.php:1624
+#: library/Upgrade.php:1637
 #: Modularity/source/php/Upgrade.php:88
 msgid "Database cannot be lower than currently installed (cannot downgrade)."
 msgstr ""
@@ -28645,6 +28441,7 @@ msgid "Curator Social Media"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-curator.php:12
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Number of posts"
 msgstr ""
 
@@ -29687,11 +29484,13 @@ msgid "Menu order"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-posts-sorting.php:46
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Order"
 msgstr ""
 
 #: Modularity/source/php/AcfFields/php/mod-posts-sorting.php:61
 #: Modularity/source/php/AcfFields/php/mod-rss.php:61
+#: assets/dist/blocks/js/blocks.js:1
 msgid "Descending"
 msgstr ""
 
@@ -31319,12 +31118,12 @@ msgid "Outputs a gallery with images"
 msgstr ""
 
 #: Modularity/source/php/Module/Gallery/Gallery.php:32
-#: Modularity/source/php/Module/Posts/Posts.php:235
+#: Modularity/source/php/Module/Posts/Posts.php:234
 msgid "Previous slide"
 msgstr ""
 
 #: Modularity/source/php/Module/Gallery/Gallery.php:33
-#: Modularity/source/php/Module/Posts/Posts.php:236
+#: Modularity/source/php/Module/Posts/Posts.php:235
 msgid "Next slide"
 msgstr ""
 
@@ -31390,7 +31189,7 @@ msgid "Outputs a grid of logotypes"
 msgstr ""
 
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:54
-#: Modularity/source/php/Module/Posts/Posts.php:255
+#: Modularity/source/php/Module/Posts/Posts.php:254
 msgid "Saving"
 msgstr ""
 
@@ -31399,12 +31198,12 @@ msgid "This item is obligatory"
 msgstr ""
 
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:56
-#: Modularity/source/php/Module/Posts/Posts.php:256
+#: Modularity/source/php/Module/Posts/Posts.php:255
 msgid "An error occurred and the data could not be saved. Please try again later"
 msgstr ""
 
 #: Modularity/source/php/Module/ManualInput/Private/PrivateController.php:57
-#: Modularity/source/php/Module/Posts/Posts.php:257
+#: Modularity/source/php/Module/Posts/Posts.php:256
 msgid "Change the lists content"
 msgstr ""
 
@@ -31507,7 +31306,7 @@ msgstr ""
 msgid "Outputs selected posts in specified layout"
 msgstr ""
 
-#: Modularity/source/php/Module/Posts/Posts.php:249
+#: Modularity/source/php/Module/Posts/Posts.php:248
 msgid "Show more"
 msgstr ""
 

@@ -303,35 +303,26 @@ class Singular extends \Municipio\Controller\BaseController
      */
     public function getPostAgeNotice(PostObjectInterface $post)
     {
+        $postTypeSettings = \Municipio\Helper\PostTypeSettings::get();
+        $postType         = $post->getPostType();
 
-        if (function_exists('get_field')) {
-            $postTypes = (array) get_field('avabile_dynamic_post_types', 'option');
-            $postTypes = array_filter($postTypes);
+        if (!$postTypeSettings->isEnabled($postType, PostTypeSettingsFields::AGE_NOTIFICATION)) {
+            return false;
+        }
 
-            if (is_array($postTypes) && !empty($postTypes)) {
-                foreach ($postTypes as $type) {
-                    $thisType = get_post_type_object($post->getPostType())->rewrite['slug'] ?? '';
-                    if (isset($type['slug']) && $type['slug'] !== $thisType) {
-                        continue;
-                    }
+        // The same default value as on the settings page.
+        $days = (int) ($postTypeSettings->get($postType)[PostTypeSettingsFields::AGE_NOTIFICATION_DAYS] ?? 60);
 
-                    $type = (object) \Municipio\Helper\FormatObject::camelCase($type);
-                    if (isset($type->displayAgeNotificationOnPosts) && $type->displayAgeNotificationOnPosts === (bool) true) {
-                        $postAge = $this->getPostAge('@' . $post->getPublishedTime());
-                        if ($postAge > $type->postAgeDays) {
-                            return sprintf(
-                                _n(
-                                    'This content was published more than %s day ago.',
-                                    'This content was published more than %s days ago.',
-                                    $type->postAgeDays,
-                                    'municipio',
-                                ),
-                                $type->postAgeDays,
-                            );
-                        }
-                    }
-                }
-            }
+        if ($this->getPostAge('@' . $post->getPublishedTime()) > $days) {
+            return sprintf(
+                _n(
+                    'This content was published more than %s day ago.',
+                    'This content was published more than %s days ago.',
+                    $days,
+                    'municipio',
+                ),
+                $days,
+            );
         }
 
         return false;

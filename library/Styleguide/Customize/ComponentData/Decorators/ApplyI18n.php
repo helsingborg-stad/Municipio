@@ -437,8 +437,6 @@ class ApplyI18n
             'Maximum readable line length for the slider preamble.' => $this->wpService->_x('Maximum readable line length for the slider preamble.', 'design-builder-component-data', 'municipio'),
             'Slide Content Maximum Width' => $this->wpService->_x('Slide Content Maximum Width', 'design-builder-component-data', 'municipio'),
             'Maximum width of centered slide content, measured in base units.' => $this->wpService->_x('Maximum width of centered slide content, measured in base units.', 'design-builder-component-data', 'municipio'),
-            'Segment Card Minimum Height' => $this->wpService->_x('Segment Card Minimum Height', 'design-builder-component-data', 'municipio'),
-            'Minimum height for card-layout segments inside a slider, measured in base units.' => $this->wpService->_x('Minimum height for card-layout segments inside a slider, measured in base units.', 'design-builder-component-data', 'municipio'),
             'Header and Controls' => $this->wpService->_x('Header and Controls', 'design-builder-component-data', 'municipio'),
             'Fine-tune the title row, touch target and autoplay control without changing global spacing tokens.' => $this->wpService->_x('Fine-tune the title row, touch target and autoplay control without changing global spacing tokens.', 'design-builder-component-data', 'municipio'),
             'Header Column Gap' => $this->wpService->_x('Header Column Gap', 'design-builder-component-data', 'municipio'),

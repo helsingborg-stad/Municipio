@@ -7,6 +7,7 @@ namespace Municipio\SchemaData\PostTypeSettings;
 use AcfService\Contracts\AddOptionsSubPage;
 use Closure;
 use Municipio\Content\CustomPostType;
+use Municipio\Content\CustomTaxonomy;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\Contracts\__;
 use WpService\Contracts\AddAction;
@@ -16,7 +17,7 @@ use WpService\Contracts\GetPostTypes;
 
 /**
  * Adds a settings page to the admin menu of the post types the theme manages, for its schema type,
- * import source, dates and easy reading.
+ * import source, dates, easy reading and registration.
  *
  * Post types registered by plugins are left alone, since their settings could change how they work.
  */
@@ -43,6 +44,7 @@ class PostTypeSettingsPages implements Hookable
      * @param Closure(): string[]|null $getThemePostTypes Gets the post types registered on the
      *                                                    post types page of the theme.
      * @param Closure(): bool|null $isNestedPagesActive Whether the Nested Pages plugin is active.
+     * @param Closure(): string[]|null $getTaxonomyPostTypes Gets the post types that use a taxonomy of the theme.
      */
     public function __construct(
         private PostTypeSettingsRepositoryInterface $postTypeSettings,
@@ -50,10 +52,15 @@ class PostTypeSettingsPages implements Hookable
         private AddOptionsSubPage $acfService,
         private ?Closure $getThemePostTypes = null,
         private ?Closure $isNestedPagesActive = null,
+        private ?Closure $getTaxonomyPostTypes = null,
     ) {
+        $this->getTaxonomyPostTypes ??= static fn (): array => array_merge(...array_map(
+            static fn ($definition): array => (array) ($definition['connected_post_types'] ?: []),
+            CustomTaxonomy::getTypeDefinitions()
+        ));
         $this->isNestedPagesActive ??= static fn (): bool => defined('NESTEDPAGES_DIR');
         $this->getThemePostTypes ??= static fn (): array => array_map(
-            static fn ($definition): string => CustomPostType::getPostTypeKey((string) ($definition['post_type_name'] ?? '')),
+            static fn ($definition): string => $definition['post_type_name'],
             CustomPostType::getTypeDefinitions()
         );
     }
@@ -68,7 +75,7 @@ class PostTypeSettingsPages implements Hookable
         $this->wpService->addFilter('acf/location/rule_match/options_page', [$this, 'matchLocation'], 10, 3);
         // Before the stored value and the field's default value are loaded.
         $this->wpService->addFilter('acf/pre_load_value', [$this, 'loadUnsavedValue'], 10, 3);
-        $this->wpService->addFilter('acf/pre_render_fields', [$this, 'removeSchemaDataFields'], 10, 2);
+        $this->wpService->addFilter('acf/pre_render_fields', [$this, 'filterFields'], 10, 2);
     }
 
     /**
@@ -76,10 +83,11 @@ class PostTypeSettingsPages implements Hookable
      */
     public function registerPages(): void
     {
-        $themePostTypes = ($this->getThemePostTypes)();
+        $themePostTypes    = ($this->getThemePostTypes)();
+        $taxonomyPostTypes = ($this->getTaxonomyPostTypes)();
 
         foreach ($this->wpService->getPostTypes(['show_ui' => true], 'objects') as $postType) {
-            if (!$this->hasSettingsPage($postType, $themePostTypes)) {
+            if (!$this->hasSettingsPage($postType, $themePostTypes, $taxonomyPostTypes)) {
                 continue;
             }
 
@@ -120,25 +128,42 @@ class PostTypeSettingsPages implements Hookable
     }
 
     /**
-     * Shows only the General tab, with the dates and easy reading, on the settings pages of
-     * posts and pages. Schema types and imports are not offered for built in post types.
+     * Shows only the settings that a post type can have on its settings page.
+     *
+     * Posts and pages only have their taxonomies, and the dates and easy reading on the Content tab. Schema types and
+     * imports are not offered for built in post types. How a post type is registered, and its age
+     * notification, can only be set for the post types registered on the post types page of the theme.
      *
      * @param array $fields The fields to render.
      * @param mixed $postId The ACF post id.
      * @return array The fields to render.
      */
-    public function removeSchemaDataFields($fields, $postId)
+    public function filterFields($fields, $postId)
     {
         $postType = PostTypeSettingsFields::tryGetPostTypeFromOptionsPostId($postId);
 
-        if (!is_array($fields) || !in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
+        if (!is_array($fields) || $postType === null) {
+            return $fields;
+        }
+
+        if (in_array($postType, self::BUILT_IN_POST_TYPES, strict: true)) {
+            $shownKeys = [
+                PostTypeSettingsFields::CONTENT_TAB_KEY,
+                PostTypeSettingsFields::TAXONOMIES_TAB_KEY,
+                ...array_values(PostTypeSettingsFields::TAXONOMY_FIELDS),
+            ];
+            $isShown   = static fn (array $field): bool => in_array($field['key'] ?? null, $shownKeys, strict: true)
+                || in_array($field['name'] ?? null, PostTypeSettingsFields::CONTENT_FIELDS, strict: true);
+        } elseif (!in_array($postType, ($this->getThemePostTypes)(), strict: true)) {
+            $isShown = static fn (array $field): bool => ($field['key'] ?? null) !== PostTypeSettingsFields::POST_TYPE_TAB_KEY
+                && !in_array($field['name'] ?? null, PostTypeSettingsFields::THEME_POST_TYPE_FIELDS, strict: true);
+        } else {
             return $fields;
         }
 
         return array_values(array_filter($fields, static fn ($field): bool => !is_array($field)
             || ($field['parent'] ?? null) !== PostTypeSettingsFields::FIELD_GROUP_KEY
-            || ($field['key'] ?? null) === PostTypeSettingsFields::GENERAL_TAB_KEY
-            || in_array($field['name'] ?? null, PostTypeSettingsFields::GENERAL_FIELDS, strict: true)));
+            || $isShown($field)));
     }
 
     /**
@@ -171,12 +196,13 @@ class PostTypeSettingsPages implements Hookable
      *
      * Posts, pages and the post types registered on the post types page of the theme get one,
      * in the admin menu they are shown in. Other post types of plugins only get one if they
-     * already have settings, so they can be changed. Other built in post types and the internal
+     * already have settings or use a taxonomy of the theme, so they can be changed. Other built in post types and the internal
      * post types of ACF never get one.
      *
      * @param string[] $themePostTypes The post types registered on the post types page of the theme.
+     * @param string[] $taxonomyPostTypes The post types that use a taxonomy of the theme.
      */
-    private function hasSettingsPage(object $postType, array $themePostTypes): bool
+    private function hasSettingsPage(object $postType, array $themePostTypes, array $taxonomyPostTypes): bool
     {
         if (($postType->_builtin ?? false) === true) {
             return in_array($postType->name, self::BUILT_IN_POST_TYPES, strict: true) && $this->getParentSlug($postType) !== null;
@@ -187,6 +213,7 @@ class PostTypeSettingsPages implements Hookable
         }
 
         return in_array($postType->name, $themePostTypes, strict: true)
+            || in_array($postType->name, $taxonomyPostTypes, strict: true)
             || $this->postTypeSettings->get($postType->name) !== [];
     }
 
