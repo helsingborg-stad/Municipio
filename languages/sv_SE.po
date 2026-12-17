@@ -31247,6 +31247,14 @@ msgstr "Synliga underrubriker"
 msgid "Number of sub items shown under each heading. The rest are hidden behind a \"Show all\" button."
 msgstr "Antal underrubriker som visas under varje rubrik. Resten döljs bakom knappen \"Visa alla\"."
 
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Turn off on small screens"
+msgstr "Stäng av på små skärmar"
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Below 688 pixels, the following content is placed below instead of overlapping."
+msgstr "Under 688 pixlar läggs efterföljande innehåll nedanför i stället för att överlappa."
+
 #: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:67
 #: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:77
 msgid "Import objects if"

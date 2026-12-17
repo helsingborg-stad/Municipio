@@ -1,3 +1,5 @@
+@use "../../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/mq";
+
 .modularity-mod-negative-margin {
   height: 0;
   min-height: 0;
@@ -9,6 +11,16 @@
     margin-block-start: calc(-1 * var(--base, 8px) * #{$amount}) !important;
     position: relative;
     z-index: 1;
+  }
+}
+
+// Optionally place the following content below instead of overlapping on small screens.
+// Matches where sliders in narrow only mode turn into a grid: a 640px container plus the page gutters.
+$small-screen-max-width: 687px;
+
+@include mq.mq($until: $small-screen-max-width) {
+  body:not(.wp-admin) .modularity-negative-margin--disabled-on-small-screens + * {
+    margin-block-start: 0 !important;
   }
 }
 
