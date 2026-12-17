@@ -74,6 +74,7 @@
     ]
   },
   "config": {
+    "prepend-autoloader": false,
     "allow-plugins": {
       "composer/installers": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
