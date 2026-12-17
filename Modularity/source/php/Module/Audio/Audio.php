@@ -27,7 +27,10 @@ class Audio extends \Modularity\Module
         $isLocal = $data['fileType'] === 'local';
         $data['url'] = $fields[$isLocal ? 'mod_audio_local_file' : 'mod_audio_external_audio_url'] ?? '';
         if (empty($data['url'])) {
-            $data['configurationMessage'] = __('Choose an audio file or enter an external audio URL to display the player.', 'municipio');
+            $data['lang'] = (object) [
+                'configurationTitle' => $this->nameSingular,
+                'configurationMessage' => __('Choose an audio file or enter an external audio URL to display the player.', 'municipio'),
+            ];
         }
         $data['requiresAcceptance'] = !$isLocal && !empty($data['url']);
         $data['alignment'] = $fields['mod_audio_alignment'] ?? 'start';

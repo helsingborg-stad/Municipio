@@ -11,6 +11,11 @@ use WpUtilService\WpUtilServiceInterface;
 
 class Module
 {
+    public static function canEditModules(): bool
+    {
+        return WpService::get()->currentUserCan('edit_modules');
+    }
+
     /**
      * WP_Post properties will automatically be extracted to properties of this class.
      * This array contains the keys to the extracted properties.

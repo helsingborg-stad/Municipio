@@ -143,6 +143,9 @@ class Display
 
         $viewData = array_reduce($filters, static fn(array $d, callable $applyFilter) => $applyFilter($d), $data);
 
+        // Resolve permissions after merging block fields and filtered view data.
+        $viewData['canEditModules'] = Module::canEditModules();
+
         try {
             $rendered = $blade->makeView($view, $viewData, [], $moduleView)->render();
             $this->isRenderingModule = false;

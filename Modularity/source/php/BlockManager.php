@@ -537,10 +537,10 @@ class BlockManager
                         __('Your settings rendered an empty result. Try other settings.', 'modularity'),
                     );
                 }
-            } elseif (is_user_logged_in()) {
+            } elseif (Module::canEditModules()) {
                 $renderedView = $this->displayNotice(
                     $module->nameSingular,
-                    $module->data['configurationMessage'] ?? __('Please fill in all required fields.', 'municipio'),
+                    $module->data['lang']->configurationMessage ?? $module->data['configurationMessage'] ?? __('Please fill in all required fields.', 'municipio'),
                 );
             }
 
