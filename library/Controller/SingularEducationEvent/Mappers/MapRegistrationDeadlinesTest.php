@@ -58,4 +58,14 @@ class MapRegistrationDeadlinesTest extends TestCase
             $mapper->map($educationEvent),
         );
     }
+
+    #[TestDox('leaves out offers with availabilityStarts, which are booking periods')]
+    public function testLeavesOutBookingPeriods(): void
+    {
+        $educationEvent = Schema::educationEvent()->offers([
+            Schema::offer()->availabilityStarts('2026-12-18')->availabilityEnds('2026-12-27'),
+        ]);
+
+        static::assertSame([], (new MapRegistrationDeadlines())->map($educationEvent));
+    }
 }

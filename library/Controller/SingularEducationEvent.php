@@ -47,6 +47,7 @@ class SingularEducationEvent extends Singular
             'occasions' => self::toObjects($occasions),
             'dateBadgeDate' => $this->getDateBadgeDate($occasions, $timezone),
             'registrationDeadlines' => self::toObjects((new Mappers\MapRegistrationDeadlines($timezone))->map($educationEvent)),
+            'bookingPeriod' => $this->formatBookingPeriod((new Mappers\MapBookingPeriod($timezone))->map($educationEvent)),
             'registrationUrl' => $actions['registrationUrl'],
             'registrationInfo' => $actions['registrationInfo'],
             'onlineUrl' => $actions['onlineUrl'],
@@ -61,6 +62,20 @@ class SingularEducationEvent extends Singular
             'organizers' => self::toObjects((new Mappers\MapOrganizers())->map($educationEvent)),
             'eventIsInThePast' => (new Mappers\MapIsInThePast($timezone))->map($educationEvent),
         ]);
+    }
+
+    /**
+     * Format the booking period as "from – until", or "From from" when it has no end.
+     *
+     * @param array{from: string, until: ?string}|null $period
+     */
+    private function formatBookingPeriod(?array $period): ?string
+    {
+        if ($period === null) {
+            return null;
+        }
+
+        return $period['until'] === null ? sprintf($this->wpService->_x('From %s', 'EducationEvent', 'municipio'), $period['from']) : $period['from'] . ' – ' . $period['until'];
     }
 
     /**
@@ -122,6 +137,7 @@ class SingularEducationEvent extends Singular
             'onlineButton' => $this->wpService->_x('Go to the online session', 'EducationEvent', 'municipio'),
             'registrationTitle' => $this->wpService->_x('Registration', 'EducationEvent', 'municipio'),
             'registrationDeadline' => $this->wpService->_x('Last day to register', 'EducationEvent', 'municipio'),
+            'bookingPeriod' => $this->wpService->_x('Bookable', 'EducationEvent', 'municipio'),
             'registrationButton' => $this->wpService->_x('Go to registration', 'EducationEvent', 'municipio'),
             'priceTitle' => $this->wpService->_x('Price', 'EducationEvent', 'municipio'),
             'freeOfCharge' => $this->wpService->_x('Free of charge', 'EducationEvent', 'municipio'),

@@ -20,6 +20,17 @@
             @endforeach
         @endif
 
+        @if(!empty($bookingPeriod))
+            @element([])
+                @typography(['element' => 'span', 'classList' => ['u-bold', 'u-display--block']])
+                    {{ $lang->bookingPeriod }}
+                @endtypography
+                @typography(['element' => 'span', 'classList' => ['u-display--block']])
+                    {{ $bookingPeriod }}
+                @endtypography
+            @endelement
+        @endif
+
         @if(!empty($registrationInfo))
             @typography(['variant' => 'p', 'classList' => ['u-margin__top--0']])
                 {{ $registrationInfo }}

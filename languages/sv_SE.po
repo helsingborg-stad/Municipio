@@ -31699,6 +31699,17 @@ msgctxt "EducationEvent"
 msgid "Last day to register"
 msgstr "Sista anmälningsdag"
 
+#: library/Controller/SingularEducationEvent.php
+msgctxt "EducationEvent"
+msgid "Bookable"
+msgstr "Bokningsbar"
+
+#: library/Controller/SingularEducationEvent.php
+#, php-format
+msgctxt "EducationEvent"
+msgid "From %s"
+msgstr "Från %s"
+
 #: library/Controller/SingularEducationEvent.php:91
 msgctxt "EducationEvent"
 msgid "Go to registration"
