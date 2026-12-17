@@ -6,14 +6,13 @@ namespace Municipio\EasyRead;
 
 use AcfService\AcfService;
 use Municipio\EasyRead\Admin\AcfLocationRules;
-use Municipio\EasyRead\Admin\OptionsPage;
-use Municipio\EasyRead\Admin\PostTypeFieldChoices;
 use Municipio\EasyRead\Config\EasyReadConfig;
 use Municipio\EasyRead\Content\AcfAlternativeContentRepository;
 use Municipio\EasyRead\Content\ContentSwitcher;
 use Municipio\EasyRead\Content\CurrentUrl;
 use Municipio\EasyRead\Migration\LegacyPluginConflictGuard;
 use Municipio\EasyRead\Request\NativeReadableRequest;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 use WpService\WpService;
 
 /**
@@ -24,6 +23,7 @@ final class EasyReadFeature
     public function __construct(
         private WpService $wpService,
         private AcfService $acfService,
+        private PostTypeSettingsRepositoryInterface $postTypeSettings,
     ) {}
 
     public function enable(): void
@@ -32,12 +32,10 @@ final class EasyReadFeature
             return;
         }
 
-        $config = new EasyReadConfig($this->acfService);
+        $config = new EasyReadConfig($this->postTypeSettings);
 
         $this->wpService->addFilter('Municipio/AcfExportManager/autoExport', [$this, 'registerAcfExports']);
-        (new OptionsPage($this->wpService, $this->acfService))->addHooks();
         (new AcfLocationRules($this->wpService, $config))->addHooks();
-        (new PostTypeFieldChoices($this->wpService))->addHooks();
         (new ContentSwitcher(
             $this->wpService,
             new AcfAlternativeContentRepository($this->acfService, $config),
@@ -56,7 +54,6 @@ final class EasyReadFeature
     public function registerAcfExports(array $autoExportIds): array
     {
         $autoExportIds['easy-reading'] = 'group_58eb4fce51bb7';
-        $autoExportIds['easy-reading-options'] = 'group_58eb9450b0a9f';
 
         return $autoExportIds;
     }

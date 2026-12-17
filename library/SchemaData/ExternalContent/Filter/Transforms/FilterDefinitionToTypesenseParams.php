@@ -47,14 +47,14 @@ class FilterDefinitionToTypesenseParams implements FilterDefinitionToString
         }
 
         $expressions = array_map(fn(RuleSet $ruleSet) => $this->formatRuleSet($ruleSet), $ruleSets);
-        $expression  = $this->combine($expressions, Relation::OR);
+        $expression  = $this->combine($expressions, $filterDefinition->getRelation());
 
         if ($expression === true) {
             return '';
         }
 
         if ($expression === false) {
-            throw new \InvalidArgumentException('External content filter can never match any document.');
+            throw new \InvalidArgumentException('Import filter can never match any document.');
         }
 
         return 'filter_by=' . rawurlencode($expression);

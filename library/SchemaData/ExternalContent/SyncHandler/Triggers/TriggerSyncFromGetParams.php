@@ -13,7 +13,7 @@ use WpService\Contracts\WpVerifyNonce;
 /**
  * Class TriggerSyncFromGetParams
  *
- * This class triggers synchronization of external content based on GET parameters.
+ * This class triggers the import of posts based on GET parameters.
  */
 class TriggerSyncFromGetParams implements TriggerSyncInterface, Hookable
 {

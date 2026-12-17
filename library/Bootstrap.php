@@ -53,7 +53,8 @@ require_once MUNICIPIO_PATH . 'Modularity/modularity.php';
 /**
  * Dependencies.
  */
-$schemaDataConfigService = new \Municipio\SchemaData\Config\SchemaDataConfigService($wpService);
+$postTypeSettings = new \Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepository($GLOBALS['wpdb'], $wpService);
+$schemaDataConfigService = new \Municipio\SchemaData\Config\SchemaDataConfigService($postTypeSettings);
 $schemaObjectFromPost = (new SchemaObjectFromPostFactory(
     $schemaDataConfigService,
     $wpService,
@@ -68,7 +69,8 @@ $schemaObjectFromPost = (new SchemaObjectFromPostFactory(
 \Municipio\Helper\WpService::set($wpService);
 \Municipio\Helper\Wpdb::set($GLOBALS['wpdb']);
 \Municipio\Helper\Post::setDependencies(new CreatePostObjectFromWpPost($wpService, $acfService, $schemaObjectFromPost));
-\Municipio\SchemaData\Helper\GetSchemaType::setAcfService($acfService);
+\Municipio\Helper\PostTypeSettings::set($postTypeSettings);
+\Municipio\SchemaData\Helper\GetSchemaType::setPostTypeSettings($postTypeSettings);
 
 /**
  * Acf auto import and export
@@ -108,7 +110,6 @@ add_action('init', function () use ($wpService) {
         'options-theme-header-tagline' => 'group_56f25b68658cd',
         'options-theme-logotype' => 'group_56a0f1f7826dd',
         'options-theme-mobile-navigation' => 'group_5885cbc79fc34',
-        'options-theme-post-timestamps' => 'group_56cacd2f1873f',
         'options-theme-post-types' => 'group_56c6ba934d682',
         'options-theme-primary-navigation' => 'group_56e935ea546ce',
         'options-theme-scroll-elevator' => 'group_5825be470579f',

@@ -51,7 +51,7 @@ class Ungpd {
 			".message",
 		);
 		if (messageElement) {
-			messageElement.innerHTML = message.toString();
+			messageElement.textContent = message.toString();
 		}
 		if (this.errorTemplate?.parentNode) {
 			this.notices.push(

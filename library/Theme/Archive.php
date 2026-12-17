@@ -104,17 +104,6 @@ class Archive
             return;
         }
 
-        $inMenu = false;
-        foreach ((array) get_field('avabile_dynamic_post_types', 'options') as $type) {
-            if (isset($type['slug']) && $type['slug'] !== $query->post_type) {
-                continue;
-            }
-
-            if (isset($type['show_posts_in_sidebar_menu']) && !$type['show_posts_in_sidebar_menu']) {
-                return;
-            }
-        }
-
         $query->set('post_parent', 0);
     }
 

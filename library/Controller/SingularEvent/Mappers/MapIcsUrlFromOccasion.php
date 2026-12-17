@@ -5,15 +5,22 @@ namespace Municipio\Controller\SingularEvent\Mappers;
 use DateTime;
 use Municipio\Controller\SingularEvent\Mappers\Occasion\OccasionInterface;
 use Municipio\Schema\Event;
+use WpService\Contracts\WpTimezone;
+use WpService\Implementations\NativeWpService;
 
 /**
  * Maps Event data to an ICS URL string.
  */
 class MapIcsUrlFromOccasion implements EventDataMapperInterface
 {
-    public function __construct(private ?OccasionInterface $occasion = null)
-    {
-    }
+    /**
+     * @param OccasionInterface|null $occasion The selected occasion.
+     * @param WpTimezone $wpService The site timezone provider.
+     */
+    public function __construct(
+        private ?OccasionInterface $occasion = null,
+        private WpTimezone $wpService = new NativeWpService(),
+    ) {}
 
     /**
      * Maps the given Event to an ICS URL string.
@@ -54,7 +61,8 @@ class MapIcsUrlFromOccasion implements EventDataMapperInterface
      */
     private function getStartDate(): DateTime
     {
-        return new DateTime($this->occasion->getStartDate());
+        return (new DateTime($this->occasion->getStartDate(), $this->wpService->wpTimezone()))
+            ->setTimezone(new \DateTimeZone('UTC'));
     }
 
     /**
@@ -64,7 +72,8 @@ class MapIcsUrlFromOccasion implements EventDataMapperInterface
      */
     private function getEndDate(): ?DateTime
     {
-        return new DateTime($this->occasion->getEndDate());
+        return (new DateTime($this->occasion->getEndDate(), $this->wpService->wpTimezone()))
+            ->setTimezone(new \DateTimeZone('UTC'));
     }
 
     /**

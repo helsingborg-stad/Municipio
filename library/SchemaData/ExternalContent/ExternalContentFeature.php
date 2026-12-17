@@ -9,18 +9,21 @@ use Municipio\ProgressReporter\HttpHeader\HttpHeader;
 use Municipio\ProgressReporter\OutputBuffer\OutputBuffer;
 use Municipio\ProgressReporter\UI\AdminProgressActionButton;
 use Municipio\SchemaData\Config\SchemaDataConfigInterface;
+use Municipio\SchemaData\ExternalContent\Acf\FilterRulesField;
 use Municipio\SchemaData\ExternalContent\Config\SourceConfigFactory as ConfigSourceConfigFactory;
 use Municipio\SchemaData\ExternalContent\Cron\AllowCronToEditPosts;
 use Municipio\SchemaData\ExternalContent\ModifyPostTypeArgs\DisableEditingOfPostTypeUsingExternalContentSource;
 use Municipio\SchemaData\ExternalContent\SyncHandler\SchemaObjectProcessor\ImageSideloadSchemaObjectProcessor;
 use Municipio\SchemaData\ExternalContent\SyncHandler\SyncHandler;
 use Municipio\SchemaData\ExternalContent\UI\HideSyncedMediaFromAdminMediaLibrary;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 use Municipio\SchemaData\ExternalContent\WpPostArgsFromSchemaObject\ThumbnailDecorator;
 use WpCronService\WpCronJobManager;
 use WpService\WpService;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
- * Enables the External Content feature in WordPress.
+ * Enables the import feature in WordPress: imports the posts of post types from their sources.
  */
 class ExternalContentFeature
 {
@@ -31,19 +34,23 @@ class ExternalContentFeature
      * @param AcfService $acfService The ACF service instance.
      * @param AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar The ACF field content modifier registrar.
      * @param SchemaDataConfigInterface $schemaDataConfig The schema data config.
+     * @param EnqueueManagerInterface $enqueue Enqueues the assets of the filter rules field type.
+     * @param PostTypeSettingsRepositoryInterface $postTypeSettings The settings of each post type.
      */
     public function __construct(
         private WpService $wpService,
         private AcfService $acfService,
         private AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar,
-        private SchemaDataConfigInterface $schemaDataConfig
+        private SchemaDataConfigInterface $schemaDataConfig,
+        private EnqueueManagerInterface $enqueue,
+        private PostTypeSettingsRepositoryInterface $postTypeSettings,
     ) {
     }
 
     /**
-     * Enable the External Content feature.
+     * Enable the import feature.
      *
-     * This method sets up the necessary hooks and filters to enable the External Content functionality.
+     * This method sets up the necessary hooks and filters to enable the import functionality.
      */
     public function enable(): void
     {
@@ -52,12 +59,12 @@ class ExternalContentFeature
     }
 
     /**
-     * Setup basic external content functionality.
+     * Setup basic import functionality.
      */
     private function setupBasicFunctionality(): void
     {
         $postTypeSyncInProgress = new \Municipio\SchemaData\ExternalContent\SyncHandler\SyncInProgress\PostTypeSyncInProgress($this->wpService);
-        $sourceConfigs          = (new ConfigSourceConfigFactory($this->schemaDataConfig, $this->wpService))->create();
+        $sourceConfigs          = (new ConfigSourceConfigFactory($this->schemaDataConfig, $this->postTypeSettings))->create();
 
         $this->setupCronPermissions();
         $this->setupCronJobs($sourceConfigs);
@@ -76,11 +83,10 @@ class ExternalContentFeature
             return;
         }
 
-        $sourceConfigs          = (new ConfigSourceConfigFactory($this->schemaDataConfig, $this->wpService))->create();
+        $sourceConfigs          = (new ConfigSourceConfigFactory($this->schemaDataConfig, $this->postTypeSettings))->create();
         $postTypeSyncInProgress = new \Municipio\SchemaData\ExternalContent\SyncHandler\SyncInProgress\PostTypeSyncInProgress($this->wpService);
 
-        $this->setupAcfExport();
-        $this->setupOptionsPage();
+        $this->setupFilterRulesFieldType();
         $this->setupFieldModifiers();
         $this->setupUIButtons($sourceConfigs);
         $this->setupSyncTriggers($sourceConfigs, $postTypeSyncInProgress);
@@ -158,7 +164,7 @@ class ExternalContentFeature
     }
 
     /**
-     * Setup WP-CLI commands for listing and syncing external content sources.
+     * Setup WP-CLI commands for listing and importing post types.
      */
     private function setupCli(array $sourceConfigs, $postTypeSyncInProgress): void
     {
@@ -175,29 +181,12 @@ class ExternalContentFeature
     }
 
     /**
-     * Setup ACF export functionality.
+     * Register the ACF field type for filter rules.
      */
-    private function setupAcfExport(): void
+    private function setupFilterRulesFieldType(): void
     {
-        $this->wpService->addFilter('Municipio/AcfExportManager/autoExport', function (array $autoExportIds) {
-            $autoExportIds['external-content-settings'] = 'group_66d94ae935cfb';
-            return $autoExportIds;
-        });
-    }
-
-    /**
-     * Setup ACF options page.
-     */
-    private function setupOptionsPage(): void
-    {
-        $this->wpService->addAction('init', function () {
-            $this->acfService->addOptionsSubPage([
-                'page_title'  => $this->wpService->__('External Content Settings', 'municipio'),
-                'menu_title'  => $this->wpService->__('External Content', 'municipio'),
-                'menu_slug'   => 'mun-external-content-settings',
-                'capability'  => 'manage_options',
-                'parent_slug' => 'options-general.php',
-            ]);
+        $this->wpService->addAction('acf/include_field_types', function () {
+            acf_register_field_type(new FilterRulesField($this->wpService, $this->enqueue));
         });
     }
 
@@ -206,16 +195,6 @@ class ExternalContentFeature
      */
     private function setupFieldModifiers(): void
     {
-        // Populate post type field options
-        $postTypesAsOptions = array_combine(
-            $this->schemaDataConfig->getEnabledPostTypes(),
-            $this->schemaDataConfig->getEnabledPostTypes()
-        );
-        $this->acfFieldContentModifierRegistrar->registerModifier(
-            'field_66da926c03553',
-            new ModifyFieldChoices($postTypesAsOptions)
-        );
-
         // Populate cron_schedule field options
         $scheduleOptions = array_map(fn($schedule) => $schedule['display'], $this->wpService->wpGetSchedules());
         array_unshift($scheduleOptions, __('Never', 'municipio'));

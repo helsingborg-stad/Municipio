@@ -8,8 +8,9 @@ use WpService\Contracts\IsSubdomainInstall;
 
 class Theme
 {
-    public function __construct(private IsMainSite&IsMultisite&IsSubdomainInstall $wpService)
-    {
+    public function __construct(
+        private IsMainSite&IsMultisite&IsSubdomainInstall $wpService,
+    ) {
         // Page titles are translated, so register on init when translations may load.
         add_action('init', [$this, 'registerOptionsPages']);
     }
@@ -24,6 +25,7 @@ class Theme
         if (function_exists('acf_add_options_page')) {
             $themeOptionsCapability = 'administrator';
             $themeOptionsParent = 'themes.php';
+            $settingsParent = 'options-general.php';
 
             acf_add_options_sub_page(array(
                 'page_title' => __('Theme Options', 'municipio'),
@@ -80,17 +82,9 @@ class Theme
             acf_add_options_sub_page(array(
                 'page_title' => __('Custom Post Types', 'municipio'),
                 'menu_title' => __('Post Types', 'municipio'),
-                'parent_slug' => $themeOptionsParent,
+                'parent_slug' => $settingsParent,
                 'capability' => $themeOptionsCapability,
                 'menu_slug' => 'acf-options-post-types',
-            ));
-
-            acf_add_options_sub_page(array(
-                'page_title' => __('Custom Taxonomies', 'municipio'),
-                'menu_title' => __('Taxonomies', 'municipio'),
-                'parent_slug' => $themeOptionsParent,
-                'capability' => $themeOptionsCapability,
-                'menu_slug' => 'acf-options-taxonomies',
             ));
 
             acf_add_options_sub_page(array(

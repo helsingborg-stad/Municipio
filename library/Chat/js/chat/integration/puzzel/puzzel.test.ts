@@ -307,26 +307,47 @@ describe("Puzzel", () => {
 			await puzzel.init();
 			const confirm = uiManager.addCloseAction.mock.results[0].value.addListener.mock.calls[0][0];
 
-			confirm();
+			const closeEvent = new Event("click", { cancelable: true });
+			confirm(closeEvent);
 
+			expect(closeEvent.defaultPrevented).toBe(false);
 			expect(chatHandler.endSession).not.toHaveBeenCalled();
 			expect(chatHandler.setBannerContent).not.toHaveBeenCalled();
 			expect(puzzelConversationManager.sendUserLeaveEvent).not.toHaveBeenCalled();
 		});
 
-		it("locks the session and shows the user left banner when close is confirmed during a conversation", async () => {
-			const { puzzel, chatHandler, uiManager, outgoingChatHandler, puzzelConversationManager } = createPuzzel();
+		it("ends the conversation and keeps the chat open when close is confirmed during a conversation", async () => {
+			const { puzzel, chatHandler, uiManager, outgoingChatHandler, puzzelConversationManager, chatEndedActions } = createPuzzel();
 			await puzzel.init();
 			await getConversationStarter(outgoingChatHandler).ensureConversation();
 			const confirm = uiManager.addCloseAction.mock.results[0].value.addListener.mock.calls[0][0];
 
-			confirm();
+			const closeEvent = new Event("click", { cancelable: true });
+			confirm(closeEvent);
 
+			expect(closeEvent.defaultPrevented).toBe(true);
 			expect(chatHandler.setBannerContent).toHaveBeenCalledWith("User left banner");
 			expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
 			expect(chatHandler.endSession).toHaveBeenCalledTimes(1);
 			expect(puzzelConversationManager.sendUserLeaveEvent).toHaveBeenCalledTimes(1);
 			expect(chatHandler.addInfo).toHaveBeenCalledWith("User left");
+			expect(chatHandler.setFooterContent).toHaveBeenCalledWith(chatEndedActions, true);
+		});
+
+		it("only closes the chat when close is confirmed after the conversation has ended", async () => {
+			const { puzzel, chatHandler, uiManager, outgoingChatHandler, puzzelConversationManager } = createPuzzel();
+			await puzzel.init();
+			await getConversationStarter(outgoingChatHandler).ensureConversation();
+			const confirm = uiManager.addCloseAction.mock.results[0].value.addListener.mock.calls[0][0];
+			confirm(new Event("click", { cancelable: true }));
+			chatHandler.addInfo.mockClear();
+			const closeEvent = new Event("click", { cancelable: true });
+
+			confirm(closeEvent);
+
+			expect(closeEvent.defaultPrevented).toBe(false);
+			expect(puzzelConversationManager.sendUserLeaveEvent).toHaveBeenCalledTimes(1);
+			expect(chatHandler.addInfo).not.toHaveBeenCalled();
 		});
 	});
 
@@ -500,7 +521,8 @@ describe("Puzzel", () => {
 			const confirm = uiManager.addCloseAction.mock.results[0].value.addListener.mock.calls[0][0];
 			puzzelConversationManager.stopListening.mockClear();
 
-			confirm();
+			const closeEvent = new Event("click", { cancelable: true });
+			confirm(closeEvent);
 
 			expect(puzzelConversationManager.stopListening).toHaveBeenCalledTimes(1);
 			expect(puzzelConversationManager.stopListening.mock.invocationCallOrder[0])
