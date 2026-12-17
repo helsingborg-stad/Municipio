@@ -34,6 +34,19 @@ class PostTypeSettingsFieldGroupTest extends TestCase
         }
     }
 
+    #[TestDox('the fields of each tab are the ones that are filtered by tab')]
+    public function testFieldsOfPostTypeTab(): void
+    {
+        $fields = $this->getJsonGroup()['fields'];
+        $keys   = array_column($fields, 'key');
+        $start  = array_search(PostTypeSettingsFields::POST_TYPE_TAB_KEY, $keys, strict: true) + 1;
+        $names  = array_column(array_slice($fields, $start, count(PostTypeSettingsFields::REGISTRATION_FIELDS)), 'name');
+
+        $this->assertSame(1, $start, 'The Post type tab is first.');
+        $this->assertSame(PostTypeSettingsFields::REGISTRATION_FIELDS, $names);
+        $this->assertSame('tab', $fields[$start + count($names)]['type']);
+    }
+
     #[TestDox('the php and json exports of the field group are identical')]
     public function testPhpAndJsonFieldsAreIdentical(): void
     {

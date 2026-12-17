@@ -50,11 +50,14 @@ class PostTypeSettingsWriter
         $fieldKey = PostTypeSettingsFields::FIELD_KEYS[$fieldName] ?? null;
         $name     = PostTypeSettingsFields::getOptionName($postType, $fieldName);
 
-        if ($fieldKey === null || $this->wpService->getOption($name, null) !== null) {
+        if (($fieldKey === null && $fieldName !== PostTypeSettingsFields::REST_BASE) || $this->wpService->getOption($name, null) !== null) {
             return;
         }
 
-        $this->writeOption("_{$name}", $fieldKey);
+        if ($fieldKey !== null) {
+            $this->writeOption("_{$name}", $fieldKey);
+        }
+
         $this->writeOption($name, $value);
     }
 

@@ -28,17 +28,49 @@ final class PostTypeSettingsFields
     public const EASY_READING        = 'easy_reading';
 
     /**
-     * The key of the General tab.
+     * The key of the Content tab.
      */
-    public const GENERAL_TAB_KEY = 'field_6940b7a1c3d21';
+    public const CONTENT_TAB_KEY = 'field_6940b7a1c3d21';
 
     /**
-     * The settings on the General tab that are not about schema data.
+     * The settings on the Content tab that are not about schema data.
      */
-    public const GENERAL_FIELDS = [
+    public const CONTENT_FIELDS = [
         self::SHOW_DATE_PUBLISHED,
         self::SHOW_DATE_UPDATED,
         self::EASY_READING,
+    ];
+
+    /**
+     * The key of the Post type tab.
+     */
+    public const POST_TYPE_TAB_KEY = 'field_6942c1d7e8a31';
+
+    public const AGE_NOTIFICATION      = 'display_age_notification_on_posts';
+    public const AGE_NOTIFICATION_DAYS = 'post_age_days';
+
+    /**
+     * The settings on the Post type tab, that decide how a post type is registered.
+     */
+    public const REGISTRATION_FIELDS = [
+        'display_name',
+        'slug',
+        'with_front',
+        'menu_icon',
+        'menu_position',
+        'public',
+        'hierarchical',
+        'place_under_pages_menu',
+        'supports',
+    ];
+
+    /**
+     * The settings that only post types registered on the post types page of the theme have.
+     */
+    public const THEME_POST_TYPE_FIELDS = [
+        ...self::REGISTRATION_FIELDS,
+        self::AGE_NOTIFICATION,
+        self::AGE_NOTIFICATION_DAYS,
     ];
 
     /**
@@ -73,7 +105,25 @@ final class PostTypeSettingsFields
         'show_date_published'         => 'field_6941d2e4a7b10',
         'show_date_updated'           => 'field_6941d2e4a7b11',
         'easy_reading'                => 'field_6941d2e4a7b12',
+        'display_name'                => 'field_6912b0c4a7e51',
+        'slug'                        => 'field_56b36c01e0619',
+        'with_front'                  => 'field_57fb6fde23852',
+        'menu_icon'                   => 'field_56c1c7c731a5c',
+        'menu_position'               => 'field_56b363105df00',
+        'public'                      => 'field_56b361b25defd',
+        'hierarchical'                => 'field_56b364336050a',
+        'place_under_pages_menu'      => 'field_64fef9ff25f70',
+        'supports'                    => 'field_56b364a391788',
+
+        'display_age_notification_on_posts' => 'field_633d67ea3f62c',
+        'post_age_days'                     => 'field_633d68aec93bb',
     ];
+
+    /**
+     * The REST base of a post type without a permalink, if it was made from a name longer than its
+     * slug. Stored by the V78 upgrade to keep the REST address, and not shown on the settings page.
+     */
+    public const REST_BASE = 'rest_base';
 
     /**
      * Gets the ACF post id that the settings of a post type are saved under.
@@ -129,7 +179,7 @@ final class PostTypeSettingsFields
         }
 
         // Longest first, so a field name that ends with another one is matched whole.
-        $fieldNames = array_keys(self::FIELD_KEYS);
+        $fieldNames = [...array_keys(self::FIELD_KEYS), self::REST_BASE];
         usort($fieldNames, static fn(string $a, string $b) => strlen($b) <=> strlen($a));
 
         foreach ($fieldNames as $fieldName) {
