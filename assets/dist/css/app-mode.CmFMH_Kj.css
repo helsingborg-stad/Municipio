@@ -1,0 +1,1 @@
+.is-app-mode{display:flex;flex-direction:column;min-height:100dvh}.is-app-mode .c-appfooter__nav{gap:0}.is-app-mode.archive:not(.app-filters-open) .s-archive-filter{display:none}.is-app-mode .app-full-width{margin-inline:calc(50% - 50vw)}.is-app-mode .app-full-width .c-image,.is-app-mode .app-full-width img,.is-app-mode .app-full-width .c-card{border-radius:0}

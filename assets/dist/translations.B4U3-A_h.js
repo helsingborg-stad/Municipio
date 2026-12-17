@@ -1,0 +1,2 @@
+var __defProp=Object.defineProperty;var __name=(target,value)=>__defProp(target,"name",{value,configurable:!0});function getLocalizedString(key,fallback){const translated=globalThis.municipioChatLocale?.[key];return typeof translated=="string"&&translated.length>0?translated:fallback}__name(getLocalizedString,"getLocalizedString");export{getLocalizedString as g};
+//# sourceMappingURL=translations.B4U3-A_h.js.map
