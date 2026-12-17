@@ -10,6 +10,7 @@ The **SchemaData** feature provides a structured way to manage schema.org data w
 - **Capabilities/Permissions Required:** `manage_options`
 - **Settings Location:** Each post type has a `Settings` page in its own admin menu, e.g. `Events` > `Settings`. Set the post type's schema type on the `Content` tab, and its import source on the `Import` tab.
 - **Post types of the theme:** Post types are added by slug under `Appearance` > `Post Types`, where each one links to its `Settings` page. The slug cannot be changed once saved. How the post type is registered, e.g. its display name, permalink and whether it is public, is set on the `Post type` tab of that page. Its admin menu is always shown, also when it is not public.
+- **Taxonomies:** The taxonomies of a post type are added, changed and removed on the `Taxonomies` tab of its `Settings` page. Its slug cannot be changed once saved, but its display name can. A taxonomy can be used by several post types, and is then the same on all their pages. It is deleted when it is removed from the last one. They are stored in one list, `avabile_dynamic_taxonomies`.
 - **Storage:** The settings of a post type are stored as options named `mun_post_type_{post type}_{field name}`, e.g. `mun_post_type_event_schema_type`. Read them through `PostTypeSettingsRepositoryInterface`.
 
 ### For Users  

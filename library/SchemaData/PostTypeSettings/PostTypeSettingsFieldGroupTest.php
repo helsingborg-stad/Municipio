@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Municipio\SchemaData\PostTypeSettings;
 
+use Municipio\Content\Taxonomy\PostTypeTaxonomiesTab;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +20,7 @@ class PostTypeSettingsFieldGroupTest extends TestCase
         $fields = array_column(array_filter($group['fields'], fn($field) => $field['type'] !== 'tab'), 'key', 'name');
 
         $this->assertSame(PostTypeSettingsFields::FIELD_GROUP_KEY, $group['key']);
-        $this->assertEqualsCanonicalizing(PostTypeSettingsFields::FIELD_KEYS, $fields);
+        $this->assertEqualsCanonicalizing(PostTypeSettingsFields::FIELD_KEYS + PostTypeSettingsFields::TAXONOMY_FIELDS, $fields);
         $this->assertSame(PostTypeSettingsFields::LOCATION_VALUE, $group['location'][0][0]['value']);
     }
 
@@ -45,6 +46,19 @@ class PostTypeSettingsFieldGroupTest extends TestCase
         $this->assertSame(1, $start, 'The Post type tab is first.');
         $this->assertSame(PostTypeSettingsFields::REGISTRATION_FIELDS, $names);
         $this->assertSame('tab', $fields[$start + count($names)]['type']);
+    }
+
+    #[TestDox('the Taxonomies tab has the fields that are loaded and saved, and saves removals before connections')]
+    public function testFieldsOfTaxonomiesTab(): void
+    {
+        $fields    = array_column($this->getJsonGroup()['fields'], null, 'key');
+        $keys      = array_keys($fields);
+        $start     = array_search(PostTypeSettingsFields::TAXONOMIES_TAB_KEY, $keys, strict: true);
+        $rowFields = array_column($fields[PostTypeSettingsFields::TAXONOMY_FIELDS['taxonomies']]['sub_fields'], 'key', 'name');
+
+        $this->assertSame(array_values(PostTypeSettingsFields::TAXONOMY_FIELDS), array_slice($keys, $start + 1, 2));
+        $this->assertSame('tab', $fields[$keys[$start + 3]]['type']);
+        $this->assertEquals(PostTypeTaxonomiesTab::ROW_FIELDS + ['' => PostTypeTaxonomiesTab::USED_BY_FIELD_KEY], $rowFields);
     }
 
     #[TestDox('the php and json exports of the field group are identical')]
