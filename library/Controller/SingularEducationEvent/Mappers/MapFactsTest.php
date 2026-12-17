@@ -25,7 +25,7 @@ class MapFactsTest extends TestCase
                 $term('Kommande datum', 'offering-type'),
                 $term('Trygghet, hälsa och studiero', 'subject'),
             ])
-            ->audience([Schema::educationalAudience()->audienceType('Skolpersonal årskurs 6–9')]);
+            ->audience([Schema::educationalAudience()->audienceType('Mellanstadiet (4–6)')->description('Endast årskurs 6.')]);
 
         static::assertSame(
             [
@@ -33,7 +33,24 @@ class MapFactsTest extends TestCase
                 ['label' => 'Subjects and areas', 'value' => 'Trygghet, hälsa och studiero'],
                 ['label' => 'Staff roles', 'value' => 'Skolledare'],
                 ['label' => 'Participants', 'value' => 'Utan elever'],
-                ['label' => 'Target group, comment', 'value' => 'Skolpersonal årskurs 6–9'],
+                ['label' => 'Target group, comment', 'value' => 'Endast årskurs 6.'],
+            ],
+            (new MapFacts(static::wpService()))->map($educationEvent),
+        );
+    }
+
+    #[TestDox('reads target groups from the audiences, with their shared description once as the comment')]
+    public function testReadsTargetGroupsFromAudience(): void
+    {
+        $educationEvent = Schema::educationEvent()->audience([
+            Schema::educationalAudience()->audienceType('Fritidshem')->description('Endast för årskurs 5.'),
+            Schema::educationalAudience()->audienceType('Mellanstadiet (4–6)')->description('Endast för årskurs 5.'),
+        ]);
+
+        static::assertSame(
+            [
+                ['label' => 'Target groups', 'value' => 'Fritidshem, Mellanstadiet (4–6)'],
+                ['label' => 'Target group, comment', 'value' => 'Endast för årskurs 5.'],
             ],
             (new MapFacts(static::wpService()))->map($educationEvent),
         );
