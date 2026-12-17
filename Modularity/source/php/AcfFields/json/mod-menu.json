@@ -143,6 +143,39 @@
             "ui": 1
         },
         {
+            "key": "field_6b1b2f4c8a3d1",
+            "label": "Visible sub items",
+            "name": "mod_menu_visible_children",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Number of sub items shown under each heading. The rest are hidden behind a \"Show all\" button.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5"
+            },
+            "default_value": "3",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "allow_custom": 0,
+            "search_placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
             "key": "field_67c846a5654c1",
             "label": "Collapse menu on mobile",
             "name": "mod_menu_mobile_collapse",
@@ -193,4 +226,4 @@
     "allow_ai_access": false,
     "ai_description": ""
 }]
-
+
