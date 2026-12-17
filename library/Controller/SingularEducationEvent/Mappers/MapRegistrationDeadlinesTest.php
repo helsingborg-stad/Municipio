@@ -68,4 +68,17 @@ class MapRegistrationDeadlinesTest extends TestCase
 
         static::assertSame([], (new MapRegistrationDeadlines())->map($educationEvent));
     }
+
+    #[TestDox('reads the endTime of the register action as a deadline in the site timezone')]
+    public function testReadsRegisterActionEndTime(): void
+    {
+        $educationEvent = Schema::educationEvent()->potentialAction([
+            Schema::action()->setProperty('type', 'RegisterAction')->setProperty('endTime', '2026-12-26T23:00:00Z'),
+            Schema::action()->setProperty('type', 'JoinAction')->setProperty('endTime', '2026-12-30T23:00:00Z'),
+        ]);
+
+        $mapper = new MapRegistrationDeadlines(new DateTimeZone('Europe/Stockholm'));
+
+        static::assertSame([['date' => '2026-12-27', 'description' => '']], $mapper->map($educationEvent));
+    }
 }

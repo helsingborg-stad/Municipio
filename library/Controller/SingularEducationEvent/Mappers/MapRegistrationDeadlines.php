@@ -6,14 +6,16 @@ namespace Municipio\Controller\SingularEducationEvent\Mappers;
 
 use DateTimeZone;
 use Municipio\Helper\EnsureArrayOf\EnsureArrayOf;
+use Municipio\Schema\BaseType;
 use Municipio\Schema\EducationEvent;
 use Municipio\Schema\Offer;
 
 /**
  * Maps the registration deadlines of an education event.
  *
- * Deadlines are read from date-only schedules and from the offers'
- * availabilityEnds, so the view works with both ways of passing them on.
+ * Deadlines are read from date-only schedules, from the offers'
+ * availabilityEnds and from the endTime of the register action, so the view
+ * works with each way of passing them on.
  * A schedule's description or an offer's name, e.g. "Applies to both
  * sessions", is kept. An offer that also has availabilityStarts is a booking
  * period, not a deadline, see MapBookingPeriod.
@@ -37,6 +39,14 @@ class MapRegistrationDeadlines implements EducationEventDataMapperInterface
             if ($date !== null && $offer->getProperty('availabilityStarts') === null) {
                 $name = $offer->getProperty('name');
                 $deadlines[] = ['date' => $date, 'description' => is_string($name) ? $name : ''];
+            }
+        }
+
+        foreach (EnsureArrayOf::ensureArrayOf($educationEvent->getProperty('potentialAction'), BaseType::class) as $action) {
+            $isRegisterAction = $action->getType() === 'RegisterAction' || $action->getProperty('type') === 'RegisterAction';
+            $date = $isRegisterAction ? ScheduleDates::toDateTime($action->getProperty('endTime'), $this->timezone) : null;
+            if ($date !== null) {
+                $deadlines[] = ['date' => $date, 'description' => ''];
             }
         }
 
