@@ -21,8 +21,8 @@
         @section('content')
             @include('partials.schema.educationEvent.image')
             @include('partials.schema.educationEvent.title-area')
-            @include('partials.schema.educationEvent.description')
             @includeWhen(!empty($facts), 'partials.schema.educationEvent.facts-card')
+            @include('partials.schema.educationEvent.description')
         @stop
 
         @section('sidebar-right-content')
