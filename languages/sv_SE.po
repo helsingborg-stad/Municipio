@@ -7,8 +7,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02 10:37+0100HEAD2026-12-02 10:48+01002026-12-02 10:38+0100c1ab5c25d (chore: update language)\n"
-"PO-Revision-Date: 2026-12-02T10:05:42+00:00\n"
+"POT-Creation-Date: 2026-12-02 10:37+0100\n"
+"PO-Revision-Date: 2026-12-02 10:05+0000\n"
 "Language: sv_SE\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Loco-Source-Locale: sv_SE\n"
@@ -7779,6 +7779,11 @@ msgstr "Vägbeskrivning"
 
 #: library/Controller/SingularExhibitionEvent.php:115
 msgctxt "ExhibitionEvent"
+msgid "Gallery"
+msgstr "Galleri"
+
+#: library/Controller/SingularEvent.php:141
+msgctxt "Event"
 msgid "Gallery"
 msgstr "Galleri"
 
@@ -31238,6 +31243,22 @@ msgstr "innehåller ord"
 #: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:167
 msgid "does not contain words"
 msgstr "innehåller inte ord"
+
+#: Modularity/source/php/AcfFields/php/mod-menu.php
+msgid "Visible sub items"
+msgstr "Synliga underrubriker"
+
+#: Modularity/source/php/AcfFields/php/mod-menu.php
+msgid "Number of sub items shown under each heading. The rest are hidden behind a \"Show all\" button."
+msgstr "Antal underrubriker som visas under varje rubrik. Resten döljs bakom knappen \"Visa alla\"."
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Turn off on small screens"
+msgstr "Stäng av på små skärmar"
+
+#: Modularity/source/php/AcfFields/php/mod-negative-margin.php
+msgid "Below 688 pixels, the following content is placed below instead of overlapping."
+msgstr "Under 688 pixlar läggs efterföljande innehåll nedanför i stället för att överlappa."
 
 #: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:67
 #: library/SchemaData/ExternalContent/Acf/FilterRulesField.php:77
