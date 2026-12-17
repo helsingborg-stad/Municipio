@@ -15,11 +15,12 @@
 @if (!$hideTitle && !empty($postTitle)) aria-labelledby="{{ 'mod-posts-' . $ID . '-label' }}" @endif>
     @if($posts)    
         @foreach ($posts as $post)
-            <div class="{{!empty($post->classList) ? implode(' ', $post->classList) : ''}}" 
-            {{!empty($post->attributeList) ? implode(' ', array_map(function($key, $value) {
+            @php($viewState = $postViewStates->get($post))
+            <div class="{{!empty($viewState->classList) ? implode(' ', $viewState->classList) : ''}}" 
+            {{!empty($viewState->attributeList) ? implode(' ', array_map(function($key, $value) {
                 return $key . '=' . $value;
-            }, array_keys($post->attributeList), $post->attributeList)) : '' }}>
-                @if ($highlight_first_column_as === 'block' && $post->isHighlighted)
+            }, array_keys($viewState->attributeList), $viewState->attributeList)) : '' }}>
+                @if ($highlight_first_column_as === 'block' && $viewState->isHighlighted)
                     @include('partials.post.block', ['ratio' => '16:9'])
                 @else
                     @include('partials.post.card')

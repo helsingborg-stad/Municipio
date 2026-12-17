@@ -79,7 +79,7 @@
                                 'componentElement' => 'div',
                                 'attributeList' => [
                                     'data-commentid' => $comment->comment_ID,
-                                    'data-postid' => $post->id,
+                                    'data-postid' => $post->getId(),
                                     'data-belowelement' => 'div-comment-'.$comment->comment_ID,
                                     'data-respondelement' => 'respond',
                                     'rev' => 'nofollow',

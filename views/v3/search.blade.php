@@ -99,10 +99,10 @@
 
                         @foreach($posts as $post) 
                             @card([
-                                'heading' => $post->postTitleFiltered,
+                                'heading' => $post->getTitle(),
                                 'subHeading' => $siteName,
-                                'content' => $post->excerpt,
-                                'link' => $post->permalink,
+                                'content' => $getExcerpt($post, 55),
+                                'link' => $post->getPermalink(),
                                 'classList' => ['u-margin__top--4']
                             ])
                             @endcard

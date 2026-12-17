@@ -1,6 +1,6 @@
 @if (empty($hideTitle) && !empty($postTitle))
     <div class="c-card__header">
-        @include('partials.post-title', ['variant' => 'h4', 'classList' => []])
+        @include('partials.post-title', ['classList' => []])
     </div>
 @endif
 

@@ -11,6 +11,26 @@ use WpService\Contracts\_x;
 
 class ApplyI18nTest extends TestCase
 {
+    public function testTranslatesAppHeaderAndFooterLabelsAndDescriptions(): void
+    {
+        $data = [
+            [
+                'name' => 'AppFooter',
+                'description' => 'The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.',
+            ],
+            [
+                'name' => 'AppHeader',
+                'description' => 'The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.',
+            ],
+        ];
+        $decorated = (new ApplyI18n(static::createWpService()))->decorate($data);
+
+        foreach ($data as $index => $component) {
+            static::assertSame(static::translate($component['name']), $decorated[$index]['name']);
+            static::assertSame(static::translate($component['description']), $decorated[$index]['description']);
+        }
+    }
+
     #[TestDox('all labels and descriptions has a translation')]
     public function testDecorate(): void
     {

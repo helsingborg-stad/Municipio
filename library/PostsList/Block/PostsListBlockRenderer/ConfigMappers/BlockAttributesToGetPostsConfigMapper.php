@@ -53,6 +53,11 @@ class BlockAttributesToGetPostsConfigMapper
                 return $this->attributes['paginationEnabled'] ?? true;
             }
 
+            public function archiveLinkEnabled(): bool
+            {
+                return (bool) ($this->attributes['archiveLinkEnabled'] ?? false);
+            }
+
             public function isFacettingTaxonomyQueryEnabled(): bool
             {
                 return ($this->attributes['taxonomyQueryRelation'] ?? 'OR') === 'AND';

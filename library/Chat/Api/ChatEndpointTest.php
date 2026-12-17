@@ -16,6 +16,7 @@ use Municipio\Chat\PIIRedactor\PIIRedactorInterface;
 use Municipio\Chat\PIIRedactor\RedactionResult;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use WpService\Contracts\RegisterRestRoute;
 use WpService\Implementations\FakeWpService;
 
@@ -374,6 +375,7 @@ class ChatEndpointTest extends TestCase
             $piiRedactorFactory ?? $this->getPIIRedactorFactory(),
             $integration ?? new EneoAssistantIntegration(),
             static::createWpService(),
+            new NullLogger(),
         );
     }
 

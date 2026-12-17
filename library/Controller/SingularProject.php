@@ -28,7 +28,7 @@ class SingularProject extends \Municipio\Controller\Singular
         $this->data['displayFeaturedImage'] = false;
         $this->data['progressPercentage']   = $this->data['post']->getSchemaProperty('status')?->getProperty('number') ?? 0;
         $this->data['progressLabel']        = $this->data['post']->getSchemaProperty('status')?->getProperty('name') ?? '';
-        $this->data['image']                = $this->getImageContractOrUrl($this->data['post']->id ?? null);
+        $this->data['image']                = $this->getImageContractOrUrl($this->post->getId());
 
         $this->data['category']   = $this->implodeTerms($this->post->getTerms(['project_meta_category']));
         $this->data['technology'] = $this->implodeTerms($this->post->getTerms(['project_meta_technology']));

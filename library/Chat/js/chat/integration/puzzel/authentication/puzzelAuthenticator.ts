@@ -68,6 +68,11 @@ class PuzzelAuthenticator implements PuzzelAuthenticatorInterface {
         return authenticationData;
     }
 
+    /** Forgets the cached token, so the next request signs in as a new visitor. */
+    public clearAuthentication(): void {
+        this.authenticationData = null;
+    }
+
     private isValidToken(): boolean {
         return (
             this.authenticationData !== null &&

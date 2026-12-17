@@ -27,6 +27,25 @@ if (function_exists('acf_add_local_field_group')) {
                 'prepend' => '',
                 'append' => '',
             ],
+            1 => [
+                'key' => 'field_mod_negative_margin_disable_on_small_screens',
+                'label' => __('Turn off on small screens', 'municipio'),
+                'name' => 'negative_margin_disable_on_small_screens',
+                'type' => 'true_false',
+                'instructions' => __('Below 688 pixels, the following content is placed below instead of overlapping.', 'municipio'),
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => [
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ],
+                'message' => '',
+                'default_value' => 0,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+                'ui' => 1,
+            ],
         ],
         'location' => [
             0 => [

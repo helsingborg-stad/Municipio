@@ -16,6 +16,9 @@ class ChatInitializer implements ChatInitializerInterface {
 	private chatTitleElement: HTMLElement | null = null;
 	private chatHeadingAreaElement: HTMLElement | null = null;
 	private createdIntegrations: {[key: string]: ChatIntegrationInterface} = {};
+	/** Integrations created for the page-load check, reused when the chat is opened. */
+	private checkedIntegrations: {[key: string]: ChatIntegrationInterface} = {};
+	private uiManager: ChatUiManagerInterface | null = null;
 
 	public constructor(private chat: any) {
 		this.availableAssistants = this.getAvailableAssistants(chat);
@@ -25,8 +28,22 @@ class ChatInitializer implements ChatInitializerInterface {
 		this.chatHeadingAreaElement = this.chat.getElement().querySelector('[data-js-chat-heading-area]');
 	}
 
+	/**
+	 * The cheap check run on page load: whether any assistant, other than the null chat, can start.
+	 * The assistants are set up later, by init(), when the chat is opened.
+	 */
+	public async hasAvailableAssistant(): Promise<boolean> {
+		for (const assistantName of Object.keys(this.availableAssistants)) {
+			if (this.availableAssistants[assistantName] !== "null" && await this.canStart(assistantName)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public async init(name: string|null = null): Promise<boolean> {
-		const chatUiManager = this.createUiManager();
+		const chatUiManager = this.getUiManager();
 
 		if (name !== null) {
 			const assistantName = name.toLowerCase();
@@ -48,12 +65,35 @@ class ChatInitializer implements ChatInitializerInterface {
 		return false;
 	}
 
+	private async canStart(assistantName: string): Promise<boolean> {
+		const integration = this.availableAssistants[assistantName];
+		const created = await this.tryCreateIntegration(integration, this.chat, this.getUiManager(), assistantName);
+
+		if (!created) {
+			return false;
+		}
+
+		this.checkedIntegrations[assistantName] = created;
+
+		try {
+			return await created.canStart?.() ?? true;
+		} catch (error) {
+			console.warn(`Chat integration "${integration}" failed its availability check`, error);
+			return false;
+		}
+	}
+
+	private getUiManager(): ChatUiManagerInterface {
+		this.uiManager ??= this.createUiManager();
+		return this.uiManager;
+	}
+
 	/**
-	 * Chats without a header (e.g. the chat block) have no actions area or templates,
-	 * so they get a UI manager that ignores title, avatar and action calls.
+	 * Only the chat bubble has a header with actions. Other chats (e.g. the chat block) get
+	 * a UI manager that ignores title, avatar and action calls.
 	 */
 	private createUiManager(): ChatUiManagerInterface {
-		if (!this.actionsContainer || !this.chatTemplate) {
+		if (!this.isBubble() || !this.actionsContainer || !this.chatTemplate) {
 			return new NullChatUiManager();
 		}
 
@@ -68,6 +108,10 @@ class ChatInitializer implements ChatInitializerInterface {
 		);
 	}
 
+	private isBubble(): boolean {
+		return this.chat.getElement().hasAttribute('data-js-municipio-chat-bubble');
+	}
+
 	private async initializeAssistant(
 		assistantName: string,
 		chatUiManager: ChatUiManagerInterface,
@@ -78,7 +122,8 @@ class ChatInitializer implements ChatInitializerInterface {
 
 		const integration = this.availableAssistants[assistantName];
 		try {
-			const created = await this.tryCreateIntegration(integration, this.chat, chatUiManager, assistantName);
+			const created = this.takeCheckedIntegration(assistantName)
+				?? await this.tryCreateIntegration(integration, this.chat, chatUiManager, assistantName);
 
 			if (!created) {
 				return false;
@@ -99,6 +144,13 @@ class ChatInitializer implements ChatInitializerInterface {
 		}
 	}
 
+	private takeCheckedIntegration(assistantName: string): ChatIntegrationInterface | null {
+		const checked = this.checkedIntegrations[assistantName] ?? null;
+		delete this.checkedIntegrations[assistantName];
+
+		return checked;
+	}
+
 	private async tryCreateIntegration(
 		integration: string,
 		chat: any,
@@ -116,7 +168,7 @@ class ChatInitializer implements ChatInitializerInterface {
 			const factory = (await loader()).default;
 
 			const instance = new factory();
-			const created: ChatIntegrationInterface|false = await instance.create(chat, chatUiManager, assistantName);
+			const created: ChatIntegrationInterface|false = await instance.create(chat, chatUiManager, assistantName, this.chatTemplate);
 
 			return created;
 		} catch (error) {

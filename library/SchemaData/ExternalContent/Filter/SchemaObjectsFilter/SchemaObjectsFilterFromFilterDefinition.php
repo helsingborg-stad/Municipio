@@ -2,7 +2,7 @@
 
 namespace Municipio\SchemaData\ExternalContent\Filter\SchemaObjectsFilter;
 
-use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Operator;
+use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\FilterDefinition;
 use Municipio\SchemaData\ExternalContent\Filter\GetValueByPathFromArray\GetValueByPathFromArray;
 
@@ -25,39 +25,41 @@ class SchemaObjectsFilterFromFilterDefinition implements SchemaObjectsFilterInte
      */
     public function filter(array $schemaObjects): array
     {
-        $getValueByPathFromArray = new GetValueByPathFromArray();
-        $results = [];
-        foreach ($this->filterDefinition->getRuleSets() as $ruleSet) {
-            $relation = method_exists($ruleSet, 'getRelation') ? $ruleSet->getRelation() : null;
-            $rules = $ruleSet->getRules();
-            if (empty($rules)) {
-                continue;
-            }
-            $filtered = array_filter($schemaObjects, function ($schemaObject) use ($rules, $relation, $getValueByPathFromArray) {
-                if ($relation === null || $relation === \Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation::OR) {
-                    // OR: match if any rule matches
-                    foreach ($rules as $rule) {
-                        $value = $getValueByPathFromArray->getValueByPath($schemaObject->toArray(), $rule->getPropertyPath());
-                        if ($rule->getOperator() === Operator::EQUALS && $value === $rule->getValue()) {
-                            return true;
-                        }
-                    }
-                    return false;
-                } else {
-                    // AND: match if all rules match
-                    foreach ($rules as $rule) {
-                        $value = $getValueByPathFromArray->getValueByPath($schemaObject->toArray(), $rule->getPropertyPath());
-                        if (!($rule->getOperator() === Operator::EQUALS && $value === $rule->getValue())) {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-            });
-            foreach ($filtered as $obj) {
-                $results[spl_object_hash($obj)] = $obj;
-            }
+        $ruleSets = array_filter(
+            $this->filterDefinition->getRuleSets(),
+            static fn($ruleSet) => $ruleSet->getRules() !== [],
+        );
+
+        // Without any rules there is nothing to filter by, so every object matches.
+        if ($ruleSets === []) {
+            return array_values($schemaObjects);
         }
-        return array_values($results);
+
+        $getValueByPathFromArray = new GetValueByPathFromArray();
+        $ruleMatcher             = new RuleMatcher();
+        $isAnd                   = $this->filterDefinition->getRelation() === Relation::AND;
+
+        $matchesRuleSet = static function (array $data, $ruleSet) use ($getValueByPathFromArray, $ruleMatcher): bool {
+            $relation = method_exists($ruleSet, 'getRelation') ? $ruleSet->getRelation() : null;
+            $isOr     = $relation === null || $relation === Relation::OR;
+            foreach ($ruleSet->getRules() as $rule) {
+                $value = $getValueByPathFromArray->getValueByPath($data, $rule->getPropertyPath());
+                if ($ruleMatcher->matches($value, $rule) === $isOr) {
+                    return $isOr;
+                }
+            }
+            return !$isOr;
+        };
+
+        // An object matches all rule sets (AND) or at least one rule set (OR).
+        return array_values(array_filter($schemaObjects, static function ($schemaObject) use ($ruleSets, $isAnd, $matchesRuleSet) {
+            $data = $schemaObject->toArray();
+            foreach ($ruleSets as $ruleSet) {
+                if ($matchesRuleSet($data, $ruleSet) !== $isAnd) {
+                    return !$isAnd;
+                }
+            }
+            return $isAnd;
+        }));
     }
 }

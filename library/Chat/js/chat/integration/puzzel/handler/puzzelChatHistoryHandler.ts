@@ -2,6 +2,8 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
     public constructor(
         private chatHandler: ChatHandlerInterface,
         private infoDataManager: InfoDataManagerInterface,
+        private bannerDataManager: BannerDataManagerInterface,
+        private titleHandler: PuzzelTitleHandlerInterface,
     ) {}
 
     public load(conversationEvents: PuzzelConversationEvent[], metaDataEvents: PuzzelMetaDataEvent[]): void {
@@ -9,6 +11,11 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
 
         if (filteredMetaDataEvents.some(event => event.type === 'participantLeaveEvent')) {
             this.chatHandler.endSession();
+        }
+
+        if (filteredMetaDataEvents.some(event => event.type === 'participantLeaveEvent' && event.senderRole === 'visitor')) {
+            this.chatHandler.setBannerContent(this.bannerDataManager.getUserLeftContent());
+            this.chatHandler.displayBanner(true);
         }
 
         const allEventsSorted = [...conversationEvents, ...filteredMetaDataEvents].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
@@ -21,7 +28,11 @@ class PuzzelChatHistoryHandler implements PuzzelChatHistoryHandlerInterface {
                     event.senderRole === 'agent' ? true : false,
                 );
             } else {
-                const info = this.infoDataManager.getInfoContentFromType(event.type, event.senderRole);
+                if (event.type === 'participantJoinEvent' && event.senderRole === 'agent') {
+                    this.titleHandler.setAgentName(event.senderName);
+                }
+
+                const info = this.infoDataManager.getInfoContentFromType(event.type, event.senderRole, event.senderName);
 
                 if (info) {
                     this.chatHandler.addInfo(info);

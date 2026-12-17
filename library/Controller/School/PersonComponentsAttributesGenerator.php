@@ -34,10 +34,10 @@ class PersonComponentsAttributesGenerator
     private function getAttributesFromPerson(Person $person): array
     {
         return [
-            'givenName' => $person->getProperty('name'),
-            'jobTitle'  => $person->getProperty('jobTitle') ?? '',
+            'givenName' => $person->getProperty('name') ?? '',
+            'jobTitle'  => $person->getProperty('jobTitle'),
             'telephone' => [['number' => $person->getProperty('telephone')]],
-            'email'     => $person->getProperty('email') ?? '',
+            'email'     => $person->getProperty('email'),
             'image'     => is_a($person->getProperty('image'), ImageObject::class) ? $this->getImageFromImageObject($person->getProperty('image')) : null,
         ];
     }

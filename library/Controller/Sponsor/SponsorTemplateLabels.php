@@ -22,9 +22,9 @@ class SponsorTemplateLabels
             'preferences' => __('What the association looks for in a sponsor', 'municipio'),
         ];
 
-        if ($isDemand) {
-            $labels['activities'] = __('Main activity of the association', 'municipio');
-        }
+        $labels['activities'] = $isDemand
+            ? __('Main activity of the association', 'municipio')
+            : __('Activities the company wants to support', 'municipio');
 
         return $labels;
     }

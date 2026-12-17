@@ -39,6 +39,7 @@ class Version71 implements VersionInterface
                 continue;
             }
             $content = $this->wpService->getPostField('post_content', $id, 'raw');
+            $content = is_int($content) ? (string) $content : $content;
             if (!str_contains($content, 'wp:acf/section-') && !str_contains($content, 'wp:acf/container')
                 && !str_contains($content, 'wp:acf/manualinput')) {
                 continue;

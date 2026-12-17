@@ -2,22 +2,26 @@ import PuzzelChatStatusHandler from "./puzzelChatStatusHandler";
 import { PUZZEL_CHAT_STATUS } from "../enums";
 
 describe("PuzzelChatStatusHandler", () => {
-	const createChatHandler = () => ({
+	const createChatHandler = (sessionEnded = false) => ({
 		setBannerContent: jest.fn(),
 		displayBanner: jest.fn(),
 		endSession: jest.fn(),
 		enable: jest.fn(),
+		isSessionEnded: jest.fn().mockReturnValue(sessionEnded),
 	});
 
 	const bannerDataManager = {
 		getQueueBannerContent: (position: number) => `Queue position: ${position}`,
-		getChatInactiveBannerContent: () => "Inactive",
+		getAgentLeftContent: () => "Inactive",
+		getUserLeftContent: () => "User left",
 		getErrorBannerContent: () => "Error",
+		getNewChatButton: () => document.createTextNode(""),
+		getClearChatButton: () => document.createTextNode(""),
 	};
 
-	const createHandler = () => {
-		const chatHandler = createChatHandler();
-		const handler = new PuzzelChatStatusHandler(chatHandler as any, {} as any, bannerDataManager);
+	const createHandler = (sessionEnded = false) => {
+		const chatHandler = createChatHandler(sessionEnded);
+		const handler = new PuzzelChatStatusHandler(chatHandler as any, {} as any, bannerDataManager as any);
 		return { chatHandler, handler };
 	};
 
@@ -125,6 +129,26 @@ describe("PuzzelChatStatusHandler", () => {
 		handler.handleStatusEvent(status as any);
 
 		// Assert
-		Object.values(chatHandler).forEach((fn) => expect(fn).not.toHaveBeenCalled());
+		const { isSessionEnded, ...sideEffects } = chatHandler;
+		Object.values(sideEffects).forEach((fn) => expect(fn).not.toHaveBeenCalled());
+	});
+
+	it.each([
+		PUZZEL_CHAT_STATUS.CONNECTED,
+		PUZZEL_CHAT_STATUS.IN_QUEUE,
+		PUZZEL_CHAT_STATUS.ALLOCATED,
+		PUZZEL_CHAT_STATUS.DISCONNECTED,
+	])("ignores %s once the conversation has ended, keeping its banner", (status) => {
+		// Arrange
+		const { chatHandler, handler } = createHandler(true);
+
+		// Act
+		handler.handleStatusEvent({ status, queuePosition: 2 } as any);
+
+		// Assert
+		expect(chatHandler.displayBanner).not.toHaveBeenCalled();
+		expect(chatHandler.setBannerContent).not.toHaveBeenCalled();
+		expect(chatHandler.enable).not.toHaveBeenCalled();
+		expect(chatHandler.endSession).not.toHaveBeenCalled();
 	});
 });

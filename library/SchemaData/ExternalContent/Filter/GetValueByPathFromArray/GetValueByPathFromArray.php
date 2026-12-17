@@ -24,19 +24,23 @@ class GetValueByPathFromArray
     /**
      * Get value by path from array recursive
      *
-     * @param array $array
+     * @param mixed $array
      * @param array $path
      * @return mixed
      */
-    private function getValueByPathRecursive(array $array, array $path): mixed
+    private function getValueByPathRecursive(mixed $array, array $path): mixed
     {
         $key = array_shift($path);
+
+        if (!is_array($array) || !array_key_exists($key, $array)) {
+            return null;
+        }
 
         if (empty($path)) {
             return $array[$key];
         }
 
-        if (!is_array($array[$key]) || array_keys($array[$key]) === range(0, count($array[$key]) - 1)) {
+        if (is_array($array[$key]) && array_is_list($array[$key])) {
             return array_map(function ($item) use ($path) {
                 return $this->getValueByPathRecursive($item, $path);
             }, $array[$key]);

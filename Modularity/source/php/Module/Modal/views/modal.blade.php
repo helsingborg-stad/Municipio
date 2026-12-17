@@ -1,13 +1,4 @@
-@if (!$hideTitle && !empty($postTitle))
-    @typography([
-        'id'        => 'mod-modal-' . $ID . '-label',
-        'element'   => 'h2', 
-        'variant'   => 'h2', 
-        'classList' => ['module-title']
-    ])
-        {!! $postTitle !!}
-    @endtypography
-@endif
+@include('module-shared.title', ['moduleTitleId' => 'mod-modal-' . $ID . '-label'])
 
 @button([
     'href'             => '',

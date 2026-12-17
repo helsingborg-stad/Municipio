@@ -144,12 +144,4 @@ interface PostObjectInterface
      * @return ImageInterface|null The image associated with the post object, or null if not found.
      */
     public function getImage(?int $width = null, ?int $height = null): ?ImageInterface;
-
-    /**
-     * Retrieve a value by its key.
-     *
-     * @param string $key The key to retrieve the value for.
-     * @return mixed The value associated with the key, or null if not found.
-     */
-    public function __get(string $key): mixed;
 }

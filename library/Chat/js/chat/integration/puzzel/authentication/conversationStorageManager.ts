@@ -102,6 +102,20 @@ class ConversationStorageManager implements ConversationStorageManagerInterface 
         this.persistBubbleInitializeState(true);
     }
 
+    /**
+     * Without this, a bubble left open would reopen on the next page and start a new conversation.
+     */
+    public clearChatBubbleOpenState(): void {
+        const openStates = readJsonObject(SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_OPEN_STATES);
+
+        if (!(CHAT_BUBBLE_NAME in openStates)) {
+            return;
+        }
+
+        delete openStates[CHAT_BUBBLE_NAME];
+        writeJsonObject(SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_OPEN_STATES, openStates);
+    }
+
     private persistBubbleInitializeState(shouldInitialize: boolean): void {
         const initializeStateData = readJsonObject(SESSION_ID_KEY.GLOBAL_CHAT_BUBBLE_INITIALIZE_STATES);
         initializeStateData[CHAT_BUBBLE_NAME] = shouldInitialize;

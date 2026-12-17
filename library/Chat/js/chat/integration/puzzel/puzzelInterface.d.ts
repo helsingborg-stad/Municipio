@@ -11,16 +11,28 @@ interface PuzzelConfigInterface {
 }
 
 interface BannerDataManagerInterface {
-    getQueueBannerContent(position: number): string;
-    getChatInactiveBannerContent(): string;
-    getErrorBannerContent(): string;
+    getQueueBannerContent(position: number): Node;
+    getAgentLeftContent(): Node;
+    getUserLeftContent(): Node;
+    getErrorBannerContent(): Node;
+    getChatClosedBannerContent(): Node;
+    getNewChatButton(): Node;
+    getClearChatButton(): Node;
+}
+
+interface FooterDataManagerInterface {
+    getChatEndedContent(): Node | null;
+    getMailFormContent(): Node | null;
 }
 
 interface InfoDataManagerInterface {
-    getAgentJoinedInfoContent(): string;
-    getAgentLeftInfoContent(): string;
+    getWaitingForAgentInfoContent(): string;
+    getAgentJoinedInfoContent(agentName?: unknown): string;
+    getAgentLeftInfoContent(agentName?: unknown): string;
     getUserLeftInfoContent(): string;
-    getInfoContentFromType(type: string, senderRole?: string): string | null;
+    getMailSentInfoContent(): string;
+    getMailNotSentInfoContent(): string;
+    getInfoContentFromType(type: string, senderRole?: string, senderName?: unknown): string | null;
 }
 
 interface PuzzelConversationManagerInterface {
@@ -41,6 +53,8 @@ interface PuzzelConversationManagerInterface {
     getCurrentConversation(): Promise<PuzzelConversationEvent[]>;
     getCurrentMetaData(): Promise<PuzzelMetaDataEvent[]>;
     getConversationStatus(): Promise<PuzzelConversationStatusResponse[]>;
+    downloadPdf(): Promise<Blob>;
+    sendEmail(to: string): Promise<void>;
 }
 
 interface PuzzelAvailabilityManagerInterface {
@@ -52,11 +66,13 @@ type CreatePuzzelFunction = (
     uiManager: ChatUiManagerInterface,
     puzzelConfig: PuzzelConfigInterface,
     name: string,
+    chatTemplate: HTMLTemplateElement | null,
 ) => ChatIntegrationInterface;
 
 interface PuzzelAuthenticatorInterface {
     getAccessToken(): Promise<string>;
     authenticate(): Promise<AuthenticationData>;
+    clearAuthentication(): void;
 }
 
 type AuthenticationResponse = {
@@ -135,7 +151,33 @@ interface PuzzelQueueInfoResponse {
 
 /**
  * connected:   the conversation is ready to use.
- * unavailable: Puzzel cannot start a conversation right now (closed, no agents, sign-in failed).
- * failed:      a conversation exists but has no usable status, e.g. a stale stored conversation.
+ * unavailable: Puzzel cannot start a conversation right now (closed, no agents).
+ * failed:      something went wrong, e.g. a failed request or a stale stored conversation.
  */
-type PuzzelConnectResult = "connected" | "unavailable" | "failed";
+type PuzzelConnectResult = "connected" | PuzzelUnavailableReason;
+
+/** "unavailable": closed or no agents logged in. "failed": something went wrong, e.g. a request failed. */
+type PuzzelUnavailableReason = "unavailable" | "failed";
+/** Everything the Puzzel integration needs, wired up in createPuzzel.ts. */
+type PuzzelDependencies = {
+    puzzelAuthenticator: PuzzelAuthenticatorInterface;
+    puzzelAvailabilityManager: PuzzelAvailabilityManagerInterface;
+    /** Only for the check on page load; starting a conversation always asks Puzzel again. */
+    cachedAvailability: PuzzelAvailabilityManagerInterface;
+    puzzelConversationManager: PuzzelConversationManagerInterface;
+    conversationStorageManager: ConversationStorageManagerInterface;
+    typingIndicatorHandler: PuzzelTypingIndicatorHandlerInterface;
+    incomingMessageHandler: PuzzelIncomingMessageHandlerInterface;
+    outgoingChatHandler: PuzzelOutgoingChatHandlerInterface;
+    agentLeftHandler: MetaDataHandler;
+    agentJoinedHandler: MetaDataHandler;
+    chatHistoryHandler: PuzzelChatHistoryHandlerInterface;
+    titleHandler: PuzzelTitleHandlerInterface;
+    chatStatusHandler: PuzzelChatStatusHandlerInterface;
+    chatHandler: ChatHandlerInterface;
+    uiManager: ChatUiManagerInterface;
+    puzzelConfig: PuzzelConfigInterface;
+    bannerDataManager: BannerDataManagerInterface;
+    footerDataManager: FooterDataManagerInterface;
+    infoDataManager: InfoDataManagerInterface;
+};

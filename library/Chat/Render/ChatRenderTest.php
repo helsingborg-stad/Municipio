@@ -5,20 +5,21 @@ namespace Municipio\Chat\Render;
 use ComponentLibrary\Renderer\RendererInterface;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use WpService\Implementations\FakeWpService;
 
 class ChatRenderTest extends TestCase
 {
     #[TestDox('class can be instantiated')]
     public function testClassCanBeInstantiated(): void
     {
-        $this->assertInstanceOf(ChatRender::class, new ChatRender($this->createBladeRenderer()));
+        $this->assertInstanceOf(ChatRender::class, new ChatRender($this->createBladeRenderer(), $this->createWpService()));
     }
 
     #[TestDox('render() returns an empty string and skips blade when there are no assistants')]
     public function testRenderReturnsEmptyStringWithoutAssistants(): void
     {
         $bladeRenderer = $this->createBladeRenderer();
-        $render = new ChatRender($bladeRenderer);
+        $render = new ChatRender($bladeRenderer, $this->createWpService());
 
         $this->assertSame('', $render->render($this->createRenderConfig([])));
         $this->assertNull($bladeRenderer->view);
@@ -28,7 +29,7 @@ class ChatRenderTest extends TestCase
     public function testRenderWrapsBladeOutputAndPassesData(): void
     {
         $bladeRenderer = $this->createBladeRenderer();
-        $render = new ChatRender($bladeRenderer);
+        $render = new ChatRender($bladeRenderer, $this->createWpService());
 
         $output = $render->render($this->createRenderConfig([['name' => 'Ava']], 'class="wp-block"'));
 
@@ -43,7 +44,7 @@ class ChatRenderTest extends TestCase
     public function testRenderAppliesIntegrationTransforms(): void
     {
         $bladeRenderer = $this->createBladeRenderer();
-        $render = new ChatRender($bladeRenderer);
+        $render = new ChatRender($bladeRenderer, $this->createWpService());
 
         $render->render($this->createRenderConfig([
             ['name' => 'Ava', 'acf_fc_layout' => 'eneo', 'avatar' => 'ava.png'],
@@ -58,6 +59,11 @@ class ChatRenderTest extends TestCase
         $this->assertSame('q1', $attributes['data-js-chat-noah-queue-key']);
         $this->assertArrayNotHasKey('data-js-chat-ghost-name', $attributes);
         $this->assertArrayNotHasKey('data-js-chat-notype-name', $attributes);
+    }
+
+    private function createWpService(): FakeWpService
+    {
+        return new FakeWpService(['addFilter' => true]);
     }
 
     private function createBladeRenderer(): RendererInterface

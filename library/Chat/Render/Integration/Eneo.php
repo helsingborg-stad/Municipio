@@ -2,13 +2,14 @@
 namespace Municipio\Chat\Render\Integration;
 
 use Municipio\Chat\Render\AssistantKey;
+use WpService\WpService;
 
 class Eneo implements RenderIntegrationInterface {
     public function __construct()
     {
     }
 
-    public function transform(array $data, array $assistant): array
+    public function transform(array $data, array $assistant, WpService $wpService): array
     {
         $attributePrefix = $this->getAttributePrefix($assistant);
         $greetingPhrase = $assistant['greetings_phrase'] ?? '';

@@ -15,8 +15,8 @@
         @endif
         @foreach ($sortedPosts as $post)
             <li class="pdf-toc__list-item">
-                <a class="pdf-toc__item {{strlen($post->postTitleFiltered) > 100 ? 'pdf-toc__item--big' : ''}}" href="#post-{{$tableOfContentsPostIndex}}">
-                    <div class="pdf-toc__title">{{$post->postTitleFiltered}}</div>
+                <a class="pdf-toc__item {{strlen($post->getTitle()) > 100 ? 'pdf-toc__item--big' : ''}}" href="#post-{{$tableOfContentsPostIndex}}">
+                    <div class="pdf-toc__title">{{$post->getTitle()}}</div>
                     <div class="pdf-toc__number">%%CH{{$tableOfContentsPostIndex + 1}}%%</div>
                 </a>
             </li>

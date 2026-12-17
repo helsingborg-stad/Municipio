@@ -80,7 +80,11 @@ class UserEditableList {
 					}),
 				});
 			})
-			.then(() => {
+			.then((response) => {
+				if (!response.ok) {
+					throw new Error("Failed to save user data");
+				}
+
 				this.handleSuccessfullSave(values);
 			})
 			.catch((error) => {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Municipio\Kulturkortet\MunicipioAuth\Visma;
 
 use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthNavigationInterface;
+use Municipio\Kulturkortet\MunicipioAuth\navigation\MunicipioAuthQueryVars;
 use Municipio\Kulturkortet\MunicipioAuth\user\MunicipioAuthenticatedUserInterface;
 use WpService\Contracts\IsWpError;
 use WpService\Contracts\WpRemoteGet;
@@ -20,12 +21,12 @@ class VismaApi implements VismaApiInterface
 
     public function shouldRemoteGetApiSession(MunicipioAuthNavigationInterface $navigation): bool
     {
-        return $navigation->getQueryParameter('ts_session_id') !== null;
+        return $navigation->getQueryParameter(VismaAuthController::SESSION_QUERY_ARG) !== null;
     }
 
     public function remoteApiLogin(MunicipioAuthNavigationInterface $navigation): ?string
     {
-        $body = $this->remoteGetJson('/json1.1/Login', ['callbackUrl' => $navigation->getModifiedHomeUrl(removeQueryArgs: ['ts_session_id'])]);
+        $body = $this->remoteGetJson('/json1.1/Login', ['callbackUrl' => $navigation->getModifiedHomeUrl(removeQueryArgs: [VismaAuthController::SESSION_QUERY_ARG, MunicipioAuthQueryVars::ACTION])]);
         if ($body && isset($body['redirectUrl'])) {
             return $body['redirectUrl'];
         }
@@ -34,7 +35,7 @@ class VismaApi implements VismaApiInterface
 
     public function remoteApiGetSession(MunicipioAuthNavigationInterface $navigation): ?array
     {
-        $body = $this->remoteGetJson('/json1.1/GetSession', ['sessionId' => $navigation->getQueryParameter('ts_session_id')]);
+        $body = $this->remoteGetJson('/json1.1/GetSession', ['sessionId' => $navigation->getQueryParameter(VismaAuthController::SESSION_QUERY_ARG)]);
         return $body ?? null;
     }
 

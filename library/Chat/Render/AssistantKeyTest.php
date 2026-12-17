@@ -22,7 +22,9 @@ class AssistantKeyTest extends TestCase
         return [
             'simple name keeps lowercased form' => ['Eneo', 'eneo'],
             'spaces become dashes'              => ['Valid Assistant', 'valid-assistant'],
-            'swedish characters are kept'       => ['Åsa Öberg', 'åsa-öberg'],
+            'swedish characters become dashes'  => ['Vuxenutbildningen Väg', 'vuxenutbildningen-v-g'],
+            'leading non-ascii trimmed'         => ['Åsa Öberg', 'sa-berg'],
+            'danish and german characters'      => ['Søren Straße', 's-ren-stra-e'],
             'leading and trailing junk trimmed' => ['  --Bot!  ', 'bot'],
             'attribute injection stripped'      => ['x" onfocus="alert(1)', 'x-onfocus-alert-1'],
             'tag injection stripped'            => ['a><script>b', 'a-script-b'],

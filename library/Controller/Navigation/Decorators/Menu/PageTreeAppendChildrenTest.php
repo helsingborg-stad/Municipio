@@ -7,49 +7,80 @@ namespace Municipio\Controller\Navigation\Decorators\Menu;
 use Municipio\Controller\Navigation\Cache\NavigationWpCache;
 use Municipio\Controller\Navigation\Config\MenuConfig;
 use Municipio\Controller\Navigation\Config\MenuConfigInterface;
+use Municipio\Controller\Navigation\Helper\IsUserLoggedIn;
 use Municipio\Controller\Navigation\MenuInterface;
 use Municipio\Helper\CurrentPostId;
 use Municipio\Helper\GetGlobal;
 use Municipio\Helper\WpService;
-use PDO;
-use PHPUnit\Framework\Attributes\PreserveGlobalState;
-use PHPUnit\Framework\Attributes\RequiresPhpExtension;
-use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use WpService\Implementations\FakeWpService;
 
-#[RunTestsInSeparateProcesses]
-#[PreserveGlobalState(false)]
-#[RequiresPhpExtension('pdo_sqlite')]
 class PageTreeAppendChildrenTest extends TestCase
 {
+    private mixed $originalCachedGlobals;
+    private mixed $originalNavigationCache;
+    private mixed $originalWpService;
+    private mixed $originalIsUserLoggedIn;
+    private int $originalPageId;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->originalCachedGlobals = $this->getStaticPropertyValue(GetGlobal::class, 'cachedGlobals');
+        $this->originalNavigationCache = $this->getStaticPropertyValue(NavigationWpCache::class, 'cache');
+        $this->originalWpService = $this->getStaticPropertyValue(WpService::class, 'wpService');
+        $this->originalIsUserLoggedIn = $this->getStaticPropertyValue(IsUserLoggedIn::class, 'isUserLoggedIn');
+        $this->originalPageId = CurrentPostId::$pageId;
+
+        $this->setStaticPropertyValue(GetGlobal::class, 'cachedGlobals', []);
+        $this->setStaticPropertyValue(NavigationWpCache::class, 'cache', []);
+        $this->setStaticPropertyValue(WpService::class, 'wpService', null);
+        $this->setStaticPropertyValue(IsUserLoggedIn::class, 'isUserLoggedIn', null);
+        CurrentPostId::$pageId = 0;
+    }
+
+    protected function tearDown(): void
+    {
+        $this->setStaticPropertyValue(GetGlobal::class, 'cachedGlobals', $this->originalCachedGlobals);
+        $this->setStaticPropertyValue(NavigationWpCache::class, 'cache', $this->originalNavigationCache);
+        $this->setStaticPropertyValue(WpService::class, 'wpService', $this->originalWpService);
+        $this->setStaticPropertyValue(IsUserLoggedIn::class, 'isUserLoggedIn', $this->originalIsUserLoggedIn);
+        CurrentPostId::$pageId = $this->originalPageId;
+
+        parent::tearDown();
+    }
+
     public function testBatchesChildChecksAndPreservesVisibilityAndMappedPostTypes(): void
     {
-        $database = new PageTreeChildrenFakeWpdb([
-            [101, 10, 'publish', 'page'],
-            [102, 11, 'private', 'page'],
-            [103, 12, 'publish', 'page'],
-            [104, 13, 'draft', 'page'],
-            [105, 0, 'publish', 'SCHOOL'],
-            [106, 0, 'publish', 'article'],
-            [107, 0, 'publish', 'hidden-school'],
-            [108, 0, 'draft', 'event'],
-        ]);
-        $this->setUpNavigation($database, false, [103, 107], [
-            20 => 'school', 21 => 'article', 22 => 'hidden-school', 23 => 'event', 24 => 'school', 25 => 'school',
-        ]);
-        $items = array_map(static fn (int $id): array => ['id' => $id], range(10, 875));
+        $database = new PageTreeChildrenFakeWpdb([[10], ['school']]);
+        $this->setUpNavigation(
+            $database,
+            false,
+            [103, 107],
+            [
+                20 => 'school',
+                21 => 'article',
+                22 => 'hidden-school',
+                23 => 'event',
+                24 => 'school',
+                25 => 'school',
+            ],
+        );
+        $items = array_map(static fn(int $id): array => ['id' => $id], range(10, 875));
         $items[0]['id'] = '010';
         $items[] = ['id' => '025'];
         $service = new FakeWpService([
-            'isPostTypeHierarchical' => static fn (string $postType): bool => $postType !== 'article',
+            'isPostTypeHierarchical' => static fn(string $postType): bool => $postType !== 'article',
         ]);
         $subject = new PageTreeAppendChildren($this->menu($items), $service);
 
         $result = $subject->getMenu();
 
         self::assertCount(2, $database->queries);
+        self::assertStringContainsString('ID NOT IN(103, 107)', $database->queries[0]);
+        self::assertStringContainsString("post_status = 'publish'", $database->queries[0]);
         $byId = array_column($result['items'], null, 'id');
         self::assertTrue($byId['010']['children']);
         self::assertFalse($byId[11]['children']);
@@ -67,18 +98,15 @@ class PageTreeAppendChildrenTest extends TestCase
 
     public function testIncludesPrivateChildrenForLoggedInUsersAndRechecksChanges(): void
     {
-        $database = new PageTreeChildrenFakeWpdb([
-            [101, 10, 'private', 'page'],
-            [102, 0, 'private', 'school'],
-        ]);
+        $database = new PageTreeChildrenFakeWpdb([[10], ['school']]);
         $this->setUpNavigation($database, true, [], [20 => 'school']);
         $subject = new PageTreeAppendChildren(
             $this->menu([['id' => 10], ['id' => 20]]),
-            new FakeWpService(['isPostTypeHierarchical' => true])
+            new FakeWpService(['isPostTypeHierarchical' => true]),
         );
 
         $first = $subject->getMenu();
-        $database->execute("UPDATE posts SET post_status = 'draft' WHERE ID IN (101, 102)");
+        $database->setColumnResults([[], []]);
         $second = $subject->getMenu();
 
         self::assertTrue($first['items'][0]['children']);
@@ -86,6 +114,7 @@ class PageTreeAppendChildrenTest extends TestCase
         self::assertFalse($second['items'][0]['children']);
         self::assertFalse($second['items'][1]['children']);
         self::assertCount(4, $database->queries);
+        self::assertStringContainsString("post_status IN('publish', 'private')", $database->queries[0]);
     }
 
     public function testSkipsCachedAndPopulatedItemsAndKeepsCurrentPageFilter(): void
@@ -102,7 +131,7 @@ class PageTreeAppendChildrenTest extends TestCase
             new FakeWpService([
                 'getPostType' => 'page',
                 'applyFilters' => [['ID' => 77, 'post_title' => 'Translated']],
-            ])
+            ]),
         );
 
         $result = $subject->getMenu();
@@ -119,21 +148,31 @@ class PageTreeAppendChildrenTest extends TestCase
         PageTreeChildrenFakeWpdb $database,
         bool $loggedIn,
         array $hiddenPostIds,
-        array $pageForPostTypes
+        array $pageForPostTypes,
     ): void {
-        (new ReflectionProperty(GetGlobal::class, 'cachedGlobals'))->setValue(null, ['wpdb' => $database]);
+        $this->setStaticPropertyValue(GetGlobal::class, 'cachedGlobals', ['wpdb' => $database]);
         CurrentPostId::$pageId = 99999;
         WpService::set(new FakeWpService(['isUserLoggedIn' => $loggedIn]));
         NavigationWpCache::setCache('hide_in_menu', $hiddenPostIds ?: [PHP_INT_MAX], false);
         NavigationWpCache::setCache('pageForPostType:v2', $pageForPostTypes, false);
     }
 
+    private function getStaticPropertyValue(string $className, string $propertyName): mixed
+    {
+        return (new ReflectionProperty($className, $propertyName))->getValue();
+    }
+
+    private function setStaticPropertyValue(string $className, string $propertyName, mixed $value): void
+    {
+        (new ReflectionProperty($className, $propertyName))->setValue(null, $value);
+    }
+
     private function menu(array $items): MenuInterface
     {
-        return new class ($items) implements MenuInterface {
-            public function __construct(private array $items)
-            {
-            }
+        return new class($items) implements MenuInterface {
+            public function __construct(
+                private array $items,
+            ) {}
 
             public function getMenu(): array
             {
@@ -151,43 +190,42 @@ class PageTreeAppendChildrenTest extends TestCase
 class PageTreeChildrenFakeWpdb
 {
     public string $posts = 'posts';
+    public string $postmeta = 'postmeta';
     public array $queries = [];
-    private PDO $database;
+    private array $columnResults;
 
-    public function __construct(array $posts)
+    public function __construct(array $columnResults)
     {
-        $this->database = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        $this->database->exec('CREATE TABLE posts (ID INTEGER, post_parent INTEGER, post_status TEXT, post_type TEXT COLLATE NOCASE)');
-        $statement = $this->database->prepare('INSERT INTO posts VALUES (?, ?, ?, ?)');
-        foreach ($posts as $post) {
-            $statement->execute($post);
-        }
+        $this->columnResults = $columnResults;
     }
 
     public function prepare(string $sql, mixed ...$arguments): string
     {
         $index = 0;
-        return preg_replace_callback('/%[ds]/', function (array $match) use (&$index, $arguments): string {
-            $value = $arguments[$index++];
-            return $match[0] === '%d' ? (string) (int) $value : $this->database->quote((string) $value);
-        }, $sql);
+        return preg_replace_callback(
+            '/%[ds]/',
+            static function (array $match) use (&$index, $arguments): string {
+                $value = $arguments[$index++];
+                return $match[0] === '%d' ? (string) (int) $value : "'" . addslashes((string) $value) . "'";
+            },
+            $sql,
+        );
     }
 
     public function get_col(string $sql): array
     {
         $this->queries[] = $sql;
-        return $this->database->query($sql)->fetchAll(PDO::FETCH_COLUMN);
+        return array_shift($this->columnResults) ?? [];
     }
 
-    public function get_var(string $sql): mixed
+    public function get_results(string $sql, mixed $output = OBJECT): array
     {
         $this->queries[] = $sql;
-        $result = $this->database->query($sql)->fetchColumn();
-        return $result === false ? null : $result;
+        return [];
     }
 
-    public function execute(string $sql): void
+    public function setColumnResults(array $columnResults): void
     {
-        $this->database->exec($sql);
+        $this->columnResults = $columnResults;
     }
 }

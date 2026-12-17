@@ -5,6 +5,7 @@ namespace Municipio\Integrations\Component;
 use ComponentLibrary\Integrations\Image\ImageResolverInterface;
 use WpService\Contracts\GetCurrentBlogId;
 use WpService\Contracts\SwitchToBlog;
+use WpService\Contracts\RestoreCurrentBlog;
 
 /**
  * Class BlogSwitchedImageResolver
@@ -18,12 +19,12 @@ class BlogSwitchedImageResolver implements ImageResolverInterface
      *
      * @param int $blogId The ID of the blog to switch to.
      * @param ImageResolverInterface $innerResolver The inner image resolver to delegate calls to.
-     * @param GetCurrentBlogId&SwitchToBlog $wpService The WordPress service for switching blogs.
+     * @param GetCurrentBlogId&SwitchToBlog&RestoreCurrentBlog $wpService The WordPress service for switching blogs.
      */
     public function __construct(
         private int $blogId,
         private ImageResolverInterface $innerResolver,
-        private GetCurrentBlogId&SwitchToBlog $wpService
+        private GetCurrentBlogId&SwitchToBlog&RestoreCurrentBlog $wpService
     ) {
     }
 
@@ -69,7 +70,7 @@ class BlogSwitchedImageResolver implements ImageResolverInterface
         try {
             return $callback();
         } finally {
-            $this->wpService->switchToBlog($originalBlogId);
+            $this->wpService->restoreCurrentBlog();
         }
     }
 }

@@ -1,12 +1,4 @@
-@if (!$hideTitle && !empty($postTitle))
-    @typography([
-        'element' => 'h2', 
-        'variant' => 'h2', 
-        'classList' => ['module-title']
-    ])
-        {!! $postTitle !!}
-    @endtypography
-@endif
+@include('module-shared.title')
 
 @if ($images)
     @gallery([

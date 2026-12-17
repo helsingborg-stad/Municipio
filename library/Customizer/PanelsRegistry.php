@@ -74,7 +74,6 @@ class PanelsRegistry
         self::registerAppearancePanel();
         self::registerHeaderPanel();
         self::registerNavigationPanel();
-        self::registerHeroSection();
         self::registerFooterSection();
         self::registerCardsSection();
         self::registerSliderPanel();
@@ -242,17 +241,6 @@ class PanelsRegistry
                     ->setTitle(esc_html__('Vertical menu', 'municipio'))
                     ->setFieldsCallback(fn() => new \Municipio\Customizer\Sections\Menu\Vertical('municipio_customizer_section_vertical')),
             )
-            ->register();
-    }
-
-    /* Hero — standalone top-level section */
-    public static function registerHeroSection()
-    {
-        CustomizerPanelSection::create()
-            ->setID('municipio_customizer_section_hero')
-            ->setTitle(esc_html__('Hero', 'municipio'))
-            ->setPriority(40)
-            ->setFieldsCallback(fn() => new \Municipio\Customizer\Sections\Component\Hero('municipio_customizer_section_hero'))
             ->register();
     }
 

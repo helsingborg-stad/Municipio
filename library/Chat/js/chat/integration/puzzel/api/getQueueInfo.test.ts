@@ -41,7 +41,8 @@ describe("GetQueueInfo", () => {
 	it.each([
 		["open with ready agents", { openForWebAccess: true, agentsReady: 2 }, true],
 		["open, falls back to logged in agents", { openForWebAccess: true, agentsLoggedIn: 1 }, true],
-		["open with zero ready agents (does not fall back)", { openForWebAccess: true, agentsReady: 0, agentsLoggedIn: 3 }, false],
+		["open with zero ready agents, falls back to logged in agents", { openForWebAccess: true, agentsReady: 0, agentsLoggedIn: 3 }, true],
+		["open with zero ready and zero logged in agents", { openForWebAccess: true, agentsReady: 0, agentsLoggedIn: 0 }, false],
 		["open without agent counts", { openForWebAccess: true }, false],
 		["closed for web access", { openForWebAccess: false, agentsReady: 5 }, false],
 		["missing openForWebAccess", { agentsReady: 5 }, false],

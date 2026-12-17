@@ -24,7 +24,7 @@
         @endif
 
         {!! $hook->innerLoopStart !!}
-        @if (!empty($showPageTitleOnOnePage) && !empty($post) && (!empty($post->getTitle()) || !empty($post->callToActionItems['floating']['icon'])))
+        @if (!empty($showPageTitleOnOnePage) && !empty($post) && (!empty($post->getTitle()) || !empty($callToActionItems['floating']['icon'])))
             @group([
                 'justifyContent' => 'space-between',
                 'classList' => [

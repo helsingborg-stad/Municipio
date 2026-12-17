@@ -1,11 +1,11 @@
 {
     "name": "@helsingborg-stad/municipio",
-    "version": "7.93.2",
+    "version": "8.14.0",
     "description": "The official wordpress theme of Helsingborg Stad",
     "scripts": {
         "test": "jest ",
         "test:watch": "jest --watch",
-        "test:css-validator": "jest --watchman=false --runInBand source/validators/CssBuiltOutputValidation.test.ts",
+        "test:css-validator": "jest --config jest.css-validator.config.js --watchman=false --runInBand",
         "dev": "vite",
         "build": "npm run build:municipio && (npm run build:modularity)",
         "build:municipio": "vite build && mkdir -p ./assets/dist/data/ && npm run build:blocks",
@@ -47,7 +47,7 @@
         "@babel/preset-react": "^7.28.5",
         "@babel/preset-typescript": "^7.27.1",
         "@biomejs/biome": "2.3.5",
-        "@jest/globals": "^29.7.0",
+        "@jest/globals": "^30.5.2",
         "@types/jest": "^29.5.14",
         "@types/qrcode": "^1.5.6",
         "@types/wordpress__block-editor": "^14.21.2",
@@ -63,14 +63,13 @@
         "@wordpress/icons": "^11.2.0",
         "@wordpress/server-side-render": "^6.12.0",
         "autoprefixer": "^10.4.20",
-        "babel-jest": "^30.0.5",
+        "babel-jest": "^30.5.2",
         "body-parser": "^1.19.1",
         "csstree-validator": "^4.0.1",
         "dotenv": "^16.0.0",
-        "eslint-config-hbg": "^0.1.1",
         "instant.page": "^5.2.0",
-        "jest": "^30.0.5",
-        "jest-environment-jsdom": "^30.0.5",
+        "jest": "^30.5.2",
+        "jest-environment-jsdom": "^30.5.2",
         "leaflet": "^1.9.4",
         "lit-html": "^3.3.2",
         "mousetrap-global-bind": "^1.1.0",
@@ -80,7 +79,7 @@
         "react-textarea-autosize": "^8.5.9",
         "rollup-plugin-copy": "^3.5.0",
         "sass": "^1.90.0",
-        "ts-jest": "^29.2.6",
+        "ts-jest": "^29.4.15",
         "typescript": "^5.9.2",
         "vite": "^7.1.2",
         "vite-config-factory": "^1.0.1",
@@ -99,5 +98,12 @@
         "qrcode": "^1.5.4",
         "react": "^18.3.1",
         "typesense": "^2.0.3"
+    },
+    "overrides": {
+        "glob": "^14.0.9",
+        "minimatch@>=7.0.0": "^11.0.13",
+        "@babel/runtime": "^7.26.10",
+        "uuid": "^11.1.1",
+        "esbuild": "^0.28.2"
     }
 }

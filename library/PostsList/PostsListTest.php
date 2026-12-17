@@ -36,6 +36,34 @@ class PostsListTest extends TestCase
         $this->assertIsArray($postsList->getData());
     }
 
+    #[TestDox('hasTaxonomyFilters is true only when taxonomies are enabled for filtering')]
+    public function testHasTaxonomyFilters(): void
+    {
+        $this->assertFalse($this->createPostsList(new DefaultFilterConfig())->getData()['hasTaxonomyFilters']);
+
+        $filterConfig = new class extends DefaultFilterConfig {
+            public function getTaxonomiesEnabledForFiltering(): array
+            {
+                return [new \stdClass()];
+            }
+        };
+
+        $this->assertTrue($this->createPostsList($filterConfig)->getData()['hasTaxonomyFilters']);
+    }
+
+    private function createPostsList(DefaultFilterConfig $filterConfig): PostsList
+    {
+        return new PostsList(
+            new DefaultGetPostsConfig(),
+            new DefaultAppearanceConfig(),
+            $filterConfig,
+            $this->getWpQueryFactory(),
+            new QueryVars('posts_list_'),
+            new FakeWpService(['getPosts' => [], 'addFilter' => true]),
+            $this->getWpDb(),
+        );
+    }
+
     private function getWpQueryFactory(): WpQueryFactoryInterface
     {
         return new class implements \Municipio\PostsList\GetPosts\WpQueryFactoryInterface {

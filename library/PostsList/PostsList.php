@@ -94,6 +94,7 @@ class PostsList implements PostsListInterface
             // Schema Exhibition event view utilities
             'getSchemaExhibitionOccasionText' => (new ViewCallableProviders\Schema\ExhibitionEvent\GetOccasionText($this->wpService))->getCallable(),
             // Filter utilities
+            'hasTaxonomyFilters' => !empty($this->filterConfig->getTaxonomiesEnabledForFiltering()),
             'getTaxonomyFilterSelectComponentArguments' => (new ViewCallableProviders\Filter\GetTaxonomyFiltersSelectComponentArguments($this->filterConfig, $this->getPostsConfig, $this->wpService, $this->queryVars->getPrefix(), new ViewCallableProviders\Filter\TermPostCounts\ContextualTermPostCounts($this->getPostsConfig, $this->filterConfig, $this->appearanceConfig, $this->wpQueryFactory, $this->wpdb, $this->wpService)))->getCallable(),
             'getFilterFormSubmitButtonArguments' => (new ViewCallableProviders\Filter\GetFilterSubmitButtonArguments($this->getPostsConfig, $this->wpService))->getCallable(),
             'getFilterFormResetButtonArguments' => (new ViewCallableProviders\Filter\GetFilterResetButtonArguments($this->getPostsConfig, $this->filterConfig, $this->wpService))->getCallable(),
@@ -102,6 +103,9 @@ class PostsList implements PostsListInterface
             // Pagination utilities
             'paginationEnabled' => fn() => $this->getPostsConfig->paginationEnabled(),
             'getPaginationComponentArguments' => (new ViewCallableProviders\Pagination\GetPaginationComponentArguments($this->getWpQuery()->max_num_pages, $this->getPostsConfig->getPage(), $this->queryVars->getPaginationParameterName(), $this->getId()))->getCallable(),
+            // Archive link utilities
+            'archiveLinkEnabled' => fn() => $this->getPostsConfig->archiveLinkEnabled(),
+            'getArchiveLinkArguments' => (new ViewCallableProviders\ArchiveLink\GetArchiveLinkArguments($this->getPostsConfig, $this->wpService))->getCallable(),
             // Async rendering (overridden by block renderer when applicable)
             'getAsyncAttributes' => fn() => null,
             'getPostType' => fn() => $this->getPostsConfig->getPostTypes()[array_key_first($this->getPostsConfig->getPostTypes())] ?? null,

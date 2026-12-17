@@ -49,6 +49,7 @@ class PopulateUsedColors
         if ($types !== []) {
             foreach ($this->wp->getPosts(['post_type' => $types, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids']) as $id) {
                 $content = $this->wp->getPostField('post_content', (int) $id, 'raw');
+                $content = is_int($content) ? (string) $content : $content;
                 if (str_contains($content, 'wp:acf/')) {
                     $this->countBlocks($counts, parse_blocks($content));
                 }

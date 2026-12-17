@@ -1,4 +1,5 @@
 import ChatInitializer from "./chatInitializer";
+import { removeChat, showBubbleTriggers } from "./chat/helper/removeChat";
 import Popover from "./popover/popover";
 import {
 	persistChatBubbleInitializeState,
@@ -38,43 +39,55 @@ document.addEventListener("chat:initialized", async (e: any) => {
 	initializeChat(chat);
 });
 
+/**
+ * The bubble is rendered hidden. A cheap check on page load decides whether it is shown; the chat
+ * itself is set up when the bubble is opened. With no assistant able to start, the bubble is removed.
+ */
 async function initChatBubble(chat: any) {
 	const popover = getPopover();
 
-	if (popover) {
-		registerBubbleOpenStateListener(popover, chat);
-	} else {
+	if (!popover) {
 		await initializeChat(chat);
 		return;
 	}
+
+	const initializer = new ChatInitializer(chat);
+
+	if (!await initializer.hasAvailableAssistant()) {
+		removeChat(chat.getElement());
+		return;
+	}
+
+	showBubbleTriggers(popover.id);
+	registerBubbleOpenStateListener(popover, chat);
 
 	if (
 		shouldOpenChatBubbleOnInit(chat) &&
 		!popover.matches(":popover-open")
 	) {
-		popover?.showPopover();
-		await initializeChat(chat);
+		popover.showPopover();
+		await initializeChat(chat, initializer);
 		return;
 	}
 
 	if (shouldInitializeChatBubbleOnInit(chat)) {
-		await initializeChat(chat);
+		await initializeChat(chat, initializer);
 		persistChatBubbleInitializeState(chat, false);
 		return;
 	}
 
 	const listener = async () => {
 		popover.removeEventListener('toggle', listener);
-		await initializeChat(chat);
+		await initializeChat(chat, initializer);
 	};
 
 	popover.addEventListener('toggle', listener);
 }
 
-async function initializeChat(chat: any) {
+async function initializeChat(chat: any, initializer: ChatInitializerInterface = new ChatInitializer(chat)) {
 	chat.getElement().classList.add('u-preloader');
 	chat.getElement().classList.remove("u-visibility--hidden");
-	await new ChatInitializer(chat).init();
+	await initializer.init();
 	chat.getScrollContainer().scrollTop = chat.getScrollContainer().scrollHeight;
 	chat.getElement().classList.remove('u-preloader');
 }

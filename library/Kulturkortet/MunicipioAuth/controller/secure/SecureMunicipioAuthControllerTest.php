@@ -191,4 +191,32 @@ class SecureMunicipioAuthControllerTest extends TestCase
 
         static::assertSame('error view', $result);
     }
+
+    #[TestDox('should send a logged-in user who clicks the login link back to the page without a new login')]
+    public function testRenderLoginWhenAlreadyLoggedIn(): void
+    {
+        $navigation = $this->createMock(MunicipioAuthNavigationInterface::class);
+        $navigation->method('getQueryParameter')->with('action')->willReturn('login');
+        $navigation->method('getModifiedHomeUrl')->with(['action'])->willReturn('http://clean.url');
+        $navigation->expects(static::once())->method('redirect')->with('http://clean.url');
+
+        $config = $this->createMock(SecureMunicipioAuthConfigInterface::class);
+
+        $inner = $this->createMock(MunicipioAuthControllerInterface::class);
+        $inner->method('validateUser')->willReturnCallback(static fn($user) => $user);
+        $inner->expects(static::never())->method('render');
+
+        $cookieStrategy = $this->createMock(CookieStrategyInterface::class);
+        $cookieStrategy->method('getCookie')->willReturn('cookie value');
+
+        $jwtStrategy = $this->createMock(JWTStrategyInterface::class);
+        $jwtStrategy->method('tryDecode')->willReturn(['x-sid' => 'sid', 'sub' => '19700101-0000', 'x-cn' => 'Test Person', 'x-gn' => 'Test', 'x-sn' => 'Person']);
+
+        $viewFactory = $this->createMock(MunicipioAuthViewFactoryInterface::class);
+        $viewFactory->method('whenAuthenticated')->willReturn('authenticated view');
+
+        $controller = new SecureMunicipioAuthController($inner, $config, $cookieStrategy, $jwtStrategy);
+
+        static::assertSame('authenticated view', $controller->render($viewFactory, $navigation));
+    }
 }

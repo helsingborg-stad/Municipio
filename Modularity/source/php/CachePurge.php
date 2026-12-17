@@ -62,7 +62,7 @@ class CachePurge
                         continue;
                     }
 
-                    $this->wpService->wpRemoteRequest((string) $this->wpService->getThePermalink($modulePage->post_id), [
+                    $this->wpService->wpRemoteRequest((string) $this->wpService->getThePermalink((int) $modulePage->post_id), [
                         'method' => 'PURGE',
                         'timeout' => 2,
                         'redirection' => 0,

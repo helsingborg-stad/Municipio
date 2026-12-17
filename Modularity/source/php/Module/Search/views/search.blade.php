@@ -2,18 +2,7 @@
     'direction' => 'vertical',
     'alignItems' => $align,
 ])
-    @if (empty($hideTitle) && !empty($postTitle))
-        @typography([
-            'id'        => 'mod-search-' . $ID .'-label',
-            'element'   => 'h2', 
-            'variant'   => 'h2', 
-            'classList' => [
-                'module-title'
-            ]
-        ])
-            {!! $postTitle !!}
-        @endtypography
-    @endif
+    @include('module-shared.title', ['moduleTitleId' => 'mod-search-' . $ID . '-label'])
 
     @form([
         'method'    => 'get',

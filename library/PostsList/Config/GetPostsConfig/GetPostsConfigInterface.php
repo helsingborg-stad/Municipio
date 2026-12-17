@@ -35,6 +35,13 @@ interface GetPostsConfigInterface
     public function paginationEnabled(): bool;
 
     /**
+     * Check if a link to the post type archive should be shown
+     *
+     * @return bool
+     */
+    public function archiveLinkEnabled(): bool;
+
+    /**
      * Check if facetting is enabled
      *
      * @return bool

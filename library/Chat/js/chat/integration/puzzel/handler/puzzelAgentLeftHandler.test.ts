@@ -10,27 +10,31 @@ describe("PuzzelAgentLeftHandler", () => {
 
 	const bannerDataManager = {
 		getQueueBannerContent: jest.fn(),
-		getChatInactiveBannerContent: () => "Inactive",
+		getAgentLeftContent: () => "Inactive",
 		getErrorBannerContent: jest.fn(),
 	};
 
 	const infoDataManager = {
 		getAgentJoinedInfoContent: jest.fn(),
-		getAgentLeftInfoContent: () => "Left",
+		getAgentLeftInfoContent: jest.fn().mockReturnValue("Left"),
 		getUserLeftInfoContent: jest.fn(),
+		getWaitingForAgentInfoContent: jest.fn(),
 		getInfoContentFromType: jest.fn(),
+		getMailSentInfoContent: jest.fn(),
+		getMailNotSentInfoContent: jest.fn(),
 	};
 
 	it("shows the inactive banner, adds left info and disables chat when an agent leaves", () => {
 		// Arrange
 		const chatHandler = createChatHandler();
-		const handler = new PuzzelAgentLeftHandler(chatHandler as any, bannerDataManager, infoDataManager);
+		const handler = new PuzzelAgentLeftHandler(chatHandler as any, bannerDataManager as any, infoDataManager);
 
 		// Act
-		const result = handler.handleMetaDataEvent({ senderRole: "agent", type: "participantLeaveEvent" } as any);
+		const result = handler.handleMetaDataEvent({ senderRole: "agent", type: "participantLeaveEvent", senderName: "Dennis" } as any);
 
 		// Assert
 		expect(result).toBe(true);
+		expect(infoDataManager.getAgentLeftInfoContent).toHaveBeenCalledWith("Dennis");
 		expect(chatHandler.setBannerContent).toHaveBeenCalledWith("Inactive");
 		expect(chatHandler.displayBanner).toHaveBeenCalledWith(true);
 		expect(chatHandler.addInfo).toHaveBeenCalledWith("Left");
@@ -44,7 +48,7 @@ describe("PuzzelAgentLeftHandler", () => {
 	])("ignores %s", (_label, data) => {
 		// Arrange
 		const chatHandler = createChatHandler();
-		const handler = new PuzzelAgentLeftHandler(chatHandler as any, bannerDataManager, infoDataManager);
+		const handler = new PuzzelAgentLeftHandler(chatHandler as any, bannerDataManager as any, infoDataManager);
 
 		// Act
 		const result = handler.handleMetaDataEvent(data as any);

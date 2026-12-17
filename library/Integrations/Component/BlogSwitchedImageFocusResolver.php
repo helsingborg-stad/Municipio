@@ -5,6 +5,7 @@ namespace Municipio\Integrations\Component;
 use ComponentLibrary\Integrations\Image\ImageFocusResolverInterface;
 use WpService\Contracts\GetCurrentBlogId;
 use WpService\Contracts\SwitchToBlog;
+use WpService\Contracts\RestoreCurrentBlog;
 
 /**
  * Class BlogSwitchedImageFocusResolver
@@ -16,7 +17,7 @@ class BlogSwitchedImageFocusResolver implements ImageFocusResolverInterface
   /**
    * Constructor
    */
-    public function __construct(private int $blogId, private ImageFocusResolverInterface $innerResolver, private GetCurrentBlogId&SwitchToBlog $wpService)
+    public function __construct(private int $blogId, private ImageFocusResolverInterface $innerResolver, private GetCurrentBlogId&SwitchToBlog&RestoreCurrentBlog $wpService)
     {
     }
 
@@ -49,7 +50,7 @@ class BlogSwitchedImageFocusResolver implements ImageFocusResolverInterface
         try {
             return $callback();
         } finally {
-            $this->wpService->switchToBlog($originalBlogId);
+            $this->wpService->restoreCurrentBlog();
         }
     }
 }

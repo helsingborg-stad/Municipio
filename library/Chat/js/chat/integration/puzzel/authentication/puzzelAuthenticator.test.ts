@@ -126,6 +126,23 @@ describe("PuzzelAuthenticator", () => {
 		expect(storage.getAuthenticationData).toHaveBeenCalledTimes(1);
 	});
 
+	it("fetches a new token after the authentication has been cleared", async () => {
+		// Arrange
+		global.fetch = jest.fn()
+			.mockResolvedValueOnce(createResponse({ ...tokenResponse, access_token: "first" }))
+			.mockResolvedValueOnce(createResponse({ ...tokenResponse, access_token: "second" })) as any;
+		const authenticator = new PuzzelAuthenticator(createConfig() as any, createStorage() as any);
+		await authenticator.getAccessToken();
+
+		// Act
+		authenticator.clearAuthentication();
+		const result = await authenticator.getAccessToken();
+
+		// Assert
+		expect(result).toBe("second");
+		expect(global.fetch).toHaveBeenCalledTimes(2);
+	});
+
 	it("re-authenticates once the cached token has expired", async () => {
 		// Arrange
 		global.fetch = jest.fn()

@@ -16,6 +16,10 @@ use WpService\Contracts\RegisterPostType;
 
 class A11yStatement implements Hookable
 {
+    private const REPORT_FORM_ID_OPTION = 'mun_a11ystatement_report_form_id';
+    private const REPORT_FORM_SIGNATURE_OPTION = 'mun_a11ystatement_report_form_signature';
+    private const REPORT_FORM_CONFIG_VERSION = 1;
+
     private const KNOWN_ISSUE_CATEGORY_ORDER = [
         'vision',
         'color',
@@ -199,7 +203,7 @@ class A11yStatement implements Hookable
      * The module only activates its mail handler. No database handler is configured, so
      * submissions are never stored as WordPress posts.
      */
-    public function ensureReportFormModule(): void
+    public function ensureReportFormModule(bool $force = false): void
     {
         if (!$this->isFrontendFormAvailable()) {
             return;
@@ -210,8 +214,20 @@ class A11yStatement implements Hookable
             return;
         }
 
-        $moduleId = (int) get_option('mun_a11ystatement_report_form_id', 0);
-        if ($moduleId <= 0 || get_post_type($moduleId) !== 'mod-frontend-form') {
+        $moduleId = (int) get_option(self::REPORT_FORM_ID_OPTION, 0);
+        $moduleExists = $moduleId > 0 && get_post_type($moduleId) === 'mod-frontend-form';
+
+        // This runs on every request (init), so skip all writes when the
+        // module is already configured for the current recipient and locale.
+        if (
+            !$force
+            && $moduleExists
+            && get_option(self::REPORT_FORM_SIGNATURE_OPTION) === self::createReportFormSignature($moduleId, $email, $this->getLocale())
+        ) {
+            return;
+        }
+
+        if (!$moduleExists) {
             $moduleId = wp_insert_post([
                 'post_title'  => $this->wpService->__('Report accessibility issue', 'municipio'),
                 'post_status' => 'publish',
@@ -222,7 +238,7 @@ class A11yStatement implements Hookable
                 return;
             }
 
-            update_option('mun_a11ystatement_report_form_id', (int) $moduleId, false);
+            update_option(self::REPORT_FORM_ID_OPTION, (int) $moduleId, false);
         }
 
         $moduleTitle = $this->wpService->__('Report accessibility issue', 'municipio');
@@ -252,6 +268,44 @@ class A11yStatement implements Hookable
         ], $moduleId);
         update_post_meta($moduleId, 'modularity-module-hide-title', 0);
         update_post_meta($moduleId, 'mun_a11ystatement_managed_form', 1);
+
+        // Only remember the configuration once it is actually persisted, so a
+        // failed write is retried on the next request instead of being skipped.
+        if ($this->isReportFormModuleConfigured((int) $moduleId, $email)) {
+            update_option(
+                self::REPORT_FORM_SIGNATURE_OPTION,
+                self::createReportFormSignature((int) $moduleId, $email, $this->getLocale()),
+                true
+            );
+        }
+    }
+
+    /**
+     * Check that the stored module configuration has the expected recipient.
+     */
+    private function isReportFormModuleConfigured(int $moduleId, string $email): bool
+    {
+        $mailHandlerConfig = get_field('MailHandlerConfig', $moduleId);
+        $recipient         = is_array($mailHandlerConfig) ? ($mailHandlerConfig['Recivers'][0]['Email'] ?? null) : null;
+
+        return $recipient === $email
+            && (string) get_post_meta($moduleId, 'mun_a11ystatement_managed_form', true) === '1';
+    }
+
+    /**
+     * Create a signature describing the managed report form configuration.
+     *
+     * Bump REPORT_FORM_CONFIG_VERSION whenever the configuration written by
+     * ensureReportFormModule() changes, so existing modules are resynchronized.
+     */
+    public static function createReportFormSignature(int $moduleId, string $email, string $locale): string
+    {
+        return hash('xxh128', implode('|', [self::REPORT_FORM_CONFIG_VERSION, $moduleId, $email, $locale]));
+    }
+
+    private function getLocale(): string
+    {
+        return function_exists('determine_locale') ? (string) determine_locale() : '';
     }
 
     /**
@@ -283,7 +337,7 @@ class A11yStatement implements Hookable
     public function syncReportFormModule(mixed $postId): void
     {
         if ($postId === 'options') {
-            $this->ensureReportFormModule();
+            $this->ensureReportFormModule(true);
         }
     }
 

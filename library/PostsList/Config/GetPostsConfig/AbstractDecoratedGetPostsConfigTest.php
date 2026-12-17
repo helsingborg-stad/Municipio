@@ -29,6 +29,7 @@ class AbstractDecoratedGetPostsConfigTest extends TestCase
         $this->assertSame($innerConfig->getPostsPerPage(), $instance->getPostsPerPage());
         $this->assertSame($innerConfig->getPage(), $instance->getPage());
         $this->assertSame($innerConfig->paginationEnabled(), $instance->paginationEnabled());
+        $this->assertSame($innerConfig->archiveLinkEnabled(), $instance->archiveLinkEnabled());
         $this->assertSame(
             $innerConfig->isFacettingTaxonomyQueryEnabled(),
             $instance->isFacettingTaxonomyQueryEnabled(),

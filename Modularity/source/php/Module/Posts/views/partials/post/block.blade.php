@@ -1,9 +1,9 @@
 @block([
-    'heading' => $post->postTitle,
-    'content' => $post->excerptShort,
+    'heading' => $getPostTitle($post),
+    'content' => $getExcerpt($post),
     'ratio' => $ratio,
-    'meta' => $post->termsUnlinked,
-    'secondaryMeta' => $post->readingTime ?: '',
+    'meta' => $getTags($post),
+    'secondaryMeta' => $getReadingTime($post) ?: '',
     'date'          => $showDate ? [
         'timestamp' => $getPostDateTimestamp($post),
         'format'    => $post->getArchiveDateFormat(),
@@ -18,13 +18,10 @@
         'color' => 'white',
     ] : false,
     'iconBackgroundColor' => $post->getIcon() ? $post->getIcon()->getCustomColor() : null,
-    'attributeList' => $post->attributeList ?? []
+    'attributeList' => $postViewStates->get($post)->attributeList
 ])
-    @includeWhen(
-        !empty($post->callToActionItems['floating']['icon']), 
-        'partials.floating'
-    )
+    @includeWhen($getFloatingCallToAction($post) !== null, 'partials.floating')
     @slot('metaArea')
-        @includeWhen($post->commentCount !== false, 'partials.comment-count')
+        @includeWhen($getCommentCount($post) !== false, 'partials.comment-count')
     @endslot
 @endblock

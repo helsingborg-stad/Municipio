@@ -18,7 +18,8 @@
         'text' => $lang['actionLabel'],
         'classList' => ['u-margin__top--2'],
         'reversePositions' => true,
-        'icon' => 'login'
+        'icon' => 'login',
+        'attributeList' => ['rel' => 'nofollow'],
     ])
     @endbutton
 @endelement

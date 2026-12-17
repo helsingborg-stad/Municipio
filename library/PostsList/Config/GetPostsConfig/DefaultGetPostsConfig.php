@@ -42,6 +42,14 @@ class DefaultGetPostsConfig implements GetPostsConfigInterface
     /**
      * @inheritDoc
      */
+    public function archiveLinkEnabled(): bool
+    {
+        return false;
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function isFacettingTaxonomyQueryEnabled(): bool
     {
         return false;

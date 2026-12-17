@@ -1,3 +1,7 @@
+@use "sass:map";
+@use "../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/tokens" as tokens;
+@use "../../../vendor/helsingborg-stad/styleguide/source/sass/setting/var_default";
+
 .box-title {
     padding: 10.66667px 16px;
     margin: 0;
@@ -86,3 +90,29 @@
     }
 }
     
+
+// A posts list (PostsList/views/posts-list) is a container for compressed cards (styleguide segment): on a phone,
+// and in a narrow column on a larger screen.
+.s-posts-list {
+    container: compressed-list / inline-size;
+}
+
+// Events in a posts list (PostsList/views/post/schema/Event) are compressed cards in a narrow list: a small image
+// with the date badge, and the title, place and time beside it. Other cards in posts lists are not affected.
+.s-posts-list-event {
+    --c-segment--compressed: 1;
+}
+
+// The title on a single event (partials/schema/event/title-area), beside the date badge: one size step smaller
+// than a page title (font-size-700), and two in a narrow title area (a phone), so that long titles are not broken
+// in the middle of words. The size is the typography's own variable for h1.
+.s-event-title {
+    container: event-title / inline-size;
+    --c-typography--h1-font-size: #{tokens.getRawValue("", "font-size-600")};
+}
+
+@container event-title (width < #{map.get(var_default.$container-breakpoints-map, sm)}) {
+    .s-event-title .c-typography {
+        --c-typography--h1-font-size: #{tokens.getRawValue("", "font-size-500")};
+    }
+}

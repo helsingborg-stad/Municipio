@@ -82,6 +82,8 @@ const entries = {
 	"mce": "./assets/source/sass/mce.scss",
 	"blockeditor": "./assets/source/sass/blockeditor.scss", // depends on styleguide
 	"acf": "./assets/source/sass/admin/acf.scss",
+	"external-content-filter-rules":
+		"./library/SchemaData/ExternalContent/Acf/css/filter-rules.scss",
 	"general": "./assets/source/sass/admin/general.scss",
 	"a11y": "./assets/source/sass/admin/a11y.scss",
 	"login": "./assets/source/sass/admin/login.scss",
@@ -105,6 +107,11 @@ const entries = {
 	"backdrop-banner-editor":
 		"./library/BackdropBanner/js/Editor/backdrop-banner.scss",
 
+	/* App mode */
+	"js/app-mode": "./library/AppMode/js/index.ts",
+	"js/app-install": "./library/AppMode/js/install.ts",
+	"app-mode": "./library/AppMode/css/index.scss",
+
 	/* Kulturkortet */
 	"js/kulturkortetQR": "./library/Kulturkortet/QRCodeViewer/js/index.ts",
 	"kulturkortetQR": "./library/Kulturkortet/QRCodeViewer/css/index.scss",
@@ -125,8 +132,11 @@ const entries = {
 	"js/design-share": "./assets/source/js/admin/designShare.ts",
 	"js/hidden-post-status-conditional":
 		"./assets/source/js/admin/acf/hiddenPostStatusConditional.ts",
+	"js/acf-wysiwyg-link-sync": "./assets/source/js/admin/acf/wysiwygLinkSync.ts",
 	"js/palette-color-choices":
 		"./assets/source/js/admin/acf/paletteColorChoices.ts",
+	"js/external-content-filter-rules":
+		"./library/SchemaData/ExternalContent/Acf/js/filterRules.ts",
 	"js/user-group-visibility":
 		"./assets/source/js/admin/private/userGroupVisibility.ts",
 	"js/widgets-area-hider": "./assets/source/js/admin/widgetsAreaHider.js",

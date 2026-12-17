@@ -1,18 +1,18 @@
 @newsItem([
     'heading'             => $post->getTitle(),
-    'content'             => $post->excerptShort,
+    'content'             => $getExcerpt($post),
     'image'               => $post->getImage(),
     'date'                => $showDate ? [
         'timestamp' => $getPostDateTimestamp($post),
         'format'    => $post->getArchiveDateFormat(),
     ] : null,
-    'readTime'            => $post->readingTime,
+    'readTime'            => $getReadingTime($post),
     'link'                => $post->getPermalink(),
     'context'             => ['module.posts.news-item'],
-    'hasPlaceholderImage' => $standing ? false : $post->hasPlaceholderImage,
-    'classList' => $post->classList ?? [],
+    'hasPlaceholderImage' => $standing ? false : $postViewStates->get($post)->hasPlaceholderImage,
+    'classList' => $postViewStates->get($post)->classList,
     'standing' => $standing,
-    'attributeList' => $post->attributeList ?? [],
+    'attributeList' => $postViewStates->get($post)->attributeList,
 ])
     @slot('headerLeftArea')
         @if (!empty($getOriginalBlogName($post)))
@@ -24,10 +24,11 @@
                 {{ $getOriginalBlogName($post) }}
             @endtypography
         @endif
-        @if($post->termsUnlinked)
+        @php($tags = $getTags($post))
+        @if($tags)
             @tags([
                 'compress' => 4, 
-                'tags' => $post->termsUnlinked, 
+                'tags' => $tags, 
                 'format' => false,
             ])
             @endtags

@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Modularity\Module\Posts\Private;
 
+use Modularity\Helper\WpService;
+use Modularity\Module\Posts\Helper\ViewState\PostViewStates;
 use Modularity\Module\Posts\Posts;
+use Municipio\PostObject\PostObjectInterface;
 
 class PrivateController
 {
@@ -43,49 +46,49 @@ class PrivateController
         $user = wp_get_current_user();
         $data['userMetaKey'] = $this->userMetaKey;
         $data['currentUser'] = $user->ID;
-        $data['privateModuleMetaKey'] = $this->getPrivateMetaKey($fields);
+        $data['privateModuleMetaKey'] = (new PrivateMetaKeyResolver(WpService::get()))->resolve($fields, (int) $this->postsInstance->ID);
         $data['userCanEditPosts'] = true;
-        $data['filteredPosts'] = $this->getUserStructuredPosts(
-            $data['posts'],
-            $data['currentUser'],
-            $data['privateModuleMetaKey'],
-        );
+
+        $hiddenPostIds = $this->getHiddenPostIds($data['currentUser'], $data['privateModuleMetaKey']);
+        $data['isPostChecked'] = static fn(PostObjectInterface $post): bool => !in_array($post->getId(), $hiddenPostIds, true);
+
+        if (($data['postViewStates'] ?? null) instanceof PostViewStates) {
+            $this->hidePosts($data['posts'], $hiddenPostIds, $data['postViewStates']);
+        }
 
         return $data;
     }
 
-    private function getPrivateMetaKey(array $fields): string|int
-    {
-        $privateModuleMetaKey = null;
-
-        if (!empty($fields['save_as_custom_meta_key'])) {
-            $privateModuleMetaKey = sanitize_title($fields['save_as_custom_meta_key']);
-        }
-
-        return !empty($privateModuleMetaKey) ? $privateModuleMetaKey : $this->postsInstance->ID;
-    }
-
-    private function getUserStructuredPosts(array $posts, int $currentUser, string $privateModuleMetaKey): array
+    /**
+     * Get the IDs of the posts the user has chosen to hide.
+     *
+     * @return int[]
+     */
+    private function getHiddenPostIds(int $currentUser, string $privateModuleMetaKey): array
     {
         $userPosts = get_user_meta($currentUser, $this->userMetaKey, true);
+        $visibilityByPostId = is_array($userPosts) && is_array($userPosts[$privateModuleMetaKey] ?? null)
+            ? $userPosts[$privateModuleMetaKey]
+            : [];
 
-        foreach ($posts as &$post) {
-            $post->classList ??= [];
+        return array_map('intval', array_keys(array_filter($visibilityByPostId, static fn($isVisible) => empty($isVisible))));
+    }
 
-            if (
-                !empty($userPosts)
-                && !empty($userPosts[$privateModuleMetaKey])
-                && isset($userPosts[$privateModuleMetaKey][$post->getId()])
-                && empty($userPosts[$privateModuleMetaKey][$post->getId()])
-            ) {
-                $post->checked = false;
-                $post->classList[] = 'u-display--none';
-            } else {
-                $post->checked = true;
+    /**
+     * Hide the posts the user has chosen to hide.
+     *
+     * @param PostObjectInterface[] $posts
+     * @param int[] $hiddenPostIds
+     */
+    private function hidePosts(array $posts, array $hiddenPostIds, PostViewStates $viewStates): void
+    {
+        foreach ($posts as $post) {
+            if (!in_array($post->getId(), $hiddenPostIds, true)) {
+                continue;
             }
-        }
 
-        return $posts;
+            $viewStates->set($post, $viewStates->get($post)->withClass('u-display--none'));
+        }
     }
 
     private function allowsUserModification(array $fields): bool

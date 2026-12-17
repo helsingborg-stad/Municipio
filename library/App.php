@@ -28,6 +28,7 @@ use Municipio\ImageFocus\Resolvers\ManualInputFocusPointResolver;
 use Municipio\ImageFocus\Resolvers\MostBusyAreaFocusPointResolver;
 use Municipio\ImageFocus\Storage\FocusPointStorage;
 use Municipio\Integrations\Litespeed\Cache\PressidiumConsentVary;
+use Municipio\Integrations\Litespeed\Cache\PurgePrivateCacheOnUserMetaUpdate;
 use Municipio\Integrations\Litespeed\Cache\UserGroupVary;
 use Municipio\Integrations\Litespeed\RemoveDummyStyleWhenCssOptimizationDisabled;
 use Municipio\PostObject\Factory\CreatePostObjectFromWpPost;
@@ -111,6 +112,9 @@ class App
         $pressidiumConsentVaryHeader = new PressidiumConsentVary($this->wpService);
         $pressidiumConsentVaryHeader->addHooks();
 
+        $purgePrivateCacheOnUserMetaUpdate = new PurgePrivateCacheOnUserMetaUpdate($this->wpService);
+        $purgePrivateCacheOnUserMetaUpdate->addHooks();
+
         $removeLitespeedDummyStyle = new RemoveDummyStyleWhenCssOptimizationDisabled($this->wpService);
         $removeLitespeedDummyStyle->addHooks();
 
@@ -163,7 +167,7 @@ class App
         new \Municipio\Theme\FileUploads();
         new \Municipio\Theme\Archive();
         new \Municipio\Theme\CustomTemplates();
-        new \Municipio\Theme\Navigation(new SchemaTypesInUse($this->wpdb));
+        new \Municipio\Theme\Navigation(new SchemaTypesInUse(\Municipio\Helper\PostTypeSettings::get()));
         new \Municipio\Theme\Icon();
         new \Municipio\Theme\Forms();
 
@@ -173,6 +177,7 @@ class App
         (new \Municipio\EasyRead\EasyReadFeature(
             $this->wpService,
             $this->acfService,
+            \Municipio\Helper\PostTypeSettings::get(),
         ))->enable();
 
         (new \Municipio\SearchIndex\SearchIndexFeature(
@@ -237,7 +242,6 @@ class App
         new \Municipio\Admin\Gutenberg\Blocks\BlockManager();
 
         new \Municipio\Admin\Options\Theme($this->wpService);
-        new \Municipio\Admin\Options\Timestamp();
         new \Municipio\Admin\Options\GoogleTranslate();
         new \Municipio\Admin\Options\ContentEditor();
         new \Municipio\Admin\Options\AttachmentConsent();
@@ -338,6 +342,8 @@ class App
             $this->schemaDataConfig,
             $this->wpdb,
             $postObjectFromWpPostFactory,
+            $this->wpUtilService->enqueue(__DIR__),
+            \Municipio\Helper\PostTypeSettings::get(),
         ))->enable();
 
         /**
@@ -415,6 +421,18 @@ class App
             $this->acfService,
             $this->wpUtilService,
         ))->addHooks();
+
+        /**
+         * App mode (no header/footer, app bar and tab bar)
+         */
+        $appSettings = new \Municipio\AppMode\Settings\AppSettings($this->acfService);
+        (new \Municipio\AppMode\Settings\AppSettingsPage($this->wpService, $this->acfService, $appSettings))->addHooks();
+        \Municipio\AppMode\AppMode::createFromGlobals(
+            $this->wpService,
+            $this->wpUtilService->enqueue(),
+            $appSettings,
+        )->addHooks();
+        (new \Municipio\AppMode\AppManifest($this->wpService, $appSettings, $this->wpUtilService->enqueue()))->addHooks();
 
         /**
          * OpenStreetMap feature

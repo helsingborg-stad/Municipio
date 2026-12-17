@@ -31,6 +31,14 @@ class ChatEnqueue implements Hookable
                     'Something went wrong, please try again later',
                     'municipio',
                 ),
+                'chatClosed' => $this->wpService->__(
+                    'The chat is closed right now, please try again later',
+                    'municipio',
+                ),
+                'messageNotSent' => $this->wpService->__(
+                    'The message could not be sent',
+                    'municipio',
+                ),
                 'queuePosition' => $this->wpService->__(
                     'Queue position',
                     'municipio',
@@ -39,8 +47,20 @@ class ChatEnqueue implements Hookable
                     'The agent has left and the chat is now inactive',
                     'municipio',
                 ),
+                'userLeftChatInactive' => $this->wpService->__(
+                    'You have left and the chat is now inactive',
+                    'municipio',
+                ),
+                'waitingForAgent' => $this->wpService->__(
+                    'Waiting for an agent',
+                    'municipio',
+                ),
+                'agent' => $this->wpService->__(
+                    'Agent',
+                    'municipio',
+                ),
                 'agentJoinedChat' => $this->wpService->__(
-                    'Agent has joined the chat',
+                    '%s has joined the chat',
                     'municipio',
                 ),
                 'userLeftChat' => $this->wpService->__(
@@ -48,9 +68,17 @@ class ChatEnqueue implements Hookable
                     'municipio',
                 ),
                 'agentLeftChat' => $this->wpService->__(
-                    'Agent has left the chat',
+                    '%s has left the chat',
                     'municipio',
-                )
+                ),
+                'mailSent' => $this->wpService->__(
+                    'The conversation has been sent to your email',
+                    'municipio',
+                ),
+                'mailNotSent' => $this->wpService->__(
+                    'The conversation could not be sent to your email, please try again',
+                    'municipio',
+                ),
             ]);
 
         $this->enqueue->add('css/chat.css');

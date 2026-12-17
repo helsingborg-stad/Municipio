@@ -8,6 +8,7 @@ use Municipio\Customizer\Applicators\Types\NullApplicator;
 use Municipio\Helper\AcfService;
 use Municipio\Helper\WpService;
 use Municipio\SchemaData\Config\SchemaDataConfigService;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepository;
 use Municipio\Upgrade\V43\Version43 as UpgradeVersion43;
 use Municipio\Upgrade\V44\Version44 as UpgradeVersion44;
 use Municipio\Upgrade\V45\Version45 as UpgradeVersion45;
@@ -34,6 +35,12 @@ use Municipio\Upgrade\V68\Version68;
 use Municipio\Upgrade\V69\Version69;
 use Municipio\Upgrade\V70\Version70;
 use Municipio\Upgrade\V71\Version71;
+use Municipio\Upgrade\V73\Version73;
+use Municipio\Upgrade\V74\Version74;
+use Municipio\Upgrade\V75\Version75;
+use Municipio\Upgrade\V76\Version76;
+use Municipio\Upgrade\V77\Version77;
+use Municipio\Upgrade\V78\Version78;
 use Municipio\Upgrade\Palette\PopulateUsedColors;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
@@ -50,7 +57,7 @@ use WpService\Contracts\UpdateOption;
  */
 class Upgrade
 {
-    private $dbVersion = 72; //The db version we want to achive
+    private $dbVersion = 78; //The db version we want to achive
     private $dbVersionKey = 'municipio_db_version';
     private $db;
 
@@ -768,7 +775,7 @@ class Upgrade
     public function v_38(): bool
     {
         global $wpdb;
-        $version = new \Municipio\Upgrade\V38\Version38($wpdb, new SchemaDataConfigService(WpService::get()), WpService::get());
+        $version = new \Municipio\Upgrade\V38\Version38($wpdb, new SchemaDataConfigService(new PostTypeSettingsRepository($wpdb, WpService::get())), WpService::get());
 
         try {
             $version->upgradeToVersion();
@@ -1318,6 +1325,78 @@ class Upgrade
     {
         try {
             (new PopulateUsedColors(WpService::get(), $this->acfService))->run();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves legacy Hero appearance settings into the Design tool. */
+    public function v_73(): bool
+    {
+        try {
+            (new Version73(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Normalizes Hero colors already stored by previous Design versions. */
+    public function v_74(): bool
+    {
+        try {
+            (new Version74(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves external content filter rules into filter rule groups. */
+    public function v_75(): bool
+    {
+        try {
+            (new Version75(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves the schema types and external content sources to the settings of each post type. */
+    public function v_76(): bool
+    {
+        try {
+            (new Version76(WpService::get(), $GLOBALS['wpdb']))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves the date and easy reading settings to the settings of each post type. */
+    public function v_77(): bool
+    {
+        try {
+            (new Version77(WpService::get()))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Moves how the theme's post types are registered to the settings of each post type. */
+    public function v_78(): bool
+    {
+        try {
+            (new Version78(WpService::get(), $GLOBALS['wpdb']))->upgradeToVersion();
         } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             return false;

@@ -46,4 +46,17 @@ class GetValueByPathFromArrayTest extends TestCase
 
         $this->assertEquals(['baz', 'qux'], $getValueByPath->getValueByPath($array, 'foo.bar'));
     }
+
+    public function testMissingOrNonArrayPathSegmentsReturnNull(): void
+    {
+        $getValueByPath = new GetValueByPathFromArray();
+
+        $this->assertNull($getValueByPath->getValueByPath([], 'foo.bar'));
+        $this->assertNull($getValueByPath->getValueByPath(['foo' => 'value'], 'foo.bar'));
+        $this->assertSame([], $getValueByPath->getValueByPath(['foo' => []], 'foo.bar'));
+        $this->assertSame([null, 'baz'], $getValueByPath->getValueByPath(
+            ['foo' => [[], ['bar' => 'baz']]],
+            'foo.bar'
+        ));
+    }
 }

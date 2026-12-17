@@ -23,5 +23,13 @@ module.exports = {
 		"^!!raw-loader!(.*)$": "<rootDir>/jest-raw-loader.js",
 	},
 	transformIgnorePatterns: ["node_modules/(?!(@helsingborg-stad|parsel-js)/)"],
-	testPathIgnorePatterns: ["/node_modules/", "/assets/dist/", "/vendor/"],
+	testPathIgnorePatterns: [
+		"/node_modules/",
+		"/assets/dist/",
+		"/vendor/",
+		// Run with node --test by `npm run test:blocks`.
+		"/build/",
+		// Validates built CSS, so it runs after a build via `npm run test:css-validator`.
+		"/source/validators/CssBuiltOutputValidation\\.test\\.ts$",
+	],
 };

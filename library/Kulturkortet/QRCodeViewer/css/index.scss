@@ -6,3 +6,40 @@ $_: kulturkortet;
 .#{$_}__content-wrapper {
     width: min(var(--base, 0.5rem) * 50, 100%);
 }
+// App mode: show the login and message views as a card, with a BankID styled login button.
+.is-app-mode .kulturkortet-simple {
+    margin-top: calc(var(--base, 8px) * 3);
+    padding: calc(var(--base, 8px) * 3);
+    border-radius: var(--radius-md, 8px);
+    background: var(--color--surface, #fff);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    h2 {
+        margin-top: 0;
+        text-transform: none;
+    }
+
+    .c-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    &--login .c-button {
+        // BankID brand green.
+        --c-button-primary-color: #00b23c;
+        --c-button-primary-color-contrasting: #fff;
+        background-color: #00b23c;
+        color: #fff;
+    }
+}
+
+// App mode: the heading row is centered between the app header and the card (the same space as the
+// wrapper's gap above it).
+.is-app-mode .kulturkortet__content-wrapper {
+    padding-top: calc(var(--space, 1) * var(--base, 8px) * 4);
+}
+
+// App mode: a little less space inside the card, so that it fits on a phone.
+.is-app-mode .kulturkortet-ticket {
+    --kulturkortet-ticket--padding: calc(var(--space, 1) * var(--base, 8px) * 2);
+}

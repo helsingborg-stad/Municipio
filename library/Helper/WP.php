@@ -8,50 +8,6 @@ namespace Municipio\Helper;
 class WP
 {
     /**
-     * Get posts based on the provided WP query arguments.
-     *
-     * @param array|null $wpQueryArgs The WP query arguments.
-     * @return array The array of posts.
-     */
-    public static function getPosts(?array $wpQueryArgs = null): array
-    {
-        return self::mapPosts(get_posts($wpQueryArgs));
-    }
-
-    /**
-     * Map the posts array using a set of callbacks.
-     *
-     * @param array $posts The array of posts to map.
-     * @return array The mapped array of posts.
-     */
-    public static function mapPosts($posts): array
-    {
-        $reduceToOneCallback = fn ($callbacks) => fn ($item) =>
-        array_reduce($callbacks, function ($carry, $closure) {
-            return $closure($carry);
-        }, $item);
-
-        $mapGeneralPostData = function (object $post): object {
-            $post->permalink = WP::getPermalink($post->id);
-            $post->thumbnail =
-                Post::getFeaturedImage($post->id, [800, 800]);
-
-            return $post;
-        };
-
-        return array_map(
-            $reduceToOneCallback([
-                fn ($p) => (object) $p,
-                fn ($p) => !isset($p->postType) ? FormatObject::camelCase((object) $p) : $p,
-                fn ($p) => $mapGeneralPostData($p),
-                fn ($p) => apply_filters('Municipio/Helper/WP/mapPost', $p, $p->postType),
-                fn ($p) => apply_filters("Municipio/Helper/WP/{$p->postType}/mapPost", $p),
-            ]),
-            $posts
-        );
-    }
-
-    /**
      * Retrieves post data given a post ID or post object.
      *
      * @param int|WP_Post|null $post Optional. Post ID or post object. `null`, `false`, `0` and other PHP falsey values

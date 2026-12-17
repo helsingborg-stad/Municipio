@@ -12,6 +12,10 @@ use Municipio\PostObject\Factory\CreatePostObjectFromWpPost;
 use Municipio\PostObject\Factory\PostObjectFromWpPostFactoryInterface;
 use Municipio\SchemaData\Config\SchemaDataConfigInterface;
 use Municipio\SchemaData\ExternalContent\ExternalContentFeature;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsLinks;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsPages;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 use Municipio\SchemaData\SchemaObjectFromPost\SchemaObjectFromPostFactory;
 use Municipio\SchemaData\SchemaObjectFromPost\SchemaObjectFromPostInterface;
 use Municipio\SchemaData\SchemaPropertiesForm\DisableStandardFieldsOnPostsWithSchemaType\DisableStandardFieldsOnPostsWithSchemaType;
@@ -30,6 +34,7 @@ use WpCronService\WpCronJob\WpCronJob;
 use WpCronService\WpCronJobManager;
 use wpdb;
 use WpService\WpService;
+use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 /**
  * Enables the Schema Data feature in WordPress.
@@ -45,6 +50,9 @@ class SchemaDataFeature
      * @param AcfFieldContentModifierRegistrarInterface $acfFieldContentModifierRegistrar The ACF field content modifier registrar.
      * @param SchemaDataConfigInterface $schemaDataConfig The schema data config.
      * @param wpdb $wpdb The WordPress database instance.
+     * @param PostObjectFromWpPostFactoryInterface $postObjectFactory The post object factory.
+     * @param EnqueueManagerInterface $enqueue Enqueues assets.
+     * @param PostTypeSettingsRepositoryInterface $postTypeSettings The settings of each post type.
      */
     public function __construct(
         private WpService $wpService,
@@ -54,6 +62,8 @@ class SchemaDataFeature
         private SchemaDataConfigInterface $schemaDataConfig,
         private wpdb $wpdb,
         private PostObjectFromWpPostFactoryInterface $postObjectFactory,
+        private EnqueueManagerInterface $enqueue,
+        private PostTypeSettingsRepositoryInterface $postTypeSettings,
     ) {}
 
     /**
@@ -64,7 +74,7 @@ class SchemaDataFeature
     public function enable(): void
     {
         $this->setupAcfExport();
-        $this->setupOptionsPage();
+        $this->setupPostTypeSettingsPages();
         $this->setupSchemaTypeModifiers();
         $this->setupSchemaOutput();
         $this->setupSchemaPropertiesForm();
@@ -83,25 +93,18 @@ class SchemaDataFeature
     private function setupAcfExport(): void
     {
         $this->wpService->addFilter('Municipio/AcfExportManager/autoExport', static function (array $autoExportIds) {
-            $autoExportIds['post-type-schema-settings'] = 'group_66d94a4867cec';
+            $autoExportIds['post-type-settings'] = PostTypeSettingsFields::FIELD_GROUP_KEY;
             return $autoExportIds;
         });
     }
 
     /**
-     * Setup ACF options page.
+     * Setup the settings page of each post type.
      */
-    private function setupOptionsPage(): void
+    private function setupPostTypeSettingsPages(): void
     {
-        $this->wpService->addAction('init', function () {
-            $this->acfService->addOptionsSubPage([
-                'page_title' => 'Post type schema settings',
-                'menu_title' => 'Post type schema settings',
-                'menu_slug' => 'mun-post-type-schema-settings',
-                'capability' => 'manage_options',
-                'parent_slug' => 'options-general.php',
-            ]);
-        });
+        (new PostTypeSettingsPages($this->postTypeSettings, $this->wpService, $this->acfService))->addHooks();
+        (new PostTypeSettingsLinks($this->wpService))->addHooks();
     }
 
     /**
@@ -184,8 +187,8 @@ class SchemaDataFeature
     private function setupTaxonomies(): void
     {
         $taxonomiesFactory = new \Municipio\SchemaData\Taxonomy\TaxonomiesFromSchemaType\TaxonomiesFactory(
-            new TaxonomiesFromSchemaType(new TaxonomyFactory(), new SchemaToPostTypeResolver($this->acfService, $this->wpService), $this->wpService),
-            new SchemaTypesInUse($this->wpdb),
+            new TaxonomiesFromSchemaType(new TaxonomyFactory(), new SchemaToPostTypeResolver($this->postTypeSettings, $this->wpService), $this->wpService),
+            new SchemaTypesInUse($this->postTypeSettings),
         );
 
         (new \Municipio\SchemaData\Taxonomy\RegisterTaxonomies($taxonomiesFactory, $this->wpService))->addHooks();
@@ -198,8 +201,8 @@ class SchemaDataFeature
     private function setupCronJobs(): void
     {
         $taxonomiesFactory = new \Municipio\SchemaData\Taxonomy\TaxonomiesFromSchemaType\TaxonomiesFactory(
-            new TaxonomiesFromSchemaType(new TaxonomyFactory(), new SchemaToPostTypeResolver($this->acfService, $this->wpService), $this->wpService),
-            new SchemaTypesInUse($this->wpdb),
+            new TaxonomiesFromSchemaType(new TaxonomyFactory(), new SchemaToPostTypeResolver($this->postTypeSettings, $this->wpService), $this->wpService),
+            new SchemaTypesInUse($this->postTypeSettings),
         );
 
         $cleanupUnusedTerms = new \Municipio\SchemaData\Taxonomy\CleanupUnusedTerms($taxonomiesFactory, $this->wpService);
@@ -209,7 +212,7 @@ class SchemaDataFeature
     }
 
     /**
-     * Setup external content feature.
+     * Setup the import feature.
      */
     private function setupExternalContent(): void
     {
@@ -218,6 +221,8 @@ class SchemaDataFeature
             $this->acfService,
             $this->acfFieldContentModifierRegistrar,
             $this->schemaDataConfig,
+            $this->enqueue,
+            $this->postTypeSettings,
         ))->enable();
     }
 

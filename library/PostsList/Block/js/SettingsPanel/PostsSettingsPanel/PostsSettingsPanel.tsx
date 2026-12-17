@@ -22,6 +22,7 @@ export const PostSettingsPanel: React.FC<PostsListEditProps> = ({
 		order,
 		orderBy,
 		paginationEnabled,
+		archiveLinkEnabled,
 	},
 	setAttributes,
 }) => {
@@ -60,6 +61,12 @@ export const PostSettingsPanel: React.FC<PostsListEditProps> = ({
 				label={__("Enable Pagination", "municipio")}
 				checked={paginationEnabled}
 				onChange={(value) => setAttributes({ paginationEnabled: value })}
+				__nextHasNoMarginBottom
+			/>
+			<ToggleControl
+				label={__("Enable archive link", "municipio")}
+				checked={archiveLinkEnabled}
+				onChange={(value) => setAttributes({ archiveLinkEnabled: value })}
 				__nextHasNoMarginBottom
 			/>
 			<OrderByControl

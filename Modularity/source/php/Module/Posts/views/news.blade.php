@@ -8,7 +8,7 @@
     @if (!empty($posts))
         @foreach ($posts as $post)
                 @include('partials.post.news-item', [
-                    'standing' => $post->isHighlighted ? true : false
+                    'standing' => $postViewStates->get($post)->isHighlighted
                 ])
         @endforeach
     @endif

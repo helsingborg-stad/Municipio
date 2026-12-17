@@ -32,4 +32,15 @@ class A11yStatementTest extends TestCase
         static::assertSame('init', $frontendPageAction[0][0]);
         static::assertSame(20, $frontendPageAction[0][2]);
     }
+
+    #[TestDox('The report form signature changes when the recipient, module or locale changes.')]
+    public function testReportFormSignatureReflectsConfiguration(): void
+    {
+        $signature = A11yStatement::createReportFormSignature(10, 'a@example.com', 'sv_SE');
+
+        static::assertSame($signature, A11yStatement::createReportFormSignature(10, 'a@example.com', 'sv_SE'));
+        static::assertNotSame($signature, A11yStatement::createReportFormSignature(11, 'a@example.com', 'sv_SE'));
+        static::assertNotSame($signature, A11yStatement::createReportFormSignature(10, 'b@example.com', 'sv_SE'));
+        static::assertNotSame($signature, A11yStatement::createReportFormSignature(10, 'a@example.com', 'en_US'));
+    }
 }

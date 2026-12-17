@@ -34,12 +34,37 @@ class KulturkortetFeature implements Hookable
         ))->addHooks();
 
         /**
+         * Setup Kulturkortet Wallet options page
+         */
+        (new \Municipio\Kulturkortet\Wallet\WalletOptionsPage(
+            $this->wpService,
+            $this->acfService,
+        ))->addHooks();
+
+        /**
+         * One login cookie for the whole request, so the page cache sees a login or logout made by a block
+         */
+        $cookieStrategy = new \Municipio\Kulturkortet\MunicipioAuth\controller\secure\CookieStrategy();
+
+        /**
+         * Keep logged-in visitors out of the cached pages
+         */
+        $pageCache = new \Municipio\Kulturkortet\PageCache\KulturkortetPageCache(
+            $this->wpService,
+            $cookieStrategy,
+            new \Municipio\Kulturkortet\MunicipioAuth\controller\secure\SecureMunicipioAuthConfig(),
+        );
+        $pageCache->addHooks();
+
+        /**
          * Setup Kulturkortet QR Code Viewer
          */
         (new \Municipio\Kulturkortet\QRCodeViewer\KulturkortetQRCodeViewerFeature(
             $this->wpService,
             $this->acfService,
             $this->wpUtilService->enqueue(),
+            $cookieStrategy,
+            $pageCache,
         ))->addHooks();
 
         /**
@@ -49,6 +74,8 @@ class KulturkortetFeature implements Hookable
             $this->wpService,
             $this->acfService,
             $this->wpUtilService->enqueue(),
+            $cookieStrategy,
+            $pageCache,
         ))->addHooks();
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modularity\Module\Posts\TemplateController;
 
 use Modularity\Module\Posts\Helper\DomainChecker;
+use Municipio\PostObject\PostObjectInterface;
 
 /**
  * Class ListTemplate
@@ -37,6 +38,20 @@ class ListTemplate extends AbstractController
             'archive_link_url' => $this->data['archiveLinkUrl'] ?? '',
             'filters' => $this->data['filters'] ?? '',
         ]);
+        $this->data['postViewStates'] = $this->getPostViewStates();
+        $this->data['getListIcon'] = $this->getListIcon(...);
+    }
+
+    /**
+     * Get the icon of a post in the list: its term icon when the module is set to use it, otherwise an arrow.
+     */
+    public function getListIcon(PostObjectInterface $post): array|string
+    {
+        if (!boolval($this->data['meta']['use_term_icon_as_icon_in_list'] ?? false)) {
+            return 'arrow_forward';
+        }
+
+        return $post->getIcon()?->toArray() ?: 'arrow_forward';
     }
 
     /**
@@ -46,33 +61,10 @@ class ListTemplate extends AbstractController
      */
     public function prepareList(array $postData)
     {
-        $posts = [];
-        if (!empty($this->data['posts']) && is_array($this->data['posts'])) {
-            $this->data['posts'] = $this->preparePosts($this->module);
-            foreach ($this->data['posts'] as $post) {
-                if ($post->getPostType() === 'attachment') {
-                    $post->permalink = wp_get_attachment_url($post->getId());
-                }
-
-                $post->icon = 'arrow_forward';
-                $post->classList ??= [];
-                $post->attributeList = ['data-js-item-id' => $post->getId()];
-
-                if (
-                    !empty($this->fields['posts_open_links_in_new_tab'])
-                    && !$this->domainChecker->isSameDomain($post->getPermalink())
-                ) {
-                    $post->attributeList['target'] = '_blank';
-                }
-
-                if (boolval($this->data['meta']['use_term_icon_as_icon_in_list'] ?? false)) {
-                    $post->icon = $post->getIcon()?->toArray() ?: 'arrow_forward';
-                }
-
-                $posts[] = $post;
-            }
+        if (empty($this->data['posts']) || !is_array($this->data['posts'])) {
+            return [];
         }
 
-        return $posts;
+        return $this->preparePosts($this->module);
     }
 }

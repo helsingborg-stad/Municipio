@@ -2,9 +2,10 @@
 
 namespace Municipio\SchemaData\Utils\SchemaToPostTypesResolver;
 
-use AcfService\Contracts\GetField;
+use Municipio\SchemaData\PostTypeSettings\FakePostTypeSettingsRepository;
 use PHPUnit\Framework\MockObject\MockObject;
 use WpService\Contracts\PostTypeExists;
+use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
 class SchemaToPostTypeResolverTest extends TestCase
@@ -24,43 +25,25 @@ class SchemaToPostTypeResolverTest extends TestCase
         $this->assertEmpty($result);
     }
 
-    #[TestDox('resolve method returns an array of post types connected to the schema type')]
+    #[TestDox('resolve method returns the existing post types connected to the schema type')]
     public function testResolveReturnsPostTypes(): void
     {
-        $acfServiceMock = $this->getAcfServiceMock();
-        $wpServiceMock  = $this->getWpServiceMock();
+        $wpServiceMock = $this->getWpServiceMock();
+        $wpServiceMock->method('postTypeExists')->willReturnCallback(fn($postType) => $postType !== 'removed');
 
-        $acfServiceMock->expects($this->once())
-            ->method('getField')
-            ->with('post_type_schema_types', 'option')
-            ->willReturn([
-                ['post_type' => 'post', 'schema_type' => 'connected_schema_type'],
-                ['post_type' => 'page', 'schema_type' => 'connected_schema_type'],
-            ]);
-        $wpServiceMock->method('postTypeExists')->willReturn(true);
+        $resolver = new SchemaToPostTypeResolver(new FakePostTypeSettingsRepository([
+            'post'    => ['schema_type' => 'connected_schema_type'],
+            'page'    => ['schema_type' => 'connected_schema_type'],
+            'removed' => ['schema_type' => 'connected_schema_type'],
+            'event'   => ['schema_type' => 'other_schema_type'],
+        ]), $wpServiceMock);
 
-        $resolver = new SchemaToPostTypeResolver($acfServiceMock, $wpServiceMock);
-        $result   = $resolver->resolve('connected_schema_type');
-
-        $this->assertNotEmpty($result);
-        $this->assertContains('post', $result);
-        $this->assertContains('page', $result);
+        $this->assertSame(['post', 'page'], $resolver->resolve('connected_schema_type'));
     }
 
     private function createResolver(): SchemaToPostTypeResolver
     {
-        return new SchemaToPostTypeResolver(
-            $this->getAcfServiceMock(),
-            $this->getWpServiceMock()
-        );
-    }
-
-    /**
-     * @return GetField&MockObject
-     */
-    private function getAcfServiceMock(): GetField|MockObject
-    {
-        return $this->createMock(GetField::class);
+        return new SchemaToPostTypeResolver(new FakePostTypeSettingsRepository(), $this->getWpServiceMock());
     }
 
     /**

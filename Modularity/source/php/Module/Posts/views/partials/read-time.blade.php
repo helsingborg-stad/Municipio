@@ -13,5 +13,5 @@
             'style' => 'margin-right: 4px;',
         ],
     ]) 
-    @endicon {{ $post->readingTime }}
+    @endicon {{ $getReadingTime($post) }}
 @endtypography

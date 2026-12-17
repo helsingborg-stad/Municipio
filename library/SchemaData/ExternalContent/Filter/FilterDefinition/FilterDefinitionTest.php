@@ -2,6 +2,7 @@
 
 namespace Municipio\SchemaData\ExternalContent\Filter\FilterDefinition;
 
+use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\Enums\Relation;
 use Municipio\SchemaData\ExternalContent\Filter\FilterDefinition\Contracts\RuleSet;
 use PHPUnit\Framework\TestCase;
 
@@ -20,6 +21,13 @@ class FilterDefinitionTest extends TestCase
         $ruleSets         = $this->getArrayOfRuleSets(2);
         $filterDefinition = new FilterDefinition($ruleSets);
         $this->assertCount(2, $filterDefinition->getRuleSets());
+    }
+
+    #[TestDox('getRelation() returns OR by default and the provided relation otherwise')]
+    public function testGetRelation()
+    {
+        $this->assertSame(Relation::OR, (new FilterDefinition([]))->getRelation());
+        $this->assertSame(Relation::AND, (new FilterDefinition([], Relation::AND))->getRelation());
     }
 
     private function getArrayOfRuleSets(int $nbrOfRuleSetsInArray = 1): array

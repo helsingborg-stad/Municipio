@@ -9,7 +9,7 @@
         'buttonStyle' => $menuItem->getButtonStyle(),
         'buttonSize' => $menuItem->getButtonSize(),
         'height' => 'sm',
-        'classList' => $menuItem->getCssClasses()
+        'classList' => array_merge($menuItem->getCssClasses(), [$alignment === 'center' ? 'u-justify-content--center' : '', $alignment === 'right' ? 'u-justify-content--end' : ''])
     ])
     @endnav
 @endif

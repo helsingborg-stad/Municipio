@@ -121,6 +121,44 @@ class TaxonomiesFromSchemaTypeTest extends TestCase
         static::assertSame([], (new TermFactory())->create($priceTaxonomy, ['@type' => 'Event', 'isAccessibleForFree' => false]));
     }
 
+    #[TestDox('creates sponsor resource and activity terms for $schemaType')]
+    #[DataProvider('sponsorSchemasProvider')]
+    public function testSponsorTaxonomiesCreateExpectedTerms(string $schemaType, array $schema): void
+    {
+        $instance = new TaxonomiesFromSchemaType(new TaxonomyFactory(), $this->getSchemaToPostTypeResolver(), $this->getWpService());
+
+        $termNamesByTaxonomy = [];
+        foreach ($instance->create($schemaType) as $taxonomy) {
+            $terms = (new TermFactory())->create($taxonomy, $schema);
+            $termNamesByTaxonomy[$taxonomy->getName()] = array_map(fn($term) => $term->name, $terms);
+        }
+
+        static::assertSame(['sponsor_resource', 'sponsor_activity'], array_keys($termNamesByTaxonomy));
+        static::assertSame(['kompetens'], $termNamesByTaxonomy['sponsor_resource']);
+        static::assertSame(['cykling', 'dans'], $termNamesByTaxonomy['sponsor_activity']);
+    }
+
+    public static function sponsorSchemasProvider(): array
+    {
+        $resource = ['@type' => 'DefinedTerm', 'name' => 'kompetens', 'inDefinedTermSet' => ['@type' => 'DefinedTermSet', 'name' => 'resource']];
+        $activities = [
+            ['@type' => 'DefinedTerm', 'name' => 'cykling', 'inDefinedTermSet' => ['@type' => 'DefinedTermSet', 'name' => 'activity']],
+            ['@type' => 'DefinedTerm', 'name' => 'dans', 'inDefinedTermSet' => ['@type' => 'DefinedTermSet', 'name' => 'activity']],
+        ];
+
+        return [
+            'SponsorOffer' => ['SponsorOffer', [
+                '@type' => 'SponsorOffer',
+                'keywords' => [$resource, ...$activities],
+            ]],
+            'SponsorDemand' => ['SponsorDemand', [
+                '@type' => 'SponsorDemand',
+                'keywords' => [$resource],
+                '@reverse' => ['seeks' => ['@type' => 'Organization', 'keywords' => $activities]],
+            ]],
+        ];
+    }
+
     public static function eventCategoryTermSetNamesProvider(): array
     {
         return [

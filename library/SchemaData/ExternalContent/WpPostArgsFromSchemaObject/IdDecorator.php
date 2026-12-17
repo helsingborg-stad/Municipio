@@ -36,10 +36,11 @@ class IdDecorator implements WpPostArgsFromSchemaObjectInterface
         if (!empty($schemaObject['@id'])) {
             $postWithSameOriginId = $this->wpService->getPosts([
                 'post_type'      => $this->postType,
+                'post_status'    => 'any',
                 'posts_per_page' => 1,
                 'fields'         => 'ids',
                 'meta_query'     => [
-                    'meta_compare' => 'AND',
+                    'relation' => 'AND',
                     [
                         'key'     => 'originId',
                         'value'   => $schemaObject['@id'],

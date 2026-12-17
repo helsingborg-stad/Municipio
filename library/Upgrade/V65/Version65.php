@@ -38,6 +38,7 @@ class Version65 implements VersionInterface
             }
 
             $content = $this->wpService->getPostField('post_content', $postId, 'raw');
+            $content = is_int($content) ? (string) $content : $content;
             if (!str_contains($content, 'acf/container')) {
                 continue;
             }

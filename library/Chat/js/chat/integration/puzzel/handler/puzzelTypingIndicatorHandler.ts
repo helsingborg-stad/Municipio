@@ -1,7 +1,7 @@
 class PuzzelTypingIndicatorHandler implements PuzzelTypingIndicatorHandlerInterface {
     private static readonly typingTimeoutMs = 7000;
 
-    private pendingMessage: any = null;
+    private isTyping: boolean = false;
     private typingTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
     public constructor(
@@ -14,8 +14,9 @@ class PuzzelTypingIndicatorHandler implements PuzzelTypingIndicatorHandlerInterf
             return false;
         }
 
-        if (!this.pendingMessage) {
-            this.pendingMessage = this.chatHandler.addPendingMessage();
+        if (!this.isTyping) {
+            this.chatHandler.showTypingIndicator();
+            this.isTyping = true;
         }
 
         this.resetTypingTimeout();
@@ -28,9 +29,13 @@ class PuzzelTypingIndicatorHandler implements PuzzelTypingIndicatorHandlerInterf
             this.typingTimeoutId = null;
         }
 
-        if (this.pendingMessage) {
-            this.chatHandler.deleteMessage(this.pendingMessage);
-            this.pendingMessage = null;
+        this.hideTypingIndicator();
+    }
+
+    private hideTypingIndicator(): void {
+        if (this.isTyping) {
+            this.chatHandler.hideTypingIndicator();
+            this.isTyping = false;
         }
     }
 
@@ -40,11 +45,7 @@ class PuzzelTypingIndicatorHandler implements PuzzelTypingIndicatorHandlerInterf
         }
 
         this.typingTimeoutId = setTimeout(() => {
-            if (this.pendingMessage) {
-                this.chatHandler.deleteMessage(this.pendingMessage);
-            }
-
-            this.pendingMessage = null;
+            this.hideTypingIndicator();
             this.typingTimeoutId = null;
         }, PuzzelTypingIndicatorHandler.typingTimeoutMs);
     }

@@ -55,8 +55,7 @@ class PostObjectWithFilteredContent extends AbstractPostObjectDecorator implemen
     /**
      * Get filtered content by applying WordPress content filters.
      *
-     * This method replicates the logic from Helper\Post::getFilteredContent()
-     * but works with the PostObject system.
+     * Splits off a lead paragraph at the more tag and normalises the markup of the content.
      */
     private function getFilteredContent(): string
     {

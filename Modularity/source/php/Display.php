@@ -135,7 +135,7 @@ class Display
             $moduleView = $externalViewPaths[$data['post_type']];
         }
 
-        $blade = \Municipio\Helper\ComponentBladeService::create([]);
+        $blade = \Municipio\Helper\ComponentBladeService::create([MODULARITY_PATH . 'source/php/views']);
 
         $filters = [
             static fn($d) => apply_filters('Modularity/Display/viewData', $d),

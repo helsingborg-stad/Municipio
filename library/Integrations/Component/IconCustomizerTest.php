@@ -24,6 +24,7 @@ class IconCustomizerTest extends TestCase
     public function testAppliesSelectedCustomizerIconVariantAndWeight(): void
     {
         $wpService = new FakeWpService([
+            'getCurrentBlogId' => 1,
             'getThemeMod' => fn(string $setting): string => match ($setting) {
                 'icon_style' => 'sharp',
                 'icon_weight' => '600',
@@ -40,6 +41,7 @@ class IconCustomizerTest extends TestCase
     public function testFallsBackToComponentLibraryDefaultsForInvalidSettings(): void
     {
         $wpService = new FakeWpService([
+            'getCurrentBlogId' => 1,
             'getThemeMod' => fn(): string => 'invalid',
         ]);
 
@@ -47,5 +49,21 @@ class IconCustomizerTest extends TestCase
 
         static::assertSame('outlined', $data['variant']);
         static::assertSame(400, $data['weight']);
+    }
+
+    public function testReadsThemeModsOncePerBlog(): void
+    {
+        $wpService = new FakeWpService([
+            'getCurrentBlogId' => 1,
+            'getThemeMod' => fn(string $setting): string => $setting === 'icon_style' ? 'rounded' : '200',
+        ]);
+        $customizer = new IconCustomizer($wpService);
+
+        $customizer->applyIconSettings(['icon' => 'home']);
+        $data = $customizer->applyIconSettings(['icon' => 'search']);
+
+        static::assertSame('rounded', $data['variant']);
+        static::assertSame(200, $data['weight']);
+        static::assertCount(2, $wpService->methodCalls['getThemeMod']);
     }
 }
