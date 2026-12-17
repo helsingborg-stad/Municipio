@@ -31710,6 +31710,17 @@ msgctxt "EducationEvent"
 msgid "From %s"
 msgstr "Från %s"
 
+#: library/Controller/SingularEducationEvent.php
+#, php-format
+msgctxt "EducationEvent"
+msgid "Until %s"
+msgstr "Till och med %s"
+
+#: library/Controller/SingularEducationEvent.php
+msgctxt "EducationEvent"
+msgid "Runs"
+msgstr "Genomförs"
+
 #: library/Controller/SingularEducationEvent.php:91
 msgctxt "EducationEvent"
 msgid "Go to registration"

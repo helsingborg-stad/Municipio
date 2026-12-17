@@ -8,6 +8,31 @@
             {{ $lang->occasionsTitle }}
         @endtypography
 
+        @if(!empty($runPeriod))
+            @element([
+                'classList' => [
+                    'u-display--flex',
+                    'u-align-items--center',
+                    'o-layout-grid--gap-2',
+                    'u-margin__top--1'
+                ]
+            ])
+                @icon([
+                    'icon' => 'date_range',
+                    'size' => 'lg'
+                ])
+                @endicon
+                @element([])
+                    @typography(['element' => 'span', 'classList' => ['u-bold', 'u-display--block']])
+                        {{ $runPeriod }}
+                    @endtypography
+                    @typography(['element' => 'span', 'variant' => 'meta', 'classList' => ['u-display--block']])
+                        {{ $lang->runPeriod }}
+                    @endtypography
+                @endelement
+            @endelement
+        @endif
+
         @foreach($occasions as $occasion)
             @element([
                 'classList' => [

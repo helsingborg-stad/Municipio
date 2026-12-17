@@ -47,7 +47,8 @@ class SingularEducationEvent extends Singular
             'occasions' => self::toObjects($occasions),
             'dateBadgeDate' => $this->getDateBadgeDate($occasions, $timezone),
             'registrationDeadlines' => self::toObjects((new Mappers\MapRegistrationDeadlines($timezone))->map($educationEvent)),
-            'bookingPeriod' => $this->formatBookingPeriod((new Mappers\MapBookingPeriod($timezone))->map($educationEvent)),
+            'runPeriod' => $this->formatPeriod((new Mappers\MapRunPeriod($timezone))->map($educationEvent)),
+            'bookingPeriod' => $this->formatPeriod((new Mappers\MapBookingPeriod($timezone))->map($educationEvent)),
             'registrationUrl' => $actions['registrationUrl'],
             'registrationInfo' => $actions['registrationInfo'],
             'onlineUrl' => $actions['onlineUrl'],
@@ -65,17 +66,21 @@ class SingularEducationEvent extends Singular
     }
 
     /**
-     * Format the booking period as "from – until", or "From from" when it has no end.
+     * Format a period as "from – until", "From from" or "Until until".
      *
-     * @param array{from: string, until: ?string}|null $period
+     * @param array{from: ?string, until: ?string}|null $period
      */
-    private function formatBookingPeriod(?array $period): ?string
+    private function formatPeriod(?array $period): ?string
     {
-        if ($period === null) {
-            return null;
-        }
+        $from = $period['from'] ?? null;
+        $until = $period['until'] ?? null;
 
-        return $period['until'] === null ? sprintf($this->wpService->_x('From %s', 'EducationEvent', 'municipio'), $period['from']) : $period['from'] . ' – ' . $period['until'];
+        return match (true) {
+            $from !== null && $until !== null => $from . ' – ' . $until,
+            $from !== null => sprintf($this->wpService->_x('From %s', 'EducationEvent', 'municipio'), $from),
+            $until !== null => sprintf($this->wpService->_x('Until %s', 'EducationEvent', 'municipio'), $until),
+            default => null,
+        };
     }
 
     /**
@@ -135,6 +140,7 @@ class SingularEducationEvent extends Singular
             'directionsLabel' => $this->wpService->_x('Get directions', 'EducationEvent', 'municipio'),
             'onlineNotice' => $this->wpService->_x('The offering takes place online.', 'EducationEvent', 'municipio'),
             'onlineButton' => $this->wpService->_x('Go to the online session', 'EducationEvent', 'municipio'),
+            'runPeriod' => $this->wpService->_x('Runs', 'EducationEvent', 'municipio'),
             'registrationTitle' => $this->wpService->_x('Registration', 'EducationEvent', 'municipio'),
             'registrationDeadline' => $this->wpService->_x('Last day to register', 'EducationEvent', 'municipio'),
             'bookingPeriod' => $this->wpService->_x('Bookable', 'EducationEvent', 'municipio'),
