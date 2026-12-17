@@ -1,5 +1,6 @@
 @element([
-    'componentElement' => 'section'
+    'componentElement' => 'section',
+    'classList' => ['c-article']
 ])
     {!! $post->getContent() !!}
 @endelement
