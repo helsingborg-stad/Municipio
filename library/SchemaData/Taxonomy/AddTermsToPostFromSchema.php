@@ -161,7 +161,8 @@ $this->wpService->wpInsertTerm($term->name, $taxonomy);
      */
     private function assignTermsToPost($objectId, array $terms, string $taxonomy): void
     {
+        // Pass the names as a list, since WordPress splits a string of terms on commas.
         $termNames = array_map(static fn($term) => $term->name, $terms);
-        $this->wpService->wpSetPostTerms($objectId, implode(',', $termNames), $taxonomy, false);
+        $this->wpService->wpSetPostTerms($objectId, $termNames, $taxonomy, false);
     }
 }
