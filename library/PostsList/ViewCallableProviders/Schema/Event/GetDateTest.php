@@ -52,6 +52,28 @@ class GetDateTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
+    #[TestDox('returns the date of an education event')]
+    public function testReturnsDateOfEducationEvent()
+    {
+        $date = new DateTimeImmutable('+1 day');
+        $post = new class($date) extends \Municipio\PostObject\NullPostObject {
+            public function __construct(
+                private DateTimeImmutable $date,
+            ) {}
+
+            public function getSchema(): BaseType
+            {
+                $schedule = Schema::schedule()->startDate($this->date)->endDate($this->date);
+                return Schema::educationEvent()->eventSchedule([$schedule]);
+            }
+        };
+        $result = (new GetDate(self::createWpService()))->getCallable()($post);
+
+        $expected = $date->setTimezone(new \DateTimeZone('Europe/Stockholm'))->format('Y-m-d H:i - H:i');
+
+        $this->assertEquals($expected, $result);
+    }
+
     #[TestDox('returns closest passed date when no upcoming schedules')]
     public function testReturnsClosestPassedDateWhenNoUpcomingSchedules()
     {

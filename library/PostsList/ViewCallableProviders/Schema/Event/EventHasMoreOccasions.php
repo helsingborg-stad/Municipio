@@ -6,7 +6,8 @@ use DateTime;
 use Municipio\Helper\EnsureArrayOf\EnsureArrayOf;
 use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostsList\ViewCallableProviders\ViewCallableProviderInterface;
-use Municipio\Schema\Event;
+use Municipio\Schema\BaseType;
+use Municipio\Schema\Contracts\EventContract;
 use Municipio\Schema\Schedule;
 
 /**
@@ -26,7 +27,7 @@ class EventHasMoreOccasions implements ViewCallableProviderInterface
         return fn(PostObjectInterface $post): bool => $this->eventHasMoreOccasions($post->getSchema());
     }
 
-    private function eventHasMoreOccasions(Event $event): bool
+    private function eventHasMoreOccasions(BaseType&EventContract $event): bool
     {
         $schedules = EnsureArrayOf::ensureArrayOf($event->getProperty('eventSchedule'), Schedule::class);
         $upcomingSchedules = array_filter(
