@@ -30,10 +30,10 @@
                     {{ $getSchemaEventOnlineAttendanceLabel($post) }}
                 @endtypography
             @endif
-            @if(!empty($getSchemaEventDate($post)))
+            @if(!empty($eventDate ?? $getSchemaEventDate($post)))
                 @typography(['variant' => 'meta', 'classList' => ['u-margin__top--0', 'u-margin__bottom--0', 'u-display--flex', 'o-layout-grid--gap-1']])
                     @icon(['icon' => 'event', 'size' => 'sm', 'attributeList' => ['style' => 'margin-top: 2px;']])@endicon
-                    {!! $getSchemaEventDate($post) !!}
+                    {!! $eventDate ?? $getSchemaEventDate($post) !!}
                 @endtypography
             @endif
         @endelement

@@ -36,6 +36,7 @@ class SingularEducationEvent extends Singular
         }
 
         $timezone = $this->wpService->wpTimezone();
+        $periodFormatter = new Mappers\PeriodFormatter($this->wpService);
         $occasions = (new Mappers\MapOccasions($timezone))->map($educationEvent);
         $actions = (new Mappers\MapActions())->map($educationEvent);
         $place = (new Mappers\MapPlace())->map($educationEvent);
@@ -47,8 +48,8 @@ class SingularEducationEvent extends Singular
             'occasions' => self::toObjects($occasions),
             'dateBadgeDate' => $this->getDateBadgeDate($occasions, $timezone),
             'registrationDeadlines' => self::toObjects((new Mappers\MapRegistrationDeadlines($timezone))->map($educationEvent)),
-            'runPeriod' => $this->formatPeriod((new Mappers\MapRunPeriod($timezone))->map($educationEvent)),
-            'bookingPeriod' => $this->formatPeriod((new Mappers\MapBookingPeriod($timezone))->map($educationEvent)),
+            'runPeriod' => $periodFormatter->format((new Mappers\MapRunPeriod($timezone))->map($educationEvent)),
+            'bookingPeriod' => $periodFormatter->format((new Mappers\MapBookingPeriod($timezone))->map($educationEvent)),
             'registrationUrl' => $actions['registrationUrl'],
             'registrationInfo' => $actions['registrationInfo'],
             'onlineUrl' => $actions['onlineUrl'],
@@ -65,24 +66,6 @@ class SingularEducationEvent extends Singular
             'registrationIsClosed' => (new Mappers\MapRegistrationIsClosed($timezone))->map($educationEvent),
             'readMoreUrl' => Mappers\Urls::sanitize($educationEvent->getProperty('url')),
         ]);
-    }
-
-    /**
-     * Format a period as "from – until", "From from" or "Until until".
-     *
-     * @param array{from: ?string, until: ?string}|null $period
-     */
-    private function formatPeriod(?array $period): ?string
-    {
-        $from = $period['from'] ?? null;
-        $until = $period['until'] ?? null;
-
-        return match (true) {
-            $from !== null && $until !== null => $from . ' – ' . $until,
-            $from !== null => sprintf($this->wpService->_x('From %s', 'EducationEvent', 'municipio'), $from),
-            $until !== null => sprintf($this->wpService->_x('Until %s', 'EducationEvent', 'municipio'), $until),
-            default => null,
-        };
     }
 
     /**
