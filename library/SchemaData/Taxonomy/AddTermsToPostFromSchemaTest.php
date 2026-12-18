@@ -96,7 +96,7 @@ class AddTermsToPostFromSchemaTest extends TestCase
         $this->assertEquals('TermName', $wpService->methodCalls['wpInsertTerm'][0][0]);
         $this->assertEquals('custom_tax', $wpService->methodCalls['wpInsertTerm'][0][1]);
         $this->assertEquals(42, $wpService->methodCalls['wpSetPostTerms'][0][0]);
-        $this->assertEquals('TermName', $wpService->methodCalls['wpSetPostTerms'][0][1]);
+        $this->assertEquals(['TermName'], $wpService->methodCalls['wpSetPostTerms'][0][1]);
         $this->assertEquals('custom_tax', $wpService->methodCalls['wpSetPostTerms'][0][2]);
     }
 
@@ -130,8 +130,35 @@ class AddTermsToPostFromSchemaTest extends TestCase
 
         $this->assertArrayNotHasKey('wpInsertTerm', $wpService->methodCalls);
         $this->assertEquals(99, $wpService->methodCalls['wpSetPostTerms'][0][0]);
-        $this->assertEquals('ExistingTerm', $wpService->methodCalls['wpSetPostTerms'][0][1]);
+        $this->assertEquals(['ExistingTerm'], $wpService->methodCalls['wpSetPostTerms'][0][1]);
         $this->assertEquals('custom_tax', $wpService->methodCalls['wpSetPostTerms'][0][2]);
+    }
+
+    #[TestDox('assigns a term whose name contains a comma as one term')]
+    public function testAssignsTermWithCommaAsOneTerm(): void
+    {
+        $taxonomyMock = $this->createMock(TaxonomyInterface::class);
+        $taxonomyMock->method('getSchemaType')->willReturn('SomeType');
+        $taxonomyMock->method('getName')->willReturn('custom_tax');
+
+        $taxonomiesFactory = $this->getTaxonomiesFactory();
+        $taxonomiesFactory->method('create')->willReturn([$taxonomyMock]);
+
+        $termFactory = $this->getTermFactory();
+        $termFactory->method('create')->willReturn([
+            (object) ['name' => 'Trygghet, hälsa och studiero', 'taxonomy' => 'custom_tax'],
+            (object) ['name' => 'Matematik', 'taxonomy' => 'custom_tax'],
+        ]);
+
+        $wpService = new FakeWpService([
+            'termExists'     => true,
+            'wpSetPostTerms' => [],
+        ]);
+
+        $instance = new AddTermsToPostFromSchema($taxonomiesFactory, $termFactory, $wpService);
+        $instance->addTermsToPostFromSchema(1, 7, 'schemaData', serialize(['@type' => 'SomeType']));
+
+        $this->assertSame(['Trygghet, hälsa och studiero', 'Matematik'], $wpService->methodCalls['wpSetPostTerms'][0][1]);
     }
 
     private function getTaxonomiesFactory(): TaxonomiesFactoryInterface|MockObject

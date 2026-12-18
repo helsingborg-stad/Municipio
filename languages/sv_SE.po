@@ -31754,3 +31754,58 @@ msgstr "Målgrupp, kommentar"
 msgctxt "EducationEvent price and unit, e.g. 20 kr per student"
 msgid "%1$s %2$s"
 msgstr "%1$s %2$s"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Subjects"
+msgstr "Ämnen"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Subject"
+msgstr "Ämne"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Target groups"
+msgstr "Målgrupper"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Target group"
+msgstr "Målgrupp"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Staff roles"
+msgstr "Personalroller"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Staff role"
+msgstr "Personalroll"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Student participation"
+msgstr "Elevmedverkan"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Offering types"
+msgstr "Erbjudandetyper"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Offering type"
+msgstr "Erbjudandetyp"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Labels"
+msgstr "Etiketter"
+
+#: library/SchemaData/Taxonomy/TaxonomiesFromSchemaType/EducationEventTaxonomies.php
+msgctxt "EducationEvent taxonomy"
+msgid "Label"
+msgstr "Etikett"
