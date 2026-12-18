@@ -24,7 +24,7 @@ class SingularPreschool extends \Municipio\Controller\Singular
         $schema = $this->post->getSchema();
         global $wp_embed;
         $mediaItemsGenerator = new School\MediaItemsGenerator($schema, $wp_embed);
-        $schemaToPostTypeResolver = new SchemaToPostTypeResolver($this->acfService, $this->wpService);
+        $schemaToPostTypeResolver = new SchemaToPostTypeResolver(\Municipio\Helper\PostTypeSettings::get(), $this->wpService);
 
         // Setup view data
         foreach ([

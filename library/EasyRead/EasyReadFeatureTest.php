@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Municipio\EasyRead;
 
 use AcfService\AcfService;
+use Municipio\SchemaData\PostTypeSettings\FakePostTypeSettingsRepository;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use WpService\Implementations\FakeWpService;
@@ -17,20 +18,20 @@ class EasyReadFeatureTest extends TestCase
         $feature = new EasyReadFeature(
             new FakeWpService(),
             $this->createMock(AcfService::class),
+            new FakePostTypeSettingsRepository(),
         );
 
         static::assertSame([
             'easy-reading' => 'group_58eb4fce51bb7',
-            'easy-reading-options' => 'group_58eb9450b0a9f',
         ], $feature->registerAcfExports([]));
     }
 
-    #[TestDox('ships importable PHP and JSON definitions for both Easy Read field groups')]
+    #[TestDox('ships importable PHP and JSON definitions for the Easy Read field group')]
     public function testAcfFieldDefinitionsExist(): void
     {
         $fieldDirectory = dirname(__DIR__) . '/AcfFields';
 
-        foreach (['easy-reading', 'easy-reading-options'] as $fieldGroup) {
+        foreach (['easy-reading'] as $fieldGroup) {
             static::assertFileExists($fieldDirectory . '/php/' . $fieldGroup . '.php');
             static::assertFileExists($fieldDirectory . '/json/' . $fieldGroup . '.json');
         }

@@ -29,6 +29,18 @@ $_: kulturkortet-ticket;
         padding: var(--kulturkortet-ticket--padding);
         gap: calc(var(--base) * 6);
 
+        .kulturkortet-wallet-buttons {
+            width: 100%;
+            min-width: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .kulturkortet-wallet-buttons__button {
+            flex: 1 1 10rem;
+            min-width: 0;
+        }
+
     &::before {
         content: "";
         position: absolute;

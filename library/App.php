@@ -167,7 +167,7 @@ class App
         new \Municipio\Theme\FileUploads();
         new \Municipio\Theme\Archive();
         new \Municipio\Theme\CustomTemplates();
-        new \Municipio\Theme\Navigation(new SchemaTypesInUse($this->wpdb));
+        new \Municipio\Theme\Navigation(new SchemaTypesInUse(\Municipio\Helper\PostTypeSettings::get()));
         new \Municipio\Theme\Icon();
         new \Municipio\Theme\Forms();
 
@@ -177,6 +177,7 @@ class App
         (new \Municipio\EasyRead\EasyReadFeature(
             $this->wpService,
             $this->acfService,
+            \Municipio\Helper\PostTypeSettings::get(),
         ))->enable();
 
         (new \Municipio\SearchIndex\SearchIndexFeature(
@@ -241,7 +242,6 @@ class App
         new \Municipio\Admin\Gutenberg\Blocks\BlockManager();
 
         new \Municipio\Admin\Options\Theme($this->wpService);
-        new \Municipio\Admin\Options\Timestamp();
         new \Municipio\Admin\Options\GoogleTranslate();
         new \Municipio\Admin\Options\ContentEditor();
         new \Municipio\Admin\Options\AttachmentConsent();
@@ -342,6 +342,8 @@ class App
             $this->schemaDataConfig,
             $this->wpdb,
             $postObjectFromWpPostFactory,
+            $this->wpUtilService->enqueue(__DIR__),
+            \Municipio\Helper\PostTypeSettings::get(),
         ))->enable();
 
         /**

@@ -11,6 +11,10 @@ use WpService\Implementations\NativeWpService;
  */
 class Listing implements DataDecoratorInterface
 {
+    private const DEFAULT_VISIBLE_CHILDREN = 3;
+    private const MIN_VISIBLE_CHILDREN = 2;
+    private const MAX_VISIBLE_CHILDREN = 5;
+
     private static $index = 0;
 
     public function __construct(
@@ -33,6 +37,7 @@ class Listing implements DataDecoratorInterface
         $data['wrapped'] = !empty($this->fields['mod_menu_wrapped']);
 
         $data['wrapperClasses'] = $this->getWrapperClasses($data);
+        $data['slider'] = $this->getSliderSettings($data);
         $data['classList'] = $data['classList'] ?? [];
         $data['classList'][] = 'mod-menu__listing';
 
@@ -57,9 +62,7 @@ class Listing implements DataDecoratorInterface
 
     private function getWrapperClasses(array $data): array
     {
-        $amountOfItems = !empty($data['menu']['items']) ? count($data['menu']['items']) : 0;
-
-        $classes = $this->getColumnsClasses($amountOfItems, $data['spaced'] ? 3 : 4);
+        $classes = ['mod-menu__wrapper'];
 
         if ($data['wrapped'] && !$data['spaced']) {
             $classes[] = 'u-shadow--1';
@@ -68,8 +71,32 @@ class Listing implements DataDecoratorInterface
         return $classes;
     }
 
+    /**
+     * Settings for the slider that shows the items on small screens and as a grid on larger ones.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
+    private function getSliderSettings(array $data): array
+    {
+        $amountOfItems = !empty($data['menu']['items']) ? count($data['menu']['items']) : 0;
+
+        return [
+            'narrowOnly' => true,
+            'autoSlide' => false,
+            'repeatSlide' => false,
+            'peekSlides' => true,
+            'shadow' => false,
+            'hideNavigationOnTouch' => true,
+            'slidesPerPage' => $this->getLargeBreakpointColumns($amountOfItems, $data['spaced'] ? 3 : 4),
+        ];
+    }
+
     private function structureMenu(array $menu): array
     {
+        $visibleChildren = $this->getVisibleChildrenCount();
+
         foreach ($menu['items'] as &$item) {
             if (!empty($item['label'])) {
                 [$item['label'], $item['lastWord']] = $this->splitLabel($item);
@@ -81,10 +108,31 @@ class Listing implements DataDecoratorInterface
                         [$child['label'], $child['lastWord']] = $this->splitLabel($child);
                     }
                 }
+                unset($child);
             }
+
+            $children = $item['children'] ?? [];
+            $item['visibleChildren'] = array_slice($children, 0, $visibleChildren);
+            $item['hiddenChildren'] = array_slice($children, $visibleChildren);
+            $item['hasHiddenChildren'] = !empty($item['hiddenChildren']);
         }
+        unset($item);
 
         return $menu;
+    }
+
+    /**
+     * Number of sub items to show under each heading before the rest are hidden.
+     */
+    private function getVisibleChildrenCount(): int
+    {
+        $value = $this->fields['mod_menu_visible_children'] ?? null;
+
+        if (!is_numeric($value)) {
+            return self::DEFAULT_VISIBLE_CHILDREN;
+        }
+
+        return max(self::MIN_VISIBLE_CHILDREN, min(self::MAX_VISIBLE_CHILDREN, (int) $value));
     }
 
     private function splitLabel(array $item): array
@@ -94,26 +142,6 @@ class Listing implements DataDecoratorInterface
         $firstPart = implode(' ', $words);
 
         return [$firstPart, $lastWord];
-    }
-
-    /**
-     * Get responsive column classes with a maximum of four columns per row.
-     *
-     * @param int $amountOfItems Number of menu items in the listing.
-     *
-     * @return array<int, string>
-     */
-    private function getColumnsClasses(int $amountOfItems, int $maxColumns = 4): array
-    {
-        $classes = [];
-        $columnsAtMediumBreakpoint = max(1, min(2, $amountOfItems));
-        $columnsAtLargeBreakpoint = $this->getLargeBreakpointColumns($amountOfItems, $maxColumns);
-
-        $classes[] = 'o-layout-grid--cols-' . 1;
-        $classes[] = 'o-layout-grid--cols-' . $columnsAtMediumBreakpoint . '@md';
-        $classes[] = 'o-layout-grid--cols-' . $columnsAtLargeBreakpoint . '@lg';
-
-        return $classes;
     }
 
     /**

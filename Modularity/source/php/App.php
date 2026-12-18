@@ -352,7 +352,7 @@ class App
         return [
             'langvisibility' => __('Toggle visibility', 'municipio'),
             'langedit' => __('Edit', 'municipio'),
-            'langimport' => __('Import', 'municipio'),
+            'langimport' => _x('Import', 'verb', 'municipio'),
             'langremove' => __('Remove', 'municipio'),
             'langhide' => __('Hide module', 'municipio'),
             'actionRemove' => __('Are you sure you want to remove this module?', 'municipio'),

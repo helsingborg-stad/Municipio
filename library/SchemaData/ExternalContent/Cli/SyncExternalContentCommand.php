@@ -9,7 +9,7 @@ use Municipio\SchemaData\ExternalContent\SyncHandler\SyncHandlerInterface;
 use Municipio\SchemaData\ExternalContent\SyncHandler\SyncInProgress\PostTypeSyncInProgressInterface;
 
 /**
- * Syncs a post type from its configured external content source.
+ * Imports the posts of a post type from its source.
  */
 class SyncExternalContentCommand
 {
@@ -24,28 +24,29 @@ class SyncExternalContentCommand
     }
 
     /**
-     * Register the WP-CLI sync command.
+     * Register the WP-CLI sync command, and its former name `external-content` so existing scripts keep working.
      */
     public function register(): void
     {
+        $this->callWpCli('add_command', 'municipio import sync', [$this, 'sync']);
         $this->callWpCli('add_command', 'municipio external-content sync', [$this, 'sync']);
     }
 
     /**
-     * Sync a post type from its configured external content source.
+     * Import the posts of a post type from its source.
      *
      * ## OPTIONS
      *
      * <post_type>
-     * : The post type to sync, as listed by `wp municipio external-content list`.
+     * : The post type to sync, as listed by `wp municipio import list`.
      *
      * [--force]
      * : Re-sync every object, even ones whose source data checksum is unchanged since the last sync.
      *
      * ## EXAMPLES
      *
-     *     wp municipio external-content sync place
-     *     wp municipio external-content sync place --force
+     *     wp municipio import sync place
+     *     wp municipio import sync place --force
      */
     public function sync(array $arguments, array $associativeArguments): void
     {
@@ -53,7 +54,7 @@ class SyncExternalContentCommand
 
         if (!is_string($postType) || $postType === '' || !$this->hasSourceConfigForPostType($postType)) {
             $this->callWpCli('error', sprintf(
-                'No external content source is configured for post type "%s".',
+                'Post type "%s" is not imported from a source.',
                 is_string($postType) ? $postType : '',
             ));
             return;

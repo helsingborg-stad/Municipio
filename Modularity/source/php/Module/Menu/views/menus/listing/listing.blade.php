@@ -5,13 +5,12 @@
     ], $classList)
 ])
     @element([
-        'classList' => array_merge([
-            'mod-menu__wrapper',
-            'o-layout-grid'
-        ], $wrapperClasses)
+        'classList' => $wrapperClasses
     ])
-        @foreach ($menu['items'] as $index => $menuItem)
-            @include('menus.listing.components.menuItem')
-        @endforeach
+        @slider($slider)
+            @foreach ($menu['items'] as $index => $menuItem)
+                @include('menus.listing.components.menuItem')
+            @endforeach
+        @endslider
     @endelement
 @endelement

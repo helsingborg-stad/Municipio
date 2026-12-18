@@ -2,7 +2,7 @@
 
 namespace Municipio\SchemaData\Helper;
 
-use AcfService\Contracts\GetField;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsRepositoryInterface;
 
 /**
  * Class GetSchemaType
@@ -11,36 +11,36 @@ use AcfService\Contracts\GetField;
  */
 class GetSchemaType
 {
-    private static ?GetField $acfService = null;
+    private static ?PostTypeSettingsRepositoryInterface $postTypeSettings = null;
 
     /**
-     * Sets the ACF service instance.
+     * Sets the post type settings repository.
      *
-     * @param GetField $acfService The ACF service instance.
+     * @param PostTypeSettingsRepositoryInterface $postTypeSettings The post type settings repository.
      * @return void
      */
-    public static function setAcfService(GetField $acfService): void
+    public static function setPostTypeSettings(PostTypeSettingsRepositoryInterface $postTypeSettings): void
     {
-        self::$acfService = $acfService;
+        self::$postTypeSettings = $postTypeSettings;
     }
 
     /**
      * Retrieves the schema types in use.
      *
-     * @return array The array of schema types in use.
+     * @return array<array{post_type: string, schema_type: string}> The post types and their schema types.
      */
     public static function getSchemaTypesInUse(): array
     {
-        if (is_null(self::$acfService)) {
-            throw new \Exception('AcfService not set');
+        if (is_null(self::$postTypeSettings)) {
+            throw new \Exception('Post type settings not set');
         }
 
-        $schemaTypesInUse = self::$acfService->getField('post_type_schema_types', 'option') ?: [];
-        if (is_array($schemaTypesInUse)) {
-            return $schemaTypesInUse;
+        $rows = [];
+        foreach (self::$postTypeSettings->getSchemaTypes() as $postType => $schemaType) {
+            $rows[] = ['post_type' => $postType, 'schema_type' => $schemaType];
         }
 
-        return [];
+        return $rows;
     }
 
     /**

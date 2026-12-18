@@ -1,0 +1,75 @@
+// External content filter rules ACF field (FilterRulesField.php), laid out like the
+// ACF location rules. Only targets the field's own markup.
+
+.mun-filter-rules {
+	&__heading {
+		margin: 16px 0 6px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__group:first-child &__heading {
+		margin-top: 0;
+	}
+
+	&__rules {
+		width: 100%;
+		border-collapse: collapse;
+
+		td {
+			padding: 4px 8px 4px 0;
+			vertical-align: middle;
+		}
+
+		input,
+		select {
+			width: 100%;
+			max-width: none;
+		}
+	}
+
+	&__actions {
+		width: 1%;
+		white-space: nowrap;
+	}
+
+	// Plain icon button like ACF's location rule remove icon: muted, red on hover.
+	// Doubled class beats admin theme button/link styles.
+	&__remove-rule#{&}__remove-rule {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 0 0 8px;
+		padding: 0;
+		width: 24px;
+		height: 24px;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		box-shadow: none;
+		color: #646970; // 5.7:1 against white, above the 3:1 needed for UI components.
+		text-decoration: none;
+		vertical-align: middle;
+		cursor: pointer;
+
+		&:hover,
+		&:focus {
+			color: #d63638;
+			background: none;
+			text-decoration: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #2271b1;
+			outline-offset: 1px;
+		}
+	}
+
+	&__add-group {
+		margin-top: 12px;
+	}
+
+	&__add-heading + &__add-group {
+		margin-top: 0;
+	}
+}

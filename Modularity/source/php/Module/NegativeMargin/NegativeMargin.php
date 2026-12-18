@@ -22,6 +22,7 @@ class NegativeMargin extends \Modularity\Module
 
         return [
             'amount' => $this->normalizeAmount($fields['negative_margin_amount'] ?? 4),
+            'disableOnSmallScreens' => !empty($fields['negative_margin_disable_on_small_screens']),
         ];
     }
 
@@ -31,8 +32,13 @@ class NegativeMargin extends \Modularity\Module
     public function wrapperClasses(): array
     {
         $amount = $this->normalizeAmount($this->data['amount'] ?? 4);
+        $classes = ['modularity-negative-margin--' . $amount];
 
-        return ['modularity-negative-margin--' . $amount];
+        if (!empty($this->data['disableOnSmallScreens'])) {
+            $classes[] = 'modularity-negative-margin--disabled-on-small-screens';
+        }
+
+        return $classes;
     }
 
     private function normalizeAmount(mixed $amount): int

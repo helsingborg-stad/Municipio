@@ -92,8 +92,7 @@ class Posts extends \Modularity\Module
             return $field;
         }
 
-        global $wpdb;
-        $schemaTypesService = new \Municipio\SchemaData\Utils\SchemaTypesInUse($wpdb);
+        $schemaTypesService = new \Municipio\SchemaData\Utils\SchemaTypesInUse(\Municipio\Helper\PostTypeSettings::get());
 
         // Set options. E.g. ["Event" => "Event", "Article" => "Article"]...
         $field['choices'] = array_combine($schemaTypes = $schemaTypesService->getSchemaTypesInUse(), $schemaTypes);

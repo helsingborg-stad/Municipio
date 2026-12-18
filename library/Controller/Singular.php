@@ -7,6 +7,7 @@ use Municipio\PostObject\CallToActionItems\CallToActionItemsResolver;
 use Municipio\PostObject\Language\PostLanguageResolver;
 use Municipio\PostObject\PostObjectInterface;
 use WP_Post;
+use Municipio\SchemaData\PostTypeSettings\PostTypeSettingsFields;
 
 /**
  * Class Singular
@@ -177,14 +178,9 @@ class Singular extends \Municipio\Controller\BaseController
         $displayAvatar = $this->acfService->getField('page_show_author_image', 'option');
         $linkAuthor = $this->acfService->getField('page_link_to_author_archive', 'option');
 
-        $displayPublish = in_array(
-            $this->data['postType'],
-            (array) $this->acfService->getField('show_date_published', 'option') ?? [],
-        );
-        $displayUpdated = in_array(
-            $this->data['postType'],
-            (array) $this->acfService->getField('show_date_updated', 'option') ?? [],
-        );
+        $postTypeSettings = \Municipio\Helper\PostTypeSettings::get();
+        $displayPublish = $postTypeSettings->isEnabled((string) $this->data['postType'], PostTypeSettingsFields::SHOW_DATE_PUBLISHED);
+        $displayUpdated = $postTypeSettings->isEnabled((string) $this->data['postType'], PostTypeSettingsFields::SHOW_DATE_UPDATED);
 
         return $this->maybeRunInOtherSite(function () use ($post, $displayAuthor, $displayAvatar, $linkAuthor, $displayPublish, $displayUpdated) {
             return (object) [
@@ -307,35 +303,26 @@ class Singular extends \Municipio\Controller\BaseController
      */
     public function getPostAgeNotice(PostObjectInterface $post)
     {
+        $postTypeSettings = \Municipio\Helper\PostTypeSettings::get();
+        $postType         = $post->getPostType();
 
-        if (function_exists('get_field')) {
-            $postTypes = (array) get_field('avabile_dynamic_post_types', 'option');
-            $postTypes = array_filter($postTypes);
+        if (!$postTypeSettings->isEnabled($postType, PostTypeSettingsFields::AGE_NOTIFICATION)) {
+            return false;
+        }
 
-            if (is_array($postTypes) && !empty($postTypes)) {
-                foreach ($postTypes as $type) {
-                    $thisType = get_post_type_object($post->getPostType())->rewrite['slug'] ?? '';
-                    if (isset($type['slug']) && $type['slug'] !== $thisType) {
-                        continue;
-                    }
+        // The same default value as on the settings page.
+        $days = (int) ($postTypeSettings->get($postType)[PostTypeSettingsFields::AGE_NOTIFICATION_DAYS] ?? 60);
 
-                    $type = (object) \Municipio\Helper\FormatObject::camelCase($type);
-                    if (isset($type->displayAgeNotificationOnPosts) && $type->displayAgeNotificationOnPosts === (bool) true) {
-                        $postAge = $this->getPostAge('@' . $post->getPublishedTime());
-                        if ($postAge > $type->postAgeDays) {
-                            return sprintf(
-                                _n(
-                                    'This content was published more than %s day ago.',
-                                    'This content was published more than %s days ago.',
-                                    $type->postAgeDays,
-                                    'municipio',
-                                ),
-                                $type->postAgeDays,
-                            );
-                        }
-                    }
-                }
-            }
+        if ($this->getPostAge('@' . $post->getPublishedTime()) > $days) {
+            return sprintf(
+                _n(
+                    'This content was published more than %s day ago.',
+                    'This content was published more than %s days ago.',
+                    $days,
+                    'municipio',
+                ),
+                $days,
+            );
         }
 
         return false;

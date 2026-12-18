@@ -2,31 +2,22 @@
 
 namespace Municipio\SchemaData\Utils;
 
-use PHPUnit\Framework\MockObject\MockObject;
+use Municipio\SchemaData\PostTypeSettings\FakePostTypeSettingsRepository;
+use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
-use wpdb;
 
 class SchemaTypesInUseTest extends TestCase
 {
-    public function testClassCanBeInstantiated()
+    #[TestDox('returns each schema type that a post type has, once')]
+    public function testReturnsEachSchemaTypeOnce()
     {
-        $schemaTypesInUse = new SchemaTypesInUse($this->getWpdb());
-        $this->assertInstanceOf(SchemaTypesInUse::class, $schemaTypesInUse);
-    }
+        $schemaTypesInUse = new SchemaTypesInUse(new FakePostTypeSettingsRepository([
+            'event'      => ['schema_type' => 'Event'],
+            'exhibition' => ['schema_type' => 'Event'],
+            'place'      => ['schema_type' => 'Place'],
+            'page'       => ['schema_type' => ''],
+        ]));
 
-    public function testQueryIsCorrect()
-    {
-        $wpdb  = $this->getWpdb();
-        $query = "SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE %s";
-        $wpdb->expects($this->once())->method('prepare')->with($query, SchemaTypesInUse::SCHEMA_TYPE_OPTION_NAME)->willReturn('SELECT option_value FROM wp_options WHERE option_name LIKE %s');
-        $wpdb->method('get_col')->willReturn(['Event']);
-        $schemaTypesInUse = new SchemaTypesInUse($wpdb);
-
-        $this->assertEquals(['Event'], $schemaTypesInUse->getSchemaTypesInUse());
-    }
-
-    private function getWpdb(): wpdb|MockObject
-    {
-        return $this->createMock(wpdb::class);
+        $this->assertSame(['Event', 'Place'], $schemaTypesInUse->getSchemaTypesInUse());
     }
 }

@@ -11,7 +11,7 @@ namespace Municipio\SchemaData\ExternalContent\Cli {
     use PHPUnit\Framework\TestCase;
 
     /**
-     * Tests the external content list command.
+     * Tests the import list command.
      */
     class ListExternalContentSourcesCommandTest extends TestCase
     {
@@ -32,9 +32,10 @@ namespace Municipio\SchemaData\ExternalContent\Cli {
 
             $command->register();
 
-            static::assertSame('add_command', \WP_CLI::$calls[0][0]);
-            static::assertSame('municipio external-content list', \WP_CLI::$calls[0][1][0]);
-            static::assertSame([$command, 'list'], \WP_CLI::$calls[0][1][1]);
+            static::assertSame([
+                ['add_command', ['municipio import list', [$command, 'list']]],
+                ['add_command', ['municipio external-content list', [$command, 'list']]],
+            ], \WP_CLI::$calls);
         }
 
         /**
@@ -47,7 +48,7 @@ namespace Municipio\SchemaData\ExternalContent\Cli {
             $command->list([], []);
 
             static::assertSame([
-                ['log', ['No external content sources are configured.']],
+                ['log', ['No post types are imported.']],
             ], \WP_CLI::$calls);
         }
 

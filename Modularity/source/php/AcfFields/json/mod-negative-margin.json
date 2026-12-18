@@ -22,6 +22,25 @@
 				"step": 2,
 				"prepend": "",
 				"append": ""
+			},
+			{
+				"key": "field_mod_negative_margin_disable_on_small_screens",
+				"label": "Turn off on small screens",
+				"name": "negative_margin_disable_on_small_screens",
+				"type": "true_false",
+				"instructions": "Below 688 pixels, the following content is placed below instead of overlapping.",
+				"required": 0,
+				"conditional_logic": 0,
+				"wrapper": {
+					"width": "",
+					"class": "",
+					"id": ""
+				},
+				"message": "",
+				"default_value": 0,
+				"ui_on_text": "",
+				"ui_off_text": "",
+				"ui": 1
 			}
 		],
 		"location": [

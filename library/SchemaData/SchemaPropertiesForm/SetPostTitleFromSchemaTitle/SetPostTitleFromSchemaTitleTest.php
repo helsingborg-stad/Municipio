@@ -3,6 +3,8 @@
 namespace Municipio\SchemaData\SchemaPropertiesForm\SetPostTitleFromSchemaTitle;
 
 use Municipio\Schema\Schema;
+use Municipio\SchemaData\Helper\GetSchemaType;
+use Municipio\SchemaData\PostTypeSettings\FakePostTypeSettingsRepository;
 use Municipio\SchemaData\SchemaObjectFromPost\SchemaObjectFromPostInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use WP_Post;
@@ -19,6 +21,7 @@ class SetPostTitleFromSchemaTitleTest extends \PHPUnit\Framework\TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        GetSchemaType::setPostTypeSettings(new FakePostTypeSettingsRepository());
         $this->schemaObjectFromPost = $this->getSchemaFactoryMock();
         $this->wpService = $this->getWpService();
         $this->instance = new SetPostTitleFromSchemaTitle($this->schemaObjectFromPost, $this->wpService);
