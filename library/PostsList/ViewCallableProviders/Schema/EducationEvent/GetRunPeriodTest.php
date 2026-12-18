@@ -33,6 +33,9 @@ class GetRunPeriodTest extends TestCase
         $wpService = new FakeWpService([
             '_x' => static fn(string $text) => $text,
             'wpTimezone' => new DateTimeZone('Europe/Stockholm'),
+            'wpDate' => static fn(string $format, int $timestamp) => (new \DateTimeImmutable('@' . $timestamp))
+                ->setTimezone(new DateTimeZone('Europe/Stockholm'))
+                ->format($format),
         ]);
 
         static::assertSame($expected, (new GetRunPeriod($wpService))->getCallable()($post));
@@ -43,7 +46,7 @@ class GetRunPeriodTest extends TestCase
         return [
             'an education event without occasions' => [
                 Schema::educationEvent()->startDate('2027-01-10T08:00:00Z')->endDate('2027-06-14T22:00:00Z'),
-                '2027-01-10 – 2027-06-15',
+                '2027-01-10 - 2027-06-15',
             ],
             'an education event with only an end date' => [
                 Schema::educationEvent()->endDate('2027-06-01T10:00:00Z'),
