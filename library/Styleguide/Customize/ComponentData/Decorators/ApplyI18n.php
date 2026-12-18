@@ -507,6 +507,8 @@ class ApplyI18n
             'Image Animation' => $this->wpService->_x('Image Animation', 'design-builder-component-data', 'municipio'),
             'None' => $this->wpService->_x('None', 'design-builder-component-data', 'municipio'),
             'Ken Burns' => $this->wpService->_x('Ken Burns', 'design-builder-component-data', 'municipio'),
+            'Grid Minimum Column Width' => $this->wpService->_x('Grid Minimum Column Width', 'design-builder-component-data', 'municipio'),
+            'Narrow only sliders laid out as a grid use fewer columns rather than columns narrower than this, measured in base units.' => $this->wpService->_x('Narrow only sliders laid out as a grid use fewer columns rather than columns narrower than this, measured in base units.', 'design-builder-component-data', 'municipio'),
             default => $string,
         };
     }
