@@ -48,7 +48,7 @@
 		"freshleafmedia/autofocus": "^1.0",
 		"astrotomic/php-deepface": "0.6.0",
 		"helsingborg-stad/wputilservice": "0.3.7",
-		"helsingborg-stad/styleguide": "5.1.2",
+		"helsingborg-stad/styleguide": "5.2.0",
 		"firebase/php-jwt": "v7.3.1",
 		"algolia/algoliasearch-client-php": "4.58.0",
 		"helsingborg-stad/psr-logger": "^0.2.9"
@@ -105,7 +105,7 @@
 		"phpunit/phpunit": "^11.5",
 		"php-stubs/acf-pro-stubs": "^6.5",
 		"spatie/phpunit-snapshot-assertions": "dev-main",
-		"carthage-software/mago": "1.26.0"
+		"carthage-software/mago": "1.46.0"
 	},
 	"autoload": {
 		"psr-4": {
