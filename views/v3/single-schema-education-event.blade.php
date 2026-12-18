@@ -28,8 +28,8 @@
         @section('sidebar-right-content')
             @include('partials.schema.educationEvent.place-card')
             @includeWhen(!empty($occasions) || !empty($runPeriod), 'partials.schema.educationEvent.occasions-card')
-            @includeWhen((!empty($registrationUrl) || !empty($registrationDeadlines) || !empty($bookingPeriod)) && !$eventIsInThePast, 'partials.schema.educationEvent.registration-card')
-            @includeWhen($priceIsFree || !empty($priceItems), 'partials.schema.educationEvent.price-card')
+            @includeWhen((!empty($registrationUrl) || !empty($registrationInfo) || !empty($registrationDeadlines) || !empty($bookingPeriod)) && !$eventIsInThePast && !$registrationIsClosed, 'partials.schema.educationEvent.registration-card')
+            @includeWhen($priceIsFree || !empty($priceItems) || !empty($priceDescription), 'partials.schema.educationEvent.price-card')
             @include('partials.schema.educationEvent.links')
             @includeWhen(!empty($organizers), 'partials.schema.educationEvent.organizers-card')
         @stop

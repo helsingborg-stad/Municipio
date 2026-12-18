@@ -1,10 +1,10 @@
-@if($post->getSchemaProperty('url'))
+@if(!empty($readMoreUrl))
     @card([
         'heading' => $lang->linksTitle
     ])
         @slot('aboveContent')
             @button([
-                'href' => $post->getSchemaProperty('url'),
+                'href' => $readMoreUrl,
                 'color' => 'primary',
                 'style' => 'filled',
                 'size' => 'md',

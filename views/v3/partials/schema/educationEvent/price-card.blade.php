@@ -6,7 +6,7 @@
             @typography(['variant' => 'p', 'classList' => ['u-margin__y--0']])
                 {{ $lang->freeOfCharge }}
             @endtypography
-        @else
+        @elseif(!empty($priceItems))
             @listing([
                 'list' => $priceItems
             ])

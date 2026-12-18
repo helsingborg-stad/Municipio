@@ -62,6 +62,8 @@ class SingularEducationEvent extends Singular
             'priceDescription' => $priceList['description'] ?? null,
             'organizers' => self::toObjects((new Mappers\MapOrganizers())->map($educationEvent)),
             'eventIsInThePast' => (new Mappers\MapIsInThePast($timezone))->map($educationEvent),
+            'registrationIsClosed' => (new Mappers\MapRegistrationIsClosed($timezone))->map($educationEvent),
+            'readMoreUrl' => Mappers\Urls::sanitize($educationEvent->getProperty('url')),
         ]);
     }
 

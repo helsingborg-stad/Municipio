@@ -28,9 +28,9 @@ class MapActions implements EducationEventDataMapperInterface
         $join = $this->findAction($educationEvent, 'JoinAction');
 
         return [
-            'registrationUrl' => $this->sanitizeUrl($register?->getProperty('url')) ?? $this->getFirstOfferUrl($educationEvent),
+            'registrationUrl' => Urls::sanitize($register?->getProperty('url')) ?? $this->getFirstOfferUrl($educationEvent),
             'registrationInfo' => Strings::nonEmpty($register?->getProperty('description')),
-            'onlineUrl' => $this->sanitizeUrl($join?->getProperty('url')),
+            'onlineUrl' => Urls::sanitize($join?->getProperty('url')),
         ];
     }
 
@@ -48,25 +48,12 @@ class MapActions implements EducationEventDataMapperInterface
     private function getFirstOfferUrl(EducationEvent $educationEvent): ?string
     {
         foreach (EnsureArrayOf::ensureArrayOf($educationEvent->getProperty('offers'), Offer::class) as $offer) {
-            $url = $this->sanitizeUrl($offer->getProperty('url'));
+            $url = Urls::sanitize($offer->getProperty('url'));
             if ($url !== null) {
                 return $url;
             }
         }
 
         return null;
-    }
-
-    private function sanitizeUrl(mixed $url): ?string
-    {
-        if (!is_string($url)) {
-            return null;
-        }
-
-        if (str_starts_with($url, 'mailto:')) {
-            return filter_var(substr($url, 7), FILTER_VALIDATE_EMAIL) ? $url : null;
-        }
-
-        return filter_var($url, FILTER_VALIDATE_URL) ? $url : null;
     }
 }

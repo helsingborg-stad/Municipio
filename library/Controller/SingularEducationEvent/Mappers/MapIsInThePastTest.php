@@ -35,7 +35,7 @@ class MapIsInThePastTest extends TestCase
         static::assertTrue($mapper->map($educationEvent));
     }
 
-    #[TestDox('is never in the past without occasions, even with passed deadlines')]
+    #[TestDox('is not in the past without occasions or endDate, even with passed deadlines')]
     public function testNeverPastWithoutOccasions(): void
     {
         $educationEvent = Schema::educationEvent()->eventSchedule([
@@ -43,5 +43,15 @@ class MapIsInThePastTest extends TestCase
         ]);
 
         static::assertFalse((new MapIsInThePast(null, new DateTimeImmutable('2026-12-03')))->map($educationEvent));
+    }
+
+    #[TestDox('without occasions, is in the past after the day of endDate in the site timezone')]
+    public function testPastAfterEndDateWithoutOccasions(): void
+    {
+        $timezone = new \DateTimeZone('Europe/Stockholm');
+        $educationEvent = Schema::educationEvent()->endDate('2027-06-14T22:00:00Z');
+
+        static::assertFalse((new MapIsInThePast($timezone, new DateTimeImmutable('2027-06-15 23:00', $timezone)))->map($educationEvent));
+        static::assertTrue((new MapIsInThePast($timezone, new DateTimeImmutable('2027-06-16 00:00', $timezone)))->map($educationEvent));
     }
 }

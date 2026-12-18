@@ -68,6 +68,17 @@ class MapPriceListTest extends TestCase
         );
     }
 
+    #[TestDox('keeps price info without a price')]
+    public function testPriceInfoWithoutPrice(): void
+    {
+        $educationEvent = Schema::educationEvent()->offers([Schema::offer()->description('Pris enligt offert.')]);
+
+        static::assertSame(
+            ['isFree' => false, 'items' => [], 'description' => 'Pris enligt offert.'],
+            (new MapPriceList(static::wpService()))->map($educationEvent),
+        );
+    }
+
     #[TestDox('returns null when there is neither a price nor free of charge')]
     public function testNoPrice(): void
     {

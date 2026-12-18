@@ -12,7 +12,8 @@ use WpService\Contracts\_x;
 
 /**
  * Maps the price card: one row per price, the price info, and whether the
- * offering is free of charge.
+ * offering is free of charge. Price info without a price, e.g. "Price on
+ * request", is shown on its own.
  *
  * Unlike the event price list, the name of a price is optional, since an
  * offering with one price usually has none. Both PriceSpecification and
@@ -32,7 +33,7 @@ class MapPriceList implements EducationEventDataMapperInterface
     }
 
     /**
-     * @return array{isFree: bool, items: array<array{name: string, price: string}>, description: ?string}|null
+     * @return array{isFree: bool, items: array<array{name: string, price: string}>, description: ?string}|null Null when there is neither a price, free of charge nor price info.
      */
     public function map(EducationEvent $educationEvent): ?array
     {
@@ -40,14 +41,15 @@ class MapPriceList implements EducationEventDataMapperInterface
         $items = array_merge([], ...array_map($this->getItems(...), $offers));
         $isFree = $items === [] && $educationEvent->getProperty('isAccessibleForFree') === true;
 
-        if (!$isFree && $items === []) {
+        $priceOffers = array_filter($offers, static fn(Offer $offer) => $offer->getProperty('availabilityEnds') === null);
+        $descriptions = Strings::nonEmptyList(array_map(static fn(Offer $offer) => $offer->getProperty('description'), $priceOffers));
+        $description = $descriptions[0] ?? null;
+
+        if (!$isFree && $items === [] && $description === null) {
             return null;
         }
 
-        $priceOffers = array_filter($offers, static fn(Offer $offer) => $offer->getProperty('availabilityEnds') === null);
-        $descriptions = Strings::nonEmptyList(array_map(static fn(Offer $offer) => $offer->getProperty('description'), $priceOffers));
-
-        return ['isFree' => $isFree, 'items' => $items, 'description' => $descriptions[0] ?? null];
+        return ['isFree' => $isFree, 'items' => $items, 'description' => $description];
     }
 
     /**
