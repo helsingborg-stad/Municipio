@@ -7,15 +7,14 @@
                 {{ $lang->freeOfCharge }}
             @endtypography
         @else
-            @foreach($priceItems as $priceItem)
-                @typography(['variant' => 'p', 'classList' => ['u-margin__y--0']])
-                    {{ $priceItem['label'] }}
-                @endtypography
-            @endforeach
+            @listing([
+                'list' => $priceItems
+            ])
+            @endlisting
         @endif
 
         @if(!empty($priceDescription))
-            @typography(['element' => 'span', 'variant' => 'meta', 'classList' => ['u-display--block', 'u-margin__top--1']])
+            @typography(['element' => 'span', 'variant' => 'meta'])
                 {{ $priceDescription }}
             @endtypography
         @endif
