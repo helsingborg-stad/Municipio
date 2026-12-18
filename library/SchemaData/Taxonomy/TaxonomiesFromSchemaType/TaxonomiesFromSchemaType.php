@@ -38,6 +38,7 @@ class TaxonomiesFromSchemaType implements TaxonomiesFromSchemaTypeInterface
         $taxonomies = [
             'JobPosting' => $this->getJobPostingTaxonomies(),
             'Event' => $this->getEventTaxonomies(),
+            'EducationEvent' => (new EducationEventTaxonomies($this->taxonomyFactory, $this->schemaToPostTypeResolver, $this->wpService))->create(),
             'Project' => $this->getProjectTaxonomies(),
             'ExhibitionEvent' => $this->getExhibitionEventTaxonomies(),
             'ElementarySchool' => $this->getElementarySchoolTaxonomies(),

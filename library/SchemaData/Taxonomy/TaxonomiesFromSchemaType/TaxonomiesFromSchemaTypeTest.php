@@ -121,6 +121,44 @@ class TaxonomiesFromSchemaTypeTest extends TestCase
         static::assertSame([], (new TermFactory())->create($priceTaxonomy, ['@type' => 'Event', 'isAccessibleForFree' => false]));
     }
 
+    #[TestDox('splits EducationEvent keywords by term set and maps audience and price to taxonomies')]
+    public function testEducationEventTaxonomiesCreateExpectedTerms(): void
+    {
+        $instance = new TaxonomiesFromSchemaType(new TaxonomyFactory(), $this->getSchemaToPostTypeResolver(), $this->getWpService());
+        $schema = [
+            '@type' => 'EducationEvent',
+            'isAccessibleForFree' => true,
+            'audience' => [
+                ['@type' => 'EducationalAudience', 'audienceType' => 'Lågstadiet (F–3)'],
+                ['@type' => 'EducationalAudience', 'audienceType' => 'Gymnasiet'],
+            ],
+            'keywords' => [
+                $this->definedTerm('Matematik', 'subject'),
+                $this->definedTerm('Teknik', 'subject'),
+                $this->definedTerm('Skolledare', 'staff-role'),
+                $this->definedTerm('Med elever', 'participants'),
+                $this->definedTerm('På beställning', 'offering-type'),
+                $this->definedTerm('Digitalt', 'label'),
+            ],
+        ];
+
+        $termNamesByTaxonomy = [];
+        foreach ($instance->create('EducationEvent') as $taxonomy) {
+            $terms = (new TermFactory())->create($taxonomy, $schema);
+            $termNamesByTaxonomy[$taxonomy->getName()] = array_map(fn($term) => $term->name, $terms);
+        }
+
+        static::assertSame([
+            'education_subject' => ['Matematik', 'Teknik'],
+            'education_target_group' => ['Lågstadiet (F–3)', 'Gymnasiet'],
+            'education_staff_role' => ['Skolledare'],
+            'education_participants' => ['Med elever'],
+            'education_offering_type' => ['På beställning'],
+            'education_label' => ['Digitalt'],
+            'education_price' => ['Free'],
+        ], $termNamesByTaxonomy);
+    }
+
     #[TestDox('creates sponsor resource and activity terms for $schemaType')]
     #[DataProvider('sponsorSchemasProvider')]
     public function testSponsorTaxonomiesCreateExpectedTerms(string $schemaType, array $schema): void
@@ -181,6 +219,7 @@ class TaxonomiesFromSchemaTypeTest extends TestCase
         return [
             'JobPosting' => ['JobPosting'],
             'Event' => ['Event'],
+            'EducationEvent' => ['EducationEvent'],
             'Project' => ['Project'],
             'ExhibitionEvent' => ['ExhibitionEvent'],
             'ElementarySchool' => ['ElementarySchool'],
