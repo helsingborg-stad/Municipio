@@ -31621,3 +31621,136 @@ msgstr "Valfritt. Namn som visas för besökare och redaktörer. Lämna tomt fö
 #, php-format
 msgid "The slug \"%s\" cannot be used for a taxonomy. It is too long, or used by WordPress or a plugin."
 msgstr "Sluggen \"%s\" kan inte användas för en taxonomi. Den är för lång, eller används av WordPress eller ett tillägg."
+
+#: library/Controller/SingularEducationEvent.php:83
+msgctxt "EducationEvent"
+msgid "Facts"
+msgstr "Fakta"
+
+#: library/Controller/SingularEducationEvent.php:84
+msgctxt "EducationEvent"
+msgid "Date & time"
+msgstr "Datum & tid"
+
+#: library/Controller/SingularEducationEvent.php:85
+msgctxt "EducationEvent"
+msgid "Place"
+msgstr "Plats"
+
+#: library/Controller/SingularEducationEvent.php
+msgctxt "EducationEvent"
+msgid "We come to you"
+msgstr "Vi kommer till er"
+
+#: library/Controller/SingularEducationEvent.php:86
+msgctxt "EducationEvent"
+msgid "Get directions"
+msgstr "Hitta hit"
+
+#: library/Controller/SingularEducationEvent.php:87
+msgctxt "EducationEvent"
+msgid "The offering takes place online."
+msgstr "Erbjudandet genomförs online."
+
+#: library/Controller/SingularEducationEvent.php:88
+msgctxt "EducationEvent"
+msgid "Go to the online session"
+msgstr "Gå till onlinetillfället"
+
+#: library/Controller/SingularEducationEvent.php:89
+msgctxt "EducationEvent"
+msgid "Registration"
+msgstr "Anmälan"
+
+#: library/Controller/SingularEducationEvent.php:90
+msgctxt "EducationEvent"
+msgid "Last day to register"
+msgstr "Sista anmälningsdag"
+
+#: library/Controller/SingularEducationEvent.php
+msgctxt "EducationEvent"
+msgid "Bookable"
+msgstr "Bokningsbar"
+
+#: library/Controller/SingularEducationEvent.php
+#, php-format
+msgctxt "EducationEvent"
+msgid "From %s"
+msgstr "Från %s"
+
+#: library/Controller/SingularEducationEvent.php
+#, php-format
+msgctxt "EducationEvent"
+msgid "Until %s"
+msgstr "Till och med %s"
+
+#: library/Controller/SingularEducationEvent.php
+msgctxt "EducationEvent"
+msgid "Runs"
+msgstr "Genomförs"
+
+#: library/Controller/SingularEducationEvent.php:91
+msgctxt "EducationEvent"
+msgid "Go to registration"
+msgstr "Gå till anmälan"
+
+#: library/Controller/SingularEducationEvent.php:92
+msgctxt "EducationEvent"
+msgid "Price"
+msgstr "Pris"
+
+#: library/Controller/SingularEducationEvent.php:93
+msgctxt "EducationEvent"
+msgid "Free of charge"
+msgstr "Kostnadsfritt"
+
+#: library/Controller/SingularEducationEvent.php:94
+msgctxt "EducationEvent"
+msgid "Links"
+msgstr "Länkar"
+
+#: library/Controller/SingularEducationEvent.php:95
+msgctxt "EducationEvent"
+msgid "Read more"
+msgstr "Läs mer"
+
+#: library/Controller/SingularEducationEvent.php:96
+msgctxt "EducationEvent"
+msgid "Organizers"
+msgstr "Arrangörer"
+
+#: library/Controller/SingularEducationEvent.php:97
+msgctxt "EducationEvent"
+msgid "This offering has already taken place."
+msgstr "Detta erbjudande har redan genomförts."
+
+#: library/Controller/SingularEducationEvent/Mappers/MapFacts.php:35
+msgctxt "EducationEvent"
+msgid "Target groups"
+msgstr "Målgrupper"
+
+#: library/Controller/SingularEducationEvent/Mappers/MapFacts.php:36
+msgctxt "EducationEvent"
+msgid "Subjects and areas"
+msgstr "Ämnen och områden"
+
+#: library/Controller/SingularEducationEvent/Mappers/MapFacts.php:37
+msgctxt "EducationEvent"
+msgid "Staff roles"
+msgstr "Personalroller"
+
+#: library/Controller/SingularEducationEvent/Mappers/MapFacts.php:38
+msgctxt "EducationEvent"
+msgid "Participants"
+msgstr "Deltagare"
+
+#: library/Controller/SingularEducationEvent/Mappers/MapFacts.php:39
+msgctxt "EducationEvent"
+msgid "Target group, comment"
+msgstr "Målgrupp, kommentar"
+
+#: library/Controller/SingularEducationEvent/Mappers/PriceFormatter.php:37
+#, php-format
+msgctxt "EducationEvent price and unit, e.g. 20 kr per student"
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
