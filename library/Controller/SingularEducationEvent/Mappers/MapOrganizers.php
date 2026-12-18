@@ -14,7 +14,7 @@ use Municipio\Schema\Organization;
 class MapOrganizers implements EducationEventDataMapperInterface
 {
     /**
-     * @return array<array{name: string, email: ?string, telephone: ?string}>
+     * @return array<array{name: string, email: ?string, telephone: ?string, url: ?string}>
      */
     public function map(EducationEvent $educationEvent): array
     {
@@ -28,6 +28,7 @@ class MapOrganizers implements EducationEventDataMapperInterface
                     'name' => $name,
                     'email' => Strings::nonEmpty($organization->getProperty('email')),
                     'telephone' => Strings::nonEmpty($organization->getProperty('telephone')),
+                    'url' => Urls::sanitize($organization->getProperty('url')),
                 ];
             }
         }

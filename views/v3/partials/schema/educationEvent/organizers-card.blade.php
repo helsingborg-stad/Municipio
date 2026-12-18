@@ -21,6 +21,11 @@
                             {{ $organizer->telephone }}
                         @endlink
                     @endif
+                    @if(!empty($organizer->url))
+                        @link(['href' => $organizer->url, 'classList' => ['u-display--block']])
+                            {{ $organizer->url }}
+                        @endlink
+                    @endif
                 @endelement
             @endforeach
         @endelement
