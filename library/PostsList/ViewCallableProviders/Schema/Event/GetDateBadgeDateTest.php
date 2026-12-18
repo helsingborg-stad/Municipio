@@ -34,6 +34,26 @@ class GetDateBadgeDateTest extends TestCase
         $this->assertEquals($firstAvailableDate->format(DateFormat::getDateFormat('date')), $result);
     }
 
+    #[TestDox('Gets a date from the first upcoming occasion of an education event')]
+    public function testGetDatebadgeDateOfEducationEvent(): void
+    {
+        $firstAvailableDate = new DateTime('+1 day');
+        $post = new class($firstAvailableDate) extends \Municipio\PostObject\NullPostObject {
+            public function __construct(
+                private DateTime $firstAvailableDate,
+            ) {}
+
+            public function getSchema(): \Municipio\Schema\BaseType
+            {
+                return Schema::educationEvent()->eventSchedule([Schema::schedule()->startDate($this->firstAvailableDate)]);
+            }
+        };
+
+        $result = (new GetDateBadgeDate())->getCallable()($post);
+
+        $this->assertEquals($firstAvailableDate->format(DateFormat::getDateFormat('date')), $result);
+    }
+
     #[TestDox('returns closest passed schedule if no upcoming events are found')]
     public function testGetDatebadgeDateNoUpcomingEvents(): void
     {

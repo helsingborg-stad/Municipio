@@ -8,7 +8,8 @@ use Municipio\Helper\DateFormat;
 use Municipio\Helper\EnsureArrayOf\EnsureArrayOf;
 use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostsList\ViewCallableProviders\ViewCallableProviderInterface;
-use Municipio\Schema\Event;
+use Municipio\Schema\BaseType;
+use Municipio\Schema\Contracts\EventContract;
 use Municipio\Schema\Schedule;
 
 /**
@@ -35,10 +36,10 @@ class GetDateBadgeDate implements ViewCallableProviderInterface
     /**
      * Returns the formatted date string for the first upcoming event schedule.
      *
-     * @param Event $event The event object.
+     * @param BaseType&EventContract $event The event object, of any event type.
      * @return string|null The formatted date string (Y-m-d) or null if no upcoming schedule exists.
      */
-    private function getDatebadgeDate(Event $event): null|string
+    private function getDatebadgeDate(BaseType&EventContract $event): null|string
     {
         $schedules = EnsureArrayOf::ensureArrayOf($event->getProperty('eventSchedule'), Schedule::class);
         $firstUpcomingDateTime = self::getFirstUpcomingEventDateTimeFromArrayOfSchedules(...$schedules);
