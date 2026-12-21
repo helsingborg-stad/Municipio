@@ -78,4 +78,17 @@ class GetPlaceNameTest extends TestCase
 
         $this->assertNull($result);
     }
+
+    #[TestDox("returns place name of an education event")]
+    public function testGetPlaceNameReturnsPlaceNameOfEducationEvent()
+    {
+        $post = new class extends \Municipio\PostObject\NullPostObject {
+            public function getSchema(): \Municipio\Schema\BaseType
+            {
+                return Schema::educationEvent()->location([Schema::place()->name('Tredje våningen')]);
+            }
+        };
+
+        $this->assertEquals('Tredje våningen', (new GetPlaceName())->getCallable()($post));
+    }
 }

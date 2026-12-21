@@ -7,7 +7,8 @@ use Municipio\Helper\DateFormat;
 use Municipio\Helper\EnsureArrayOf\EnsureArrayOf;
 use Municipio\PostObject\PostObjectInterface;
 use Municipio\PostsList\ViewCallableProviders\ViewCallableProviderInterface;
-use Municipio\Schema\Event;
+use Municipio\Schema\BaseType;
+use Municipio\Schema\Contracts\EventContract;
 use Municipio\Schema\Schedule;
 use WpService\Contracts\WpDate;
 
@@ -36,11 +37,11 @@ class GetDate implements ViewCallableProviderInterface
     /**
      * Get the date of the first upcoming event occurrence.
      *
-     * @param Event $event The event object.
+     * @param BaseType&EventContract $event The event object, of any event type.
      * @return string|null The formatted date string or null if no upcoming event.
      * @throws \UnexpectedValueException If a date cannot be formatted.
      */
-    private function getDate(Event $event): ?string
+    private function getDate(BaseType&EventContract $event): ?string
     {
         $schedules = EnsureArrayOf::ensureArrayOf($event->getProperty('eventSchedule'), Schedule::class);
         $schedule = self::getFirstUpcomingScheduleFromArrayOfSchedules(...$schedules) ?? self::getClosestPassedScheduleFromArrayOfSchedules(...$schedules);

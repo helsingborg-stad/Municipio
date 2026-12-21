@@ -91,6 +91,8 @@ class PostsList implements PostsListInterface
             'getSchemaEventDate' => (new ViewCallableProviders\Schema\Event\GetDate($this->wpService, $this->getPostsConfig->getDateFrom()))->getCallable(),
             'getSchemaEventDateBadgeDate' => (new ViewCallableProviders\Schema\Event\GetDateBadgeDate($this->getPostsConfig->getDateFrom()))->getCallable(),
             'getSchemaEventPermalink' => (new ViewCallableProviders\Schema\Event\GetPermalink($this->getPostsConfig->getDateFrom()))->getCallable(),
+            // Schema Education event view utilities
+            'getSchemaEducationEventRunPeriod' => (new ViewCallableProviders\Schema\EducationEvent\GetRunPeriod($this->wpService))->getCallable(),
             // Schema Exhibition event view utilities
             'getSchemaExhibitionOccasionText' => (new ViewCallableProviders\Schema\ExhibitionEvent\GetOccasionText($this->wpService))->getCallable(),
             // Filter utilities
