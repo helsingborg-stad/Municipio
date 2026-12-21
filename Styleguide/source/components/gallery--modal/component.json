@@ -1,0 +1,23 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Gallery Modal",
+	"slug": "gallery--modal",
+	"tokens": [
+		"base",
+		"space",
+		"color--alpha",
+		"border-radius",
+		"corner-shape",
+		"shadow-color",
+		"shadow-amount",
+		"color--alpha-contrast"
+	],
+	"description": "The Gallery Modal component provides a reusable pattern for gallery modal in the interface.",
+	"tags": ["gallery", "modal", "component"],
+	"similarComponents": ["gallery", "modal", "card"],
+	"standalone": false,
+	"requires": [],
+	"requiredBy": [],
+	"icon": "photo_size_select_large"
+}

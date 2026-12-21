@@ -1,0 +1,45 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-button";
+
+.#{$_}.#{$_}__outlined {
+    --#{$_}-contrast: #{tokens.getRawValue($_, "color--surface-contrast", "color-contrast")};
+    --#{$_}-hover: color-mix(in srgb, var(--#{$_}-contrast) 18%, transparent);
+    --#{$_}-active: color-mix(in srgb, var(--#{$_}-contrast) 24%, transparent);
+    --#{$_}-icon-offset: -0.5em;
+    background-color: transparent;
+    border-width: clamp(2px, tokens.getCalculatedValue($_, "border-width", 1), tokens.getCalculatedValue($_, "base", 0.5));
+    border-color: currentColor;
+    border-style: solid;
+    color: var(--#{$_}-contrast);
+
+    @media (hover: hover) and (pointer: fine) {
+
+        &:hover {
+            background-color: var(--#{$_}-hover);
+        }
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+        background-color: var(--#{$_}-active);
+    }
+
+    &[class*="--secondary"] {
+        --#{$_}-border: #{tokens.getRawValue($_, "color--secondary")};
+        --#{$_}-contrast: #{tokens.getRawValue($_, "color--secondary")};
+    }
+
+    &[class*="--primary"] {
+        --#{$_}-border: #{tokens.getRawValue($_, "color--primary")};
+        --#{$_}-contrast: #{tokens.getRawValue($_, "color--primary")};
+    }
+
+    // Opt out of Button color schemes and use the containing surface instead.
+    &.#{$_}__outlined--inherit {
+        --#{$_}-hover: color-mix(in srgb, currentColor 18%, transparent);
+        --#{$_}-active: color-mix(in srgb, currentColor 24%, transparent);
+        color: inherit;
+    }
+
+}

@@ -1,0 +1,20 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"name": "Text Align",
+	"slug": "text-align",
+	"state": "stable",
+	"entries": {
+		"text-align": {
+			"format": ".u-text-align--{alignment}",
+			"description": {
+				"alignment": "Decides which placement the text will have."
+			},
+			"modifiers": {
+				"alignment": "left, right, center, justify, initial, inherit"
+			},
+			"responsive": false
+		}
+	},
+	"icon": "format_align_center"
+}

@@ -1,0 +1,22 @@
+{
+	"cover": {
+		"heading": "Cover page",
+		"text": ""
+	},
+	"viewport": {
+		"heading": "Viewport positioning",
+		"text": ""
+	},
+	"relative": {
+		"heading": "Relative positioning",
+		"text": ""
+	},
+	"backdrop": {
+		"heading": "Using Backdrop",
+		"text": ""
+	},
+	"animation": {
+		"heading": "Animation",
+		"text": ""
+	}
+}

@@ -1,0 +1,47 @@
+{
+    "article": {
+        "heading": "Municipal article",
+        "text": "A Swedish municipal service page showing the title, lead, body text and heading hierarchy in context. Resize the preview to see how the type adapts to the available space.",
+        "grid": "grid-s-12"
+    },
+    "variant": {
+        "heading": "Variant",
+        "text": "In this case, variant is set to h1 and element parameter is left untouched. This results in a <p> element that looks like h5 element.",
+        "grid": "grid-s-12 grid-sm-6 grid-md-6"
+    },
+    "element": {
+        "heading": "Element",
+        "text": "When the parameter element is set and the variant element is not, the result is a p element that looks like a <h1> element.",
+        "grid": "grid-s-12 grid-sm-6 grid-md-6"
+    },
+    "headings": {
+        "heading": "Heading Variants",
+        "text": "Standard HTML heading levels from h1 to h6. These are semantic elements that define the document structure and hierarchy.",
+        "grid": "grid-s-12"
+    },
+    "display": {
+        "heading": "Display Variants",
+        "text": "Large display text variants including headline, title, and subtitle. These are used for prominent text that needs visual emphasis.",
+        "grid": "grid-s-12"
+    },
+    "body": {
+        "heading": "Body Text Variants",
+        "text": "Standard body text variants including body, paragraph (p), and bold. These are the primary text styles for content.",
+        "grid": "grid-s-12"
+    },
+    "small": {
+        "heading": "Small Text Variants",
+        "text": "Smaller text variants including caption, byline, and meta. These are used for secondary information and annotations.",
+        "grid": "grid-s-12"
+    },
+    "eyebrow": {
+        "heading": "Eyebrow",
+        "text": "The eyebrow variant is a short, uppercase label in the primary color, placed above a heading to give context such as a step or category. Override the color with --c-typography--color-eyebrow and the tracking with --c-typography--letter-spacing-eyebrow.",
+        "grid": "grid-s-12"
+    },
+    "specialized": {
+        "heading": "Specialized Variants",
+        "text": "Specialized text variants for specific use cases such as marketing and email content.",
+        "grid": "grid-s-12"
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../component-schema.json",
+  "apiVersion": 1,
+  "name": "Toast",
+  "slug": "toast",
+  "tokens": [
+    "base"
+  ],
+  "description": "The Toast component provides a reusable pattern for toast in the interface.",
+  "tags": [
+    "toast",
+    "component"
+  ],
+  "similarComponents": [
+    "tabs",
+    "tags",
+    "tooltip"
+  ],
+  "requires": [],
+  "requiredBy": [],
+  "icon": "notifications"
+}

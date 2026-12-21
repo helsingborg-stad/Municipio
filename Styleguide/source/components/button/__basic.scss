@@ -1,0 +1,55 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-button";
+
+.#{$_}.#{$_}__basic {
+    --#{$_}-contrast: var(--inherit-color-contrast, #{tokens.getRawValue($_, "color--surface-contrast", "color-contrast")});
+    --#{$_}-hover: var(--inherit-hover, color-mix(in srgb, var(--#{$_}-contrast) 18%, transparent));
+    --#{$_}-active: var(--inherit-active, color-mix(in srgb, var(--#{$_}-contrast) 24%, transparent));
+    --#{$_}-icon-offset: -0.2em;
+
+    background-color: transparent;
+    border: none;
+
+    @media (hover: hover) and (pointer: fine) {
+
+        &:hover {
+            background-color: var(--#{$_}-hover);
+        }
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+        background-color: var(--#{$_}-active);
+    }
+
+    &,
+    .#{$_}__label {
+        color: var(--#{$_}-contrast);
+    }
+
+    &[class*="--secondary"] {
+        --#{$_}-contrast: #{tokens.getRawValue($_, "color--secondary")};
+    }
+
+    &[class*="--primary"] {
+        --#{$_}-contrast: #{tokens.getRawValue($_, "color--primary")};
+    }
+
+    // Opt out of Button color schemes and use the containing surface instead.
+    &.#{$_}__basic--inherit {
+        --#{$_}-hover: color-mix(in srgb, currentColor 18%, transparent);
+        --#{$_}-active: color-mix(in srgb, currentColor 24%, transparent);
+        color: inherit;
+
+        .#{$_}__label {
+            color: inherit;
+        }
+    }
+
+    &.#{$_}--align-visually {
+        margin-left: calc(var(--#{$_}-padding-x) * -1);
+        margin-right: calc(var(--#{$_}-padding-x) * -1);
+        padding: 0 var(--#{$_}-padding-x);
+    }
+}

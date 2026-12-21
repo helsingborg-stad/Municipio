@@ -1,0 +1,633 @@
+@use "../../sass/mixin/focus";
+@use "../../sass/mixin/tokens";
+
+@property --inherit-color-background {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-contrast {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-background-hover {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-background-active {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-border {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-link-color {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-padding {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-button-padding {
+    syntax: "*";
+    inherits: false;
+}
+
+/* Component name */
+$_: "c-nav";
+
+/* Design tokens */
+@include tokens.create($prefix: $_, $tokens: getComponentTokens($_), $emitDefaultTokenVariables: true);
+
+.c-nav {
+    --#{$_}--background-expanded-transparency-default: 5%;
+    --#{$_}--background-expanded-transparency: var(--#{$_}--background-expanded-transparency-default);
+    --#{$_}--item-background-color-hover-default: transparent;
+    --#{$_}--font-size: var(--base-font-size);
+    --#{$_}--shadow: #{tokens.getCalculatedValue($_, "shadow", 1)};
+    --#{$_}--item-background-color: var(--inherit-color-background, transparent);
+    --#{$_}--background-expanded-default: color-mix(in srgb, currentColor var(--#{$_}--background-expanded-transparency, 5%), transparent);
+    --#{$_}--background-expanded-color: var(--#{$_}--background-expanded, var(--#{$_}--background-expanded-default));
+    --#{$_}--item-background-color-hover: var(--inherit-color-background-hover, transparent);
+    --#{$_}--item-border-color: var(--inherit-color-border, currentColor);
+    // Disables Link's primary-color mixing inside navigation. A Nav link is
+    // part of its containing surface, not an independently styled link.
+    --inherit-link-color: var(--inherit-color-contrast);
+    --#{$_}--vertical-link-padding: var(--inherit-padding, calc(#{tokens.getRawValue($_, "base")} * 1) calc(#{tokens.getRawValue($_, "base")} * 2));
+    --#{$_}--vertical-button-padding: var(--inherit-button-padding, calc(#{tokens.getRawValue($_, "base")} * 1.5) calc(#{tokens.getRawValue($_, "base")} * 2));
+    display: flex;
+    color: inherit;
+    width: 100%;
+
+    &.c-nav--gap {
+        justify-content: space-between;
+    }
+
+    .c-nav__item .c-nav__item-wrapper {
+        min-height: calc(#{tokens.getRawValue($_, "base")} * 6.5);
+    }
+
+    &.c-nav--height-sm>.c-nav__item>.c-nav__item-wrapper {
+        min-height: calc(#{tokens.getRawValue($_, "base")} * 5.5);
+    }
+
+    &.c-nav--height-md>.c-nav__item>.c-nav__item-wrapper,
+    &.c-nav--height-sm.c-nav--bordered>.c-nav__item>.c-nav__item-wrapper {
+        min-height: calc(#{tokens.getRawValue($_, "base")} * 6.5);
+    }
+
+    &.c-nav--height-lg>.c-nav__item>.c-nav__item-wrapper {
+        min-height: calc(#{tokens.getRawValue($_, "base")} * 8);
+    }
+
+    .c-nav__item-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        position: relative;
+
+        .c-nav__link {
+            min-height: inherit;
+        }
+    }
+
+    .c-nav__link {
+        display: flex;
+        text-decoration: none;
+        flex: 1;
+        align-items: center;
+        gap: #{tokens.getRawValue($_, "base")};
+    }
+
+    .c-nav__link.c-paper {
+        padding-left: calc(#{tokens.getRawValue($_, "base")} * 2);
+        padding-right: calc(#{tokens.getRawValue($_, "base")} * 2);
+    }
+
+    .c-nav__item {
+        position: relative;
+
+        &.is-fetching.is-loading {
+
+            .preloader,
+            .preloader>* {
+                height: calc(20 * #{tokens.getRawValue($_, "base")});
+            }
+        }
+
+        &.c-nav__item--separator {
+
+            .c-nav__item-wrapper {
+                background-color: currentColor;
+            }
+
+            .c-nav__link .c-nav__text {
+                color: var(--#{$_}--item-background-color);
+            }
+        }
+    }
+
+    .c-icon--expand-more {
+        transition: transform 200ms;
+    }
+
+    [data-component="button"].#{$_}__toggle {
+        --inherit-active: transparent;
+        --inherit-hover: transparent;
+    }
+
+    .c-nav__item.is-open>.c-nav__item-wrapper .c-icon--expand-more {
+        transform: rotate(180deg);
+    }
+
+    // Horizontal
+
+    &.c-nav--horizontal {
+        flex-direction: row;
+
+        // Dropdowns are separate surfaces. Their color scheme is selected on
+        // the top-level Nav and then inherited by every child Nav.
+
+        &.c-nav--depth-1 {
+            --#{$_}--popover-background: var(--#{$_}--color--surface, var(--#{$_}--color--surface-default, var(--color--surface)));
+            --#{$_}--popover-color: var(--#{$_}--color--surface-contrast, var(--#{$_}--color--surface-contrast-default, var(--color--surface-contrast)));
+            --#{$_}--popover-background-hover: var(--#{$_}--color--surface-alt, var(--#{$_}--color--surface-alt-default, var(--color--surface-alt)));
+            --#{$_}--popover-border: var(--#{$_}--color--surface-border, var(--#{$_}--color--surface-border-default, var(--color--surface-border)));
+
+            &.c-nav--popover-primary {
+                --#{$_}--color--surface: var(--color--primary);
+                --#{$_}--color--surface-contrast: var(--color--primary-contrast);
+                --#{$_}--color--surface-alt: var(--color--primary-alt);
+                --#{$_}--color--surface-border: var(--color--primary-border);
+            }
+
+            &.c-nav--popover-secondary {
+                --#{$_}--color--surface: var(--color--secondary);
+                --#{$_}--color--surface-contrast: var(--color--secondary-contrast);
+                --#{$_}--color--surface-alt: var(--color--secondary-alt);
+                --#{$_}--color--surface-border: var(--color--secondary-border);
+            }
+
+            &.c-nav--popover-background {
+                --#{$_}--color--surface: var(--color--background);
+                --#{$_}--color--surface-contrast: var(--color--background-contrast);
+                --#{$_}--color--surface-alt: var(--color--background-alt);
+                --#{$_}--color--surface-border: var(--color--background-border);
+            }
+        }
+
+        .c-nav__item {
+            position: relative;
+        }
+
+        .c-nav.c-nav--vertical .c-nav__item .c-nav__link:hover:after {
+            left: calc(#{tokens.getRawValue($_, "base")} * 2);
+        }
+
+        &.c-nav--depth-1 {
+            gap: calc(#{tokens.getRawValue($_, "base")} * 2);
+        }
+
+        .c-nav__item--depth-1>.c-nav__item-wrapper {
+            white-space: nowrap;
+        }
+
+        .c-nav__item--tiles {
+            flex: 1 1 0;
+            min-width: 0;
+
+            >.c-nav__item-wrapper>.c-nav__link {
+                width: 100%;
+            }
+        }
+
+        >.c-nav__item.is-current>.c-nav__item-wrapper .c-nav__link:not(:has([data-component="icon"])):after {
+            // Only for links without icons
+            display: block;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+
+            >.c-nav__item>.c-nav__item-wrapper:hover .c-nav__link:not(:has([data-component="icon"])):after {
+                display: block;
+            }
+        }
+
+        .c-nav__link:not(:has([data-component="icon"])):after {
+            // Only for links without icons
+            content: "";
+            position: absolute;
+            border-bottom: 3px solid currentColor;
+            left: 0;
+            width: 0;
+            display: none;
+            animation: c-nav-hover-bounce var(--duration-180) var(--ease-out) both;
+            transform: translateY(0.75em);
+        }
+
+        .c-nav.c-nav--child {
+            --inherit-color-background: var(--#{$_}--popover-background);
+            --inherit-color-contrast: var(--#{$_}--popover-color);
+            --inherit-color-background-hover: var(--#{$_}--popover-background-hover);
+            --inherit-color-border: var(--#{$_}--popover-border);
+            --#{$_}--item-background-color: var(--#{$_}--popover-background);
+            --#{$_}--item-background-color-hover: var(--#{$_}--popover-background-hover);
+            --#{$_}--item-border-color: var(--#{$_}--popover-border);
+            background: var(--#{$_}--item-background-color);
+            color: var(--inherit-color-contrast);
+            min-width: calc(#{tokens.getRawValue($_, "base")} * 28);
+            border-radius: tokens.getCalculatedValue($_, "border-radius");
+            corner-shape: tokens.getRawValue($_, "corner-shape");
+            filter: var(--#{$_}--shadow);
+
+            >.c-nav__item:first-child>.c-nav__item-wrapper {
+                border-start-start-radius: tokens.getCalculatedValue($_, "border-radius");
+                border-start-end-radius: tokens.getCalculatedValue($_, "border-radius");
+                corner-shape: tokens.getRawValue($_, "corner-shape");
+            }
+
+            >.c-nav__item:last-child>.c-nav__item-wrapper {
+                border-end-start-radius: tokens.getCalculatedValue($_, "border-radius");
+                border-end-end-radius: tokens.getCalculatedValue($_, "border-radius");
+                corner-shape: tokens.getRawValue($_, "corner-shape");
+            }
+        }
+    }
+
+    // Vertical
+
+    &.c-nav--vertical {
+        flex-direction: column;
+
+        .c-nav__item:not(.is-open)>.c-nav,
+        .c-nav__item:not(.is-open)>.c-nav__child-container {
+            display: none;
+        }
+
+        .c-nav.c-nav--vertical {
+            background-color: var(--#{$_}--background-expanded-color);
+        }
+
+        .c-nav__link {
+            padding: var(--#{$_}--vertical-link-padding);
+        }
+
+        .c-nav__item.c-nav__item--button .c-nav__item-wrapper {
+            padding: var(--#{$_}--vertical-button-padding);
+
+            [data-component="button"] {
+                width: 100%;
+            }
+        }
+
+        &.c-nav--bordered:not(.c-nav.c-nav__extended-child-menu) {
+
+            .c-nav__item+.c-nav__item,
+            .c-nav__child-container>.c-nav.c-nav--child {
+                border-top: 1px solid var(--#{$_}--item-border-color);
+            }
+        }
+
+        &.c-nav--indent-sublevels {
+            @for $i from 1 through 5 {
+                li.has-children[data-depth="#{$i}"]>.c-nav__child-container>ul>li>.c-nav__item-wrapper {
+                    padding-left: calc(var(--base, 8px) * (2 * $i));
+                }
+            }
+        }
+
+        // Drawer
+
+        &.c-nav--drawer {
+
+            &.c-nav--bordered {
+                border-bottom: 1px solid var(--#{$_}--item-border-color);
+
+                .c-nav {
+                    border-top: 1px solid var(--#{$_}--item-border-color);
+                }
+            }
+        }
+
+        &.c-nav--bordered.c-nav--bordered-top-level {
+            border-bottom: none;
+
+            .c-nav {
+                border-top: none;
+            }
+
+            & .c-nav__item+.c-nav__item {
+                border-top: none;
+            }
+
+            &>.c-nav__item {
+                border-bottom: 1px solid var(--#{$_}--item-border-color);
+            }
+        }
+
+        .c-nav__item:not(.c-nav__item--tiles) .c-nav__link {
+            gap: calc(#{tokens.getRawValue($_, "base")} * 3);
+        }
+
+    }
+}
+
+.c-nav__item.is-current>.c-nav__link,
+.c-nav__item.is-current>.c-nav__item-wrapper>.c-nav__link {
+    // Use the surface's link color, like the other links in the nav, instead of
+    // inheriting the text color of an ancestor that may sit on another surface.
+    color: var(--inherit-link-color, inherit);
+    font-weight: var(--font-weight-bold, 700);
+    font-family: var(--font-family-bold);
+}
+
+.c-nav__item.is-current>.c-nav__link,
+.c-nav__item.is-current>.c-button {
+    background-color: var(--#{$_}--item-background-color);
+}
+
+.c-nav.c-nav.c-nav--horizontal {
+    font-size: var(--#{$_}--font-size);
+
+    .c-nav__item {
+
+        .c-nav__text,
+        .c-nav__icon,
+        .c-nav__toggle,
+        .c-nav__button.c-button__basic .c-button__label,
+        .c-nav__button.c-button__outlined .c-button__label {
+            color: inherit;
+        }
+
+    }
+}
+
+/* Extended Dropdown */
+
+.c-nav.c-nav--extended-dropdown {
+
+    // Change preloader styles
+
+    .c-nav.preloader>li {
+        position: relative;
+    }
+
+    .c-nav__item.has-fetched>.c-nav__child-container>.preloader {
+        display: none;
+    }
+
+    .c-nav .c-nav__item:not(.is-open)>.c-nav {
+        display: grid;
+        overflow: hidden;
+    }
+
+    .c-nav__item {
+        position: static;
+    }
+
+    /* Removing animation */
+
+    .c-nav.c-nav--child {
+        animation: none;
+        position: relative;
+        filter: unset;
+        transform: unset;
+    }
+
+    /* Opening subitems animation */
+
+    .c-nav.c-nav__extended-child-menu .c-nav__item.is-open>.c-nav__child-container {
+        grid-template-rows: 1fr;
+    }
+
+    .c-nav.c-nav__extended-child-menu .c-nav__item>.c-nav__child-container {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows var(--duration-180) var(--ease-out);
+
+        &>* {
+            overflow: hidden;
+            min-height: 0;
+        }
+    }
+
+    /* Opening main items animation */
+
+    .c-nav__item.is-open .c-nav__extended-dropdown-container {
+        transform: scaleY(1);
+    }
+
+    /* Container */
+
+    .c-nav__extended-dropdown-container {
+        --inherit-color-background: var(--#{$_}--popover-background);
+        --inherit-color-contrast: var(--#{$_}--popover-color);
+        --inherit-color-background-hover: var(--#{$_}--popover-background-hover);
+        --inherit-color-border: var(--#{$_}--popover-border);
+        --#{$_}--item-background-color: var(--#{$_}--popover-background);
+        --#{$_}--item-background-color-hover: var(--#{$_}--popover-background-hover);
+        --#{$_}--item-border-color: var(--#{$_}--popover-border);
+        transform-origin: top;
+        transform: scaleY(0);
+        transition: transform var(--duration-180) var(--ease-out);
+        display: flex;
+        flex-direction: row;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        z-index: 5;
+        background-color: var(--#{$_}--item-background-color);
+        filter: var(--#{$_}--shadow);
+        justify-content: center;
+    }
+
+    .c-nav__extended-dropdown-content-area {
+        position: relative;
+        padding: calc(#{tokens.getRawValue($_, "base")} * 4) 0;
+        width: 100%;
+        display: flex;
+        gap: calc(#{tokens.getRawValue($_, "base")} * 8);
+        overflow-x: hidden;
+    }
+
+    .c-nav__extended-content {
+        display: flex;
+        flex-direction: row;
+        position: relative;
+        color: var(--inherit-color-contrast);
+
+        >.c-nav__child-container>.c-nav.c-nav--child {
+            background-color: transparent;
+        }
+
+        // Links in an extended panel are navigation content, not independently
+        // colored Link components. They inherit the panel's popover contrast.
+
+        .c-nav__link {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        // Only affect the "main subitems"
+
+        &>.c-nav__child-container>ul>li {
+            padding-left: calc(#{tokens.getRawValue($_, "base")} * 4);
+            padding-right: calc(#{tokens.getRawValue($_, "base")} * 4);
+        }
+
+        // Only affect the "main subitems"
+
+        &>.c-nav__child-container>ul>li {
+            padding-left: calc(#{tokens.getRawValue($_, "base")} * 4);
+            padding-right: calc(#{tokens.getRawValue($_, "base")} * 4);
+        }
+
+        &>.c-nav__child-container>ul.preloader {
+            margin-left: calc(#{tokens.getRawValue($_, "base")} * 4);
+            margin-right: calc(#{tokens.getRawValue($_, "base")} * 4);
+        }
+    }
+
+    /* Setting parent title styles */
+
+    .c-nav__extended-content h2:first-child.c-nav__extended-dropdown-title {
+        --inherit-font-size: #{tokens.getRawValue($_, "font-size-300")};
+        white-space: nowrap;
+        margin-top: calc(#{tokens.getRawValue($_, "base")} * .5);
+        color: inherit;
+    }
+
+    .c-nav.preloader>li {
+        width: calc(#{tokens.getRawValue($_, "base")} * 32);
+    }
+
+    /* Direct subitems (to main item) styles */
+
+    &>li ul.c-nav__extended-child-menu {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(4, max-content) 1fr;
+        gap: 0 1px;
+        background-color: transparent;
+
+        ul.c-nav.c-nav--child {
+            background-color: transparent;
+
+            &:after {
+                content: none;
+                display: none;
+            }
+        }
+
+        &>li {
+            width: calc(#{tokens.getRawValue($_, "base")} * 40);
+            background-color: transparent;
+        }
+
+        &>li>.c-nav__item-wrapper .c-nav__text {
+            font-weight: bold;
+        }
+    }
+}
+
+/* Vertical Navigation */
+
+.c-nav.c-nav.c-nav--vertical {
+    font-size: var(--#{$_}--font-size);
+
+    .c-nav.c-nav--vertical {
+        background-color: var(--#{$_}--background-expanded-color);
+    }
+
+    &:not(.c-nav--bordered) {
+
+        .c-nav.c-nav--child.c-nav--depth-2 {
+            border-radius: tokens.getCalculatedValue($_, "border-radius");
+            corner-shape: tokens.getRawValue($_, "corner-shape");
+            overflow: hidden;
+        }
+    }
+
+    .c-nav__item {
+
+        .c-nav__text,
+        .c-nav__icon,
+        .c-nav__toggle {
+            color: inherit;
+        }
+
+        &.c-nav__item--separator .c-nav__text {
+            color: var(--#{$_}--item-background-color);
+        }
+    }
+
+    .c-nav__item>.c-nav__item-wrapper:hover,
+    .c-nav__item.is-active>.c-nav__item-wrapper {
+        background-color: var(--#{$_}--item-background-color-hover);
+
+        .c-nav__text,
+        .c-nav__icon,
+        .c-nav__toggle {
+            color: inherit;
+        }
+    }
+}
+
+// The extended dropdown is one continuous popover surface. Its child rows
+// preserve keyboard focus indicators, but never gain a separate fill.
+
+.c-nav.c-nav.c-nav--vertical.c-nav__extended-child-menu {
+
+    .c-nav__item>.c-nav__item-wrapper:hover,
+    .c-nav__item>.c-nav__item-wrapper:focus,
+    .c-nav__item>.c-nav__item-wrapper:focus-within,
+    .c-nav__item.is-active>.c-nav__item-wrapper {
+        background-color: transparent;
+    }
+}
+
+// Active state animation
+@keyframes c-nav-hover-bounce {
+
+    0% {
+        width: 0;
+    }
+
+    50% {
+        width: 30%;
+    }
+
+    100% {
+        width: 25%;
+    }
+}
+
+@keyframes blink {
+
+    0% {}
+
+    25% {
+        @include focus.focus();
+    }
+
+    75% {
+        @include focus.focus();
+    }
+
+    100% {}
+}

@@ -1,0 +1,41 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-logotypegrid";
+
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    display: flex;
+    gap: tokens.getCalculatedValue($_, "base", 6) tokens.getCalculatedValue($_, "base", 14);
+    flex-wrap: wrap;
+
+    &--slider {
+        display: block;
+    }
+
+    .#{$_}__slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .#{$_}__slide .c-slider__item__container {
+        width: 100%;
+        text-align: center;
+    }
+
+    .#{$_}__item {
+        display: inline-block;
+        margin: auto;
+    }
+
+    .#{$_}__logo {
+        height: tokens.getCalculatedValue($_, "base", 10);
+        max-width: min(210px, 100%);
+    }
+
+    .#{$_}__logo .c-logotype__image {
+        max-width: 100%;
+        object-fit: contain;
+    }
+}

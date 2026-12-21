@@ -1,0 +1,20 @@
+{
+    "$schema": "../../utility-schema.json",
+    "apiVersion": 1,
+    "name": "Overflow",
+    "slug": "overflow",
+    "entries": {
+        "overflow": {
+            "description": {
+                "overflow": "Sets how to handle overflow"
+            },
+            "modifiers": {
+                "overflow": "hidden, auto, visible, scroll"
+            },
+            "responsive": true,
+            "format": "u-overflow--{overflow}",
+            "examples": ["overflow-modes"]
+        }
+    },
+    "icon": "unfold_more"
+}

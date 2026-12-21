@@ -1,0 +1,7 @@
+@use "../mixin/tokens";
+
+strong,
+b {
+    font-weight: tokens.getRawValue("", "font-weight-bold");
+    font-family: tokens.getRawValue("", "font-family-bold");
+}

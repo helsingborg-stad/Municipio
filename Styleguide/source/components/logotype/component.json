@@ -1,0 +1,39 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Logotype",
+	"slug": "logotype",
+	"tokens": [],
+	"componentSettings": [
+		{
+			"id": "appearance",
+			"label": "Appearance",
+			"description": "Visual rendering options for logotype masking.",
+			"settings": [
+				{
+					"variable": "--mask-enabled",
+					"label": "Masking",
+					"description": "Enables or disables logotype masking.",
+					"type": "select",
+					"default": "0",
+					"options": [
+						{
+							"value": "0",
+							"label": "Off"
+						},
+						{
+							"value": "1",
+							"label": "On"
+						}
+					]
+				}
+			]
+		}
+	],
+	"description": "The Logotype component provides a reusable pattern for logotype in the interface.",
+	"tags": ["logotype", "component"],
+	"similarComponents": ["logotypegrid", "footer"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "copyright"
+}

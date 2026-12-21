@@ -1,0 +1,62 @@
+{
+    "full-width":{
+        "heading": "Full Width Section",
+        "text": "This layout gives you the ability to put the main content to the left"
+    },
+    "full-width-card":{
+        "heading": "Full Width Section - Width Cards",
+        "text": "Full width content with sub components in slot."
+    },
+    "split":{
+        "heading": "Split Section",
+        "text": "This layout gives you the ability to put the main content to the left"
+    },
+    "reversed":{
+        "heading": "Reversed Split Section",
+        "text": "This layout gives you the ability to put the main content to the left"
+    },
+    "featured":{
+        "heading": "Featured Section",
+        "text": "This layout gives you the ability to put the main content to the left"
+    },
+    "stacked":{
+        "heading": "Stacked Split Section",
+        "text": "Demonstrates how a stacked array of sections look like."
+    },
+    "card": {
+        "heading": "Card Section",
+        "text": "This is a card that adapts to the width of the viewport."
+    },
+    "with-buttons": {
+        "heading": "Segment with Call-to-Action Buttons",
+        "text": "Demonstrates rendering a full-width segment with two call-to-action buttons placed beneath the content."
+    },
+    "with-meta": {
+        "heading": "Segment with Date, Meta and Tags",
+        "text": "Shows a split segment using date, meta label, and tags for article or event-style layouts."
+    },
+    "with-icon": {
+        "heading": "Segment with Icon",
+        "text": "Demonstrates the icon and iconBackgroundColor parameters displayed in a featured layout segment."
+    },
+    "text-large": {
+        "heading": "Large Text Segment",
+        "text": "Shows the textSize large variant which increases the content font size on medium and larger screens."
+    },
+    "no-padding": {
+        "heading": "Segment Without Padding",
+        "text": "Shows paddingTop and paddingBottom set to false, removing vertical spacing from a split segment."
+    },
+    "stretch": {
+        "heading": "Stretched Segment",
+        "text": "Demonstrates the stretch parameter which bleeds the segment to full viewport width, breaking out of its surrounding container."
+    },
+    "tall-content": {
+        "heading": "Split Section With Tall Content",
+        "text": "Demonstrates a split segment where the content column becomes taller than the image, causing the image to stretch to full height."
+    },
+    "compressed": {
+        "heading": "Compressed Card Section",
+        "text": "Cards with --c-segment--compressed: 1 in a container named compressed-list become compact rows when the container is narrower than sm (576px). Here the list is 375px wide."
+    }
+}

@@ -1,0 +1,25 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-progressbar";
+
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    height: tokens.getCalculatedValue($_, "base", 1.5);
+    width: 100%;
+    background-color: tokens.getRawValue($_, "color--background-border");
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+
+    .#{$_}__value {
+        height: 100%;
+        background-color: tokens.getRawValue($_, "color--success");
+        border-radius: inherit;
+    }
+
+    &.#{$_}--cancelled {
+        .#{$_}__value {
+            background-color: tokens.getRawValue($_, "color--background-contrast-muted");
+        }
+    }
+}

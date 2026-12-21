@@ -1,0 +1,238 @@
+@use "sass:list";
+@use "sass:meta";
+@use "sass:string";
+
+/// Strips a trailing "-*" wildcard from a prefix.
+/// "u-border-*" → "u-border", "c-notice" → "c-notice"
+@function _clean-prefix($prefix) {
+    @if string.slice($prefix, -1)=="*" {
+        @return string.slice($prefix, 1, -2);
+    }
+
+    @return $prefix;
+}
+
+/// Returns true when the prefix ends with "*".
+@function _is-wildcard($prefix) {
+    @return string.slice($prefix, -1)=="*";
+}
+
+/// Normalizes global token names to current naming conventions.
+/// Keeps existing names unchanged except for legacy color-* aliases.
+@function _normalize-global-token($token) {
+    @if meta.type-of($token) !="string" {
+        @return $token;
+    }
+
+    @if string.index($token, "color-")==1 and string.index($token, "color--") !=1 {
+        @return "color--#{string.slice($token, 7)}";
+    }
+
+    @return $token;
+}
+
+/// Normalizes inherit hook names to the `--inherit-*` convention.
+///
+/// Accepts either a fully qualified custom property name or a bare suffix.
+/// "--inherit-color-background" stays unchanged, while
+/// "color-background" becomes "--inherit-color-background".
+@function _normalize-inherit-variable($inheritVariable) {
+    @if meta.type-of($inheritVariable) !="string" {
+        @return $inheritVariable;
+    }
+
+    @if string.index($inheritVariable, "--")==1 {
+        @return $inheritVariable;
+    }
+
+    @return "--inherit-#{$inheritVariable}";
+}
+
+/// Maps common surface color tokens to their inheritance hooks.
+@function _get-default-inherit-variable($token) {
+    $token: _normalize-global-token($token);
+
+    @if $token =="color--surface" {
+        @return "color-background";
+    }
+
+    @if $token =="color--surface-alt" {
+        @return "color-background-hover";
+    }
+
+    @if $token =="color--surface-border" {
+        @return "color-border";
+    }
+
+    @if $token =="color--surface-contrast" {
+        @return "color-contrast";
+    }
+
+    @if $token =="color--surface-contrast-muted" {
+        @return "color-contrast-muted";
+    }
+
+    @return null;
+}
+
+/// Creates component tokens that fall back to global tokens.
+///
+/// @param {String} $prefix - Component prefix (e.g., "c-notice"), also used as selector.
+///   A trailing "-*" wildcard (e.g., "u-border-*") emits an attribute selector
+///   so every class that contains the prefix receives the tokens.
+/// @param {List} $tokens - Token names to register
+/// @param {Bool} $emitDefaultTokenVariables [false] - When true, writes
+///   `-default` token variables instead of the main component variable names.
+///   Use this when a component needs instance overrides to outrank inherited
+///   values.
+@mixin create($prefix, $tokens, $emitDefaultTokenVariables: false) {
+    $p: _clean-prefix($prefix);
+
+    // Wildcard prefix → attribute selector; otherwise plain class selector
+    $selector: ".#{$p}";
+
+    @if _is-wildcard($prefix) {
+        $selector: '[class*="#{$p}"]';
+    }
+
+    // #{$selector} {
+
+    :root {
+        @each $token in $tokens {
+            @if $emitDefaultTokenVariables {
+                --#{$p}--#{$token}-default: var(--#{_normalize-global-token($token)});
+            }
+
+            @else {
+                --#{$p}--#{$token}: var(--#{_normalize-global-token($token)});
+            }
+        }
+    }
+}
+
+/// Returns the default token reference for a component token.
+///
+/// Components using `create(..., $emitDefaultTokenVariables: true)` read from the `-default` variable,
+/// while legacy components still fall back to the global token.
+///
+/// @param {String} $prefix - Component prefix
+/// @param {String} $token - Token name
+@function getDefaultRawValue($prefix, $token) {
+    $p: _clean-prefix($prefix);
+
+    @if($p =="") {
+        @return var(--#{_normalize-global-token($token)});
+    }
+
+    @return var(--#{$p}--#{$token}-default, var(--#{_normalize-global-token($token)}));
+}
+
+/// Returns a raw token reference.
+///
+/// Without an inherit variable this keeps the legacy behavior and returns the
+/// direct component token reference. When an inherit variable is provided,
+/// explicit overrides win over inherit hooks, and inherit hooks win over token
+/// defaults.
+///
+/// @param {String} $prefix - Component prefix
+/// @param {String} $token - Token name
+/// @param {String|null} $inheritVariable - Optional inherit hook name,
+///   either as a bare suffix or a full custom property name.
+@function getRawValue($prefix, $token, $inheritVariable: null) {
+    $p: _clean-prefix($prefix);
+
+    @if $inheritVariable ==null {
+        $inheritVariable: _get-default-inherit-variable($token);
+
+        @if $inheritVariable !=null {
+            @return getRawValue($prefix, $token, $inheritVariable);
+        }
+
+        @if($p =="") {
+            @return var(--#{_normalize-global-token($token)});
+        }
+
+        @return var(--#{$p}--#{$token}, var(--#{_normalize-global-token($token)}));
+    }
+
+    $inheritVariable: _normalize-inherit-variable($inheritVariable);
+    $defaultValue: getDefaultRawValue($prefix, $token);
+    $defaultValue: var(#{$inheritVariable}, #{$defaultValue});
+
+    @if($p =="") {
+        @return $defaultValue;
+    }
+
+    @return var(--#{$p}--#{$token}, #{$defaultValue});
+}
+
+/// Returns a derived component alias value with explicit override precedence.
+///
+/// This is intended for derived component variables such as
+/// `--c-typography--h2-font-size`, where the runtime value should resolve as
+/// explicit component override -> inherit hook -> alias default variable.
+///
+/// @param {String} $prefix - Component prefix
+/// @param {String} $variable - Alias variable name without the component prefix
+/// @param {String|null} $inheritVariable - Optional inherit hook name,
+///   either as a bare suffix or a full custom property name.
+/// @param {String|null} $defaultVariable - Optional default alias variable name.
+///   When omitted, `{variable}-default` is used.
+@function getDerivedAliasValue($prefix, $variable, $inheritVariable: null, $defaultVariable: null) {
+    $p: _clean-prefix($prefix);
+
+    @if($p !="") {
+        $p: "--#{$p}";
+    }
+
+    @if $defaultVariable ==null {
+        $defaultVariable: "#{$variable}-default";
+    }
+
+    $defaultValue: var(#{$p}--#{$defaultVariable});
+
+    @if $inheritVariable !=null {
+        $inheritVariable: _normalize-inherit-variable($inheritVariable);
+        $defaultValue: var(#{$inheritVariable}, #{$defaultValue});
+    }
+
+    @return var(#{$p}--#{$variable}, #{$defaultValue});
+}
+
+/// Returns a calculated token value: calc(var(--{prefix}--{token}) * var(--base) * {multiplier}).
+///
+/// @param {String} $prefix - Component prefix
+/// @param {String} $token - Token name
+/// @param {Number|String} $multiplier [1] - Scale multiplier, or an inherit
+///   variable when passed as a `--inherit-*` string.
+/// @param {String|null} $inheritVariable - Optional inherit hook name when both
+///   a multiplier and inherit hook are needed.
+@function getCalculatedValue($prefix, $token, $multiplier: 1, $inheritVariable: null) {
+    $p: _clean-prefix($prefix);
+
+    @if meta.type-of($multiplier)=="string" and $inheritVariable ==null {
+        $inheritVariable: $multiplier;
+        $multiplier: 1;
+    }
+
+    @if $inheritVariable !=null {
+        $inheritVariable: _normalize-inherit-variable($inheritVariable);
+    }
+
+    @if($p !="") {
+        $p: "--#{$p}";
+    }
+
+    //If token is shadow, construct the drop-shadow value using the color and amount tokens
+    @if $token =="shadow" {
+        @return drop-shadow(0 calc((var(--base) * 0.5) * (#{getRawValue($prefix, "shadow-amount", $inheritVariable)})) calc((#{getRawValue($prefix, "shadow-amount", $inheritVariable)}) * var(--base) * #{$multiplier}) #{getRawValue($prefix, "shadow-color", $inheritVariable)});
+    }
+
+    // If base is used as a token, return it directly without multiply with base to avoid circular reference
+    @if $token =="base" {
+        @return calc((#{getRawValue($prefix, $token, $inheritVariable)}) * #{$multiplier});
+    }
+
+    // Default behavior: return scaled token value, pixel from int
+    @return calc((#{getRawValue($prefix, $token, $inheritVariable)}) * var(--base) * #{$multiplier});
+}

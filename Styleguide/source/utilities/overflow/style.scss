@@ -1,0 +1,15 @@
+@use "sass:map";
+@use "../setting/var_properties";
+@use "../../sass/mixin/build-utility";
+
+$modifiers: ();
+@each $modifier in var_properties.$overflows {
+    $modifiers: map.merge($modifiers, ($modifier: ("overflow": #{$modifier})))
+}
+
+$overflow-utils:(
+    "name": "overflow",
+    "modifiers": $modifiers
+);
+
+@include build-utility.build-utilities($overflow-utils)

@@ -1,0 +1,539 @@
+@use "../../sass/mixin/mq";
+@use "../../sass/mixin/focus";
+@use "../../sass/mixin/tokens";
+
+/* Inheritance properties */
+@property --inherit-color-background {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-contrast {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-background-hover {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-border {
+    syntax: "*";
+    inherits: true;
+}
+
+/* Component name */
+$_: "c-field";
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+
+$fields: "input, input[type=" color"], input[type=" text"], input[type=" search"], input[type=" tel"], input[type=" time"], input[type=" date"], input[type=" datetime-local"], input[type=" url"], input[type=" week"], input[type=" month"], input[type=" number"], input[type=" password"], input[type=" email"], [data-js-select-action-overlay]";
+
+/* Component */
+.#{$_} {
+    --#{$_}--border-color: var(--inherit-color-border, #{tokens.getRawValue($_, "color--surface-border")});
+    --#{$_}--border: #{tokens.getCalculatedValue($_, "border-width", 1)} solid var(--#{$_}--border-color);
+    --#{$_}--background-color-default: #{tokens.getRawValue($_, "color--surface")};
+    --#{$_}--background-color: var(--inherit-color-background, var(--#{$_}--background-color-default));
+    --#{$_}--background-color-hover: var(--inherit-color-background-hover, #{tokens.getRawValue($_, "color--surface-alt")});
+    --#{$_}--contrast-color: var(--inherit-color-contrast, #{tokens.getRawValue($_, "color--surface-contrast")});
+    --#{$_}--accent-color: var(--inherit-color-contrast, #{tokens.getRawValue($_, "color--primary")});
+    --#{$_}--height-sm: #{tokens.getCalculatedValue($_, "base", 4.5)};
+    --#{$_}--height: #{tokens.getCalculatedValue($_, "base", 6)};
+    --#{$_}--height-lg: #{tokens.getCalculatedValue($_, "base", 8)};
+    --#{$_}--shadow: #{tokens.getCalculatedValue($_, "shadow", 1)};
+    --#{$_}--shadow-hover: #{tokens.getCalculatedValue($_, "shadow", 1.5)};
+    --#{$_}--height-computed: calc(var(--#{$_}--height) - #{tokens.getCalculatedValue($_, "border-width", 2)});
+    --#{$_}--height-sm-computed: calc(var(--#{$_}--height-sm) - #{tokens.getCalculatedValue($_, "border-width", 2)});
+    --#{$_}--height-lg-computed: calc(var(--#{$_}--height-lg) - #{tokens.getCalculatedValue($_, "border-width", 2)});
+
+    flex: 1;
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+
+    .#{$_}__label,
+    .#{$_}__helper {
+        display: block;
+        width: 100%;
+    }
+
+    .#{$_}__label {
+        color: var(--#{$_}--contrast-color);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: tokens.getCalculatedValue($_, "space", 0.5);
+        letter-spacing: 0.05rem;
+    }
+
+    .#{$_}__description {
+        font-size: 0.75rem;
+        color: var(--#{$_}--contrast-color);
+        margin-top: 0;
+    }
+
+    .#{$_}__helper {
+        font-family: var(--font-family-base);
+        font-size: var(--font-size-caption, 0.875rem);
+        color: var(--#{$_}--contrast-color);
+        margin-top: tokens.getCalculatedValue($_, "space", 0.5);
+        margin-left: tokens.getCalculatedValue($_, "space", 0.25);
+    }
+
+    #{$fields},
+    textarea {
+        appearance: none;
+        flex: 1;
+        border: 0;
+        background: none;
+        height: var(--#{$_}--height-computed);
+        padding: tokens.getCalculatedValue($_, "space", 2);
+        outline: 0;
+        margin: 0;
+        color: var(--#{$_}--contrast-color);
+
+        &::placeholder {
+            color: color-mix(in srgb, var(--#{$_}--contrast-color) 70%, transparent);
+            opacity: 1;
+        }
+    }
+
+    .#{$_}__inner {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        width: 100%;
+        min-width: calc(tokens.getCalculatedValue($_, "base", 10));
+        font-size: 0.95rem;
+        line-height: calc(var(--base) * 2);
+        border: var(--#{$_}--border);
+        background: var(--#{$_}--background-color);
+        color: var(--#{$_}--contrast-color);
+        border-radius: inherit;
+        corner-shape: inherit;
+
+        &:focus-within {
+            @include focus.focus-remove-default();
+            @include focus.focus();
+        }
+
+        input {
+            border-radius: tokens.getCalculatedValue($_, "border-radius");
+            corner-shape: tokens.getRawValue($_, "corner-shape");
+
+            &[type="date"],
+            &[type="time"],
+            &[type="datetime-local"],
+            &[type="month"],
+            &[type="week"] {
+                background-image: none;
+
+                // iOS centers the value; align it like the other fields.
+
+                &::-webkit-date-and-time-value {
+                    text-align: start;
+                }
+
+                &::-webkit-calendar-picker-indicator {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+                    margin: 0;
+                    padding: 0;
+                    pointer-events: none;
+                    appearance: none;
+                    -webkit-appearance: none;
+                }
+            }
+
+            &[type="search"]::-webkit-search-cancel-button {
+                appearance: none;
+                -webkit-appearance: none;
+                width: 0;
+                height: 0;
+                margin: 0;
+            }
+
+            &[list] {
+                cursor: text;
+                padding-right: tokens.getCalculatedValue($_, "base", 7);
+
+                &::-webkit-calendar-picker-indicator {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+                    cursor: text;
+                    pointer-events: none;
+                }
+            }
+        }
+
+        &.#{$_}__inner--datalist,
+        &:has(input[list]) {
+
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                height: 100%;
+                width: calc(tokens.getCalculatedValue($_, "base", 5));
+                border-left: tokens.getCalculatedValue($_, "border-width", 1) solid var(--#{$_}--border-color);
+                background-image: linear-gradient(to bottom,
+                color-mix(in srgb, var(--#{$_}--border-color) 14%, var(--#{$_}--background-color)),
+                color-mix(in srgb, var(--#{$_}--border-color) 8%, var(--#{$_}--background-color)));
+                border-top-right-radius: tokens.getCalculatedValue($_, "border-radius");
+                border-bottom-right-radius: tokens.getCalculatedValue($_, "border-radius");
+                pointer-events: none;
+            }
+
+            &:after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: calc(tokens.getCalculatedValue($_, "base", 2));
+                width: 0.55em;
+                height: 0.55em;
+                border-right: 2px solid var(--#{$_}--accent-color);
+                border-bottom: 2px solid var(--#{$_}--accent-color);
+                transform: translateY(-65%) rotate(45deg);
+                opacity: 1;
+                pointer-events: none;
+            }
+        }
+
+        .#{$_}__icon,
+        .#{$_}__prefix,
+        .#{$_}__suffix {
+            color: var(--#{$_}--contrast-color);
+        }
+
+        .#{$_}__icon,
+        .#{$_}__prefix {
+            padding-left: tokens.getCalculatedValue($_, "space", 2);
+        }
+
+        .#{$_}__suffix {
+            padding-right: tokens.getCalculatedValue($_, "space", 2);
+        }
+
+        .#{$_}__error-icon {
+            color: tokens.getRawValue($_, "color--danger");
+            display: none;
+        }
+
+        .#{$_}__success-icon {
+            color: tokens.getRawValue($_, "color--success");
+            display: none;
+        }
+
+        &.#{$_}__inner--textarea .#{$_}__error-icon,
+        &.#{$_}__inner--textarea .#{$_}__success-icon {
+            position: absolute;
+            padding: 0;
+            right: tokens.getCalculatedValue($_, "space", 2);
+            bottom: tokens.getCalculatedValue($_, "space", 2);
+        }
+
+        &--search {
+
+            #input_search-form__field,
+            #input_search-form--field,
+            #input_header-search-form__field,
+            #input_hero-search-form__field,
+            #input_mobile-search-form__field {
+                box-shadow: none;
+            }
+        }
+
+        &--number,
+        &--email,
+        &--text,
+        &--url,
+        &--time,
+        &--date {
+
+            input:focus {
+                box-shadow: none;
+            }
+        }
+    }
+
+    &.#{$_}--hidden {
+        .#{$_}__inner {
+            border: unset;
+        }
+    }
+
+    textarea {
+        min-height: var(--#{$_}--height);
+        height: initial;
+        max-width: 100%;
+
+        &:focus-visible {
+            box-shadow: none;
+        }
+    }
+
+    /* Borderless */
+    &.#{$_}--borderless {
+        .#{$_}__inner {
+            border-width: 0;
+            border-color: transparent;
+        }
+    }
+
+    /* Shadow */
+    &.#{$_}--shadow {
+        transition: filter 100ms ease-in-out;
+        filter: var(--#{$_}--shadow);
+    }
+
+    &.#{$_}--shadow:hover {
+        filter: var(--#{$_}--shadow-hover);
+    }
+
+    /* Customizer modifiers */
+    &.#{$_}--rounded {
+
+        .#{$_}__inner,
+        .#{$_}__inner input {
+            border-radius: calc(tokens.getCalculatedValue($_, "base", 3));
+            border: none;
+
+            input::placeholder {
+                font-weight: 700;
+            }
+        }
+
+        .#{$_}__label {
+            margin-left: calc(tokens.getCalculatedValue($_, "base", 2));
+        }
+
+        &.#{$_}--rounded-border {
+            .#{$_}__inner {
+                border: var(--#{$_}--border);
+            }
+        }
+
+        input:focus+.#{$_}_focus-styler,
+        textarea:focus+.#{$_}_focus-styler {
+            border-radius: calc(tokens.getCalculatedValue($_, "base", 3));
+        }
+    }
+
+    /* Size modifiers */
+    &.#{$_}--sm {
+        font-size: 0.775rem;
+        line-height: calc(tokens.getCalculatedValue($_, "base", 1.5));
+
+        #{$fields} {
+            padding: tokens.getCalculatedValue($_, "space");
+            height: var(--#{$_}--height-sm-computed);
+        }
+
+        &.#{$_}--borderless {
+            #{$fields} {
+                height: var(--#{$_}--height-sm);
+            }
+        }
+
+        textarea {
+            padding: tokens.getCalculatedValue($_, "space");
+            min-height: var(--#{$_}--height-sm-computed);
+        }
+
+        .#{$_}__icon,
+        .#{$_}__prefix {
+            padding-left: tokens.getCalculatedValue($_, "space");
+        }
+
+        .#{$_}__suffix {
+            padding-right: tokens.getCalculatedValue($_, "space");
+        }
+    }
+
+    &.#{$_}--md {
+        #{$fields} {
+            padding: tokens.getCalculatedValue($_, "space", 2);
+            height: var(--#{$_}--height-computed);
+        }
+
+        &.#{$_}--borderless {
+            #{$fields} {
+                height: var(--#{$_}--height);
+            }
+        }
+
+        textarea {
+            padding: tokens.getCalculatedValue($_, "space", 2);
+            min-height: var(--#{$_}--height-computed);
+        }
+
+        .#{$_}__icon,
+        .#{$_}__prefix {
+            padding-left: tokens.getCalculatedValue($_, "space", 2);
+        }
+
+        .#{$_}__suffix {
+            padding-right: tokens.getCalculatedValue($_, "space", 2);
+        }
+    }
+
+    &.#{$_}--lg {
+        font-size: 1rem;
+        line-height: calc(var(--base) * 2);
+
+        #{$fields} {
+            padding: tokens.getCalculatedValue($_, "space", 2.5);
+            height: var(--#{$_}--height-lg-computed);
+        }
+
+        &.#{$_}--borderless {
+            #{$fields} {
+                height: var(--#{$_}--height-lg);
+            }
+        }
+
+        textarea {
+            padding: tokens.getCalculatedValue($_, "space", 2.5);
+            min-height: var(--#{$_}--height-lg);
+        }
+
+        .#{$_}__icon,
+        .#{$_}__prefix {
+            padding-left: tokens.getCalculatedValue($_, "space", 2.5);
+        }
+
+        .#{$_}__suffix {
+            padding-right: tokens.getCalculatedValue($_, "space", 2.5);
+        }
+    }
+
+    &.is-invalid {
+
+        .#{$_}__inner,
+        select,
+        option {
+
+            &,
+            &:focus,
+            &:focus-within,
+            &:active {
+                border-color: tokens.getRawValue($_, "color--danger");
+            }
+
+            .#{$_}__error-icon {
+                display: block;
+            }
+        }
+
+        .#{$_}__helper {
+            color: tokens.getRawValue($_, "color--danger");
+        }
+
+        .#{$_}__inner {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .#{$_}__error {
+            display: block;
+            padding: tokens.getCalculatedValue($_, "space", 0.5) tokens.getCalculatedValue($_, "space", 2);
+            color: tokens.getRawValue($_, "color--danger-contrast");
+            background-color: tokens.getRawValue($_, "color--danger");
+            border-radius: 0 0 #{tokens.getCalculatedValue($_, "border-radius")} #{tokens.getCalculatedValue($_, "border-radius")};
+            corner-shape: tokens.getRawValue($_, "corner-shape");
+        }
+    }
+
+    &.is-valid {
+        .#{$_}__inner {
+
+            &,
+            &:focus,
+            &:active {
+                border-color: tokens.getRawValue($_, "color--success");
+            }
+
+            .#{$_}__success-icon {
+                display: block;
+            }
+        }
+    }
+
+    .#{$_}__error {
+        display: none;
+    }
+
+    &.#{$_}--search-results-enabled {
+        position: relative;
+    }
+
+    .#{$_}__search-results {
+        position: absolute;
+        top: calc(100% + #{tokens.getCalculatedValue($_, "space", 0.5)});
+        left: 0;
+        right: 0;
+        z-index: 4;
+        background-color: var(--#{$_}--background-color);
+        border: var(--#{$_}--border);
+        border-radius: tokens.getCalculatedValue($_, "border-radius");
+        corner-shape: tokens.getRawValue($_, "corner-shape");
+        box-shadow: var(--#{$_}--shadow);
+        max-height: calc(tokens.getCalculatedValue($_, "base", 28));
+        overflow-y: auto;
+    }
+
+    .#{$_}__search-results-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .#{$_}__search-results-item {
+        border-bottom: tokens.getCalculatedValue($_, "border-width", 1) solid var(--#{$_}--border-color);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    .#{$_}__search-results-link {
+        display: block;
+        text-decoration: none;
+        color: var(--#{$_}--contrast-color);
+        padding: tokens.getCalculatedValue($_, "space", 1.25) tokens.getCalculatedValue($_, "space", 2);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--#{$_}--background-color-hover);
+        }
+    }
+}
+
+/* For the search-field in a megamenu */
+
+.c-megamenu .c-form {
+    @include mq.mq("xs") {
+
+        .c-group {
+            justify-content: center;
+        }
+
+        .c-button {
+            padding: 0 calc(var(--base, 8px) * 0.5);
+        }
+    }
+
+    @include mq.mq("sm") {
+
+        .c-button {
+            padding: 0 calc(var(--base, 8px) * 4);
+        }
+    }
+}

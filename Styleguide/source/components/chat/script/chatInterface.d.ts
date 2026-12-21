@@ -1,0 +1,35 @@
+interface ChatInterface {
+	addMessage(message: string, isReply?: boolean, shouldPersist?: boolean, id?: string, data?: MessageData): MessageInterface;
+	addInfo(content: string, shouldPersist?: boolean, id?: string): InfoInterface;
+	setDefaultShouldPersist(shouldPersist: boolean): void;
+	clearMessages(): void;
+	deleteMessage(message: MessageInterface): void;
+	editMessage(newContent: string, message: MessageInterface): void;
+	updateMessage(message: MessageInterface): void;
+	getElement(): HTMLElement;
+	getScrollContainer(): HTMLElement;
+	scrollToBottom(): void;
+	showTypingIndicator(label?: string): void;
+	hideTypingIndicator(): void;
+	isTypingIndicatorVisible(): boolean;
+	showBanner(): void;
+	hideBanner(): void;
+	isBannerVisible(): boolean;
+	setBannerContent(content: Node): void;
+	getBannerContent(): string;
+	showFooter(): void;
+	hideFooter(): void;
+	isFooterVisible(): boolean;
+	addFooterContent(content: Node, options?: FooterContentOptions): Node;
+	removeFooterContent(content: Node): void;
+	clearFooterContent(): void;
+	setFooterContent(content: Node, options?: FooterContentOptions): void;
+	getFooterContent(): string;
+	isFooterEmpty(): boolean;
+	disable(): void;
+	enable(): void;
+	disableSend(): void;
+	enableSend(): void;
+	init(): void;
+	getMessages(): MessageInterface[];
+}

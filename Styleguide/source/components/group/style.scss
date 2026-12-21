@@ -1,0 +1,185 @@
+@use "../../sass/mixin/tokens";
+
+$position: center, start, end, flex-start, flex-end, normal, space-between, space-around, space-evenly, stretch;
+
+$_: "c-group";
+
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    --#{$_}--grid-gap: #{tokens.getCalculatedValue($_, "base", 4)};
+    --#{$_}--fluid-2col: calc(100% - #{tokens.getRawValue("", "grid-gap--1")} / 2);
+    --#{$_}--fluid-3col: calc(100% - #{tokens.getRawValue("", "grid-gap--2")} / 3);
+    --#{$_}--fluid-4col: calc(100% - #{tokens.getRawValue("", "grid-gap--3")} / 4);
+    display: inline-flex;
+    contain: layout;
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+
+    & &--shadow {
+        filter: tokens.getCalculatedValue($_, "shadow");
+    }
+
+    &:not(.#{$_}--skip-child-normalization)>* {
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+
+    @for $i from 1 through 12 {
+        &.#{$_}--gap-#{$i} {
+            --#{$_}--grid-gap: #{tokens.getCalculatedValue($_, "base", $i)};
+            gap: var(--#{$_}--grid-gap);
+        }
+
+        &.#{$_}--columns-#{$i} {
+            --#{$_}-column-width: calc((100% - var(--#{$_}--grid-gap)) / #{$i});
+
+            >* {
+                flex-basis: var(--#{$_}-column-width);
+                max-width: var(--#{$_}-column-width);
+            }
+        }
+    }
+
+    @each $key in $position {
+        &.#{$_}--justify-content-#{$key} {
+            justify-content: $key;
+        }
+
+        @if $key !="space-between" and $key !="space-evenly" and $key !="space-around" {
+            &.#{$_}--align-items-#{$key} {
+                align-items: $key;
+            }
+        }
+
+        &.#{$_}--align-content-#{$key} {
+            align-content: $key;
+        }
+
+    }
+
+    &.#{$_}--display-flex {
+        display: flex;
+    }
+
+    &.#{$_}--display-inline-flex {
+        display: inline-flex;
+    }
+
+    &.#{$_}--display-grid {
+        display: grid;
+    }
+
+    &.#{$_}--flex-wrap-wrap {
+        flex-wrap: wrap;
+    }
+
+    &.#{$_}--flex-wrap-wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    &.#{$_}--flex-wrap-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    &.#{$_}--flex-grow>* {
+        flex-grow: 1;
+    }
+
+    &.#{$_}--flex-shrink-none>* {
+        flex-shrink: 0;
+    }
+
+    &.#{$_}--size-md.#{$_}--single-column-sm,
+    &.#{$_}--size-sm.#{$_}--single-column-md,
+    &.#{$_}--size-lg.#{$_}--single-column-lg,
+    &.#{$_}--single-column {
+        grid-template-columns: 1fr;
+    }
+
+    &.#{$_}--full-width {
+        width: 100%;
+    }
+}
+
+.#{$_}--vertical {
+    flex-direction: column;
+}
+
+/* Fluid grid using grid */
+.#{$_}.#{$_}--fluid-grid.#{$_}--display-grid {
+    grid-template-columns: 1fr;
+
+    &.#{$_}--fluid-grid-2 {
+        &.#{$_}--size-lg:not(.#{$_}--single-column-lg) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &.#{$_}--fluid-grid-3 {
+        &.#{$_}--size-md:not(.#{$_}--single-column-md) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        &.#{$_}--size-lg:not(.#{$_}--single-column-lg) {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+
+    &.#{$_}--fluid-grid-4 {
+        &.#{$_}--size-sm:not(.#{$_}--single-column-sm) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        &.#{$_}--size-lg:not(.#{$_}--single-column-lg) {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+    }
+}
+
+/* Fluid grid using flex */
+.#{$_}.#{$_}--fluid-grid:not(.#{$_}--display-grid) {
+    --c-group-fluid-2col: calc(100% - #{tokens.getRawValue("", "grid-gap--1")} / 2);
+    --c-group-fluid-3col: calc(100% - #{tokens.getRawValue("", "grid-gap--2")} / 3);
+    --c-group-fluid-4col: calc(100% - #{tokens.getRawValue("", "grid-gap--3")} / 4);
+
+    flex-wrap: wrap;
+    flex-direction: row;
+
+    &>* {
+        width: 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    &.#{$_}--fluid-grid-2 {
+        &.#{$_}--size-lg>* {
+            flex: 0 0 var(--#{$_}--fluid-2col);
+            max-width: var(--#{$_}--fluid-2col);
+        }
+    }
+
+    &.#{$_}--fluid-grid-3 {
+        &.#{$_}--size-md>* {
+            flex: 0 0 var(--#{$_}--fluid-2col);
+            max-width: var(--#{$_}--fluid-2col);
+        }
+
+        &.#{$_}--size-lg>* {
+            flex: 0 0 var(--#{$_}--fluid-3col);
+            max-width: var(--#{$_}--fluid-3col);
+        }
+    }
+
+    &.#{$_}--fluid-grid-4 {
+        &.#{$_}--size-sm>* {
+            flex: 0 0 var(--#{$_}--fluid-2col);
+            max-width: var(--#{$_}--fluid-2col);
+        }
+
+        &.#{$_}--size-lg>* {
+            flex: 0 0 var(--#{$_}--fluid-4col);
+            max-width: var(--#{$_}--fluid-4col);
+        }
+    }
+}

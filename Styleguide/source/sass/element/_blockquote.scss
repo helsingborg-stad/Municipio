@@ -1,0 +1,71 @@
+@use "../mixin/tokens";
+
+/* Inheritance properties */
+@property --inherit-color-contrast {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-color-background {
+    syntax: "*";
+    inherits: true;
+}
+
+/* Element name */
+$_: "e-blockquote";
+
+/* Design tokens */
+@include tokens.create(
+    $_,
+    (
+        "border-radius",
+        "space",
+        "color-secondary",
+        "color-secondary-contrast",
+    )
+);
+
+/* Element */
+.#{$_},
+blockquote {
+    background-color: tokens.getRawValue($_, "color-secondary");
+    color: tokens.getRawValue($_, "color-secondary-contrast");
+    margin: 0;
+    padding: tokens.getCalculatedValue($_, "space", 10) tokens.getCalculatedValue($_, "space", 5) tokens.getCalculatedValue($_, "space", 5);
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+    position: relative;
+
+    *:first-child {
+        margin-top: 0;
+    }
+
+    * {
+        color: tokens.getRawValue($_, "color-secondary-contrast");
+    }
+
+    &:before,
+    &:after {
+        content: "";
+        position: absolute;
+        width: tokens.getCalculatedValue($_, "space", 4);
+        height: tokens.getCalculatedValue($_, "space", 4);
+        background-color: currentColor;
+        mask: url("../../../vendor/helsingborg-stad/material-design-icons-json-svg-font-reduced/outlined/400/format_quote.svg") center / contain no-repeat;
+    }
+
+    &:before {
+        top: tokens.getCalculatedValue($_, "space", 3.5);
+        transform: rotate(180deg);
+    }
+
+    &:after {
+        right: tokens.getCalculatedValue($_, "space", 5);
+        bottom: tokens.getCalculatedValue($_, "space", 3.5);
+        transform: rotate(180deg);
+    }
+
+    &>:last-child {
+        margin-right: tokens.getCalculatedValue($_, "space", 5);
+    }
+}

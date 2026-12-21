@@ -1,0 +1,4253 @@
+{
+  "acceptance": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Acceptance",
+    "slug": "acceptance",
+    "tokens": [
+      "base",
+      "color--alpha",
+      "color--surface",
+      "corner-shape",
+      "border-radius",
+      "space",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface-border",
+      "color--surface-alt",
+      "color--alpha-contrast",
+      "font-size-400"
+    ],
+    "description": "The Acceptance component provides a reusable pattern for acceptance in the interface.",
+    "tags": [
+      "acceptance",
+      "component"
+    ],
+    "similarComponents": [
+      "textarea",
+      "accordion",
+      "datebadge"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "verified_user"
+  },
+  "accordion": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Accordion",
+    "slug": "accordion",
+    "tokens": [
+      "space",
+      "border-width",
+      "border-radius",
+      "color--surface",
+      "color--surface-border",
+      "color--surface-contrast",
+      "color--surface-alt",
+      "corner-shape",
+      "shadow-color",
+      "shadow-amount",
+      "font-size-90",
+      "font-size-200",
+      "base"
+    ],
+    "description": "The Accordion component provides a reusable pattern for accordion in the interface.",
+    "tags": [
+      "accordion",
+      "component"
+    ],
+    "similarComponents": [
+      "option",
+      "anchormenu",
+      "collection"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "expand_more"
+  },
+  "appfooter": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "AppFooter",
+    "slug": "appfooter",
+    "tokens": [
+      "space",
+      "border-width",
+      "color--primary",
+      "color--secondary",
+      "color--surface",
+      "color--surface-contrast",
+      "color--surface-border",
+      "font-family-heading",
+      "font-size-80",
+      "font-weight-bold"
+    ],
+    "description": "The AppFooter component is the tab bar at the bottom of a site shown as an app: a horizontal Nav with an icon and a label per menu item.",
+    "tags": [
+      "appfooter",
+      "app",
+      "footer",
+      "tabs",
+      "component"
+    ],
+    "similarComponents": [
+      "footer",
+      "appheader",
+      "nav"
+    ],
+    "requires": [
+      "nav"
+    ],
+    "requiredBy": [],
+    "icon": "tabs"
+  },
+  "appheader": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "AppHeader",
+    "slug": "appheader",
+    "tokens": [
+      "space",
+      "color--primary",
+      "color--primary-contrast",
+      "color--secondary",
+      "color--secondary-contrast"
+    ],
+    "description": "The AppHeader component is the bar at the top of a site shown as an app: a title, an optional back button and room for actions such as share or favorite.",
+    "tags": [
+      "appheader",
+      "app",
+      "header",
+      "component"
+    ],
+    "similarComponents": [
+      "header",
+      "appfooter"
+    ],
+    "requires": [
+      "button",
+      "typography"
+    ],
+    "requiredBy": [],
+    "icon": "web_asset"
+  },
+  "avatar": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Avatar",
+    "slug": "avatar",
+    "tokens": [
+      "base",
+      "color--secondary",
+      "corner-shape",
+      "color--secondary-contrast"
+    ],
+    "componentSettings": [
+      {
+        "id": "settings",
+        "label": "Settings",
+        "settings": [
+          {
+            "label": "Shape",
+            "token": "corner-shape"
+          },
+          {
+            "label": "Background color",
+            "token": "color--secondary"
+          },
+          {
+            "label": "Icon & initials color",
+            "token": "color--secondary-contrast"
+          }
+        ]
+      }
+    ],
+    "description": "The Avatar component provides a reusable pattern for avatar in the interface.",
+    "tags": [
+      "avatar",
+      "component"
+    ],
+    "similarComponents": [
+      "nav",
+      "textarea"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "account_circle"
+  },
+  "block": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Block",
+    "slug": "block",
+    "tokens": [
+      "base",
+      "border-radius",
+      "corner-shape",
+      "color--alpha",
+      "color--secondary",
+      "shadow-color",
+      "shadow-amount",
+      "color--alpha-contrast",
+      "color--alpha-border",
+      "font-size-400"
+    ],
+    "description": "The Block component provides a reusable pattern for block in the interface.",
+    "tags": [
+      "block",
+      "component"
+    ],
+    "similarComponents": [
+      "box",
+      "table"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "view_agenda"
+  },
+  "box": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Box",
+    "slug": "box",
+    "tokens": [
+      "border-radius",
+      "space",
+      "color--primary",
+      "shadow-color",
+      "shadow-amount",
+      "corner-shape",
+      "color--primary-contrast",
+      "font-size-400"
+    ],
+    "description": "The Box component provides a reusable pattern for box in the interface.",
+    "tags": [
+      "box",
+      "component"
+    ],
+    "similarComponents": [
+      "block",
+      "button",
+      "fab"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "crop_square"
+  },
+  "brand": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Brand",
+    "slug": "brand",
+    "tokens": [
+      "space",
+      "base",
+      "color--primary",
+      "font-family-heading",
+      "font-size-400"
+    ],
+    "componentSettings": [
+      {
+        "id": "settings",
+        "label": "Settings",
+        "description": "Component-local adjustments.",
+        "settings": [
+          {
+            "label": "Space",
+            "description": "Adjusts the spacing between logo and text.",
+            "token": "space"
+          },
+          {
+            "label": "Text Color",
+            "description": "Overrides the default text color for the brand component.",
+            "token": "color--primary"
+          },
+          {
+            "variable": "--line-height",
+            "label": "Line Height",
+            "description": "Adjusts the line height of the brand text locally.",
+            "type": "range",
+            "default": "1.2",
+            "min": 1,
+            "max": 2,
+            "step": 0.1,
+            "unit": ""
+          },
+          {
+            "variable": "--font-size-multiplier",
+            "label": "Font Size Multiplier",
+            "description": "Scales the brand text size locally without changing the global typography scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.1,
+            "max": 4,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "label": "Font Family",
+            "description": "Overrides the default font family for the brand component.",
+            "token": "font-family-heading"
+          }
+        ]
+      }
+    ],
+    "description": "The Brand component provides a reusable pattern for brand in the interface.",
+    "tags": [
+      "brand",
+      "component"
+    ],
+    "similarComponents": [
+      "breadcrumb",
+      "card",
+      "datebadge"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "branding_watermark"
+  },
+  "breadcrumb": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Breadcrumb",
+    "slug": "breadcrumb",
+    "tokens": [
+      "space",
+      "color--background-contrast-muted"
+    ],
+    "description": "The Breadcrumb component provides a reusable pattern for breadcrumb in the interface.",
+    "tags": [
+      "breadcrumb",
+      "component"
+    ],
+    "similarComponents": [
+      "brand",
+      "header",
+      "progressbar"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "breakfast_dining"
+  },
+  "button": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Button",
+    "slug": "button",
+    "tokens": [
+      "base",
+      "border-radius",
+      "border-width",
+      "space",
+      "outer-space",
+      "color--primary",
+      "color--secondary",
+      "font-weight-medium",
+      "font-family-base",
+      "color--surface",
+      "color--surface-contrast",
+      "shadow-color",
+      "shadow-amount",
+      "color--primary-contrast",
+      "color--primary-border",
+      "color--secondary-contrast",
+      "color--secondary-border",
+      "color--surface-border",
+      "color--surface-alt",
+      "corner-shape",
+      "font-size-90",
+      "font-size-100"
+    ],
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Variant color selection for button surfaces.",
+        "settings": [
+          {
+            "token": "color--primary",
+            "label": "Button Color (Primary)",
+            "description": "Controls the background, text, border, hover, and active colors for primary buttons.",
+            "includeStateColors": true,
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-button__filled--primary",
+                "c-button__basic--primary",
+                "c-button__outlined--primary"
+              ]
+            }
+          },
+          {
+            "token": "color--secondary",
+            "label": "Button Color (Secondary)",
+            "description": "Controls the background, text, border, hover, and active colors for secondary buttons.",
+            "includeStateColors": true,
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-button__filled--secondary",
+                "c-button__basic--secondary",
+                "c-button__outlined--secondary"
+              ]
+            }
+          },
+          {
+            "token": "color--surface",
+            "label": "Button Color (Default)",
+            "description": "Controls the background, text, border, hover, and active colors for default buttons.",
+            "includeStateColors": true,
+            "visibleWhen": {
+              "doesNotHaveClass": [
+                "c-button__filled--primary",
+                "c-button__basic--primary",
+                "c-button__outlined--primary",
+                "c-button__filled--inherit",
+                "c-button__basic--inherit",
+                "c-button__outlined--inherit",
+                "c-button__filled--secondary",
+                "c-button__basic--secondary",
+                "c-button__outlined--secondary"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "description": "The Button component is used to trigger actions, submit forms, or navigate users through primary, secondary, and default button variants.",
+    "tags": [
+      "button",
+      "component"
+    ],
+    "similarComponents": [
+      "option",
+      "box",
+      "testimonials"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "smart_button"
+  },
+  "card": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Card",
+    "slug": "card",
+    "tokens": [
+      "border-width",
+      "border-radius",
+      "space",
+      "color--surface",
+      "color--primary",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface-border",
+      "color--surface-alt",
+      "color--secondary",
+      "color--surface-contrast",
+      "color--surface-contrast-muted",
+      "corner-shape",
+      "base",
+      "color--primary-contrast",
+      "font-size-200",
+      "font-size-100"
+    ],
+    "componentSettings": [
+      {
+        "id": "settings",
+        "label": "Settings",
+        "description": "Component-local adjustments for card appearance and spacing.",
+        "settings": [
+          {
+            "label": "Color",
+            "description": "Controls the card surface, text contrast, border, and alternate layout colors.",
+            "token": "color--surface",
+            "includeStateColors": false
+          },
+          {
+            "label": "Accent Color",
+            "description": "Controls highlighted card details, including accent borders and accented header backgrounds.",
+            "token": "color--primary",
+            "includeStateColors": false
+          },
+          {
+            "label": "Image Background Color",
+            "description": "Controls the background shown behind transparent images and SVG illustrations.",
+            "token": "color--secondary"
+          },
+          {
+            "label": "Spacing & Padding",
+            "description": "Controls padding inside the card and spacing between card elements.",
+            "token": "space"
+          },
+          {
+            "label": "Border & Divider Width",
+            "description": "Controls the width of card borders and internal dividers.",
+            "token": "border-width"
+          }
+        ]
+      }
+    ],
+    "description": "The Card component provides a reusable pattern for card in the interface.",
+    "tags": [
+      "card",
+      "component"
+    ],
+    "similarComponents": [
+      "code",
+      "accordion",
+      "brand"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "credit_card"
+  },
+  "chat": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Chat",
+    "slug": "chat",
+    "tokens": [
+      "base",
+      "border-radius",
+      "color--surface",
+      "color--surface-alt",
+      "color--surface-contrast",
+      "color--surface-border",
+      "color--surface-contrast-muted",
+      "border-width",
+      "color--secondary",
+      "color--secondary-contrast",
+      "color--secondary-border",
+      "corner-shape"
+    ],
+    "componentSettings": [
+      {
+        "id": "settings",
+        "label": "Settings",
+        "description": "Component-local adjustments.",
+        "settings": [
+          {
+            "variable": "--border-radius-multiplier",
+            "label": "Border radius multiplier",
+            "description": "Scales the border radius locally without changing the global border radius scale.",
+            "type": "range",
+            "default": 2,
+            "min": 0.25,
+            "max": 4,
+            "step": 0.25,
+            "unit": ""
+          }
+        ]
+      }
+    ],
+    "description": "The Chat component provides a reusable pattern for chat in the interface.",
+    "tags": [
+      "chat",
+      "component"
+    ],
+    "similarComponents": [
+      "code",
+      "form"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "chat_bubble"
+  },
+  "code": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Code",
+    "slug": "code",
+    "tokens": [
+      "border-radius",
+      "corner-shape",
+      "font-family-code",
+      "space",
+      "color--surface-border",
+      "color--surface-alt",
+      "color--surface-contrast-muted"
+    ],
+    "description": "The Code component provides a reusable pattern for code in the interface.",
+    "tags": [
+      "code",
+      "component"
+    ],
+    "similarComponents": [
+      "loader",
+      "comment",
+      "card"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "code"
+  },
+  "collapsiblesearch": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Collapsible Search",
+    "slug": "collapsiblesearch",
+    "tokens": [
+      "base",
+      "border-radius",
+      "border-width",
+      "space",
+      "color--surface",
+      "color--surface-contrast",
+      "color--surface-contrast-muted",
+      "color--primary",
+      "color--secondary",
+      "color--secondary-contrast",
+      "corner-shape",
+      "font-size-90",
+      "font-size-100",
+      "font-size-200"
+    ],
+    "description": "A button that expands into a pill-shaped search form. Accepts all standard button parameters to configure the trigger appearance.",
+    "tags": [
+      "search",
+      "collapsible",
+      "component"
+    ],
+    "similarComponents": [
+      "button",
+      "field",
+      "header"
+    ],
+    "requires": [
+      "button",
+      "icon"
+    ],
+    "requiredBy": [],
+    "icon": "search",
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Component-local colors for the search field, panel, and border.",
+        "settings": [
+          {
+            "label": "Field Color",
+            "description": "Controls the search field background and its readable text contrast.",
+            "token": "color--surface",
+            "includeStateColors": false
+          },
+          {
+            "label": "Panel Color",
+            "description": "Controls the surrounding panel and close-button color scheme.",
+            "token": "color--secondary",
+            "includeStateColors": false
+          },
+          {
+            "label": "Border Color",
+            "description": "Controls the field outline that separates it from the panel.",
+            "token": "color--primary",
+            "includeStateColors": false
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Layout",
+        "description": "Component-local sizing and spacing. On small screens the expanded field still fills its container.",
+        "settings": [
+          {
+            "variable": "--input-min-width-multiplier",
+            "label": "Minimum Field Width",
+            "description": "Minimum desktop field width, measured in base units.",
+            "type": "range",
+            "default": "20",
+            "min": 12,
+            "max": 36,
+            "step": 1,
+            "unit": ""
+          },
+          {
+            "variable": "--input-max-width-multiplier",
+            "label": "Maximum Field Width",
+            "description": "Maximum desktop field width, measured in base units.",
+            "type": "minmaxrange",
+            "pairWith": "--input-min-width-multiplier",
+            "default": "40",
+            "min": 20,
+            "max": 64,
+            "step": 1,
+            "unit": ""
+          },
+          {
+            "variable": "--item-size-multiplier",
+            "label": "Control Size",
+            "description": "Scales the field and its action buttons together, measured in base units.",
+            "type": "range",
+            "default": "6",
+            "min": 4,
+            "max": 10,
+            "step": 0.5,
+            "unit": ""
+          },
+          {
+            "variable": "--padding-inline-multiplier",
+            "label": "Field Insets",
+            "description": "Adjusts the field's horizontal inset, measured in space units.",
+            "type": "range",
+            "default": "2",
+            "min": 1,
+            "max": 4,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--border-width-multiplier",
+            "label": "Border Width",
+            "description": "Scales the field border thickness locally while keeping the search action aligned to its edge.",
+            "type": "range",
+            "default": "2",
+            "min": 0.5,
+            "max": 6,
+            "step": 0.5,
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "motion",
+        "label": "Motion",
+        "description": "Controls the duration of the expand and collapse sequence together.",
+        "settings": [
+          {
+            "variable": "--motion-duration-multiplier",
+            "label": "Motion Duration",
+            "description": "A lower value makes the sequence faster; a higher value makes it more deliberate.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.05,
+            "unit": ""
+          }
+        ]
+      }
+    ]
+  },
+  "collection": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Collection",
+    "slug": "collection",
+    "tokens": [
+      "border-radius",
+      "border-width",
+      "space",
+      "base",
+      "color--primary",
+      "corner-shape",
+      "color--background-border",
+      "color--primary-contrast",
+      "color--surface-contrast",
+      "color--surface-border",
+      "font-size-100"
+    ],
+    "description": "The Collection component provides a reusable pattern for collection in the interface.",
+    "tags": [
+      "collection",
+      "component"
+    ],
+    "similarComponents": [
+      "iconsection",
+      "option",
+      "accordion"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "collections_bookmark"
+  },
+  "comment": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Comment",
+    "slug": "comment",
+    "tokens": [
+      "space",
+      "outer-space",
+      "border-radius",
+      "color--surface",
+      "corner-shape",
+      "color--surface-contrast",
+      "color--background-contrast-muted",
+      "font-size-90"
+    ],
+    "description": "The Comment component provides a reusable pattern for comment in the interface.",
+    "tags": [
+      "comment",
+      "component"
+    ],
+    "similarComponents": [
+      "anchormenu",
+      "segment",
+      "code"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "comment"
+  },
+  "datebadge": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Date Badge",
+    "slug": "datebadge",
+    "tokens": [
+      "border-radius",
+      "border-width",
+      "space",
+      "color--primary",
+      "color--secondary",
+      "color--surface",
+      "color--surface-contrast",
+      "color--surface-border",
+      "corner-shape",
+      "color--primary-contrast",
+      "color--primary-border",
+      "color--secondary-contrast",
+      "color--secondary-border"
+    ],
+    "description": "The Date Badge component provides a reusable pattern for datebadge in the interface.",
+    "tags": [
+      "datebadge",
+      "date",
+      "badge",
+      "component"
+    ],
+    "similarComponents": [
+      "header",
+      "sidebar",
+      "textarea"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "calendar_today"
+  },
+  "divider": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Divider",
+    "slug": "divider",
+    "tokens": [
+      "color--surface",
+      "border-width",
+      "border-radius",
+      "space",
+      "corner-shape",
+      "font-size-300"
+    ],
+    "description": "The Divider component provides a reusable pattern for divider in the interface.",
+    "tags": [
+      "divider",
+      "component"
+    ],
+    "similarComponents": [
+      "slider",
+      "sidebar",
+      "drawer"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "horizontal_rule"
+  },
+  "drawer": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Drawer",
+    "slug": "drawer",
+    "tokens": [
+      "space",
+      "base",
+      "color--primary",
+      "color--primary-contrast",
+      "color--secondary",
+      "color--secondary-contrast",
+      "color--surface",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface-contrast",
+      "color--surface-border",
+      "color--alpha"
+    ],
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Component-local color choices for drawer panels and navigation areas.",
+        "settings": [
+          {
+            "label": "Main Panel Color",
+            "description": "Controls the default drawer background, text contrast, field colors, and surface borders.",
+            "token": "color--surface",
+            "includeStateColors": false,
+            "visibleWhen": {
+              "doesNotHaveClass": [
+                "c-drawer--duotone"
+              ]
+            }
+          },
+          {
+            "label": "Main Panel Color",
+            "description": "Controls the main drawer background when the drawer is duotone.",
+            "token": "color--primary",
+            "includeStateColors": false,
+            "visibleWhen": {
+              "hasClass": [
+                "c-drawer--duotone"
+              ]
+            }
+          },
+          {
+            "label": "Secondary Navigation Color",
+            "description": "Controls the secondary navigation area when the drawer is duotone.",
+            "token": "color--secondary",
+            "includeStateColors": false,
+            "visibleWhen": {
+              "hasClass": [
+                "c-drawer--duotone"
+              ]
+            }
+          },
+          {
+            "label": "Overlay Color",
+            "description": "Controls the dimmed backdrop shown behind an open drawer, including its opacity.",
+            "token": "color--alpha",
+            "includeStateColors": false
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Layout",
+        "description": "Component-local sizing and spacing for the drawer panel and its navigation items.",
+        "settings": [
+          {
+            "variable": "--padding-multiplier",
+            "label": "Padding Multiplier",
+            "description": "Scales drawer padding locally while keeping vertical nav padding slightly tighter on the y-axis.",
+            "type": "range",
+            "default": "2",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.125,
+            "unit": ""
+          },
+          {
+            "variable": "--width-multiplier",
+            "label": "Width Multiplier",
+            "description": "Multiplies the default drawer width without changing the global base unit.",
+            "type": "range",
+            "default": "1",
+            "min": 0.75,
+            "max": 1.5,
+            "step": 0.125,
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "elevation",
+        "label": "Elevation",
+        "description": "Component-local shadow controls for the open drawer state.",
+        "settings": [
+          {
+            "label": "Shadow Color",
+            "description": "Controls the color used by the drawer shadow.",
+            "token": "shadow-color"
+          },
+          {
+            "label": "Shadow Intensity",
+            "description": "Controls how strong the drawer shadow appears when open.",
+            "token": "shadow-amount"
+          }
+        ]
+      }
+    ],
+    "description": "A drawer includes its own popover. Connect an external trigger to its generated ID using popovertarget.",
+    "tags": [
+      "drawer",
+      "component"
+    ],
+    "similarComponents": [
+      "paper",
+      "header",
+      "loader"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "menu_open"
+  },
+  "fab": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Fab",
+    "slug": "fab",
+    "tokens": [
+      "base",
+      "border-radius",
+      "color--surface",
+      "space",
+      "border-width",
+      "color--surface-border",
+      "corner-shape",
+      "shadow-color",
+      "shadow-amount",
+      "font-size-400"
+    ],
+    "description": "The Fab component provides a reusable pattern for fab in the interface.",
+    "tags": [
+      "fab",
+      "component"
+    ],
+    "similarComponents": [
+      "tabs",
+      "table"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "add_circle"
+  },
+  "field": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Field",
+    "slug": "field",
+    "tokens": [
+      "border-radius",
+      "border-width",
+      "space",
+      "color--danger",
+      "color--success",
+      "color--surface",
+      "color--surface-alt",
+      "color--surface-border",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface-contrast",
+      "base",
+      "corner-shape",
+      "color--primary",
+      "color--danger-contrast"
+    ],
+    "description": "The Field component provides a reusable pattern for field in the interface.",
+    "tags": [
+      "field",
+      "component"
+    ],
+    "similarComponents": [
+      "fileinput",
+      "image",
+      "footer"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "edit_note"
+  },
+  "fileinput": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "File Input",
+    "slug": "fileinput",
+    "tokens": [
+      "border-radius",
+      "border-width",
+      "space",
+      "color--surface",
+      "color--danger",
+      "color--success",
+      "font-size-90",
+      "font-size-80",
+      "color--surface-border",
+      "shadow-color",
+      "shadow-amount",
+      "corner-shape",
+      "color--surface-alt",
+      "color--surface-contrast-muted",
+      "color--danger-border",
+      "color--danger-contrast"
+    ],
+    "description": "The File Input component provides a reusable pattern for fileinput in the interface.",
+    "tags": [
+      "fileinput",
+      "file",
+      "input",
+      "component"
+    ],
+    "similarComponents": [
+      "field",
+      "collection",
+      "iconsection"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "upload_file"
+  },
+  "footer": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Footer",
+    "slug": "footer",
+    "tokens": [
+      "base",
+      "space",
+      "outer-space",
+      "border-width",
+      "color--surface",
+      "color--surface-contrast",
+      "color--surface-border",
+      "color--surface-alt",
+      "color--primary",
+      "color--primary-contrast",
+      "color--primary-border",
+      "color--primary-alt",
+      "color--secondary",
+      "color--secondary-contrast",
+      "color--secondary-border",
+      "color--secondary-alt",
+      "color--background",
+      "color--background-contrast",
+      "color--background-border",
+      "color--background-alt",
+      "font-size-90",
+      "font-size-200",
+      "font-size-300"
+    ],
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Footer color scheme.",
+        "settings": [
+          {
+            "label": "Color Scheme",
+            "description": "Controls the footer background, text contrast, border color, and alternate subfooter background.",
+            "token": "color--surface",
+            "includeStateColors": false
+          }
+        ]
+      },
+      {
+        "id": "branding",
+        "label": "Branding",
+        "description": "Branding adjustments.",
+        "settings": [
+          {
+            "variable": "--logotype-height-multiplier",
+            "label": "Logotype Height Multiplier",
+            "description": "Scales the main footer logotype height locally without changing the global base size.",
+            "type": "range",
+            "default": "6",
+            "min": 2,
+            "max": 12,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--subfooter-logotype-height-multiplier",
+            "label": "Subfooter Logotype Height Multiplier",
+            "description": "Scales the subfooter logotype height locally without changing the global base size.",
+            "type": "range",
+            "default": "6",
+            "min": 2,
+            "max": 12,
+            "step": 0.25,
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Layout",
+        "description": "Footer spacing, columns, and alignment.",
+        "settings": [
+          {
+            "variable": "--outer-padding-inset-multiplier",
+            "label": "Padding Multiplier",
+            "description": "Scales footer outer padding.",
+            "type": "range",
+            "default": "1",
+            "min": 0,
+            "max": 8,
+            "step": 0.125,
+            "unit": ""
+          },
+          {
+            "variable": "--gap-multiplier",
+            "label": "Gap Multiplier",
+            "description": "Scales footer gaps.",
+            "type": "range",
+            "default": "1",
+            "min": 1,
+            "max": 2.5,
+            "step": 0.125,
+            "unit": ""
+          },
+          {
+            "variable": "--subfooter-border-width",
+            "label": "Subfooter Top Border",
+            "description": "Toggles the subfooter top border between no border and the component border width token.",
+            "type": "select",
+            "default": "0",
+            "options": [
+              {
+                "value": "0",
+                "label": "Off"
+              },
+              {
+                "value": "var(--c-footer--subfooter-border-width-token)",
+                "label": "On"
+              }
+            ]
+          },
+          {
+            "variable": "--subfooter-backdrop-filter",
+            "label": "Subfooter Backdrop Blur",
+            "description": "Toggles backdrop blur behind the subfooter.",
+            "type": "select",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "Off"
+              },
+              {
+                "value": "blur(2px)",
+                "label": "On"
+              }
+            ]
+          },
+          {
+            "variable": "--columns-count",
+            "label": "Number of Columns",
+            "description": "How many columns to display in the footer.",
+            "type": "select",
+            "default": "3",
+            "options": [
+              {
+                "value": "1",
+                "label": "1"
+              },
+              {
+                "value": "2",
+                "label": "2"
+              },
+              {
+                "value": "3",
+                "label": "3"
+              },
+              {
+                "value": "4",
+                "label": "4"
+              }
+            ]
+          },
+          {
+            "variable": "--logotype-justify-content",
+            "label": "Logotype Alignment",
+            "description": "How to align the footer logotype.",
+            "type": "select",
+            "default": "flex-start",
+            "options": [
+              {
+                "value": "flex-start",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-end",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "variable": "--text-align",
+            "label": "Text Alignment",
+            "description": "How to align text in the footer columns.",
+            "type": "select",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "variable": "--prefooter-text-align",
+            "label": "Text Alignment [Prefooter/Below Logotype]",
+            "description": "How to align text in the prefooter.",
+            "type": "select",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "variable": "--subfooter-alignment",
+            "label": "Subfooter Alignment",
+            "description": "How to distribute the subfooter logo and links group.",
+            "type": "select",
+            "default": "center",
+            "options": [
+              {
+                "value": "flex-start",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-end",
+                "label": "Right"
+              },
+              {
+                "value": "space-between",
+                "label": "Space Between"
+              },
+              {
+                "value": "space-around",
+                "label": "Space Around"
+              },
+              {
+                "value": "space-evenly",
+                "label": "Space Evenly"
+              }
+            ]
+          },
+          {
+            "variable": "--subfooter-flex-direction",
+            "label": "Subfooter Direction",
+            "description": "Controls whether the subfooter wrapper displays the logo before or after the links.",
+            "type": "select",
+            "default": "row",
+            "options": [
+              {
+                "value": "row",
+                "label": "Default"
+              },
+              {
+                "value": "row-reverse",
+                "label": "Reversed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "background",
+        "label": "Background Image",
+        "description": "Background image controls.",
+        "settings": [
+          {
+            "variable": "--background-opacity",
+            "label": "Background Opacity",
+            "description": "Controls the opacity of the footer background image layer.",
+            "type": "range",
+            "default": "1",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--subfooter-background-opacity",
+            "label": "Subfooter Background Opacity",
+            "description": "Controls the opacity of the subfooter background layer.",
+            "type": "range",
+            "default": "100",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          },
+          {
+            "variable": "--background-rotation",
+            "label": "Background Rotation",
+            "description": "Rotates the footer background image.",
+            "type": "range",
+            "default": "0",
+            "min": -7,
+            "max": 7,
+            "step": 0.5,
+            "unit": "deg"
+          },
+          {
+            "variable": "--background-position",
+            "label": "Background Position",
+            "description": "Controls the CSS background-position value.",
+            "type": "select",
+            "default": "center",
+            "options": [
+              {
+                "value": "left top",
+                "label": "Left Top"
+              },
+              {
+                "value": "center top",
+                "label": "Center Top"
+              },
+              {
+                "value": "right top",
+                "label": "Right Top"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right bottom",
+                "label": "Right Bottom"
+              },
+              {
+                "value": "center bottom",
+                "label": "Center Bottom"
+              },
+              {
+                "value": "left bottom",
+                "label": "Left Bottom"
+              }
+            ]
+          },
+          {
+            "variable": "--background-repeat",
+            "label": "Background Repeat",
+            "description": "Controls the CSS background-repeat value.",
+            "type": "select",
+            "default": "no-repeat",
+            "options": [
+              {
+                "value": "no-repeat",
+                "label": "No Repeat"
+              },
+              {
+                "value": "repeat",
+                "label": "Repeat"
+              },
+              {
+                "value": "repeat-x",
+                "label": "Repeat X"
+              },
+              {
+                "value": "repeat-y",
+                "label": "Repeat Y"
+              }
+            ]
+          },
+          {
+            "variable": "--background-size",
+            "label": "Background Size",
+            "description": "Controls the CSS background-size value.",
+            "type": "select",
+            "default": "cover",
+            "options": [
+              {
+                "value": "cover",
+                "label": "Cover"
+              },
+              {
+                "value": "contain",
+                "label": "Contain"
+              },
+              {
+                "value": "auto",
+                "label": "Auto"
+              }
+            ]
+          },
+          {
+            "variable": "--background-blend-mode",
+            "label": "Background Blend Mode",
+            "description": "Controls the CSS background-blend-mode.",
+            "type": "select",
+            "default": "normal",
+            "options": [
+              {
+                "value": "normal",
+                "label": "Normal"
+              },
+              {
+                "value": "overlay",
+                "label": "Overlay (mixes background image with background color)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "The Footer component provides a reusable pattern for footer in the interface.",
+    "tags": [
+      "footer",
+      "component"
+    ],
+    "similarComponents": [
+      "logotype",
+      "logotypegrid"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "vertical_align_bottom"
+  },
+  "form": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Form",
+    "slug": "form",
+    "tokens": [],
+    "description": "The Form component provides a reusable pattern for forms in the interface.",
+    "tags": [
+      "form",
+      "component"
+    ],
+    "similarComponents": [],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "assignment"
+  },
+  "gallery": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Gallery",
+    "slug": "gallery",
+    "tokens": [
+      "base",
+      "space",
+      "color--alpha",
+      "border-radius",
+      "shadow-color",
+      "shadow-amount",
+      "corner-shape",
+      "color--alpha-contrast",
+      "color--surface-contrast-muted"
+    ],
+    "description": "The Gallery component provides a reusable pattern for gallery in the interface.",
+    "tags": [
+      "gallery",
+      "component"
+    ],
+    "similarComponents": [
+      "gallery--modal",
+      "paper",
+      "table"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "photo_library"
+  },
+  "gallery--modal": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Gallery Modal",
+    "slug": "gallery--modal",
+    "tokens": [
+      "base",
+      "space",
+      "color--alpha",
+      "border-radius",
+      "corner-shape",
+      "shadow-color",
+      "shadow-amount",
+      "color--alpha-contrast"
+    ],
+    "description": "The Gallery Modal component provides a reusable pattern for gallery modal in the interface.",
+    "tags": [
+      "gallery",
+      "modal",
+      "component"
+    ],
+    "similarComponents": [
+      "gallery",
+      "modal",
+      "card"
+    ],
+    "standalone": false,
+    "requires": [],
+    "requiredBy": [],
+    "icon": "photo_size_select_large"
+  },
+  "group": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Group",
+    "slug": "group",
+    "tokens": [
+      "base",
+      "border-radius",
+      "corner-shape",
+      "shadow-amount",
+      "shadow-color"
+    ],
+    "description": "The Group component provides a reusable pattern for group in the interface.",
+    "tags": [
+      "group",
+      "component"
+    ],
+    "similarComponents": [
+      "logotype",
+      "hero",
+      "typography"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "group_work"
+  },
+  "header": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Header",
+    "slug": "header",
+    "tokens": [
+      "space",
+      "outer-space",
+      "color--surface",
+      "color--surface-contrast",
+      "color--primary",
+      "color--primary-contrast",
+      "color--primary-border",
+      "color--secondary",
+      "color--secondary-contrast",
+      "color--secondary-border",
+      "base"
+    ],
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Header color scheme.",
+        "settings": [
+          {
+            "label": "Color Scheme",
+            "description": "Controls the header background, text contrast, and border color.",
+            "token": "color--surface",
+            "includeStateColors": false
+          }
+        ]
+      },
+      {
+        "id": "branding",
+        "label": "Branding",
+        "description": "Component-local branding adjustments.",
+        "settings": [
+          {
+            "variable": "--logotype-height-min-multiplier",
+            "outputs": [
+              "--brand-height-min-multiplier"
+            ],
+            "label": "Min Height",
+            "description": "Minimum height multiplier (times base 8px) used for both logotype and brand.",
+            "type": "range",
+            "default": "5",
+            "min": 4,
+            "max": 12,
+            "step": 0.5,
+            "unit": "",
+            "visibleWhen": {
+              "settingEquals": [
+                {
+                  "variable": "--logotype-auto-scale",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          {
+            "variable": "--logotype-height-max-multiplier",
+            "outputs": [
+              "--brand-height-max-multiplier"
+            ],
+            "label": "Max Height",
+            "description": "Maximum height multiplier (times base 8px) used for both logotype and brand.",
+            "type": "minmaxrange",
+            "pairWith": "--logotype-height-min-multiplier",
+            "default": "12",
+            "min": 5,
+            "max": 16,
+            "step": 0.5,
+            "unit": "",
+            "visibleWhen": {
+              "settingEquals": [
+                {
+                  "variable": "--logotype-auto-scale",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          {
+            "variable": "--logotype-auto-scale-curve-factor",
+            "outputs": [
+              "--brand-auto-scale-curve-factor"
+            ],
+            "label": "Auto Scale Curve",
+            "description": "Selects how quickly the logotype and brand scale with viewport width when auto scale is enabled.",
+            "type": "select",
+            "default": "1",
+            "options": [
+              {
+                "value": "0.85",
+                "label": "Gentle"
+              },
+              {
+                "value": "1",
+                "label": "Balanced"
+              },
+              {
+                "value": "1.2",
+                "label": "Strong"
+              }
+            ],
+            "visibleWhen": {
+              "settingEquals": [
+                {
+                  "variable": "--logotype-auto-scale",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          {
+            "variable": "--logotype-auto-scale",
+            "outputs": [
+              "--brand-auto-scale"
+            ],
+            "label": "Logotype Auto Scale",
+            "description": "Enables fluid scaling of the logotype or brand component based on available space or screen size. Uses a min/max/scale clamp calculation for smooth mobile adaptation.",
+            "type": "select",
+            "default": "1",
+            "options": [
+              {
+                "value": "0",
+                "label": "Off"
+              },
+              {
+                "value": "1",
+                "label": "On"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Layout",
+        "description": "Controls header spacing and margin presence.",
+        "settings": [
+          {
+            "variable": "--container-max-width",
+            "label": "Container Width",
+            "description": "Controls the rendered width of header containers.",
+            "type": "select",
+            "default": "",
+            "options": [
+              {
+                "value": "var(--container-width)",
+                "label": "Default"
+              },
+              {
+                "value": "var(--container-width-wide)",
+                "label": "Wide"
+              },
+              {
+                "value": "100%",
+                "label": "Full Width"
+              }
+            ]
+          },
+          {
+            "variable": "--inset-multiplier",
+            "label": "Inset Multiplier",
+            "description": "Scales the inner padding and gap of the header proportionally.",
+            "type": "range",
+            "default": "1",
+            "min": 0,
+            "max": 4,
+            "step": 0.125,
+            "unit": ""
+          },
+          {
+            "variable": "--padding-x-enabled",
+            "label": "Horizontal Margin",
+            "description": "Enables or disables horizontal (left and right) margin on the header.",
+            "type": "select",
+            "default": "1",
+            "options": [
+              {
+                "value": "0",
+                "label": "Disabled"
+              },
+              {
+                "value": "1",
+                "label": "Enabled"
+              }
+            ]
+          },
+          {
+            "variable": "--padding-y-enabled",
+            "label": "Vertical Margin",
+            "description": "Enables or disables vertical (top and bottom) margin on the header.",
+            "type": "select",
+            "default": "1",
+            "options": [
+              {
+                "value": "0",
+                "label": "Disabled"
+              },
+              {
+                "value": "1",
+                "label": "Enabled"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "The Header component provides a reusable pattern for header in the interface.",
+    "tags": [
+      "header",
+      "component"
+    ],
+    "similarComponents": [
+      "loader",
+      "hero",
+      "paper"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "web"
+  },
+  "hero": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Hero",
+    "slug": "hero",
+    "tokens": [
+      "base",
+      "border-radius",
+      "color--primary",
+      "corner-shape",
+      "font-size-100",
+      "space",
+      "color--alpha",
+      "shadow-amount",
+      "color--alpha-contrast",
+      "color--primary-contrast",
+      "color--surface",
+      "color--surface-contrast"
+    ],
+    "description": "The Hero component provides a reusable pattern for hero in the interface.",
+    "tags": [
+      "hero",
+      "component"
+    ],
+    "similarComponents": [
+      "header",
+      "group",
+      "paper"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "star",
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "settings": [
+          {
+            "variable": "--content-background-enabled",
+            "label": "Content Background",
+            "description": "Show the content color and its contrast color behind the text.",
+            "type": "select",
+            "default": "0",
+            "options": [
+              {
+                "value": "0",
+                "label": "Off"
+              },
+              {
+                "value": "1",
+                "label": "On"
+              }
+            ]
+          },
+          {
+            "token": "color--surface",
+            "label": "Content Container Color",
+            "description": "Background and text contrast for the enabled content container.",
+            "includeStateColors": false
+          },
+          {
+            "token": "color--primary",
+            "label": "Media Controls Color",
+            "includeStateColors": false
+          }
+        ]
+      },
+      {
+        "id": "colors-layout",
+        "label": "Layout Colors",
+        "settings": [
+          {
+            "token": "color--alpha",
+            "label": "Background Color",
+            "includeStateColors": false,
+            "description": "Hero background and unboxed text contrast. The overlay uses the global alpha color."
+          }
+        ]
+      },
+      {
+        "id": "typography",
+        "label": "Typography",
+        "settings": [
+          {
+            "variable": "--title-size-multiplier",
+            "label": "Title Size Multiplier",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--byline-size-multiplier",
+            "label": "Byline Size Multiplier",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--body-size-multiplier",
+            "label": "Body Size Multiplier",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 2,
+            "step": 0.05,
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "alignment",
+        "label": "Content Alignment",
+        "description": "Alignment in containers at least 744px wide. Component arguments supply the initial alignment.",
+        "settings": [
+          {
+            "variable": "--horizontal-alignment",
+            "label": "Horizontal Alignment",
+            "type": "select",
+            "default": "flex-start",
+            "options": [
+              {
+                "value": "flex-start",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-end",
+                "label": "Right"
+              }
+            ]
+          },
+          {
+            "variable": "--vertical-alignment",
+            "label": "Vertical Alignment",
+            "type": "select",
+            "default": "flex-end",
+            "options": [
+              {
+                "value": "flex-start",
+                "label": "Top"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-end",
+                "label": "Bottom"
+              }
+            ]
+          },
+          {
+            "variable": "--text-alignment",
+            "label": "Text Alignment",
+            "type": "select",
+            "default": "left",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Layout and Spacing",
+        "settings": [
+          {
+            "variable": "--height-multiplier",
+            "label": "Height Multiplier",
+            "description": "Scales preferred viewport height and media proportions. Minimum height and content can make the Hero taller.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--content-width-scale",
+            "label": "Content Width Multiplier",
+            "description": "Scales the initial content width for each view.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--container-padding-multiplier",
+            "label": "Container Padding Multiplier",
+            "description": "Scales initial container padding while retaining responsive inset inheritance.",
+            "type": "range",
+            "default": "1",
+            "min": 0.25,
+            "max": 3,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--content-whitespace-multiplier",
+            "label": "Content Element Whitespace Multiplier",
+            "description": "Scales the initial whitespace between content elements.",
+            "type": "range",
+            "default": "1",
+            "min": 0.25,
+            "max": 3,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "variable": "--vertical-whitespace-multiplier",
+            "label": "Vertical Whitespace Multiplier",
+            "description": "Scales the initial whitespace above and below content in each view.",
+            "type": "range",
+            "default": "1",
+            "min": 0.25,
+            "max": 3,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "token": "space",
+            "label": "Size"
+          }
+        ],
+        "description": "Shared adjustments to each view’s built-in proportions. 1 preserves the initial appearance."
+      },
+      {
+        "id": "appearance",
+        "label": "Appearance",
+        "settings": [
+          {
+            "variable": "--rounded-enabled",
+            "label": "Rounded Content Corners",
+            "type": "select",
+            "default": "1",
+            "options": [
+              {
+                "value": "0",
+                "label": "Off"
+              },
+              {
+                "value": "1",
+                "label": "On"
+              }
+            ]
+          },
+          {
+            "variable": "--shadow-enabled",
+            "label": "Content Shadow",
+            "type": "select",
+            "default": "1",
+            "options": [
+              {
+                "value": "0",
+                "label": "Off"
+              },
+              {
+                "value": "1",
+                "label": "On"
+              }
+            ]
+          },
+          {
+            "token": "border-radius",
+            "label": "Corner Radius"
+          },
+          {
+            "token": "corner-shape",
+            "label": "Corner Shape"
+          },
+          {
+            "token": "shadow-amount",
+            "label": "Shadow Amount"
+          }
+        ]
+      },
+      {
+        "id": "controls",
+        "label": "Media Controls",
+        "settings": [
+          {
+            "variable": "--control-inset-multiplier",
+            "label": "Control Inset",
+            "type": "range",
+            "default": "1.5",
+            "min": 0,
+            "max": 8,
+            "unit": "",
+            "step": 0.25
+          }
+        ]
+      },
+      {
+        "id": "motion",
+        "label": "Motion",
+        "settings": [
+          {
+            "variable": "--text-duration",
+            "label": "Text Entrance Duration",
+            "type": "range",
+            "default": "1000",
+            "min": 0,
+            "max": 2000,
+            "unit": "ms",
+            "step": 50
+          },
+          {
+            "variable": "--image-animation",
+            "label": "Image Animation",
+            "type": "select",
+            "default": "none",
+            "options": [
+              {
+                "value": "none",
+                "label": "None"
+              },
+              {
+                "value": "ken-burns-animation 40s ease infinite",
+                "label": "Ken Burns"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "icon": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Icon",
+    "slug": "icon",
+    "tokens": [
+      "base"
+    ],
+    "description": "The Icon component provides a reusable pattern for icon in the interface.",
+    "tags": [
+      "icon",
+      "component"
+    ],
+    "similarComponents": [
+      "option",
+      "comment",
+      "iconsection"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "emoji_symbols"
+  },
+  "iconsection": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Icon Section",
+    "slug": "iconsection",
+    "tokens": [
+      "base",
+      "shadow-color",
+      "shadow-amount",
+      "border-radius",
+      "corner-shape",
+      "border-width",
+      "color--surface",
+      "color--surface-alt",
+      "color--surface-border",
+      "font-size-300"
+    ],
+    "description": "The Icon Section component provides a reusable pattern for iconsection in the interface.",
+    "tags": [
+      "iconsection",
+      "icon",
+      "section",
+      "component"
+    ],
+    "similarComponents": [
+      "collection",
+      "option",
+      "pagination"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "grid_view"
+  },
+  "image": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Image",
+    "slug": "image",
+    "tokens": [
+      "space",
+      "color--background-alt",
+      "color--background-contrast-muted",
+      "border-width",
+      "color--surface-border",
+      "color--surface-contrast",
+      "corner-shape",
+      "font-size-90",
+      "font-family-heading",
+      "font-weight-bold",
+      "line-height-base"
+    ],
+    "componentSettings": [
+      {
+        "id": "border",
+        "label": "Border settings",
+        "settings": [
+          {
+            "label": "Border radius multiplier",
+            "variable": "--border-radius-multiplier",
+            "description": "Scales the border radius locally without changing the global border radius scale.",
+            "type": "range",
+            "default": 1,
+            "min": 0.25,
+            "max": 4,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "label": "Border width",
+            "token": "border-width"
+          },
+          {
+            "label": "Corner shape",
+            "token": "corner-shape"
+          },
+          {
+            "label": "Border color",
+            "token": "color--surface-border"
+          }
+        ]
+      },
+      {
+        "id": "placeholder",
+        "label": "Placeholder settings",
+        "settings": [
+          {
+            "label": "Placeholder font family",
+            "token": "font-family-heading"
+          },
+          {
+            "label": "Placeholder font weight",
+            "token": "font-weight-bold"
+          },
+          {
+            "label": "Placeholder background color",
+            "token": "color--background-alt"
+          }
+        ]
+      },
+      {
+        "id": "caption",
+        "label": "Caption settings",
+        "settings": [
+          {
+            "label": "Caption font size",
+            "token": "font-size-90"
+          },
+          {
+            "label": "Caption line height",
+            "token": "line-height-base"
+          },
+          {
+            "label": "Caption color",
+            "token": "color--surface-contrast"
+          }
+        ]
+      }
+    ],
+    "description": "The Image component provides a reusable pattern for image in the interface.",
+    "tags": [
+      "image",
+      "component"
+    ],
+    "similarComponents": [
+      "megamenu",
+      "tags",
+      "datebadge"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "image"
+  },
+  "inheritboundary": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Inherit Boundary",
+    "slug": "inheritboundary",
+    "tokens": [],
+    "description": "Stops inherited styleguide context at the top-level elements of its content.",
+    "tags": [
+      "inheritance",
+      "boundary",
+      "context"
+    ],
+    "similarComponents": [
+      "scope"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "layers_clear"
+  },
+  "inlinecsswrapper": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Inline CSS Wrapper",
+    "slug": "inlinecsswrapper",
+    "tokens": [
+      "space"
+    ],
+    "description": "The Inline CSS Wrapper component provides a reusable pattern for inlinecsswrapper in the interface.",
+    "tags": [
+      "inlinecsswrapper",
+      "inline",
+      "css",
+      "wrapper",
+      "component"
+    ],
+    "similarComponents": [
+      "paper",
+      "drawer",
+      "header"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "css"
+  },
+  "link": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Link",
+    "slug": "link",
+    "description": "The Link component outputs a link to a URL.",
+    "tokens": [
+      "color--primary",
+      "color--background-contrast"
+    ],
+    "componentSettings": [
+      {
+        "id": "settings",
+        "label": "Settings",
+        "settings": [
+          {
+            "variable": "--color-mix-amount",
+            "label": "Link Color Mix Amount",
+            "description": "Adjusts the mix amount of the link color in hover, active, and visited states.",
+            "type": "range",
+            "default": 90,
+            "themeable": true,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          },
+          {
+            "variable": "--state-color-mix-amount",
+            "label": "Link Color Mix Amount [State]",
+            "description": "Adjusts the mix amount of the link color in hover, active, and visited states.",
+            "type": "range",
+            "default": 50,
+            "themeable": true,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
+        ]
+      }
+    ],
+    "tags": [],
+    "similarComponents": [],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "link_2"
+  },
+  "listing": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Listing",
+    "slug": "listing",
+    "tokens": [
+      "space",
+      "base"
+    ],
+    "description": "The Listing component provides a reusable pattern for listing in the interface.",
+    "tags": [
+      "listing",
+      "component"
+    ],
+    "similarComponents": [
+      "iconsection",
+      "collection",
+      "pagination"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "view_list"
+  },
+  "loader": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Loader",
+    "slug": "loader",
+    "tokens": [
+      "base",
+      "color--primary",
+      "color--secondary",
+      "color--surface-contrast"
+    ],
+    "description": "The Loader component provides a reusable pattern for loader in the interface.",
+    "tags": [
+      "loader",
+      "component"
+    ],
+    "similarComponents": [
+      "header",
+      "slider",
+      "code"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "progress_activity"
+  },
+  "logotype": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Logotype",
+    "slug": "logotype",
+    "tokens": [],
+    "componentSettings": [
+      {
+        "id": "appearance",
+        "label": "Appearance",
+        "description": "Visual rendering options for logotype masking.",
+        "settings": [
+          {
+            "variable": "--mask-enabled",
+            "label": "Masking",
+            "description": "Enables or disables logotype masking.",
+            "type": "select",
+            "default": "0",
+            "options": [
+              {
+                "value": "0",
+                "label": "Off"
+              },
+              {
+                "value": "1",
+                "label": "On"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "The Logotype component provides a reusable pattern for logotype in the interface.",
+    "tags": [
+      "logotype",
+      "component"
+    ],
+    "similarComponents": [
+      "logotypegrid",
+      "footer"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "copyright"
+  },
+  "logotypegrid": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Logotype Grid",
+    "slug": "logotypegrid",
+    "tokens": [
+      "base"
+    ],
+    "description": "The Logotype Grid component provides a reusable pattern for logotypegrid in the interface.",
+    "tags": [
+      "logotypegrid",
+      "logotype",
+      "grid",
+      "component"
+    ],
+    "similarComponents": [
+      "logotype",
+      "footer"
+    ],
+    "requires": [
+      "slider"
+    ],
+    "requiredBy": [],
+    "icon": "apps"
+  },
+  "map": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Map",
+    "slug": "map",
+    "tokens": [
+      "base"
+    ],
+    "description": "The Map component provides a reusable pattern for displaying maps in the interface.",
+    "tags": [
+      "map",
+      "location",
+      "component"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "apps"
+  },
+  "megamenu": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Megamenu",
+    "slug": "megamenu",
+    "tokens": [
+      "base",
+      "color--primary",
+      "color--secondary",
+      "color--surface",
+      "font-family-base",
+      "font-family-heading",
+      "font-size-300",
+      "color--secondary-contrast",
+      "color--primary-contrast"
+    ],
+    "description": "The Megamenu component provides a reusable pattern for megamenu in the interface.",
+    "tags": [
+      "megamenu",
+      "component"
+    ],
+    "similarComponents": [
+      "segment",
+      "anchormenu",
+      "comment"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "dashboard"
+  },
+  "modal": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Modal",
+    "slug": "modal",
+    "tokens": [
+      "base",
+      "space",
+      "border-width",
+      "border-radius",
+      "color--surface",
+      "color--surface-alt",
+      "color--alpha",
+      "color--surface-contrast",
+      "corner-shape",
+      "shadow-color",
+      "shadow-amount",
+      "color--alpha-contrast",
+      "color--surface-border",
+      "font-size-200"
+    ],
+    "description": "The Modal component provides a reusable pattern for modal in the interface.",
+    "tags": [
+      "modal",
+      "component"
+    ],
+    "similarComponents": [
+      "gallery--modal",
+      "testimonials",
+      "code"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "open_in_new"
+  },
+  "nav": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Nav",
+    "slug": "nav",
+    "tokens": [
+      "base",
+      "border-radius",
+      "shadow-color",
+      "shadow-amount",
+      "font-size-300",
+      "color--surface",
+      "color--surface-contrast",
+      "color--surface-alt",
+      "color--surface-border"
+    ],
+    "componentSettings": [
+      {
+        "id": "popover",
+        "label": "Popover",
+        "description": "Color settings for dropdown and extended navigation panels.",
+        "settings": [
+          {
+            "token": "color--surface",
+            "label": "Popover Color Scheme",
+            "description": "Sets the dropdown panel background, contrast, hover, and border colors together.",
+            "includeStateColors": false
+          }
+        ]
+      }
+    ],
+    "description": "The Nav component provides a reusable pattern for nav in the interface.",
+    "tags": [
+      "nav",
+      "component"
+    ],
+    "similarComponents": [
+      "avatar",
+      "fab"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "navigation"
+  },
+  "newsitem": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "News Item",
+    "slug": "newsitem",
+    "tokens": [
+      "space",
+      "border-width",
+      "color--surface-border",
+      "color--surface-contrast",
+      "font-size-400"
+    ],
+    "description": "The News Item component provides a reusable pattern for newsitem in the interface.",
+    "tags": [
+      "newsitem",
+      "news",
+      "item",
+      "component"
+    ],
+    "similarComponents": [
+      "signature",
+      "sidebar",
+      "inlinecsswrapper"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "article"
+  },
+  "notice": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Notice",
+    "slug": "notice",
+    "tokens": [
+      "border-radius",
+      "border-width",
+      "space",
+      "outer-space",
+      "shadow-color",
+      "shadow-amount",
+      "corner-shape",
+      "color--info",
+      "color--info-contrast",
+      "color--info-border",
+      "color--danger",
+      "color--danger-contrast",
+      "color--danger-border",
+      "color--warning",
+      "color--warning-contrast",
+      "color--warning-border",
+      "color--success",
+      "color--success-contrast",
+      "color--success-border",
+      "font-size-300"
+    ],
+    "componentSettings": [
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Selects the token families used by each notice state.",
+        "settings": [
+          {
+            "token": "color--info",
+            "label": "Info State",
+            "description": "Selects the token family used for informational notices.",
+            "includeStateColors": true
+          },
+          {
+            "token": "color--danger",
+            "label": "Danger State",
+            "description": "Selects the token family used for danger notices.",
+            "includeStateColors": true
+          },
+          {
+            "token": "color--warning",
+            "label": "Warning State",
+            "description": "Selects the token family used for warning notices.",
+            "includeStateColors": true
+          },
+          {
+            "token": "color--success",
+            "label": "Success State",
+            "description": "Selects the token family used for success notices.",
+            "includeStateColors": true
+          }
+        ]
+      }
+    ],
+    "description": "The Notice component provides a reusable pattern for notice in the interface.",
+    "tags": [
+      "notice",
+      "component"
+    ],
+    "similarComponents": [
+      "footer",
+      "option",
+      "tooltip"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "notification_important"
+  },
+  "option": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Option",
+    "slug": "option",
+    "tokens": [
+      "base",
+      "border-radius",
+      "color--secondary",
+      "color--secondary-contrast",
+      "color--secondary-border",
+      "color--surface",
+      "color--danger",
+      "color--success",
+      "font-size-100",
+      "space",
+      "border-width",
+      "color--surface-border",
+      "font-size-90",
+      "font-size-200"
+    ],
+    "description": "The Option component provides a reusable pattern for option in the interface.",
+    "tags": [
+      "option",
+      "component"
+    ],
+    "similarComponents": [
+      "collection",
+      "pagination",
+      "icon"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "tune"
+  },
+  "pagination": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Pagination",
+    "slug": "pagination",
+    "tokens": [
+      "base",
+      "space"
+    ],
+    "description": "The Pagination component provides a reusable pattern for pagination in the interface.",
+    "tags": [
+      "pagination",
+      "component"
+    ],
+    "similarComponents": [
+      "option",
+      "iconsection",
+      "icon"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "last_page"
+  },
+  "paper": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Paper",
+    "slug": "paper",
+    "tokens": [
+      "border-radius",
+      "space",
+      "border-width",
+      "color--surface",
+      "color--surface-alt",
+      "color--surface-border",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface-contrast",
+      "color--surface-contrast-muted",
+      "corner-shape"
+    ],
+    "description": "The Paper component provides a reusable pattern for paper in the interface.",
+    "tags": [
+      "paper",
+      "component"
+    ],
+    "similarComponents": [
+      "drawer",
+      "header",
+      "loader"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "description"
+  },
+  "person": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Person",
+    "slug": "person",
+    "tokens": [
+      "shadow-amount",
+      "shadow-color"
+    ],
+    "description": "The Person component provides a reusable pattern for displaying person information in the interface.",
+    "tags": [],
+    "similarComponents": [
+      "signature"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "contact_mail"
+  },
+  "popover": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Popover",
+    "slug": "popover",
+    "tokens": [],
+    "description": "The Popover component provides a simple way to add popovers.",
+    "tags": [
+      "popover",
+      "component",
+      "object"
+    ],
+    "similarComponents": [],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "picture_in_picture"
+  },
+  "product": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Product",
+    "slug": "product",
+    "tokens": [
+      "space",
+      "base",
+      "font-size-100",
+      "font-size-600",
+      "color--primary",
+      "color--secondary"
+    ],
+    "description": "The Product component provides a reusable pattern for products in the interface.",
+    "tags": [
+      "product",
+      "component"
+    ],
+    "similarComponents": [
+      "card"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "package_2"
+  },
+  "progressbar": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Progressbar",
+    "slug": "progressbar",
+    "tokens": [
+      "base",
+      "border-radius",
+      "color--success",
+      "color--background-border",
+      "corner-shape",
+      "color--background-contrast-muted"
+    ],
+    "description": "The Progressbar component provides a reusable pattern for progressbar in the interface.",
+    "tags": [
+      "progressbar",
+      "component"
+    ],
+    "similarComponents": [
+      "typography",
+      "sidebar",
+      "inlinecsswrapper"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "stacked_bar_chart"
+  },
+  "scope": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Scope",
+    "slug": "scope",
+    "tokens": [],
+    "description": "The Scope component groups inner content styles and limits the scope of styles to prevent them from affecting other parts of the interface.",
+    "tags": [
+      "scope",
+      "limit",
+      "reduce",
+      "wrap",
+      "wrapper"
+    ],
+    "similarComponents": [
+      "container",
+      "section"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "arrow_and_edge"
+  },
+  "segment": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Segment",
+    "slug": "segment",
+    "tokens": [
+      "space",
+      "base",
+      "border-radius",
+      "color--primary",
+      "color--secondary",
+      "font-size-90",
+      "font-size-100",
+      "font-size-200",
+      "font-size-300",
+      "font-size-400",
+      "font-size-500",
+      "font-size-600",
+      "corner-shape",
+      "color--alpha",
+      "color--surface-contrast",
+      "color--alpha-contrast",
+      "line-height-base"
+    ],
+    "description": "The Segment component provides a reusable pattern for segment in the interface.",
+    "tags": [
+      "segment",
+      "component"
+    ],
+    "similarComponents": [
+      "megamenu",
+      "select",
+      "comment"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "splitscreen"
+  },
+  "select": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Select",
+    "slug": "select",
+    "tokens": [
+      "base",
+      "border-radius",
+      "color--primary",
+      "color--surface",
+      "color--danger",
+      "color--success",
+      "font-size-100",
+      "font-size-90",
+      "font-size-80",
+      "color--surface-border",
+      "color--surface-contrast-muted",
+      "color--danger-contrast"
+    ],
+    "description": "The Select component provides a reusable pattern for select in the interface.",
+    "tags": [
+      "select",
+      "component"
+    ],
+    "similarComponents": [
+      "segment",
+      "collection",
+      "iconsection"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "arrow_drop_down_circle"
+  },
+  "signature": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Signature",
+    "slug": "signature",
+    "tokens": [
+      "space",
+      "color--background-contrast-muted",
+      "font-size-100"
+    ],
+    "description": "The Signature component provides a reusable pattern for signature in the interface.",
+    "tags": [
+      "signature",
+      "component"
+    ],
+    "similarComponents": [
+      "segment",
+      "sidebar",
+      "newsitem"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "draw"
+  },
+  "siteselector": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Site selector",
+    "slug": "siteselector",
+    "tokens": [
+      "base",
+      "border-radius",
+      "border-width",
+      "corner-shape",
+      "color--primary",
+      "color--primary-contrast",
+      "color--primary-alt",
+      "color--primary-border"
+    ],
+    "componentSettings": [
+      {
+        "id": "size",
+        "label": "Size",
+        "settings": [
+          {
+            "variable": "--size",
+            "label": "Size",
+            "description": "Controls the height using the same small, medium, and large steps as filled buttons.",
+            "type": "select",
+            "default": "var(--c-siteselector--size-md)",
+            "options": [
+              {
+                "value": "var(--c-siteselector--size-sm)",
+                "label": "Small"
+              },
+              {
+                "value": "var(--c-siteselector--size-md)",
+                "label": "Medium"
+              },
+              {
+                "value": "var(--c-siteselector--size-lg)",
+                "label": "Large"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shape",
+        "label": "Shape",
+        "settings": [
+          {
+            "label": "Border width",
+            "token": "border-width"
+          },
+          {
+            "label": "Border color",
+            "token": "color--primary-border"
+          },
+          {
+            "label": "Border radius",
+            "token": "border-radius"
+          },
+          {
+            "label": "Corner shape",
+            "token": "corner-shape"
+          }
+        ]
+      },
+      {
+        "id": "colors",
+        "label": "Colors",
+        "settings": [
+          {
+            "label": "Background color",
+            "token": "color--primary",
+            "includeStateColors": true
+          }
+        ]
+      }
+    ],
+    "description": "The Site selector component provides a compact way to switch between sites or audiences.",
+    "tags": [
+      "site-selector",
+      "navigation",
+      "component"
+    ],
+    "similarComponents": [
+      "nav",
+      "segment"
+    ],
+    "requires": [
+      "nav"
+    ],
+    "requiredBy": [],
+    "icon": "language"
+  },
+  "slider": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Slider",
+    "slug": "slider",
+    "tokens": [
+      "base",
+      "space",
+      "border-radius",
+      "color--primary",
+      "color--alpha",
+      "font-family-heading",
+      "font-family-base",
+      "font-size-100",
+      "color--alpha-contrast",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface",
+      "duration-100",
+      "duration-180"
+    ],
+    "componentSettings": [
+      {
+        "id": "layout",
+        "label": "Layout",
+        "description": "Component-local sizing for slide spacing, headings, controls and the mobile next-slide cue.",
+        "settings": [
+          {
+            "variable": "--gap-multiplier",
+            "label": "Slide Gap",
+            "description": "Space between slides, measured in base units. A slider instance can override this through its gap parameter.",
+            "type": "range",
+            "default": "2",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--padding-multiplier",
+            "label": "Track Insets",
+            "description": "Horizontal inset inside the scroll track, measured in base units. A slider instance can override this through its padding parameter.",
+            "type": "range",
+            "default": "0",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--shadow-clearance-multiplier",
+            "label": "Card Shadow Clearance",
+            "description": "Vertical room reserved around cards so their shadows remain visible, measured in base units.",
+            "type": "range",
+            "default": "1.5",
+            "min": 0,
+            "max": 4,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--peek-width-multiplier",
+            "label": "Next-slide Peek",
+            "description": "Visible width of the next card on compact sliders, measured in base units.",
+            "type": "range",
+            "default": "6",
+            "min": 0,
+            "max": 12,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--peek-fade-width-multiplier",
+            "label": "Peek Edge Fade",
+            "description": "Width of the soft fade at the viewport edge, measured in base units.",
+            "type": "range",
+            "default": "3",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--preamble-max-width",
+            "label": "Preamble Measure",
+            "description": "Maximum readable line length for the slider preamble.",
+            "type": "range",
+            "default": "75",
+            "min": 45,
+            "max": 90,
+            "step": 1,
+            "unit": "ch"
+          },
+          {
+            "variable": "--item-container-max-width-multiplier",
+            "label": "Slide Content Maximum Width",
+            "description": "Maximum width of centered slide content, measured in base units.",
+            "type": "range",
+            "default": "118",
+            "min": 32,
+            "max": 200,
+            "step": 1,
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "spacing",
+        "label": "Header and Controls",
+        "description": "Fine-tune the title row, touch target and autoplay control without changing global spacing tokens.",
+        "settings": [
+          {
+            "variable": "--header-column-gap-multiplier",
+            "label": "Header Column Gap",
+            "description": "Space between title content and its navigation controls, measured in base units.",
+            "type": "range",
+            "default": "4",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--header-row-gap-multiplier",
+            "label": "Header Row Gap",
+            "description": "Space between title and preamble rows, measured in base units.",
+            "type": "range",
+            "default": "1",
+            "min": 0,
+            "max": 4,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--header-bottom-gap-multiplier",
+            "label": "Header Bottom Gap",
+            "description": "Space below the title area and above the slider track, measured in base units.",
+            "type": "range",
+            "default": "2",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--control-offset-multiplier",
+            "label": "Floating Control Offset",
+            "description": "Offset for floating navigation controls, measured in base units.",
+            "type": "range",
+            "default": "-1.5",
+            "min": -4,
+            "max": 0,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--control-inset-multiplier",
+            "label": "Large Control Inset",
+            "description": "Inset for floating navigation controls in larger containers, measured in base units.",
+            "type": "range",
+            "default": "2.5",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--autoplay-control-size-multiplier",
+            "label": "Autoplay Control Size",
+            "description": "Size of the play/pause control, measured in base units.",
+            "type": "range",
+            "default": "5",
+            "min": 4,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          },
+          {
+            "variable": "--autoplay-control-inset-multiplier",
+            "label": "Autoplay Control Inset",
+            "description": "Inset for the play/pause control, measured in base units.",
+            "type": "range",
+            "default": "1.5",
+            "min": 0,
+            "max": 8,
+            "step": 0.25,
+            "unit": ""
+          }
+        ]
+      },
+      {
+        "id": "motion",
+        "label": "Motion",
+        "description": "Controls local fade timing while preserving reduced-motion behavior.",
+        "settings": [
+          {
+            "variable": "--slide-fade-duration",
+            "label": "Slide Fade Duration",
+            "description": "Duration of the visibility fade used by ordinary slides.",
+            "type": "range",
+            "default": "100",
+            "min": 0,
+            "max": 500,
+            "step": 10,
+            "unit": "ms"
+          },
+          {
+            "variable": "--peek-fade-duration",
+            "label": "Peek Edge Fade Duration",
+            "description": "Duration of the edge-fade handoff when the final slide is reached.",
+            "type": "range",
+            "default": "180",
+            "min": 0,
+            "max": 500,
+            "step": 10,
+            "unit": "ms"
+          },
+          {
+            "variable": "--autoplay-control-fade-duration",
+            "label": "Autoplay Control Fade Duration",
+            "description": "Duration of the play/pause control reveal.",
+            "type": "range",
+            "default": "180",
+            "min": 0,
+            "max": 500,
+            "step": 10,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "id": "colors",
+        "label": "Colors",
+        "description": "Component-local colors for navigation and the autoplay control.",
+        "settings": [
+          {
+            "label": "Navigation Color",
+            "description": "Controls the navigation icon color.",
+            "token": "color--primary",
+            "includeStateColors": false
+          },
+          {
+            "label": "Autoplay Control Background",
+            "description": "Controls the circular surface behind the play/pause icon.",
+            "token": "color--surface",
+            "includeStateColors": false
+          },
+          {
+            "label": "Overlay Color",
+            "description": "Controls the overlay tone for content slides.",
+            "token": "color--alpha",
+            "includeStateColors": false
+          },
+          {
+            "variable": "--overlay-opacity",
+            "label": "Overlay Opacity",
+            "description": "Controls the opacity of the slide content overlay.",
+            "type": "range",
+            "default": "0.8",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "unit": ""
+          }
+        ]
+      }
+    ],
+    "description": "A dependency-free, container-aware scroll-snap slider with native touch scrolling, keyboard navigation, autoplay, accessible controls, and component-local Design Center controls.",
+    "tags": [
+      "slider",
+      "component"
+    ],
+    "similarComponents": [
+      "sidebar",
+      "loader",
+      "divider"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "tune"
+  },
+  "table": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Table",
+    "slug": "table",
+    "tokens": [
+      "space",
+      "border-width",
+      "color--surface",
+      "color--primary",
+      "color--surface-border",
+      "color--surface-contrast-muted",
+      "color--surface-contrast",
+      "shadow-color",
+      "shadow-amount",
+      "color--surface-alt",
+      "font-size-200"
+    ],
+    "description": "The Table component provides a reusable pattern for table in the interface.",
+    "tags": [
+      "table",
+      "component"
+    ],
+    "similarComponents": [
+      "tabs",
+      "fab",
+      "gallery"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "table_chart"
+  },
+  "tabs": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Tabs",
+    "slug": "tabs",
+    "tokens": [
+      "base",
+      "border-width",
+      "color--primary",
+      "color--surface-border"
+    ],
+    "description": "The Tabs component provides a reusable pattern for tabs in the interface.",
+    "tags": [
+      "tabs",
+      "component"
+    ],
+    "similarComponents": [
+      "tags",
+      "table",
+      "toast"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "tab"
+  },
+  "tags": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Tags",
+    "slug": "tags",
+    "tokens": [
+      "base",
+      "color--surface",
+      "corner-shape",
+      "color--surface-contrast",
+      "color--surface-border",
+      "border-width",
+      "shadow-color",
+      "shadow-amount"
+    ],
+    "description": "The Tags component provides a reusable pattern for tags in the interface.",
+    "tags": [
+      "tags",
+      "component"
+    ],
+    "similarComponents": [
+      "tabs",
+      "toast",
+      "datebadge"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "sell"
+  },
+  "testimonials": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Testimonials",
+    "slug": "testimonials",
+    "tokens": [
+      "base",
+      "color--primary",
+      "border-radius",
+      "corner-shape",
+      "color--surface-border",
+      "color--surface-contrast",
+      "shadow-color",
+      "shadow-amount"
+    ],
+    "description": "The Testimonials component provides a reusable pattern for testimonials in the interface.",
+    "tags": [
+      "testimonials",
+      "component"
+    ],
+    "similarComponents": [
+      "modal",
+      "collection",
+      "button"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "rate_review"
+  },
+  "timeline": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Timeline",
+    "slug": "timeline",
+    "tokens": [
+      "base",
+      "space",
+      "border-width",
+      "border-radius",
+      "corner-shape",
+      "color--primary",
+      "color--primary-contrast",
+      "color--surface",
+      "color--surface-alt",
+      "color--surface-border",
+      "color--surface-contrast",
+      "font-size-100"
+    ],
+    "description": "The Timeline component provides a vertical overview of events, milestones, or steps in a process.",
+    "tags": [
+      "timeline",
+      "component"
+    ],
+    "similarComponents": [
+      "listing",
+      "card",
+      "progressbar"
+    ],
+    "requires": [
+      "card"
+    ],
+    "requiredBy": [],
+    "icon": "timeline"
+  },
+  "toast": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Toast",
+    "slug": "toast",
+    "tokens": [
+      "base"
+    ],
+    "description": "The Toast component provides a reusable pattern for toast in the interface.",
+    "tags": [
+      "toast",
+      "component"
+    ],
+    "similarComponents": [
+      "tabs",
+      "tags",
+      "tooltip"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "notifications"
+  },
+  "typography": {
+    "$schema": "../../component-schema.json",
+    "apiVersion": 1,
+    "name": "Typography",
+    "slug": "typography",
+    "tokens": [
+      "font-family-base",
+      "font-family-heading",
+      "font-weight-normal",
+      "font-weight-medium",
+      "font-weight-bold",
+      "font-weight-heading",
+      "line-height-base",
+      "line-height-heading",
+      "letter-spacing-base",
+      "letter-spacing-heading",
+      "space",
+      "font-size-80",
+      "font-size-90",
+      "font-size-200",
+      "font-size-300",
+      "font-size-400",
+      "font-size-500",
+      "font-size-600",
+      "font-size-700",
+      "font-size-800",
+      "color--primary"
+    ],
+    "componentSettings": [
+      {
+        "id": "type-foundations",
+        "label": "Type Foundations",
+        "description": "Shared typography controls for families, weights, rhythm, and spacing.",
+        "settings": [
+          {
+            "token": "font-family-base",
+            "label": "Body Font Family",
+            "description": "Controls the base typeface used by body, paragraph, lead, small text, and non-heading variants that inherit the base family.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--body",
+                "c-typography__variant--p",
+                "c-typography__variant--lead",
+                "c-typography__variant--caption",
+                "c-typography__variant--byline",
+                "c-typography__variant--meta",
+                "c-typography__variant--bold",
+                "c-typography__variant--email"
+              ]
+            }
+          },
+          {
+            "token": "font-family-heading",
+            "label": "Heading Font Family",
+            "description": "Controls the typeface used by variants that explicitly switch to the heading family.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--h1",
+                "c-typography__variant--h2",
+                "c-typography__variant--h3",
+                "c-typography__variant--h4",
+                "c-typography__variant--h5",
+                "c-typography__variant--h6",
+                "c-typography__variant--headline",
+                "c-typography__variant--title",
+                "c-typography__variant--subtitle",
+                "c-typography__variant--marketing"
+              ]
+            }
+          },
+          {
+            "token": "font-weight-normal",
+            "label": "Body Font Weight",
+            "description": "Controls the default font weight for variants that keep the base weight.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--body",
+                "c-typography__variant--p",
+                "c-typography__variant--caption",
+                "c-typography__variant--byline",
+                "c-typography__variant--meta",
+                "c-typography__variant--email"
+              ]
+            }
+          },
+          {
+            "token": "font-weight-medium",
+            "label": "Medium Font Weight",
+            "description": "Controls the shared medium emphasis used by title and lead variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--lead"
+              ]
+            }
+          },
+          {
+            "token": "font-weight-bold",
+            "label": "Bold Font Weight",
+            "description": "Controls the heavier emphasis used by bold and marketing variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--bold",
+                "c-typography__variant--eyebrow"
+              ]
+            }
+          },
+          {
+            "token": "font-weight-heading",
+            "label": "Heading Font Weight",
+            "description": "Controls the default weight used by heading level variants h1 through h6.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--h1",
+                "c-typography__variant--h2",
+                "c-typography__variant--h3",
+                "c-typography__variant--h4",
+                "c-typography__variant--h5",
+                "c-typography__variant--h6",
+                "c-typography__variant--headline",
+                "c-typography__variant--title",
+                "c-typography__variant--subtitle",
+                "c-typography__variant--marketing"
+              ]
+            }
+          },
+          {
+            "token": "line-height-base",
+            "label": "Body Line Height",
+            "description": "Controls the reading line height for variants that keep the base line height.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--body",
+                "c-typography__variant--p",
+                "c-typography__variant--caption",
+                "c-typography__variant--byline",
+                "c-typography__variant--meta",
+                "c-typography__variant--bold",
+                "c-typography__variant--email"
+              ]
+            }
+          },
+          {
+            "token": "line-height-heading",
+            "label": "Heading Line Height",
+            "description": "Controls the shared line height for heading-style variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--h1",
+                "c-typography__variant--h2",
+                "c-typography__variant--h3",
+                "c-typography__variant--h4",
+                "c-typography__variant--h5",
+                "c-typography__variant--h6",
+                "c-typography__variant--headline",
+                "c-typography__variant--title",
+                "c-typography__variant--subtitle",
+                "c-typography__variant--marketing"
+              ]
+            }
+          },
+          {
+            "token": "letter-spacing-base",
+            "label": "Body Letter Spacing",
+            "description": "Controls the default tracking for variants that inherit the base letter spacing.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--body",
+                "c-typography__variant--p",
+                "c-typography__variant--caption",
+                "c-typography__variant--byline",
+                "c-typography__variant--meta",
+                "c-typography__variant--bold",
+                "c-typography__variant--email"
+              ]
+            }
+          },
+          {
+            "token": "letter-spacing-heading",
+            "label": "Heading Letter Spacing",
+            "description": "Controls the tracking for heading-style variants that use the heading spacing scale.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--h1",
+                "c-typography__variant--h2",
+                "c-typography__variant--h3",
+                "c-typography__variant--h4",
+                "c-typography__variant--h5",
+                "c-typography__variant--h6",
+                "c-typography__variant--headline",
+                "c-typography__variant--title",
+                "c-typography__variant--subtitle",
+                "c-typography__variant--marketing"
+              ]
+            }
+          },
+          {
+            "token": "space",
+            "label": "Heading Spacing",
+            "description": "Controls the vertical spacing inserted between adjacent heading-style variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--h1",
+                "c-typography__variant--h2",
+                "c-typography__variant--h3",
+                "c-typography__variant--h4",
+                "c-typography__variant--h5",
+                "c-typography__variant--h6",
+                "c-typography__variant--headline",
+                "c-typography__variant--title",
+                "c-typography__variant--subtitle",
+                "c-typography__variant--marketing"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "type-scale",
+        "label": "Type Scale",
+        "description": "Shared token-based font sizes used by typography variants.",
+        "settings": [
+          {
+            "token": "font-size-80",
+            "label": "Eyebrow Text Size",
+            "description": "Controls the size of the eyebrow variant.",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--eyebrow"
+              ]
+            }
+          },
+          {
+            "token": "font-size-90",
+            "label": "Small Text Size",
+            "description": "Controls caption, byline, and meta text sizes.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--caption",
+                "c-typography__variant--byline",
+                "c-typography__variant--meta"
+              ]
+            }
+          },
+          {
+            "token": "font-size-200",
+            "label": "Lead and Small Heading Size",
+            "description": "Controls the shared size used by lead text and the smaller heading level h6.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--lead",
+                "c-typography__variant--h6"
+              ]
+            }
+          },
+          {
+            "token": "font-size-300",
+            "label": "H5 Size",
+            "description": "Controls the default size used by h5 headings.",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h5"
+              ]
+            }
+          },
+          {
+            "token": "font-size-400",
+            "label": "Subtitle and H4 Size",
+            "description": "Controls the shared size used by subtitle and h4 variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--subtitle",
+                "c-typography__variant--h4"
+              ]
+            }
+          },
+          {
+            "token": "font-size-500",
+            "label": "Title and H3 Size",
+            "description": "Controls the shared size used by title and h3 variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--title",
+                "c-typography__variant--h3"
+              ]
+            }
+          },
+          {
+            "token": "font-size-600",
+            "label": "Headline and H2 Size",
+            "description": "Controls the shared size used by headline and h2 variants.",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--headline",
+                "c-typography__variant--h2"
+              ]
+            }
+          },
+          {
+            "token": "font-size-700",
+            "label": "H1 Size",
+            "description": "Controls the default size used by h1 headings.",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h1"
+              ]
+            }
+          },
+          {
+            "token": "font-size-800",
+            "label": "Marketing Size",
+            "description": "Controls the default size used by the marketing variant.",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--marketing"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "modifier-overrides",
+        "label": "Modifier Overrides",
+        "description": "Local multiplier controls that let specific typography modifiers scale independently in a single placement.",
+        "settings": [
+          {
+            "variable": "--body-font-size-multiplier",
+            "label": "Body Size Multiplier",
+            "description": "Scales regular body and paragraph text locally without changing the shared type scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasAnyClass": [
+                "c-typography__variant--body",
+                "c-typography__variant--p"
+              ]
+            }
+          },
+          {
+            "variable": "--bold-font-size-multiplier",
+            "label": "Bold Size Multiplier",
+            "description": "Scales the bold variant locally without changing other text styles.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--bold"
+              ]
+            }
+          },
+          {
+            "variable": "--lead-font-size-multiplier",
+            "label": "Lead Size Multiplier",
+            "description": "Scales lead text locally without changing the shared lead token.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--lead"
+              ]
+            }
+          },
+          {
+            "variable": "--caption-font-size-multiplier",
+            "label": "Caption Size Multiplier",
+            "description": "Scales caption text locally without changing the shared small-text token.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--caption"
+              ]
+            }
+          },
+          {
+            "variable": "--byline-font-size-multiplier",
+            "label": "Byline Size Multiplier",
+            "description": "Scales byline text locally without changing the shared small-text token.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--byline"
+              ]
+            }
+          },
+          {
+            "variable": "--meta-font-size-multiplier",
+            "label": "Meta Size Multiplier",
+            "description": "Scales meta text locally without changing the shared small-text token.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--meta"
+              ]
+            }
+          },
+          {
+            "variable": "--eyebrow-font-size-multiplier",
+            "label": "Eyebrow Size Multiplier",
+            "description": "Scales eyebrow text locally without changing the shared small-text token.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--eyebrow"
+              ]
+            }
+          },
+          {
+            "variable": "--email-font-size-multiplier",
+            "label": "Email Size Multiplier",
+            "description": "Scales email text locally without changing the shared body size.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--email"
+              ]
+            }
+          },
+          {
+            "variable": "--h1-font-size-multiplier",
+            "label": "H1 Size Multiplier",
+            "description": "Scales h1 locally for one placement without changing the global h1 scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h1"
+              ]
+            }
+          },
+          {
+            "variable": "--h2-font-size-multiplier",
+            "label": "H2 Size Multiplier",
+            "description": "Scales h2 locally for one placement without changing the global h2 scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h2"
+              ]
+            }
+          },
+          {
+            "variable": "--h3-font-size-multiplier",
+            "label": "H3 Size Multiplier",
+            "description": "Scales h3 locally for one placement without changing the global h3 scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h3"
+              ]
+            }
+          },
+          {
+            "variable": "--h4-font-size-multiplier",
+            "label": "H4 Size Multiplier",
+            "description": "Scales h4 locally for one placement without changing the global h4 scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h4"
+              ]
+            }
+          },
+          {
+            "variable": "--h5-font-size-multiplier",
+            "label": "H5 Size Multiplier",
+            "description": "Scales h5 locally for one placement without changing the global h5 scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h5"
+              ]
+            }
+          },
+          {
+            "variable": "--h6-font-size-multiplier",
+            "label": "H6 Size Multiplier",
+            "description": "Scales h6 locally for one placement without changing the global h6 scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--h6"
+              ]
+            }
+          },
+          {
+            "variable": "--headline-font-size-multiplier",
+            "label": "Headline Size Multiplier",
+            "description": "Scales the headline variant locally without changing the shared display scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--headline"
+              ]
+            }
+          },
+          {
+            "variable": "--title-font-size-multiplier",
+            "label": "Title Size Multiplier",
+            "description": "Scales the title variant locally without changing the shared display scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--title"
+              ]
+            }
+          },
+          {
+            "variable": "--subtitle-font-size-multiplier",
+            "label": "Subtitle Size Multiplier",
+            "description": "Scales the subtitle variant locally without changing the shared display scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--subtitle"
+              ]
+            }
+          },
+          {
+            "variable": "--marketing-font-size-multiplier",
+            "label": "Marketing Size Multiplier",
+            "description": "Scales the marketing variant locally without changing the shared display scale.",
+            "type": "range",
+            "default": "1",
+            "min": 0.5,
+            "max": 3,
+            "step": 0.05,
+            "unit": "",
+            "visibleWhen": {
+              "hasClass": [
+                "c-typography__variant--marketing"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "description": "The Typography component provides a reusable pattern for typography in the interface.",
+    "tags": [
+      "typography",
+      "component"
+    ],
+    "similarComponents": [
+      "progressbar",
+      "logotypegrid",
+      "group"
+    ],
+    "requires": [],
+    "requiredBy": [],
+    "icon": "text_fields"
+  }
+}

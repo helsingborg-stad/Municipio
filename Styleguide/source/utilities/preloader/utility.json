@@ -1,0 +1,31 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"name": "Preloader",
+	"slug": "preloader",
+	"state": "stable",
+	"entries": {
+		"inner": {
+			"format": ".u-preloader--{modifier}",
+			"modifiers": {
+				"modifier": "inner"
+			},
+			"description": {
+				"modifier": "The .u-preloader--inner modifier applies the shimmer animation to the inner content of the element, allowing the outer structure to remain visible while the loading state is active."
+			},
+			"responsive": false,
+			"examples": ["pre-loader-inner"]
+		},
+		"pre-loader": {
+			"title": "Preloader",
+			"summary": [
+				"The preloader utility (.u-preloader) adds a shimmer loading animation to components, providing visual feedback during asynchronous operations."
+			],
+			"description": {
+				"main": "Apply .u-preloader to show a loading state on any element. The utility creates an animated shimmer effect and hides all child content until loading completes."
+			},
+			"examples": ["pre-loader-main"]
+		}
+	},
+	"icon": "progress_activity"
+}

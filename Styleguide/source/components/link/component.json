@@ -1,0 +1,45 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Link",
+	"slug": "link",
+	"description": "The Link component outputs a link to a URL.",
+	"tokens": ["color--primary", "color--background-contrast"],
+	"componentSettings": [
+		{
+			"id": "settings",
+			"label": "Settings",
+			"settings": [
+				{
+					"variable": "--color-mix-amount",
+					"label": "Link Color Mix Amount",
+					"description": "Adjusts the mix amount of the link color in hover, active, and visited states.",
+					"type": "range",
+					"default": 90,
+					"themeable": true,
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"unit": "%"
+				},
+				{
+					"variable": "--state-color-mix-amount",
+					"label": "Link Color Mix Amount [State]",
+					"description": "Adjusts the mix amount of the link color in hover, active, and visited states.",
+					"type": "range",
+					"default": 50,
+					"themeable": true,
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"unit": "%"
+				}
+			]
+		}
+	],
+	"tags": [],
+	"similarComponents": [],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "link_2"
+}

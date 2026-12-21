@@ -1,0 +1,108 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"name": "Flex",
+	"slug": "flex",
+	"state": "stable",
+	"entries": {
+		"align-content": {
+			"description": {
+				"alignment": "Where in flex-box to align, relative to extra space"
+			},
+			"modifiers": {
+				"alignment": "start, end, center, stretch, around"
+			},
+			"format": "u-align-content--{alignment}",
+			"responsive": true
+		},
+		"align-items": {
+			"description": {
+				"alignment": "Where in flex-box to align items"
+			},
+			"modifiers": {
+				"alignment": "start, end, center, stretch, baseline"
+			},
+			"format": "u-align-items--{alignment}",
+			"responsive": true
+		},
+		"align-self": {
+			"description": {
+				"alignment": "Where in flex-box to align specific element"
+			},
+			"modifiers": {
+				"alignment": "start, end, center, stretch"
+			},
+			"format": "u-align-self--{alignment}",
+			"responsive": true
+		},
+		"flex-direction": {
+			"description": {
+				"axis": "The direction of the flex, either horizontal or vertical",
+				"order": "Reverses order"
+			},
+			"modifiers": {
+				"axis": "row, column",
+				"order": "reverse"
+			},
+			"format": "u-flex-direction--{axis}--{order}",
+			"responsive": true
+		},
+		"flex-grow": {
+			"description": {
+				"priority": "The priority in which the elements grow"
+			},
+			"modifiers": {
+				"priority": "0, 1"
+			},
+			"format": "u-flex-grow--{priority}",
+			"responsive": true
+		},
+		"flex-shrink": {
+			"description": {
+				"priority": "The priority in which the elements shrink"
+			},
+			"modifiers": {
+				"priority": "0, 1"
+			},
+			"format": "u-flex-shrink--{priority}",
+			"responsive": true
+		},
+		"flex-wrap": {
+			"description": {
+				"break": "How to break overflowing items"
+			},
+			"modifiers": {
+				"break": "nowrap, wrap-reverse"
+			},
+			"format": "u-flex-wrap--{break}",
+			"responsive": true
+		},
+		"gridgap": {
+			"description": {},
+			"modifiers": {},
+			"format": "u-flex--gridgap",
+			"responsive": false
+		},
+		"justify-content": {
+			"description": {
+				"alignment": "How to distribute items inside flex-box"
+			},
+			"modifiers": {
+				"alignment": "start, end, center, space-between, space-around, space-evenly"
+			},
+			"format": "u-justify-content--{alignment}",
+			"responsive": true
+		},
+		"order": {
+			"description": {
+				"item-order": "Where in order the item is"
+			},
+			"modifiers": {
+				"item-order": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12"
+			},
+			"format": "u-order--{item-order}",
+			"responsive": true
+		}
+	},
+	"icon": "view_column"
+}

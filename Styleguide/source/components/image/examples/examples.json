@@ -1,0 +1,54 @@
+{
+	"plain": {
+		"heading": "Plain image",
+		"text": "Just a plain image"
+	},
+	"rounded": {
+		"heading": "Rounded corners",
+		"text": "An image with border radius for rounded corners"
+	},
+	"missing": {
+		"heading": "Missing plain image",
+		"text": "Image not found but rendered as a placeholder."
+	},
+	"fullwidth": {
+		"heading": "Full width image",
+		"text": "Image in full width mode."
+	},
+	"cover": {
+		"heading": "Cover image",
+		"text": "Image with cover mode, that covers the parent container."
+	},
+	"container-query": {
+		"heading": "Container query switching (default)",
+		"text": "The default behaviour for an ImageInterface source with several candidate sizes: one <img> per size, switched by CSS container queries. Inspect the element to see multiple <img> tags, only one of which is visible at a time."
+	},
+	"responsive": {
+		"heading": "Single image via srcset (opt-in)",
+		"text": "Setting preferSrcset renders a single <img> using srcset, sizes and container query data instead of one <img> per breakpoint. Inspect the element to verify only one <img> is rendered."
+	},
+	"focus-point": {
+		"heading": "Focus point",
+		"text": "A responsive image with an off-center focus point, verifying that object-position is applied together with the srcset/sizes attributes."
+	},
+	"lqip": {
+		"heading": "Low quality image placeholder",
+		"text": "A responsive image with a low quality placeholder shown as a background while the full image loads."
+	},
+	"transparent-lqip-srcset": {
+		"heading": "Transparent background with LQIP (srcset)",
+		"text": "Images with a transparent background don't work well with low quality placeholders: the placeholder is typically encoded without an alpha channel, so it renders with a solid backing colour instead of transparency. Rendered as a single <img> via srcset."
+	},
+	"transparent-lqip-container-query": {
+		"heading": "Transparent background with LQIP (container query)",
+		"text": "Images with a transparent background don't work well with low quality placeholders: the placeholder is typically encoded without an alpha channel, so it renders with a solid backing colour instead of transparency. Rendered as one <img> per candidate size, switched by CSS container queries."
+	},
+	"single-candidate": {
+		"heading": "Single candidate size",
+		"text": "An image contract with only one candidate size. No srcset or sizes attribute should be rendered."
+	},
+	"eager-priority": {
+		"heading": "Eager loading with priority",
+		"text": "Overriding imgAttributeList to opt out of the lazy-loading default, useful for above-the-fold images such as a Hero background."
+	}
+}

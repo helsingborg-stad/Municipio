@@ -1,0 +1,84 @@
+{
+	"basic": {
+		"grid": "",
+		"heading": "Buttons of type basic",
+		"text": "The basic button has no background or border. The text color is determined by the color property. This button also lacks padding left and right."
+	},
+	"outlined": {
+		"grid": "",
+		"heading": "Buttons of type outlined",
+		"text": "Outlined buttons consist of a border colored by the color property. The content(icon/text) will also be colored by the color property."
+	},
+	"filled": {
+		"grid": "",
+		"heading": "Type filled",
+		"text": "Buttons with type filled and in three different colors."
+	},
+	"inherit": {
+		"grid": "",
+		"heading": "Inherited color on surfaces",
+		"text": "Set color to inherit to use the containing surface's colors. Basic and outlined buttons use the surface contrast color; filled buttons use currentColor for an inline SVG surface while retaining the native HTML label and icon rendering.",
+		"includePaper": false
+	},
+	"cutoutParity": {
+		"grid": "",
+		"heading": "Inherited filled button parity",
+		"text": "Each pair compares a standard filled button with the inherited filled version. Both use the same native label and icon rendering, including short and long text plus icons before and after the label.",
+		"includePaper": false
+	},
+	"fullWidth": {
+		"grid": "",
+		"heading": "Full width buttons",
+		"text": "By setting the fullWidth attribute to true, the button will stretch to fill the width of its container."
+	},
+	"textWithIcon": {
+		"grid": "",
+		"heading": "Buttons with both text and icon",
+		"text": "You can choose to have both text and an icon. You can also switch positions of the text and icon by setting reverse to true."
+	},
+	"icon": {
+		"grid": "",
+		"heading": "Button with icon only",
+		"text": "This is a button with only an icon. This is the only button that will be rendered as a square."
+	},
+	"alignVisually": {
+		"grid": "",
+		"heading": "Visual alignment modifier",
+		"text": "Use the c-button--align-visually modifier on basic icon-only buttons when the hover area should extend outside the layout without shifting the icon alignment. The bordered wrapper below makes the negative inline spacing visible."
+	},
+	"size": {
+		"grid": "",
+		"heading": "Size",
+		"text": "Different sizes ranging from sm to lg"
+	},
+	"sizewithicon": {
+		"grid": "",
+		"heading": "Size with icons",
+		"text": "Different sizes ranging from sm to lg with icons"
+	},
+	"disabled": {
+		"grid": "",
+		"heading": "Disabled buttons",
+		"text": "A button with the data-attribute disabled set to true will be greyed out and cursor set to not-allowed."
+	},
+	"toggle": {
+		"grid": "",
+		"heading": "Togglebuttons",
+		"text": "When pressing a toggle-button the text color will go from black to primary to indicate it being toggled."
+	},
+	"togglewithinterchangable": {
+		"grid": "",
+		"heading": "Togglebuttons with interchangable labels and icons",
+		"text": "When pressing a toggle-button label and/or the icon will be changed to indicate the action."
+	},
+	"type": {
+		"grid": "",
+		"heading": "Type",
+		"text": "Use the type attribute to help define the action of the button."
+	},
+	"pill": {
+		"grid": "",
+		"heading": "Pill-shaped buttons",
+		"text": "By setting the pill attribute to true, the button will have a border-radius of 9999px, making it pill-shaped."
+	}
+}

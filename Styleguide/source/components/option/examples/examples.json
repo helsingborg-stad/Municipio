@@ -1,0 +1,70 @@
+{
+    "checkbox": {
+        "heading": "Checkbox",
+        "text": "A basic checkbox option with a label, name, and value — the default option type."
+    },
+    "radio": {
+        "heading": "Radio buttons",
+        "text": "Radio buttons sharing the same name attribute form a group where only one option can be selected at a time."
+    },
+    "checked": {
+        "heading": "Pre-checked state",
+        "text": "Setting the checked parameter to true renders the option pre-selected on load, for both checkbox and radio types."
+    },
+    "required": {
+        "heading": "Required",
+        "text": "Setting required to true adds HTML5 validation attributes so the field must be interacted with before the form can be submitted."
+    },
+    "disabled": {
+        "heading": "Disabled",
+        "text": "Adding the is-disabled class via classList together with the disabled HTML attribute visually disables the option and prevents interaction."
+    },
+    "invalid": {
+        "heading": "Invalid state",
+        "text": "Adding the is-invalid class via classList applies danger-color styling to the box border and label text to signal a validation error."
+    },
+    "valid": {
+        "heading": "Valid state",
+        "text": "Adding the is-valid class via classList applies success-color styling to the box border and label text to confirm a correct selection."
+    },
+    "size": {
+        "heading": "Small size",
+        "text": "Adding the c-option--sm modifier class via classList renders a smaller checkbox box and label font size."
+    },
+    "filled": {
+        "heading": "Filled",
+        "text": "Adding the c-option--filled modifier class via classList gives the option a surface-colored background with a compact inner padding. Works for both checkbox and radio types."
+    },
+    "bordered": {
+        "heading": "Bordered",
+        "text": "Adding the c-option--bordered modifier class via classList draws a border around the option with inner padding. The border changes color on hover and when the option is checked. Works for both checkbox and radio types."
+    },
+    "filled-bordered": {
+        "heading": "Filled and bordered",
+        "text": "Combining c-option--filled and c-option--bordered via classList gives the option both a surface-colored background and a border. The combination uses the full bordered inner padding instead of the compact filled padding."
+    },
+    "aside": {
+        "heading": "Aside",
+        "text": "The aside slot allows adding supplementary content to the option, such as status tags or additional information, positioned to the right of the main label text."
+    },
+    "description": {
+        "heading": "Description",
+        "text": "The description slot allows adding a secondary line of text below the main label, providing additional context or instructions for the option."
+    },
+    "name": {
+        "heading": "Custom name",
+        "text": "The name parameter sets the HTML name attribute on the input; when omitted, the name is derived automatically from the label text."
+    },
+    "value": {
+        "heading": "Value",
+        "text": "The value parameter sets the data submitted with the form when the option is checked, allowing multiple checkboxes to share a name while returning distinct values."
+    },
+    "card": {
+        "heading": "Card appearance",
+        "text": "Adding c-option--card via classList renders the option as a clickable card with border, hover, checked and focus states. Put c-option__description and c-option__aside (with --success, --danger or --warning) in the label HTML for a secondary line and a tag. The tag sits to the right of the text and moves below it when the card is narrower than 32.5em (container query). Wrap label text containing other markup in one element when using an aside."
+    },
+    "card-checkbox": {
+        "heading": "Card appearance with checkboxes",
+        "text": "The card appearance works for checkboxes too, with or without description and aside."
+    }
+}

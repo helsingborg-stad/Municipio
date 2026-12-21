@@ -1,0 +1,75 @@
+@use "../mixin/button";
+@use "../mixin/focus";
+@use "../mixin/mq";
+@use "../mixin/ratio";
+@use "../mixin/responsive-styles";
+@use "../mixin/stretch";
+
+/* Button */
+
+.mixins-example-button-mix {
+    @include button.button-mix(#000, #42c765, #ac42c7);
+}
+
+.mixin-example-button-size {
+    @include button.button-size(8px, 12px, 16px, 4px);
+}
+
+.mixin-example-button-unstyled {
+    @include button.button-unstyled();
+}
+
+/* Focus */
+
+.mixin-example-focus {
+    @include focus.focus();
+}
+
+.mixin-example-focus-remove-default {
+    @include focus.focus-remove-default();
+}
+
+/* Mq */
+
+.mixin-example-mq {
+    background-color: green;
+
+    @include mq.mq("lg") {
+        background-color: blue;
+    }
+}
+
+/* Ratio */
+
+.mixin-example-ratio {
+    @include ratio.ratio(16, 2);
+}
+
+/* Stretch */
+
+.mixin-example-stretch {
+    @include stretch.stretch();
+}
+
+/* Responsive-styles */
+$exampleOrder: 1;
+
+@while ($exampleOrder <=2) {
+    @include responsive-styles.responsiveStyles(
+        (
+            ".mixin-example-responsive-styles--#{$exampleOrder}": (
+                background-color: blue
+            )
+        )
+    );
+    $exampleOrder: $exampleOrder + 1;
+}
+
+.mixin-example-responsive-styles--1 {
+    height: 100px;
+}
+
+.mixin-example-responsive-styles--2 {
+    background-color: green;
+    height: 100px;
+}

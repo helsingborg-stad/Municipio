@@ -1,0 +1,124 @@
+{
+    "name": "@helsingborg-stad/styleguide",
+    "appname": "styleguide",
+    "version": "5.2.0",
+    "description": "",
+    "scripts": {
+        "test": "jest --watchman=false --coverage --maxWorkers=$(node -e \"console.log(Math.max(1, Math.floor(require('os').cpus().length / 2)))\")",
+        "test:css-validator": "RUN_CSS_VALIDATION=true jest --watchman=false --runInBand source/validators/CssBuiltOutputValidation.test.ts",
+        "test:js-console-validator": "RUN_JS_BUILT_OUTPUT_CONSOLE_VALIDATION=true jest --watchman=false --runInBand source/validators/JsBuiltOutputConsoleValidation.test.ts",
+        "test:watch": "jest --watchAll",
+        "test:e2e": "playwright test",
+        "test:e2e:ui": "playwright test --ui",
+        "typecheck": "tsc --noEmit",
+        "tokens": "node build-design-tokens.mjs",
+        "dev": "vite",
+        "prebuild": "node build-design-tokens.mjs",
+        "build": "vite build",
+        "build:dev": "node build-design-tokens.mjs && vite build --mode development",
+        "watch": "npm run tokens && npm run watch:parallel",
+        "watch:parallel": "npm run watch:tokens & npm run watch:build",
+        "watch:tokens": "chokidar \"source/data/design-tokens.json\" \"source/components/**/component.json\" --debounce 200 -c \"npm run tokens\"",
+        "watch:build": "vite build --watch --mode development",
+        "format": "npx biome format ./source",
+        "format:write": "npx biome format ./source --write",
+        "lint:scss": "stylelint \"./source/**/*.scss\" --custom-syntax postcss-scss --output-file stylelint.log",
+        "lint:scss:write": "stylelint \"./source/**/*.scss\" --custom-syntax postcss-scss --output-file stylelint.log --fix",
+        "lint": "npx biome lint \"./source\" & npx stylelint \"./source/sass/**/*.scss\" --output-file stylelint.log",
+        "lint:write": "npx biome lint ./source --write & npx stylelint \"./source/sass/**/*.scss\" --output-file stylelint.log --fix"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/helsingborg-stad/styleguide.git"
+    },
+    "files": [
+        "source/js/*",
+        "source/sass/*",
+        "source/components/*",
+        "build/*",
+        "assets/*",
+        "vite.config.mjs",
+        "postcss.config.js",
+        "LICENSE",
+        ".stylelintrc",
+        ".stylelintignore"
+    ],
+    "keywords": [],
+    "author": "",
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/helsingborg-stad/styleguide/issues"
+    },
+    "homepage": "https://github.com/helsingborg-stad/styleguide#readme",
+    "devDependencies": {
+        "@biomejs/biome": "2.4.3",
+        "@jest/globals": "^29.3.1",
+        "@playwright/test": "^1.58.2",
+        "@testing-library/dom": "^9.2.0",
+        "@testing-library/jest-dom": "^5.16.5",
+        "@testing-library/user-event": "^14.4.3",
+        "@types/jest": "^29.5.14",
+        "@types/leaflet": "^1.9.3",
+        "chokidar-cli": "^3.0.0",
+        "concurrently": "^9.2.1",
+        "consola": "^2.15.3",
+        "cssnano": "^5.0.17",
+        "csstree-validator": "^4.0.1",
+        "esbuild": "0.25.12",
+        "jest": "^30.0.5",
+        "jest-environment-jsdom": "^30.0.5",
+        "jest-junit": "^17.0.0",
+        "lit-html": "^3.3.2",
+        "postcss": "^8.5.6",
+        "postcss-object-fit-images": "^1.1.2",
+        "postcss-scss": "^4.0.9",
+        "sass": "^1.97.3",
+        "storybook": "^8.6.17",
+        "stylelint": "^14.4.0",
+        "ts-jest": "^29.4.1",
+        "typescript": "^5.9.2",
+        "vite": "^7.3.8",
+        "vite-plugin-simple-manifest": "^1.0.3"
+    },
+    "dependencies": {
+        "@helsingborg-stad/openstreetmap": "^0.53.6",
+        "dompurify": "^3.5.1",
+        "vite-config-factory": "^1.1.2"
+    },
+    "jest": {
+        "testEnvironment": "jsdom",
+        "setupFilesAfterEnv": [
+            "<rootDir>/setupTests.js"
+        ],
+        "transform": {
+            "^.+\\.(js|ts)$": "ts-jest"
+        },
+        "collectCoverageFrom": [
+            "source/**/*.js",
+            "source/**/*.ts",
+            "!source/design-builder/shared/styling/designBuilderStyleText.ts"
+        ],
+        "moduleFileExtensions": [
+            "js",
+            "ts"
+        ],
+        "testMatch": [
+            "**/*.test.(js|ts)"
+        ],
+        "transformIgnorePatterns": [
+            "node_modules/(?!(@lit|lit|lit-element|lit-html)/|.*\\.mjs$)"
+        ]
+    },
+    "browser": {
+        "child_process": false
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com/"
+    },
+    "overrides": {
+        "cross-spawn": "^7.1.1",
+        "css-what": "^8.1.0",
+        "glob": "^14.0.9",
+        "minimatch": "^11.0.13"
+    }
+}

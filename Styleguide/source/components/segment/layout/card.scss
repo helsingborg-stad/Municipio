@@ -1,0 +1,205 @@
+@use "../../../sass/mixin/tokens";
+
+$c: "c-segment";
+$_observe-breakpoint-sm: 576px;
+$_observe-breakpoint-md: 768px;
+
+.#{$c} {
+    &.#{$c}--card {
+        container-name: segment segment-card;
+        flex-direction: column;
+        min-height: tokens.getRawValue($c, "min-height-card");
+        flex-wrap: unset;
+
+        .#{$c}__image {
+            aspect-ratio: 16/9;
+            height: unset;
+            border-radius: tokens.getCalculatedValue($c, "border-radius");
+            corner-shape: tokens.getRawValue($c, "corner-shape");
+
+            .c-image__image {
+                object-fit: cover;
+            }
+        }
+
+        .#{$c}__content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+
+            .#{$c}__content-card {
+                flex-grow: 1;
+            }
+        }
+
+        &.#{$c}--no-image .#{$c}__content {
+            margin-top: 0;
+        }
+
+        .#{$c}__content-card .c-card__paint-container {
+            padding: tokens.getCalculatedValue($c, "base", 3) tokens.getCalculatedValue($c, "base", 5);
+            height: 100%;
+        }
+
+        &.#{$c}--height-full-screen {
+            flex-direction: row;
+            align-items: center;
+
+            .#{$c}__image {
+                height: 100%;
+                position: absolute;
+            }
+        }
+
+        .#{$c}__content-card.c-card.c-card--flat {
+            background-color: tokens.getRawValue($c, "color--surface");
+        }
+    }
+}
+
+@container segment-card (max-width: #{$_observe-breakpoint-md - 1px}) {
+    .#{$c}--card .#{$c}__content {
+        margin: calc(#{tokens.getCalculatedValue($c, "base", 4)} * -1) tokens.getCalculatedValue($c, "base", 2) 0 tokens.getCalculatedValue($c, "base", 2);
+    }
+}
+
+@container segment-card (min-width: #{$_observe-breakpoint-sm}) {
+    .#{$c}--card .#{$c}__content {
+        width: min(60%, tokens.getCalculatedValue($c, "base", 60));
+        min-height: tokens.getCalculatedValue($c, "base", 40);
+        margin-top: calc(#{tokens.getCalculatedValue($c, "base", 35)} * -1);
+    }
+
+    .#{$c}--card.#{$c}--no-image .#{$c}__content {
+        margin-top: 0;
+        width: 100%;
+        min-height: initial;
+    }
+
+    .#{$c}--card.#{$c}--height-full-screen .#{$c}__content {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+
+    .#{$c}--card.#{$c}--reverse .#{$c}__content {
+        margin-left: auto;
+    }
+
+    .#{$c}--card .#{$c}__image {
+        aspect-ratio: 3/2;
+    }
+}
+
+@container segment-card (min-width: #{$_observe-breakpoint-md}) {
+    .#{$c}--card {
+        flex-direction: row;
+    }
+
+    .#{$c}--card.#{$c}--reverse {
+        flex-direction: row-reverse;
+    }
+
+    .#{$c}--card .#{$c}__image-container,
+    .#{$c}--card>.#{$c}__image {
+        display: block;
+        position: absolute;
+        width: calc(100% - #{tokens.getCalculatedValue($c, "base", 30)});
+        padding: 0;
+        height: 100%;
+        right: 0;
+    }
+
+    .#{$c}--card .#{$c}__image-container .#{$c}__image,
+    .#{$c}--card>.#{$c}__image {
+        width: 100%;
+        height: 100%;
+    }
+
+    .#{$c}--card.#{$c}--reverse .#{$c}__image-container,
+    .#{$c}--card.#{$c}--reverse>.#{$c}__image {
+        left: 0;
+        right: unset;
+    }
+
+    .#{$c}--card .#{$c}__content {
+        margin: tokens.getCalculatedValue($c, "base", 2) 0;
+        width: tokens.getCalculatedValue($c, "base", 60);
+        flex-grow: unset;
+        height: unset;
+    }
+
+    .#{$c}--card .#{$c}__content-card .c-card__paint-container {
+        padding: tokens.getCalculatedValue($c, "base", 5);
+    }
+
+    .#{$c}--card .#{$c}__floating {
+        top: tokens.getCalculatedValue($c, "base", 3);
+    }
+
+    .#{$c}--card.#{$c}--no-image .#{$c}__content {
+        width: 100%;
+        min-height: initial;
+    }
+}
+
+// Compressed: the card as a compact row, a small square image with the text beside it, so that more cards fit on a
+// narrow screen. Opt-in per card with --c-segment--compressed: 1, for cards in a container named
+// compressed-list (e.g. a list of posts) that is narrower than sm. A card cannot query its own custom property,
+// so only its children are styled: the image is placed at the start and the content beside it.
+$_compressed-image: tokens.getCalculatedValue($c, "space", 14);
+$_compressed-gap: tokens.getCalculatedValue($c, "space", 2);
+
+@container compressed-list (width < #{$_observe-breakpoint-sm}) {
+    @container style(--#{$c}--compressed: 1) {
+
+        // The same specificity as the card's own rules (.c-segment.c-segment--card), and after them.
+        .#{$c}.#{$c}--card {
+
+            >.#{$c}__image-container,
+            >.#{$c}__image {
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline-start: 0;
+                width: $_compressed-image;
+            }
+
+            .#{$c}__image {
+                aspect-ratio: 1;
+            }
+
+            >.#{$c}__floating {
+                inset-block-start: tokens.getCalculatedValue($c, "space", 0.5);
+                inset-inline: tokens.getCalculatedValue($c, "space", 0.5) auto;
+            }
+
+            >.#{$c}__content {
+                margin: 0 0 0 calc(#{$_compressed-image} + #{$_compressed-gap});
+                min-height: $_compressed-image;
+                width: auto;
+            }
+
+            .#{$c}__content-card,
+            .#{$c}__content-card.c-card.c-card--flat {
+                border: 0;
+                background: none;
+                box-shadow: none;
+            }
+
+            .#{$c}__content-card .c-card__paint-container {
+                padding: 0;
+            }
+
+            // Headings at most two lines, with the base line height so that accents on a third line (Å) do not show.
+            .#{$c}__content :is(h1, h2, h3, h4, h5, h6) {
+                overflow: hidden;
+                line-height: tokens.getRawValue($c, "line-height-base");
+                line-clamp: 2;
+            }
+        }
+
+        .#{$c}.#{$c}--card.#{$c}--no-image>.#{$c}__content {
+            margin-inline-start: 0;
+            min-height: 0;
+        }
+    }
+}

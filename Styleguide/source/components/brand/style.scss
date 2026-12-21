@@ -1,0 +1,58 @@
+@use "../../sass/mixin/tokens";
+@use "../../sass/mixin/inherit";
+
+/* Component name */
+$_: "c-brand";
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+@include inherit.property("line-height");
+
+.c-brand {
+    --#{$_}--height: #{tokens.getCalculatedValue($_, "base", 12)};
+    --#{$_}--canvas-height: #{tokens.getCalculatedValue($_, "base", 12)};
+    --#{$_}--gap: #{tokens.getCalculatedValue($_, "space", 3)};
+    --#{$_}--text-color: #{tokens.getRawValue($_, "color--primary")};
+    --#{$_}--font-size: calc(var(--#{$_}--font-size-multiplier, 1) * #{tokens.getRawValue($_, "font-size-400")});
+    --#{$_}--font-family: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--line-height: 1.2;
+
+    display: flex;
+
+    .c-brand__logotype {
+        height: var(--#{$_}--canvas-height);
+        flex: 0 0 auto;
+    }
+
+    .c-brand__viewbox {
+        height: var(--#{$_}--height);
+        aspect-ratio: var(--#{$_}--aspect-ratio, auto);
+    }
+
+    .c-brand__container {
+        height: var(--#{$_}--canvas-height);
+        display: flex;
+        gap: var(--#{$_}--gap);
+        align-items: center;
+    }
+
+    .c-brand__text {
+        --inherit-line-height: var(--#{$_}--line-height);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 0 1 auto;
+        min-width: 0;
+        height: 100%;
+        font-size: var(--#{$_}--font-size);
+        font-family: var(--#{$_}--font-family);
+        color: var(--#{$_}--text-color);
+        line-height: var(--#{$_}--line-height);
+        justify-content: center;
+    }
+
+    .c-brand__line {
+        white-space: nowrap;
+        display: block;
+    }
+}

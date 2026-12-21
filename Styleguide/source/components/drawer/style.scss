@@ -1,0 +1,209 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-drawer";
+
+@include tokens.create($prefix: $_, $tokens: getComponentTokens($_), $emitDefaultTokenVariables: true);
+
+.c-drawer {
+    --#{$_}--shadow: #{tokens.getCalculatedValue($_, "shadow", 5)};
+    --#{$_}--padding-multiplier: 2;
+    --#{$_}--padding-x: calc(#{tokens.getCalculatedValue($_, "space", 2)} * var(--#{$_}--padding-multiplier));
+    --#{$_}--padding-y: calc(#{tokens.getCalculatedValue($_, "space", 1)} + calc(var(--#{$_}--padding-multiplier) * #{tokens.getCalculatedValue($_, "space", 0.5)}));
+    --#{$_}--button-padding-y: calc(#{tokens.getCalculatedValue($_, "space", 2)} + calc(var(--#{$_}--padding-multiplier) * #{tokens.getCalculatedValue($_, "space", 0.5)}));
+    // Color scheme hooks, set by the modifiers below. The design builder's
+    // component colors win over these, see getRawValue().
+    --drawer-scheme-background: var(--color--surface);
+    --drawer-scheme-color: var(--color--surface-contrast);
+    --drawer-scheme-border-color: var(--color--surface-border);
+    --drawer-duotone-scheme-background: var(--color--surface);
+    --drawer-duotone-scheme-color: var(--color--surface-contrast);
+    // Main panel: "Main Panel Color" (color--surface) in the design builder.
+    --drawer-background: #{tokens.getRawValue($_, "color--surface", "--drawer-scheme-background")};
+    --drawer-color: #{tokens.getRawValue($_, "color--surface-contrast", "--drawer-scheme-color")};
+    --drawer-border-color: #{tokens.getRawValue($_, "color--surface-border", "--drawer-scheme-border-color")};
+    --drawer-button-hover: color-mix(in srgb, var(--drawer-color) 18%, transparent);
+    --drawer-button-active: color-mix(in srgb, var(--drawer-color) 24%, transparent);
+
+    /* switch to surface color tokens for nested components */
+    --c-field--background-color: var(--color--background);
+    --c-field--color--surface-contrast: var(--color--background-contrast);
+
+    [data-component="nav"],
+    [data-component="field"],
+    [data-component="button"] {
+        --inherit-color-background: var(--drawer-background);
+        --inherit-color-contrast: var(--drawer-color);
+        --inherit-color-background-hover: var(--drawer-button-hover);
+        --inherit-color-background-active: color-mix(in srgb, var(--drawer-color) 8%, var(--drawer-background));
+        --inherit-color-border: var(--drawer-border-color);
+        --inherit-filter: none;
+    }
+
+    .c-drawer__header {
+        gap: calc(#{tokens.getCalculatedValue($_, "space", 1)} * var(--#{$_}--padding-multiplier));
+    }
+}
+
+// Color schemes
+
+.c-drawer.c-drawer--primary {
+    --drawer-scheme-background: var(--color--primary);
+    --drawer-scheme-color: var(--color--primary-contrast);
+    --drawer-scheme-border-color: color-mix(in srgb, var(--drawer-color) 20%, transparent);
+}
+
+.c-drawer.c-drawer--secondary {
+    --drawer-scheme-background: var(--color--secondary);
+    --drawer-scheme-color: var(--color--secondary-contrast);
+    --drawer-scheme-border-color: color-mix(in srgb, var(--drawer-color) 20%, transparent);
+}
+
+.c-drawer.c-drawer--duotone-primary {
+    --drawer-duotone-scheme-background: var(--color--primary);
+    --drawer-duotone-scheme-color: var(--color--primary-contrast);
+}
+
+.c-drawer.c-drawer--duotone-secondary {
+    --drawer-duotone-scheme-background: var(--color--secondary);
+    --drawer-duotone-scheme-color: var(--color--secondary-contrast);
+}
+
+// Duotone drawer colors needing to target the main list items for better flexibility.
+// The top area follows "Main Panel Color" (color--primary) and the bottom area
+// follows "Secondary Navigation Color" (color--secondary), regardless of scheme.
+
+.c-drawer.c-drawer--duotone {
+    --drawer-background: #{tokens.getRawValue($_, "color--primary", "--drawer-scheme-background")};
+    --drawer-color: #{tokens.getRawValue($_, "color--primary-contrast", "--drawer-scheme-color")};
+    --drawer-border-color: var(--drawer-scheme-border-color);
+}
+
+.c-drawer.c-drawer--duotone,
+.c-drawer.c-drawer--duotone .site-nav-mobile__secondary>.c-nav__item {
+    --drawer-duotone-background: #{tokens.getRawValue($_, "color--secondary", "--drawer-duotone-scheme-background")};
+    --drawer-duotone-color: #{tokens.getRawValue($_, "color--secondary-contrast", "--drawer-duotone-scheme-color")};
+}
+
+// Actual css
+
+.c-drawer {
+    color: var(--drawer-color);
+    background-color: var(--drawer-background);
+
+    .c-drawer__header,
+    .site-nav-mobile__primary>.c-nav__item {
+        background-color: var(--drawer-background);
+    }
+}
+
+.c-drawer.c-drawer--duotone {
+    background-color: var(--drawer-duotone-background);
+
+    [data-component="nav"].site-nav-mobile__secondary {
+        --inherit-color-background: var(--drawer-duotone-background);
+        --inherit-color-contrast: var(--drawer-duotone-color);
+        --inherit-color-background-hover: color-mix(in srgb, var(--drawer-duotone-color) 18%, transparent);
+        --inherit-color-background-active: color-mix(in srgb, var(--drawer-duotone-color) 24%, transparent);
+        --inherit-color-border: color-mix(in srgb, var(--drawer-duotone-color) 20%, transparent);
+        --inherit-hover: color-mix(in srgb, var(--drawer-duotone-color) 18%, transparent);
+        --inherit-active: color-mix(in srgb, var(--drawer-duotone-color) 24%, transparent);
+    }
+
+    .c-drawer__header {
+        background-color: var(--drawer-background);
+    }
+}
+
+/* Colors END */
+
+// Drawer
+
+.c-drawer {
+    --#{$_}--width-multiplier: 1;
+    height: 100dvh;
+    max-width: calc(var(--#{$_}--width-multiplier, 1) * #{tokens.getCalculatedValue($_, "base", 64)});
+    width: 90vw;
+    filter: var(--#{$_}--shadow);
+    display: flex;
+    flex-direction: column;
+
+    // Hide scrollbar
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.c-drawer__header {
+    padding: var(--#{$_}--padding-y) var(--#{$_}--padding-x);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.c-drawer__footer {
+    border-top: 1px solid rgba(255, 255, 255, .3);
+    align-self: flex-end;
+    padding: calc(#{tokens.getCalculatedValue($_, "space", 4)} * var(--#{$_}--padding-multiplier)) calc(#{tokens.getCalculatedValue($_, "space", 4)} * var(--#{$_}--padding-multiplier)) calc(#{tokens.getCalculatedValue($_, "space", 12)} * var(--#{$_}--padding-multiplier)) calc(#{tokens.getCalculatedValue($_, "space", 4)} * var(--#{$_}--padding-multiplier));
+}
+
+.c-drawer {
+
+    [data-component="nav"].c-nav--vertical {
+        --inherit-padding: var(--#{$_}--padding-y) var(--#{$_}--padding-x);
+        --inherit-button-padding: var(--#{$_}--button-padding-y) var(--#{$_}--padding-x);
+
+        .c-nav__item.has-toggle>.c-nav__item-wrapper>.c-nav__toggle {
+            margin-right: var(--#{$_}--padding-x);
+        }
+    }
+}
+
+// Drawer Modifiers
+
+.c-drawer.c-drawer--duotone {
+
+    .c-drawer__header,
+    .site-nav-mobile__primary {
+        color: var(--drawer-color);
+
+        .c-nav__link,
+        .c-nav__text,
+        .c-nav__icon,
+        .c-nav__toggle,
+        .c-nav__toggle *,
+        .c-nav__button.c-button__basic .c-button__label,
+        .c-nav__button.c-button__basic .c-button__label *,
+        .c-nav__button.c-button__outlined .c-button__label,
+        .c-nav__button.c-button__outlined .c-button__label * {
+            color: var(--drawer-color);
+        }
+
+        .c-nav__button.c-button__filled,
+        .c-nav__button.c-button__filled .c-button__label,
+        .c-nav__button.c-button__filled .c-button__label * {
+            color: var(--c-button-contrast);
+        }
+
+        .hamburger.hamburger--drawer.is-active .hamburger-inner,
+        .hamburger.hamburger--drawer.is-active .hamburger-inner:before,
+        .hamburger.hamburger--drawer.is-active .hamburger-inner:after {
+            background-color: var(--drawer-color);
+        }
+    }
+}
+
+[popover]:has(> .c-drawer)[data-popover-backdrop]::backdrop {
+    background-color: tokens.getRawValue($_, "color--alpha");
+}
+
+[popover][data-popover-animation="slide-right"]:has(>.c-drawer) {
+    --popover-animation-start-transform-x: 100%;
+}
+
+[popover]>.c-drawer+.drawer-overlay {
+    display: none;
+}

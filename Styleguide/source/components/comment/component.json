@@ -1,0 +1,22 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Comment",
+	"slug": "comment",
+	"tokens": [
+		"space",
+		"outer-space",
+		"border-radius",
+		"color--surface",
+		"corner-shape",
+		"color--surface-contrast",
+		"color--background-contrast-muted",
+		"font-size-90"
+	],
+	"description": "The Comment component provides a reusable pattern for comment in the interface.",
+	"tags": ["comment", "component"],
+	"similarComponents": ["anchormenu", "segment", "code"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "comment"
+}

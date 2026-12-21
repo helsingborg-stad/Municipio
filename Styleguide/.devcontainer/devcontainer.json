@@ -1,0 +1,51 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/php
+{
+	"name": "PHP",
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": ".."
+	},
+	"containerEnv": {
+		"XDEBUG_MODE": "off",
+		"XDEBUG_START_WITH_REQUEST": "no"
+	},
+	"remoteEnv": {
+		"XDEBUG_MODE": "off",
+		"XDEBUG_START_WITH_REQUEST": "no"
+	},
+	// Configure tool-specific properties.
+	// "customizations": {},
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [80],
+	"portsAttributes": {
+		"80": {
+			"label": "Styleguide",
+			"onAutoForward": "notify"
+		}
+	},
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "lts"
+		},
+		"ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
+			"packages": "nano,bash-completion"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": ["github.vscode-pull-request-github", "GitHub.copilot", "ritwickdey.LiveServer", "eamodio.gitlens", "biomejs.biome", "ms-azuretools.vscode-docker", "xdebug.php-debug", "bmewburn.vscode-intelephense-client", "devsense.composer-php-vscode", "jkillian.custom-local-formatters"],
+			"settings": {
+				"intelephense.environment.phpVersion": "8.3"
+			}
+		}
+	},
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"postCreateCommand": "./.devcontainer/post-create.sh",
+	"postStartCommand": "./.devcontainer/post-start.sh",
+	"waitFor": "postCreateCommand"
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+}

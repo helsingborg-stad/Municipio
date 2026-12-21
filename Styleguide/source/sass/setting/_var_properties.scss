@@ -1,0 +1,34 @@
+$overflows: (
+    "hidden",
+    "auto",
+    "scroll",
+    "visible"
+);
+
+$display-states: (
+    none: (display: none),
+    inline: (display: inline),
+    inline-block: (display: inline-block),
+    block: (display: block),
+    table: (display: table),
+    table-cell: (display: table-cell),
+    table-row: (display: table-row),
+    flex: (display: flex),
+    grid: (display: grid),
+    inline-flex: (display: inline-flex)
+);
+
+//  Z-index
+$level-3: 3000 !default;
+
+//  Drop shadows
+$drop-shadow-amount: var(--drop-shadow-amount, .7) !default;
+$drop-shadow-color: var(--drop-shadow-color, rgba(0, 0, 0, .1)) !default;
+$drop-shadow-0: var(--drop-shadow-0, drop-shadow(0 0 0 #0000)) !default;
+$drop-shadow-1: var(--drop-shadow-1, drop-shadow(0px calc(4px * #{$drop-shadow-amount}) calc(6px * #{$drop-shadow-amount}) #{$drop-shadow-color})) !default;
+$drop-shadow-2: var(--drop-shadow-2, drop-shadow(0px calc(6px * #{$drop-shadow-amount}) calc(8px * #{$drop-shadow-amount}) #{$drop-shadow-color})) !default;
+$drop-shadow-3: var(--drop-shadow-3, drop-shadow(0px calc(8px * #{$drop-shadow-amount}) calc(10px * #{$drop-shadow-amount}) #{$drop-shadow-color})) !default;
+$drop-shadow-4: var(--drop-shadow-4, drop-shadow(0px calc(10px * #{$drop-shadow-amount}) calc(12px * #{$drop-shadow-amount}) #{$drop-shadow-color})) !default;
+$drop-shadow-5: var(--drop-shadow-5, drop-shadow(0px calc(12px * #{$drop-shadow-amount}) calc(14px * #{$drop-shadow-amount}) #{$drop-shadow-color})) !default;
+
+$drop-shadow-list: $drop-shadow-0 $drop-shadow-1 $drop-shadow-2 $drop-shadow-3 $drop-shadow-4 $drop-shadow-5 !default; //   example usage: nth($drop-shadow-list, 1);

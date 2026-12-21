@@ -1,0 +1,21 @@
+{
+	"unlisted": [".", "..", ".DS_Store", "layout", "404.blade.php", "home.blade.php", "about"],
+	"icons": {
+		"concepts": "lightbulb",
+		"mixins": "local_bar",
+		"script": "code",
+		"elements": "code_blocks",
+		"icons": "brush",
+		"component": "extension",
+		"utilities": "build"
+	},
+	"externalMenuItems": {
+		"icons": {
+			"label": "Icons",
+			"href": "https://fonts.google.com/icons",
+			"attributeList": {
+				"target": "_blank"
+			}
+		}
+	}
+}

@@ -1,0 +1,147 @@
+@use "../../sass/mixin/tokens";
+
+// ***************************************************************
+// *** Floating Action Button (Popout panel)
+// ***************************************************************
+
+$_: "c-fab";
+
+@include tokens.create($_, getComponentTokens($_));
+
+:root {
+    --view-offset-left: 0;
+    --view-offset-right: 0;
+    --view-offset-transition-ms: 300ms;
+    --view-offset-left-transition-easing: ease-out;
+    --view-offset-right-transition-easing: ease-out;
+}
+
+//Values for the loop
+$xAxis: (
+    left,
+    right
+);
+$yAxis: (
+    top,
+    bottom
+);
+
+//Standard styling
+.#{$_} {
+    --#{$_}--border: #{tokens.getCalculatedValue($_, "border-width", 1)} solid #{tokens.getRawValue($_, "color--surface-border")};
+    --#{$_}--size-multiplier: 1;
+    --#{$_}--stack-offset: 0px;
+    --#{$_}--panel-padding: #{tokens.getCalculatedValue($_, "space", 2)};
+    contain: layout;
+    position: fixed;
+    bottom: #{tokens.getCalculatedValue($_, "space", 2)};
+    right: #{tokens.getCalculatedValue($_, "space", 2)};
+    text-align: right;
+    z-index: 7;
+}
+
+/* Width Modifiers */
+.#{$_}.#{$_}--width-sm {
+    --#{$_}--size-multiplier: 0.75;
+}
+
+.#{$_}.#{$_}--width-lg {
+    --#{$_}--size-multiplier: 1.25;
+}
+
+.#{$_}.#{$_}--width-xl {
+    --#{$_}--size-multiplier: 1.5;
+}
+
+/* Padding Modifiers */
+.#{$_}.#{$_}--padding-none {
+    --#{$_}--panel-padding: 0;
+}
+
+.#{$_}.#{$_}--padding-sm {
+    --#{$_}--panel-padding: #{tokens.getCalculatedValue($_, "space", 1)};
+}
+
+.#{$_} .#{$_}__panel {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    display: grid;
+    position: absolute;
+
+    overscroll-behavior: none;
+    border-radius: #{tokens.getCalculatedValue($_, "border-radius")};
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+    border: var(--#{$_}--border);
+    filter: #{tokens.getCalculatedValue($_, "shadow", 3)};
+    background: tokens.getRawValue($_, "color--surface");
+    margin-bottom: #{tokens.getCalculatedValue($_, "space", 2)};
+    min-width: min(calc(#{tokens.getCalculatedValue($_, "base", 30)} * var(--#{$_}--size-multiplier)),
+    calc(100vw - (#{tokens.getCalculatedValue($_, "base", 4)} * 2)));
+    max-width: min(calc(#{tokens.getCalculatedValue($_, "base", 45)} * var(--#{$_}--size-multiplier)),
+    calc(100vw - (#{tokens.getCalculatedValue($_, "base", 4)} * 2)));
+    width: 100vw;
+    text-align: left;
+    padding: var(--#{$_}--panel-padding);
+    gap: #{tokens.getCalculatedValue($_, "space", 2)};
+    z-index: 1;
+    max-height: calc(100dvh - #{tokens.getCalculatedValue($_, "space", 22)} - var(--#{$_}--stack-offset));
+    overflow: auto;
+}
+
+.#{$_} .#{$_}__panel--open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+    animation: fab-popout 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+// Ensure an expanded FAB panel always layers above adjacent stacked FABs.
+.#{$_}:has(.#{$_}__panel--open) {
+    z-index: 8;
+}
+
+.#{$_}__panel .#{$_}__heading {
+    margin: 0;
+    --inherit-font-size: #{tokens.getRawValue($_, "font-size-400")};
+}
+
+//Loop to generate the different positions and spacings
+@each $sideX in $xAxis {
+    @each $sideY in $yAxis {
+        .#{$_}__#{$sideY}-#{$sideX} {
+            #{$sideX}: calc(
+                #{tokens.getCalculatedValue($_, "space", 2)} + (var(--view-offset-#{$sideX}, 0) * var(--base, 8px))
+            );
+            #{$sideY}: calc(#{tokens.getCalculatedValue($_, "space", 2)} + var(--#{$_}--stack-offset));
+            transition: #{$sideX} var(--view-offset-transition-ms) var(--view-offset-#{$sideX}-transition-easing);
+        }
+
+        // Stack adjacent FABs sharing the same corner — button height (~space 6.5) + gap (~space 1) + edge margin (space 2)
+        .#{$_}.#{$_}__#{$sideY}-#{$sideX}+.#{$_}.#{$_}__#{$sideY}-#{$sideX} {
+            --#{$_}--stack-offset: #{tokens.getCalculatedValue($_, "space", 8)};
+        }
+    }
+}
+
+@keyframes fab-popout {
+
+    0% {
+        transform: translateY(-20%);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+
+    55% {
+        transform: translateY(-5%);
+    }
+
+    100% {
+        transform: translateY(0%);
+    }
+}

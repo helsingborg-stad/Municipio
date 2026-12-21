@@ -1,0 +1,12 @@
+{
+    "default": {
+        "grid": "",
+        "heading": "AppFooter",
+        "text": "The tab bar at the bottom of a site shown as an app. Shown in place here; on a page it is fixed to the bottom."
+    },
+    "icon-only": {
+        "grid": "",
+        "heading": "AppFooter - Icon only",
+        "text": "Tabs with icons only, in the primary colour. The labels stay for screen readers."
+    }
+}

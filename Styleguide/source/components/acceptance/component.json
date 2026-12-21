@@ -1,0 +1,26 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Acceptance",
+	"slug": "acceptance",
+	"tokens": [
+		"base",
+		"color--alpha",
+		"color--surface",
+		"corner-shape",
+		"border-radius",
+		"space",
+		"shadow-color",
+		"shadow-amount",
+		"color--surface-border",
+		"color--surface-alt",
+		"color--alpha-contrast",
+		"font-size-400"
+	],
+	"description": "The Acceptance component provides a reusable pattern for acceptance in the interface.",
+	"tags": ["acceptance", "component"],
+	"similarComponents": ["textarea", "accordion", "datebadge"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "verified_user"
+}

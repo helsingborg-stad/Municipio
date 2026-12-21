@@ -1,0 +1,56 @@
+{
+	"title": "Grid",
+	"summary": [
+		"The grid object (.o-grid) provides a responsive flex-based layout system with legacy .grid compatibility."
+	],
+	"description": {
+		"main": "Use .o-grid and responsive column classes such as .o-grid-6@md to build adaptive layouts. Modifier classes control gutter, flow direction, and equal-height behavior."
+	},
+	"attributes": {
+		"class": "The base grid class, responsive column classes, and optional grid modifiers."
+	},
+	"available": {
+		"class": "o-grid | o-grid-{1..12}@{breakpoint} | o-grid-auto@{breakpoint} | o-grid-fit@{breakpoint} | o-grid--no-gutter | o-grid--nowrap | o-grid--row-reverse | o-grid--col-reverse | o-grid--equal-elements"
+	},
+	"examples": {
+		"responsiveColumns": {
+			"description": {
+				"heading": "Responsive columns",
+				"description": "Columns stack on smaller viewports and split into thirds on larger breakpoints."
+			},
+			"component": "docs.objects.grid.examples.responsive-columns",
+			"html": {
+				"code": "<div class=\"o-grid\"><div class=\"o-grid-12@sm o-grid-6@md o-grid-4@lg\">Column 1</div><div class=\"o-grid-12@sm o-grid-6@md o-grid-4@lg\">Column 2</div><div class=\"o-grid-12@sm o-grid-6@md o-grid-4@lg\">Column 3</div></div>"
+			},
+			"blade": {
+				"code": "<div class=\"o-grid\">\n    <div class=\"o-grid-12@sm o-grid-6@md o-grid-4@lg\">...</div>\n    <div class=\"o-grid-12@sm o-grid-6@md o-grid-4@lg\">...</div>\n    <div class=\"o-grid-12@sm o-grid-6@md o-grid-4@lg\">...</div>\n</div>"
+			}
+		},
+		"noGutter": {
+			"description": {
+				"heading": "No gutter",
+				"description": "Removes spacing between columns for edge-to-edge compositions."
+			},
+			"component": "docs.objects.grid.examples.no-gutter",
+			"html": {
+				"code": "<div class=\"o-grid o-grid--no-gutter\"><div class=\"o-grid-6@md\">A</div><div class=\"o-grid-6@md\">B</div></div>"
+			},
+			"blade": {
+				"code": "<div class=\"o-grid o-grid--no-gutter\">\n    <div class=\"o-grid-6@md\">...</div>\n    <div class=\"o-grid-6@md\">...</div>\n</div>"
+			}
+		},
+		"equalElements": {
+			"description": {
+				"heading": "Equal-height elements",
+				"description": "Makes column children align to equal heights regardless of content length."
+			},
+			"component": "docs.objects.grid.examples.equal-elements",
+			"html": {
+				"code": "<div class=\"o-grid o-grid--equal-elements\"><div class=\"o-grid-6@md\">...</div><div class=\"o-grid-6@md\">...</div></div>"
+			},
+			"blade": {
+				"code": "<div class=\"o-grid o-grid--equal-elements\">\n    <div class=\"o-grid-6@md\">...</div>\n    <div class=\"o-grid-6@md\">...</div>\n</div>"
+			}
+		}
+	}
+}

@@ -1,0 +1,62 @@
+{
+	"small": {
+		"heading": "Small hero",
+		"text": "Renders a small hero area."
+	},
+	"normal": {
+		"heading": "Normal hero",
+		"text": "Renders a normal hero area."
+	},
+	"video": {
+		"heading": "Video hero",
+		"text": "Renders a hero with an autoplaying, muted video background and playback controls."
+	},
+	"withoutImage": {
+		"heading": "Hero without an image",
+		"text": "Uses the selected Background Color and its text contrast without an overlay. Content Background switches the text to the Content Container Color palette."
+	},
+	"large": {
+		"heading": "Large hero",
+		"text": "Renders a large hero area."
+	},
+	"largenotext": {
+		"heading": "Large hero (Without text)",
+		"text": "Renders a large hero area, without text. Overlay should not be visible."
+	},
+	"contentBackground": {
+		"heading": "With content container",
+		"text": "Enables a content container whose surface and contrast come from the selected Design palette."
+	},
+	"contentBackgroundColor": {
+		"heading": "With content container",
+		"text": "Enables the content container using the boolean argument; colors come from the Design palette."
+	},
+	"contentAlignment": {
+		"heading": "Content alignment",
+		"text": "Renders a hero with a content aligned horizontal \"center\" and vertical \"center\"."
+	},
+	"textAlignment": {
+		"heading": "Text alignment",
+		"text": "Renders a hero with text aligned center."
+	},
+	"buttonArgs": {
+		"heading": "Button",
+		"text": "Renders a hero with a button."
+	},
+	"column": {
+		"heading": "Multi column hero",
+		"text": "Renders a normal multi column area."
+	},
+	"callToActions": {
+		"heading": "Hero with call to actions",
+		"text": "Renders a normal hero area with call to actions."
+	},
+	"stretch": {
+		"heading": "Stretch hero",
+		"text": "Renders a hero with stretch enabled, making it fill the full viewport height."
+	},
+	"responsiveimage": {
+		"heading": "Responsive image contract",
+		"text": "Renders a hero fed by a fake ImageInterface with several candidate sizes, verifying only one eager, high-priority <img> is rendered instead of one hidden image per breakpoint."
+	}
+}

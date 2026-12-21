@@ -1,0 +1,31 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Segment",
+	"slug": "segment",
+	"tokens": [
+		"space",
+		"base",
+		"border-radius",
+		"color--primary",
+		"color--secondary",
+		"font-size-90",
+		"font-size-100",
+		"font-size-200",
+		"font-size-300",
+		"font-size-400",
+		"font-size-500",
+		"font-size-600",
+		"corner-shape",
+		"color--alpha",
+		"color--surface-contrast",
+		"color--alpha-contrast",
+		"line-height-base"
+	],
+	"description": "The Segment component provides a reusable pattern for segment in the interface.",
+	"tags": ["segment", "component"],
+	"similarComponents": ["megamenu", "select", "comment"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "splitscreen"
+}

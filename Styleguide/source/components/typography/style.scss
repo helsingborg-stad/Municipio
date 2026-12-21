@@ -1,0 +1,310 @@
+@use "../../sass/mixin/tokens";
+@use "../../sass/mixin/type-roles";
+
+/* Declared properties */
+@property --inherit-font-size {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-letter-spacing {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-margin-top {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-margin-bottom {
+    syntax: "*";
+    inherits: false;
+}
+
+@property --inherit-color-contrast {
+    syntax: "*";
+    inherits: true;
+}
+
+/* Component name */
+$_: "c-typography";
+
+/* Design tokens */
+@include tokens.create($prefix: $_, $tokens: getComponentTokens($_), $emitDefaultTokenVariables: true);
+
+@mixin applyScaledFontSize($resolvedFontSize, $multiplierVariable, $enforceMinimum: false) {
+    --#{$_}--resolved-font-size: #{$resolvedFontSize};
+    --#{$_}--scaled-font-size: calc(var(--#{$_}--resolved-font-size) * var(--#{$_}--#{$multiplierVariable}, 1));
+
+    @if $enforceMinimum {
+        font-size: max(var(--font-size-base, var(--base-font-size, 1rem)), var(--#{$_}--scaled-font-size));
+    }
+
+    @else {
+        font-size: var(--#{$_}--scaled-font-size);
+    }
+}
+
+// Preserve the derived alias and the existing per-component size controls.
+@function roleSize($alias, $role, $legacyToken) {
+    @return var(--#{$_}--#{$alias}, var(--inherit-font-size, var(--#{$_}--compressed-#{$alias}, var(--#{$_}--#{$legacyToken}, var(--c-typography--role-size-#{$role}, var(--#{$_}--#{$alias}-default))))));
+}
+
+// Take the ratio of two lengths without requiring typed division support.
+@supports (opacity: tan(atan2(1rem, 1rem))) {
+
+    :root {
+        --#{$_}--reading-size-factor: calc(1 + max(0, tan(atan2(var(--base-font-size, 1rem), 1rem)) - 1) / 3);
+    }
+}
+
+:root {
+    @include type-roles.roles(vw);
+
+    // Must be global to be used in any context
+    --#{$_}--font-size-caption-default: #{type-roles.size("small")};
+    --#{$_}--font-size-meta-default: #{type-roles.size("small")};
+    --#{$_}--font-size-eyebrow-default: #{type-roles.size("eyebrow")};
+    --#{$_}--color-eyebrow-default: #{tokens.getDefaultRawValue($_, "color--primary")};
+    --#{$_}--letter-spacing-eyebrow-default: 0.1em;
+    --#{$_}--font-size-subtitle-default: #{type-roles.size("h4")};
+    --#{$_}--font-size-title-default: #{type-roles.size("h3")};
+    --#{$_}--font-size-headline-default: #{type-roles.size("h2")};
+    --#{$_}--font-size-marketing-default: #{type-roles.size("display")};
+
+    --#{$_}--font-size-lead-default: #{type-roles.size("lead")};
+    --#{$_}--font-weight-lead-default: #{tokens.getDefaultRawValue($_, "font-weight-medium")};
+
+    --#{$_}--h1-font-size-default: #{type-roles.size("h1")};
+    --#{$_}--h1-font-weight: #{tokens.getDefaultRawValue($_, "font-weight-heading")};
+    --#{$_}--h1-line-height: #{tokens.getDefaultRawValue($_, "line-height-heading")};
+    --#{$_}--h1-font-family: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--h2-font-size-default: #{type-roles.size("h2")};
+    --#{$_}--h2-font-weight: #{tokens.getDefaultRawValue($_, "font-weight-heading")};
+    --#{$_}--h2-line-height: #{tokens.getDefaultRawValue($_, "line-height-heading")};
+    --#{$_}--h2-font-family: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--h3-font-size-default: #{type-roles.size("h3")};
+    --#{$_}--h3-font-weight: #{tokens.getDefaultRawValue($_, "font-weight-heading")};
+    --#{$_}--h3-line-height: #{tokens.getDefaultRawValue($_, "line-height-heading")};
+    --#{$_}--h3-font-family: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--h4-font-size-default: #{type-roles.size("h4")};
+    --#{$_}--h4-font-weight: #{tokens.getDefaultRawValue($_, "font-weight-heading")};
+    --#{$_}--h4-line-height: #{tokens.getDefaultRawValue($_, "line-height-heading")};
+    --#{$_}--h4-font-family: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--h5-font-size-default: #{type-roles.size("h5")};
+    --#{$_}--h5-font-weight: #{tokens.getDefaultRawValue($_, "font-weight-heading")};
+    --#{$_}--h5-line-height: #{tokens.getDefaultRawValue($_, "line-height-heading")};
+    --#{$_}--h5-font-family: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--h6-font-size-default: #{type-roles.size("h6")};
+    --#{$_}--h6-font-weight: #{tokens.getDefaultRawValue($_, "font-weight-heading")};
+    --#{$_}--h6-line-height: #{tokens.getDefaultRawValue($_, "line-height-heading")};
+    --#{$_}--h6-font-family: #{tokens.getRawValue($_, "font-family-heading")};
+}
+
+.o-type-viewport {
+    @include type-roles.roles(vw);
+}
+
+.#{$_} {
+    font-family: tokens.getRawValue($_, "font-family-base");
+    @include applyScaledFontSize(var(--inherit-font-size, #{tokens.getRawValue($_, "font-size-base")}), "body-font-size-multiplier");
+    font-weight: tokens.getRawValue($_, "font-weight-normal");
+    letter-spacing: tokens.getRawValue($prefix: $_, $token: "letter-spacing-base", $inheritVariable: "letter-spacing");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-base", $inheritVariable: "line-height");
+}
+
+h1,
+.h1,
+.#{$_}__variant--h1,
+h2,
+.h2,
+.#{$_}__variant--h2,
+h3,
+.h3,
+.#{$_}__variant--h3,
+h4,
+.h4,
+.#{$_}__variant--h4,
+h5,
+.h5,
+.#{$_}__variant--h5,
+h6,
+.h6,
+.#{$_}__variant--h6 {
+    max-width: 100%;
+    text-wrap-style: balance;
+    overflow-wrap: anywhere;
+    margin: var(--inherit-margin-top, 1em) 0 var(--inherit-margin-bottom, 0.25em) 0;
+
+    &+h1,
+    &+.h1,
+    &+.#{$_}__variant--h1,
+    &+h2,
+    &+.h2,
+    &+.#{$_}__variant--h2,
+    &+h3,
+    &+.h3,
+    &+.#{$_}__variant--h3,
+    &+h4,
+    &+.h4,
+    &+.#{$_}__variant--h4,
+    &+h5,
+    &+.h5,
+    &+.#{$_}__variant--h5,
+    &+h6,
+    &+.h6,
+    &+.#{$_}__variant--h6,
+    &+.subtitle,
+    &+.#{$_}__variant--subtitle {
+        margin-top: var(--inherit-margin-top, #{tokens.getCalculatedValue($_, "space")});
+    }
+
+    &:first-child {
+        margin-top: 0;
+    }
+}
+
+h1,
+.h1,
+.#{$_}__variant--h1 {
+    @include applyScaledFontSize(roleSize("h1-font-size", "h1", "font-size-700"), "h1-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+h2,
+.h2,
+.#{$_}__variant--h2 {
+    @include applyScaledFontSize(roleSize("h2-font-size", "h2", "font-size-600"), "h2-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+h3,
+.h3,
+.#{$_}__variant--h3 {
+    @include applyScaledFontSize(roleSize("h3-font-size", "h3", "font-size-500"), "h3-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+h4,
+.h4,
+.#{$_}__variant--h4 {
+    @include applyScaledFontSize(roleSize("h4-font-size", "h4", "font-size-400"), "h4-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+h5,
+.h5,
+.#{$_}__variant--h5 {
+    @include applyScaledFontSize(roleSize("h5-font-size", "h5", "font-size-300"), "h5-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+h6,
+.h6,
+.#{$_}__variant--h6 {
+    @include applyScaledFontSize(roleSize("h6-font-size", "h6", "font-size-200"), "h6-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+.#{$_}__variant--headline,
+.#{$_}__variant--title,
+.#{$_}__variant--subtitle,
+.#{$_}__variant--marketing,
+.u-type-display {
+    text-wrap-style: balance;
+    overflow-wrap: anywhere;
+}
+
+.#{$_}__variant--headline {
+    @include applyScaledFontSize(roleSize("font-size-headline", "h2", "font-size-600"), "headline-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+.#{$_}__variant--title {
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    @include applyScaledFontSize(roleSize("font-size-title", "h3", "font-size-500"), "title-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+}
+
+.#{$_}__variant--subtitle {
+    @include applyScaledFontSize(roleSize("font-size-subtitle", "h4", "font-size-400"), "subtitle-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+.#{$_}__variant--bold {
+    font-family: tokens.getDefaultRawValue($_, "font-family-base");
+    @include applyScaledFontSize(tokens.getRawValue($prefix: $_, $token: "font-size-base", $inheritVariable: "font-size"), "bold-font-size-multiplier");
+    font-weight: tokens.getDefaultRawValue($_, "font-weight-bold");
+    letter-spacing: tokens.getRawValue($prefix: $_, $token: "letter-spacing-base", $inheritVariable: "letter-spacing");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-base", $inheritVariable: "line-height");
+}
+
+.#{$_}__variant--caption {
+    @include applyScaledFontSize(roleSize("font-size-caption", "small", "font-size-90"), "caption-font-size-multiplier");
+}
+
+.#{$_}__variant--byline {
+    @include applyScaledFontSize(roleSize("font-size-caption", "small", "font-size-90"), "byline-font-size-multiplier");
+}
+
+.#{$_}__variant--meta {
+    @include applyScaledFontSize(roleSize("font-size-meta", "small", "font-size-90"), "meta-font-size-multiplier");
+}
+
+// Eyebrow: short, uppercase label placed above a heading (e.g. "Question 2 of 5").
+.#{$_}__variant--eyebrow {
+    @include applyScaledFontSize(roleSize("font-size-eyebrow", "eyebrow", "font-size-80"), "eyebrow-font-size-multiplier");
+    font-weight: tokens.getDefaultRawValue($_, "font-weight-bold");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    letter-spacing: tokens.getDerivedAliasValue($_, "letter-spacing-eyebrow");
+    text-transform: uppercase;
+    color: tokens.getDerivedAliasValue($_, "color-eyebrow");
+}
+
+.lead,
+.#{$_}__variant--lead {
+    @include applyScaledFontSize(roleSize("font-size-lead", "lead", "font-size-200"), "lead-font-size-multiplier", true);
+    font-weight: tokens.getDerivedAliasValue($_, "font-weight-lead", "font-weight");
+}
+
+.#{$_}__variant--marketing,
+.u-type-display {
+    font-family: tokens.getRawValue($_, "font-family-heading");
+    @include applyScaledFontSize(roleSize("font-size-marketing", "display", "font-size-800"), "marketing-font-size-multiplier", true);
+    font-weight: tokens.getRawValue($_, "font-weight-heading");
+    line-height: tokens.getRawValue($prefix: $_, $token: "line-height-heading", $inheritVariable: "line-height");
+    letter-spacing: tokens.getRawValue($_, "letter-spacing-heading");
+}
+
+.#{$_}__variant--email {
+    @include applyScaledFontSize(tokens.getRawValue($prefix: $_, $token: "font-size-base", $inheritVariable: "font-size"), "email-font-size-multiplier");
+    word-break: break-all;
+    hyphens: auto;
+}

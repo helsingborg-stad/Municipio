@@ -1,0 +1,33 @@
+{
+  "$schema": "../../component-schema.json",
+  "apiVersion": 1,
+  "name": "Select",
+  "slug": "select",
+  "tokens": [
+    "base",
+    "border-radius",
+    "color--primary",
+    "color--surface",
+    "color--danger",
+    "color--success",
+    "font-size-100",
+    "font-size-90",
+    "font-size-80",
+    "color--surface-border",
+    "color--surface-contrast-muted",
+    "color--danger-contrast"
+  ],
+  "description": "The Select component provides a reusable pattern for select in the interface.",
+  "tags": [
+    "select",
+    "component"
+  ],
+  "similarComponents": [
+    "segment",
+    "collection",
+    "iconsection"
+  ],
+  "requires": [],
+  "requiredBy": [],
+  "icon": "arrow_drop_down_circle"
+}

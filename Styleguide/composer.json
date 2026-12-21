@@ -1,0 +1,84 @@
+{
+  "name": "helsingborg-stad/styleguide",
+  "license": "MIT",
+  "type": "library",
+  "dist": {
+    "type": "zip",
+    "url": "https://github.com/helsingborg-stad/styleguide/releases/download/%prettyVersion%/styleguide-%prettyVersion%.zip"
+  },
+  "authors": [
+    {
+      "name": "Sebastian Thulin",
+      "email": "sebastian.thulin@helsingborg.se"
+    },
+    {
+      "name": "Nikolas Ramstedt",
+      "email": "nikolas.ramstedt@helsingborg.se"
+    },
+    {
+      "name": "Jonatan Hanson",
+      "email": "jonatan.hanson@helsingborg.se"
+    },
+    {
+      "name": "Johan Silvergrund",
+      "email": "johan.silvergrund@hiq.se"
+    }
+  ],
+  "minimum-stability": "stable",
+  "autoload": {
+    "psr-4": {
+      "MunicipioStyleGuide\\": "source/php/",
+      "MunicipioStyleGuide\\Validators\\": "source/validators/"
+    }
+  },
+  "require": {
+    "php": "^8.2",
+    "erusev/parsedown": "^1.7",
+    "helsingborg-stad/component-library": "6.12.0",
+    "ramsey/uuid": "4.10.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "carthage-software/mago": "1.46.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "carthage-software/mago": true
+    }
+  },
+  "scripts": {
+    "pre-autoload-dump": "HelsingborgStad\\MaterialSymbols\\Script\\Composer\\Prune::run",
+    "test": "XDEBUG_MODE=off vendor/bin/phpunit --testdox",
+    "test:filter": "XDEBUG_MODE=off vendor/bin/phpunit --filter",
+    "lint": "vendor/bin/mago lint",
+    "fix": "vendor/bin/mago lint --format-after-fix --fix",
+    "format": "vendor/bin/mago fmt",
+    "serve": "php -S 127.0.0.1:0 router.php",
+    "cache": "php cli.php cache",
+    "cache:clear:blade": "php cli.php cache --clear --blade blade",
+    "pin-all-latest": [
+      "bash -c 'set -euo pipefail; composer outdated --direct --format=json --ignore-platform-req=ext-imagick | jq -c \".installed[] | select(.latest != null and .latest != \\\"[none matched]\\\" and (.latest | startswith(\\\"dev-\\\") | not)) | {name:.name, version:.latest}\" | while read -r row; do PKG=$(echo \"$row\" | jq -r .name); VER=$(echo \"$row\" | jq -r .version); CURRENT=$(jq -r --arg p \"$PKG\" \".require[\\$p] // \\\"\\\"\" composer.json); if [ -z \"$CURRENT\" ]; then echo \"Skipping $PKG (not in root composer.json)\"; elif [[ \"$CURRENT\" == dev-* ]]; then echo \"Skipping $PKG (current version is dev)\"; else echo \"Updating $PKG to $VER\"; jq --arg p \"$PKG\" --arg v \"$VER\" \".require[\\$p] = \\$v\" composer.json > composer.json.tmp && mv composer.json.tmp composer.json; fi; done'",
+      "composer update --lock --ignore-platform-req=ext-imagick -W"
+    ]
+  },
+  "extra": {
+    "helsingborg-stad/material-design-icons-json-svg-font-reduced": {
+      "variants": [
+        "outlined",
+        "rounded",
+        "sharp"
+      ],
+      "weights": [
+        200,
+        400,
+        600
+      ],
+      "formats": [
+        "svg",
+        "woff2"
+      ],
+      "staticFonts": false,
+      "variableFonts": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-appheader";
+
+@include tokens.create($_, getComponentTokens($_));
+
+// The bar at the top of a site shown as an app: [back button + before] title [after].
+// Extends under the status bar of an installed web app (viewport-fit=cover).
+// Buttons are @button (basic, color inherit) and the title is @typography, so they bring their own styles.
+.#{$_} {
+    --#{$_}--background: #{tokens.getRawValue($_, "color--secondary")};
+    --#{$_}--color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+    --#{$_}--height: #{tokens.getCalculatedValue($_, "space", 7)};
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    // The sides are as wide as their buttons; the title takes the rest and is cut when it is too long.
+    grid-template-columns: minmax(var(--#{$_}--height), max-content) minmax(0, 1fr) minmax(var(--#{$_}--height), max-content);
+    align-items: center;
+    min-height: var(--#{$_}--height);
+    padding: env(safe-area-inset-top) tokens.getCalculatedValue($_, "space", 1) 0;
+    background: var(--#{$_}--background);
+    color: var(--#{$_}--color);
+
+    &.#{$_}--primary {
+        --#{$_}--background: #{tokens.getRawValue($_, "color--primary")};
+        --#{$_}--color: #{tokens.getRawValue($_, "color--primary-contrast")};
+    }
+
+    .#{$_}__before,
+    .#{$_}__after {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .#{$_}__after {
+        justify-content: flex-end;
+    }
+
+    // One line, centered and cut with an ellipsis when it is too long.
+    .#{$_}__title {
+        overflow: hidden;
+        margin: 0;
+        color: inherit;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

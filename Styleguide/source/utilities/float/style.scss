@@ -1,0 +1,14 @@
+@use "../../sass/mixin/build-utility";
+
+$float-utils: (
+    (
+        name: "float",
+        modifiers: (
+            left: (float: left),
+            right: (float: right),
+            none: (float: none)
+        )
+    )
+);
+
+@include build-utility.build-utilities($float-utils);

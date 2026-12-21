@@ -1,0 +1,19 @@
+@use "sass:list";
+@use "sass:map";
+@use "../setting/var_default";
+
+@function next-breakpoint($breakpoint) {
+    @if map.has-key(var_default.$breakpoints-map, $breakpoint) {
+        $last: list.length(var_default.$breakpoints-map);
+        $current: list.index(map.keys(var_default.$breakpoints-map), $breakpoint);
+
+        @if ($current == $last) {
+            @return null;
+        }
+
+        @return list.nth(map.keys(var_default.$breakpoints-map), $current + 1);
+
+    } @else {
+        @return null;
+    }
+}

@@ -1,0 +1,134 @@
+@use "../../sass/mixin/tokens";
+@use "./__basic";
+@use "./__filled";
+@use "./__outlined";
+@use "./__pill";
+
+@property --inherit-color-contrast {
+    syntax: "*";
+    inherits: true;
+}
+
+@property --inherit-filter {
+    syntax: "*";
+    inherits: true;
+}
+
+/* Component name */
+$_: "c-button";
+
+/* Design tokens */
+@include tokens.create($prefix: $_, $tokens: getComponentTokens($_), $emitDefaultTokenVariables: true);
+
+.#{$_} {
+    --#{$_}-height: #{tokens.getCalculatedValue($_, "base", 6)};
+    --#{$_}-min-width: #{tokens.getCalculatedValue($_, "base", 9)};
+    --#{$_}-padding-x: #{tokens.getCalculatedValue($_, "space", 3)};
+    --#{$_}-font-size: #{tokens.getRawValue($_, "font-size-100")};
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    contain: layout;
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+    cursor: pointer;
+    display: inline-flex;
+    font-family: tokens.getRawValue($_, "font-family-base");
+    font-size: var(--#{$_}-font-size);
+    font-weight: tokens.getRawValue($_, "font-weight-medium");
+    height: var(--#{$_}-height);
+    justify-content: center;
+    min-width: var(--#{$_}-min-width);
+    padding: 0 var(--#{$_}-padding-x);
+    position: relative;
+    text-decoration: none;
+    transition: background-color var(--duration-120) ease, border-color var(--duration-120) ease, color var(--duration-120) ease, transform var(--duration-120) var(--ease-out);
+    user-select: none;
+    align-items: center;
+    max-width: 100%;
+
+    &[disabled] {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    &:not([disabled]):active {
+        transform: scale(0.97);
+    }
+
+    &.#{$_}--sm {
+        --#{$_}-height: #{tokens.getCalculatedValue($_, "base", 4.5)};
+        --#{$_}-min-width: #{tokens.getCalculatedValue($_, "base", 6.75)};
+        --#{$_}-padding-x: #{tokens.getCalculatedValue($_, "space", 2)};
+        --#{$_}-font-size: #{tokens.getRawValue($_, "font-size-90")};
+    }
+
+    &.#{$_}--lg {
+        --#{$_}-height: #{tokens.getCalculatedValue($_, "base", 8)};
+        --#{$_}-min-width: #{tokens.getCalculatedValue($_, "base", 12)};
+        --#{$_}-padding-x: #{tokens.getCalculatedValue($_, "space", 4)};
+        --#{$_}-font-size: #{tokens.getRawValue($_, "font-size-100")};
+    }
+
+    &__full-width {
+        display: inline-flex;
+        justify-content: center;
+        width: 100%;
+
+        .#{$_}__label {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+
+    .#{$_}__label {
+        align-items: center;
+        display: inline-flex;
+        gap: tokens.getCalculatedValue($_, "space", 1);
+        min-width: 0;
+
+        >*:empty {
+            display: none;
+        }
+    }
+
+    .#{$_}__label-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .#{$_}__label-icon {
+        align-items: center;
+        aspect-ratio: 1 / 1;
+        display: inline-flex;
+        justify-content: center;
+        margin-right: var(--#{$_}-icon-offset);
+    }
+
+    .#{$_}__label-icon--reverse {
+        margin-left: var(--#{$_}-icon-offset);
+        margin-right: unset;
+    }
+
+    .#{$_}__label-icon:not(.#{$_}__label-icon--reverse) {
+        order: 1;
+    }
+
+    &.#{$_}--icon-only {
+        justify-content: center;
+        min-width: initial;
+        padding: 0;
+        width: var(--#{$_}-height);
+
+        .#{$_}__label {
+            gap: unset;
+        }
+
+        .#{$_}__label-icon {
+            display: flex;
+            margin: unset;
+        }
+    }
+}
+
+.#{$_}+.#{$_} {
+    margin-left: tokens.getCalculatedValue($_, "outer-space", 1);
+}

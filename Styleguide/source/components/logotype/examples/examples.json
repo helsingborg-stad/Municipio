@@ -1,0 +1,30 @@
+{
+	"logotype": {
+		"heading": "Logotype",
+		"text": ""
+	},
+	"withCaption": {
+		"heading": "Logotype with caption",
+		"text": "Renders a logotype image with a caption label displayed below it."
+	},
+	"placeholder": {
+		"heading": "Logotype placeholder",
+		"text": "Renders the placeholder state when no image source is provided, displaying the placeholder text."
+	},
+	"aligned": {
+		"heading": "Logotype aligned",
+		"text": "Renders a logotype with center alignment applied via the classList modifier class."
+	},
+	"aspectRatio": {
+		"heading": "Logotype with aspect ratio",
+		"text": "Provide aspectRatio and a fixed height to control logotype width via CSS aspect-ratio."
+	},
+	"linked": {
+		"heading": "Logotype in a link",
+		"text": "Renders a logotype wrapped in an anchor tag, activating the hover highlight effect."
+	},
+	"masked": {
+		"heading": "Logotype masked",
+		"text": "Renders a masked logotype using CSS mask properties."
+	}
+}

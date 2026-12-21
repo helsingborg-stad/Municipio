@@ -1,0 +1,24 @@
+@use "../mixin/tokens";
+
+$_: "c-article";
+
+@include tokens.create($_, ("space"));
+
+$article-content-headings: "h1", "h2", "h3", "h4", "h5", "h6",
+    ".h1", ".h2", ".h3", ".h4", ".h5", ".h6" !default;
+
+$article-content-elements: "p", "ul", "ol", "blockquote", "img", "table", "> div" !default;
+
+.c-article {
+    #{$article-content-elements} {
+        margin-top: #{tokens.getCalculatedValue($_, "space", 2)};
+    }
+
+    >*:first-child {
+        margin-top: 0;
+    }
+}
+
+.c-article.c-article--readable-width {
+    max-width: var(--c-article--readable-width, 80ch);
+}

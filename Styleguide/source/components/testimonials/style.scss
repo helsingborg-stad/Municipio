@@ -1,0 +1,144 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-testimonials";
+
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    container-name: testimonials;
+    container-type: inline-size;
+
+    // General
+
+    .c-testimonial .c-card__paint-container {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        grid-template-columns: tokens.getCalculatedValue($_, "base", 11) auto;
+        grid-template-areas: "image header" "quote quote";
+        padding: tokens.getCalculatedValue($_, "base", 4);
+
+        .c-testimonial__header {
+            margin-left: tokens.getCalculatedValue($_, "base", 4);
+
+            & .c-divider {
+                margin: 0;
+                border-color: tokens.getRawValue($_, "color--surface-border");
+            }
+
+            .c-testimonial__author {
+                font-size: tokens.getCalculatedValue($_, "base", 3);
+                color: tokens.getRawValue($_, "color--surface-contrast");
+                overflow-wrap: break-word;
+                margin-top: tokens.getCalculatedValue($_, "base", 2);
+            }
+
+            .c-testimonial__title {
+                color: tokens.getRawValue($_, "color--primary");
+                max-width: 25ch;
+                margin-bottom: tokens.getCalculatedValue($_, "base", 1);
+                margin-top: tokens.getCalculatedValue($_, "base", 1);
+                --inherit-font-size: #{tokens.getRawValue("", "font-size-200")};
+            }
+        }
+
+        // Flat card
+
+        &.c-card--flat {
+
+            .c-testimonial__image {
+                filter: none;
+            }
+        }
+    }
+
+    .c-testimonial__quote {
+        grid-area: quote;
+        font-style: italic;
+    }
+
+    .c-testimonial__image {
+        width: tokens.getCalculatedValue($_, "base", 11);
+        max-height: tokens.getCalculatedValue($_, "base", 14);
+        border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
+        corner-shape: tokens.getRawValue($_, "corner-shape");
+        overflow: hidden;
+        filter: tokens.getCalculatedValue($_, "shadow", 1);
+        grid-area: image;
+
+        &.c-image .c-image__image {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    // Non-carousel
+
+    .c-testimonials__wrapper {
+        display: grid;
+        grid-template-columns: 100%;
+        row-gap: tokens.getCalculatedValue($_, "base", 7);
+    }
+
+    // Slider style
+
+    .c-testimonials__slider {
+
+        .c-slider {
+            max-height: unset;
+
+            .c-slider__item {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .c-slider__item__container {
+                    width: 100%;
+                    position: static;
+                    padding: 0;
+                    height: 100%;
+                    display: grid;
+                    grid-template-rows: none;
+
+                    & .c-testimonial {
+                        filter: none;
+                    }
+                }
+            }
+
+            .c-slider__container .c-slider__inner {
+                position: static;
+            }
+        }
+
+        .c-slider__arrows {
+
+            .c-slider__arrow {
+
+                &.c-slider__arrow--prev {
+                    left: tokens.getCalculatedValue($_, "base", -2.5);
+                }
+
+                &.c-slider__arrow--next {
+                    right: tokens.getCalculatedValue($_, "base", -2.5);
+                }
+            }
+        }
+    }
+}
+
+@container testimonials (min-width: 1200px) {
+    .#{$_} .#{$_}__wrapper {
+        grid-template-columns: 1fr 1fr;
+        column-gap: tokens.getCalculatedValue($_, "base", 7);
+        row-gap: tokens.getCalculatedValue($_, "base", 6);
+
+        margin-left: tokens.getCalculatedValue($_, "base", 8);
+        margin-right: tokens.getCalculatedValue($_, "base", 8);
+    }
+
+    .#{$_} .#{$_}__slider {
+        padding-left: tokens.getCalculatedValue($_, "base", 7);
+        padding-right: tokens.getCalculatedValue($_, "base", 7);
+    }
+}

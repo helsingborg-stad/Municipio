@@ -1,0 +1,127 @@
+{
+	"title": "Popover",
+	"summary": ["The popover object provides a native HTML way to show overlays with plain elements and attributes."],
+	"description": {
+		"main": "Use the popover object to show native HTML overlays with a trigger button and a popover element. The examples below use normal elements together with supported attributes such as `popovertarget`, `popovertargetaction`, `popover`, `data-popover-backdrop`, and the styleguide placement attributes."
+	},
+	"attributes": {
+		"popovertarget": "Connects a trigger button to a popover by id.",
+		"popovertargetaction": "Controls whether the trigger toggles, shows, or hides the popover.",
+		"popover": "Marks the element as a popover.",
+		"data-js-popover-cover": "Optional. Makes the popover cover the full viewport and skips the regular placement logic.",
+		"data-js-popover-relative": "Optional. Add it to the popover to position the popover relative to the trigger, or set it on another element with the popover id as the value to use that element as the relative anchor instead. To change the relative element after initialization, call `setRelativeElement(element)` on the popover instance from the `popover:initialized` event.",
+		"data-js-popover-horizontal-placement": "Optional. Sets horizontal placement to `left`, `center`, or `right`.",
+		"data-js-popover-vertical-placement": "Optional. Sets vertical placement to `top`, `center`, or `bottom`.",
+		"data-popover-backdrop": "Optional. Adds a backdrop behind the popover."
+	},
+	"available": {
+		"selector": "[popover]",
+		"popovertarget": "Any element with a matching id can be used as a popover target"
+	},
+	"examples": {
+		"default": {
+			"description": {
+				"heading": "Basic native popover",
+				"description": "A normal button that toggles a popover element by id."
+			},
+			"component": "docs.objects.popover.examples.default",
+			"html": {
+				"code": "<button popovertarget=\"popover-default\">Toggle popover</button>\n\n<div id=\"popover-default\" popover>\n    <p>This is a popover.</p>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-default\">Toggle popover</button>\n\n<div id=\"popover-default\" popover>\n    <p>This is a popover.</p>\n</div>"
+			}
+		},
+		"actions": {
+			"description": {
+				"heading": "Supported trigger actions",
+				"description": "Buttons can explicitly show, hide, or toggle the same popover using `popovertargetaction`."
+			},
+			"component": "docs.objects.popover.examples.actions",
+			"html": {
+				"code": "<button popovertarget=\"popover-actions\" popovertargetaction=\"show\">Open</button>\n<button popovertarget=\"popover-actions\" popovertargetaction=\"hide\">Close</button>\n<button popovertarget=\"popover-actions\" popovertargetaction=\"toggle\">Toggle</button>\n\n<div id=\"popover-actions\" popover>\n    <p>This popover is controlled by native attributes.</p>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-actions\" popovertargetaction=\"show\">Open</button>\n<button popovertarget=\"popover-actions\" popovertargetaction=\"hide\">Close</button>\n<button popovertarget=\"popover-actions\" popovertargetaction=\"toggle\">Toggle</button>\n\n<div id=\"popover-actions\" popover>\n    <p>This popover is controlled by native attributes.</p>\n</div>"
+			}
+		},
+		"backdrop": {
+			"description": {
+				"heading": "Popover with backdrop",
+				"description": "Adds a backdrop behind the popover content."
+			},
+			"component": "docs.objects.popover.examples.backdrop",
+			"html": {
+				"code": "<button popovertarget=\"popover-backdrop\">Open backdrop popover</button>\n\n<div id=\"popover-backdrop\" popover data-popover-backdrop>\n    <p>This popover has a backdrop.</p>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-backdrop\">Open backdrop popover</button>\n\n<div id=\"popover-backdrop\" popover data-popover-backdrop>\n    <p>This popover has a backdrop.</p>\n</div>"
+			}
+		},
+		"cover": {
+			"description": {
+				"heading": "Full-page cover",
+				"description": "Lets the popover fill the whole viewport when `data-js-popover-cover` is set."
+			},
+			"component": "docs.objects.popover.examples.cover",
+			"html": {
+				"code": "<button popovertarget=\"popover-cover\">Open cover popover</button>\n\n<div id=\"popover-cover\" popover data-js-popover-cover>\n    <div style=\"min-height: 100%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.5);\">\n        <div style=\"background: white; padding: 1rem;\">This popover covers the whole page.</div>\n    </div>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-cover\">Open cover popover</button>\n\n<div id=\"popover-cover\" popover data-js-popover-cover>\n    <div style=\"min-height: 100%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.5);\">\n        <div style=\"background: white; padding: 1rem;\">This popover covers the whole page.</div>\n    </div>\n</div>"
+			}
+		},
+		"relativePlacement": {
+			"description": {
+				"heading": "Relative placement",
+				"description": "Positions the popover relative to its trigger instead of the viewport."
+			},
+			"component": "docs.objects.popover.examples.relative",
+			"html": {
+				"code": "<button popovertarget=\"popover-relative\">Open relative popover</button>\n\n<div id=\"popover-relative\" popover data-js-popover-relative=\"true\" data-js-popover-horizontal-placement=\"right\" data-js-popover-vertical-placement=\"bottom\">\n    <p>This popover is placed relative to the trigger.</p>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-relative\">Open relative popover</button>\n\n<div id=\"popover-relative\" popover data-js-popover-relative=\"true\" data-js-popover-horizontal-placement=\"right\" data-js-popover-vertical-placement=\"bottom\">\n    <p>This popover is placed relative to the trigger.</p>\n</div>"
+			}
+		},
+		"relativeAnchor": {
+			"description": {
+				"heading": "Relative placement with a separate anchor",
+				"description": "Positions the popover relative to another element, using `data-js-popover-relative` on the anchor element."
+			},
+			"component": "docs.objects.popover.examples.relative-anchor",
+			"html": {
+				"code": "<button popovertarget=\"popover-relative-anchor\">Open anchored popover</button>\n\n<div data-js-popover-relative=\"popover-relative-anchor\" class=\"u-display--inline-flex\">\n    <span>Anchor element</span>\n</div>\n\n<div id=\"popover-relative-anchor\" popover data-js-popover-relative=\"true\" data-js-popover-horizontal-placement=\"right\" data-js-popover-vertical-placement=\"bottom\">\n    <p>This popover is placed relative to the anchor element instead of the trigger.</p>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-relative-anchor\">Open anchored popover</button>\n\n<div data-js-popover-relative=\"popover-relative-anchor\" class=\"u-display--inline-flex\">\n    <span>Anchor element</span>\n</div>\n\n<div id=\"popover-relative-anchor\" popover data-js-popover-relative=\"true\" data-js-popover-horizontal-placement=\"right\" data-js-popover-vertical-placement=\"bottom\">\n    <p>This popover is placed relative to the anchor element instead of the trigger.</p>\n</div>"
+			}
+		},
+		"dynamicRelativeAnchor": {
+			"description": {
+				"heading": "Change the relative element at runtime",
+				"description": "After initialization, use the popover instance's `setRelativeElement()` method to switch back and forth between two anchors."
+			},
+			"component": "docs.objects.popover.examples.dynamic-relative-anchor",
+			"html": {
+				"code": "<button popovertarget=\"popover-dynamic-anchor\">Open popover</button>\n<button id=\"switch-anchor\" type=\"button\">Switch anchor</button>\n\n<div id=\"first-anchor\" data-js-popover-relative=\"popover-dynamic-anchor\">First anchor</div>\n<div id=\"second-anchor\">Second anchor</div>\n\n<div id=\"popover-dynamic-anchor\" popover data-js-popover-relative=\"true\" data-js-popover-horizontal-placement=\"right\" data-js-popover-vertical-placement=\"bottom\">\n    <p>This popover starts at the first anchor. Use the button to switch between both anchors.</p>\n</div>\n\n<script>\ndocument.addEventListener('popover:initialized', (event) => {\n    const popover = event.detail.popover;\n\n    if (popover.getPopoverData().id !== 'popover-dynamic-anchor') {\n        return;\n    }\n\n    const firstAnchor = document.getElementById('first-anchor');\n    const secondAnchor = document.getElementById('second-anchor');\n    const switchAnchorButton = document.getElementById('switch-anchor');\n\n    if (!firstAnchor || !secondAnchor || !switchAnchorButton) {\n        return;\n    }\n\n    let currentAnchor = firstAnchor;\n    const popoverData = popover.getPopoverData();\n    const popoverElement = popoverData.popoverElement;\n\n    const syncSwitchButtonInvoker = () => {\n        if (popoverElement.matches(':popover-open')) {\n            switchAnchorButton.setAttribute('popovertarget', popoverData.id);\n            switchAnchorButton.setAttribute('popovertargetaction', 'show');\n            return;\n        }\n\n        switchAnchorButton.removeAttribute('popovertarget');\n        switchAnchorButton.removeAttribute('popovertargetaction');\n    };\n\n    popoverElement.addEventListener('toggle', syncSwitchButtonInvoker);\n    syncSwitchButtonInvoker();\n\n    switchAnchorButton.addEventListener('click', () => {\n        currentAnchor = currentAnchor === firstAnchor ? secondAnchor : firstAnchor;\n        popover.setRelativeElement(currentAnchor);\n    });\n});\n</script>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-dynamic-anchor\">Open popover</button>\n<button id=\"switch-anchor\" type=\"button\">Switch anchor</button>\n\n<div id=\"first-anchor\" data-js-popover-relative=\"popover-dynamic-anchor\">First anchor</div>\n<div id=\"second-anchor\">Second anchor</div>\n\n<div id=\"popover-dynamic-anchor\" popover data-js-popover-relative=\"true\" data-js-popover-horizontal-placement=\"right\" data-js-popover-vertical-placement=\"bottom\">\n    <p>This popover starts at the first anchor. Use the button to switch between both anchors.</p>\n</div>\n\n<script>\ndocument.addEventListener('popover:initialized', (event) => {\n    const popover = event.detail.popover;\n\n    if (popover.getPopoverData().id !== 'popover-dynamic-anchor') {\n        return;\n    }\n\n    const firstAnchor = document.getElementById('first-anchor');\n    const secondAnchor = document.getElementById('second-anchor');\n    const switchAnchorButton = document.getElementById('switch-anchor');\n\n    if (!firstAnchor || !secondAnchor || !switchAnchorButton) {\n        return;\n    }\n\n    let currentAnchor = firstAnchor;\n    const popoverData = popover.getPopoverData();\n    const popoverElement = popoverData.popoverElement;\n\n    const syncSwitchButtonInvoker = () => {\n        if (popoverElement.matches(':popover-open')) {\n            switchAnchorButton.setAttribute('popovertarget', popoverData.id);\n            switchAnchorButton.setAttribute('popovertargetaction', 'show');\n            return;\n        }\n\n        switchAnchorButton.removeAttribute('popovertarget');\n        switchAnchorButton.removeAttribute('popovertargetaction');\n    };\n\n    popoverElement.addEventListener('toggle', syncSwitchButtonInvoker);\n    syncSwitchButtonInvoker();\n\n    switchAnchorButton.addEventListener('click', () => {\n        currentAnchor = currentAnchor === firstAnchor ? secondAnchor : firstAnchor;\n        popover.setRelativeElement(currentAnchor);\n    });\n});\n</script>"
+			}
+		},
+		"viewportPlacement": {
+			"description": {
+				"heading": "Viewport placement",
+				"description": "Uses the placement attributes relative to the viewport when `data-js-popover-relative` is not set on the popover."
+			},
+			"component": "docs.objects.popover.examples.viewport",
+			"html": {
+				"code": "<button popovertarget=\"popover-viewport\">Open viewport popover</button>\n\n<div id=\"popover-viewport\" popover data-js-popover-horizontal-placement=\"center\" data-js-popover-vertical-placement=\"top\">\n    <p>This popover is placed relative to the viewport.</p>\n</div>"
+			},
+			"blade": {
+				"code": "<button popovertarget=\"popover-viewport\">Open viewport popover</button>\n\n<div id=\"popover-viewport\" popover data-js-popover-horizontal-placement=\"center\" data-js-popover-vertical-placement=\"top\">\n    <p>This popover is placed relative to the viewport.</p>\n</div>"
+			}
+		}
+	}
+}

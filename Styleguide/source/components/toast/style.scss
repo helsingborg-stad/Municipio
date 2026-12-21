@@ -1,0 +1,89 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-toast";
+
+$toastHideTimeoutBase: var(--c-toast-hide-timeout-base, 4s); // Base timeout
+
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    position: fixed;
+    margin: tokens.getCalculatedValue($_, "base", 2);
+    display: grid;
+    z-index: 10;
+    width: min(100vw, tokens.getCalculatedValue($_, "base", 65));
+
+    &.c-toast--top-left {
+        top: 0;
+        left: 0;
+    }
+
+    &.c-toast--top-right {
+        top: 0;
+        right: 0;
+    }
+
+    &.c-toast--bottom-left {
+        left: 0;
+        bottom: 0;
+    }
+
+    &.c-toast--bottom-right {
+        right: 0;
+        bottom: 0;
+    }
+
+    .c-toast__item {
+        width: fit-content;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity var(--duration-180) ease, transform var(--duration-180) var(--ease-out);
+        animation: fade-out var(--duration-180) var(--ease-fade-out) forwards;
+        animation-delay: $toastHideTimeoutBase;
+
+        @starting-style {
+            opacity: 0;
+            transform: translateY(tokens.getCalculatedValue($_, "base", 3));
+        }
+
+        &--dismissable {
+            animation: none;
+        }
+
+        &--has-action {
+            animation-delay: calc(#{$toastHideTimeoutBase} * 2);
+        }
+
+        @for $i from 2 through 10 {
+            &:nth-child(#{$i}) {
+                $delay: (
+                    $i - 1) * 0.3s; // Calculate staggered delay
+                animation-delay: calc(#{$toastHideTimeoutBase} + #{$delay});
+            }
+
+            &--has-action:nth-child(#{$i}) {
+                $delay: (
+                    $i - 1) * 0.3s; // Calculate staggered delay
+                animation-delay: calc((#{$toastHideTimeoutBase} * 2) + #{$delay});
+            }
+        }
+    }
+
+    @keyframes fade-out {
+
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(tokens.getCalculatedValue($_, "base", -1));
+        }
+    }
+
+    &:hover .c-toast__item,
+    &:focus-within .c-toast__item {
+        animation-play-state: paused;
+    }
+}

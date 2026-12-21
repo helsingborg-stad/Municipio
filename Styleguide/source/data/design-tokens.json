@@ -1,0 +1,1208 @@
+{
+	"$schema": "../design-tokens-schema.json",
+	"name": "Design System",
+	"version": "1.0.0",
+	"categories": [
+		{
+			"id": "base",
+			"label": "Base",
+			"description": "Foundation values that drive spacing, radius, and typography scales.",
+			"settings": [
+				{
+					"variable": "--base",
+					"label": "Base Unit",
+					"description": "Main unit that drives radius and spacing scales.",
+					"type": "range",
+					"default": "calc(1rem/2)",
+					"unit": "px",
+					"locked": true
+				},
+				{
+					"variable": "--base-font-size",
+					"label": "Base Font Size",
+					"description": "Sets the body text size. Larger reading sizes also increase headings slightly.",
+					"type": "select",
+					"default": "1rem",
+					"options": [
+						{
+							"value": "1rem",
+							"label": "Standard"
+						},
+						{
+							"value": "1.125rem",
+							"label": "Large"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "motion",
+			"label": "Motion",
+			"description": "Shared durations and easing curves for interface feedback and state changes.",
+			"settings": [
+				{
+					"variable": "--duration-100",
+					"label": "100ms Duration",
+					"description": "For the most immediate feedback, such as a small selected-state change.",
+					"type": "range",
+					"default": "100ms",
+					"unit": "ms",
+					"locked": true
+				},
+				{
+					"variable": "--duration-120",
+					"label": "120ms Duration",
+					"description": "For press feedback that should feel immediate.",
+					"type": "range",
+					"default": "120ms",
+					"unit": "ms",
+					"locked": true
+				},
+				{
+					"variable": "--duration-160",
+					"label": "160ms Duration",
+					"description": "For compact controls and icon changes.",
+					"type": "range",
+					"default": "160ms",
+					"unit": "ms",
+					"locked": true
+				},
+				{
+					"variable": "--duration-180",
+					"label": "180ms Duration",
+					"description": "Default duration for nearby layers and component state changes.",
+					"type": "range",
+					"default": "180ms",
+					"unit": "ms",
+					"locked": true
+				},
+				{
+					"variable": "--duration-300",
+					"label": "300ms Duration",
+					"description": "For larger context shifts such as drawers.",
+					"type": "range",
+					"default": "300ms",
+					"unit": "ms",
+					"locked": true
+				},
+				{
+					"variable": "--ease-out",
+					"label": "Enter Easing",
+					"description": "Default deceleration curve for entering and settling interface elements.",
+					"type": "select",
+					"default": "cubic-bezier(0.23, 1, 0.32, 1)",
+					"locked": true
+				},
+				{
+					"variable": "--ease-fade-out",
+					"label": "Exit Easing",
+					"description": "A quicker exit curve for elements fading away after an intentional action.",
+					"type": "select",
+					"default": "cubic-bezier(0.4, 0, 0.8, 0.4)",
+					"locked": true
+				}
+			]
+		},
+		{
+			"id": "layout",
+			"label": "Layout",
+			"description": "Tokens for layout widths",
+			"settings": [
+				{
+					"variable": "--container-width-multiplier",
+					"label": "Container Width Multiplier",
+					"description": "Multiplier that drives container widths.",
+					"type": "range",
+					"default": 160,
+					"min": 112,
+					"max": 240,
+					"step": 2,
+					"unit": "",
+					"locked": false
+				},
+				{
+					"variable": "--container-width",
+					"label": "Container Width",
+					"description": "Main unit that drives container widths.",
+					"type": "range",
+					"default": "calc(var(--base) * var(--container-width-multiplier))",
+					"unit": "",
+					"locked": true
+				},
+				{
+					"variable": "--container-width-wide-multiplier",
+					"label": "Container Wide Width Multiplier",
+					"description": "Multiplier for wide container width.",
+					"type": "range",
+					"default": 1.25,
+					"unit": "",
+					"min": 1,
+					"max": 3,
+					"step": 0.25,
+					"locked": false
+				},
+				{
+					"variable": "--container-width-wide",
+					"label": "Container Wide Width",
+					"description": "Max width for wide containers.",
+					"type": "range",
+					"default": "calc(var(--container-width) * var(--container-width-wide-multiplier))",
+					"unit": "",
+					"locked": true
+				}
+			]
+		},
+		{
+			"id": "radius",
+			"label": "Radius",
+			"description": "Border radius and corner shape style.",
+			"settings": [
+				{
+					"variable": "--border-radius",
+					"label": "Border Radius",
+					"type": "range",
+					"default": 1,
+					"unit": "",
+					"min": 0,
+					"max": 4,
+					"step": 0.25
+				},
+				{
+					"variable": "--corner-shape",
+					"label": "Corner Shape",
+					"type": "select",
+					"default": "round",
+					"options": [
+						{
+							"value": "square",
+							"label": "Square"
+						},
+						{
+							"value": "round",
+							"label": "Round"
+						},
+						{
+							"value": "squircle",
+							"label": "Squircle"
+						},
+						{
+							"value": "circular",
+							"label": "Circular"
+						},
+						{
+							"value": "bevel",
+							"label": "Bevel"
+						},
+						{
+							"value": "scoop",
+							"label": "Scoop"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "typography",
+			"label": "Typography",
+			"description": "Font families, type scale, weights, and line heights.",
+			"settings": [
+				{
+					"variable": "--font-family-base",
+					"label": "Body Font",
+					"type": "font",
+					"default": "\"Roboto\", sans-serif"
+				},
+				{
+					"variable": "--font-family-heading",
+					"label": "Heading Font",
+					"description": "Falls back to body font if not set.",
+					"type": "font",
+					"default": "var(--font-family-base)"
+				},
+				{
+					"variable": "--font-family-code",
+					"label": "Code Font",
+					"type": "font",
+					"default": "\"Fira Sans\", \"Monaco\", \"Consolas\", \"Menlo\", \"Lucida Console\", \"Courier New\", \"Courier\", \"Console\"",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-scale-ratio",
+					"label": "Type Scale",
+					"description": "Adjust heading contrast from 1.10 to 2.00 in steps of 0.05. Balanced is 1.25. Body text stays the same size.",
+					"type": "range",
+					"default": "1.25",
+					"min": 1.1,
+					"max": 2,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--font-weight-normal",
+					"label": "Normal Weight",
+					"type": "select",
+					"default": "400",
+					"options": [
+						{
+							"value": "100",
+							"label": "Thin (100)"
+						},
+						{
+							"value": "200",
+							"label": "Extra Light (200)"
+						},
+						{
+							"value": "300",
+							"label": "Light (300)"
+						},
+						{
+							"value": "400",
+							"label": "Regular (400)"
+						},
+						{
+							"value": "500",
+							"label": "Medium (500)"
+						},
+						{
+							"value": "600",
+							"label": "Semi Bold (600)"
+						},
+						{
+							"value": "700",
+							"label": "Bold (700)"
+						},
+						{
+							"value": "800",
+							"label": "Extra Bold (800)"
+						},
+						{
+							"value": "900",
+							"label": "Black (900)"
+						}
+					]
+				},
+				{
+					"variable": "--font-weight-medium",
+					"label": "Medium Weight",
+					"type": "select",
+					"default": "500",
+					"options": [
+						{
+							"value": "100",
+							"label": "Thin (100)"
+						},
+						{
+							"value": "200",
+							"label": "Extra Light (200)"
+						},
+						{
+							"value": "300",
+							"label": "Light (300)"
+						},
+						{
+							"value": "400",
+							"label": "Regular (400)"
+						},
+						{
+							"value": "500",
+							"label": "Medium (500)"
+						},
+						{
+							"value": "600",
+							"label": "Semi Bold (600)"
+						},
+						{
+							"value": "700",
+							"label": "Bold (700)"
+						},
+						{
+							"value": "800",
+							"label": "Extra Bold (800)"
+						},
+						{
+							"value": "900",
+							"label": "Black (900)"
+						}
+					]
+				},
+				{
+					"variable": "--font-weight-bold",
+					"label": "Bold Weight",
+					"type": "select",
+					"default": "700",
+					"options": [
+						{
+							"value": "100",
+							"label": "Thin (100)"
+						},
+						{
+							"value": "200",
+							"label": "Extra Light (200)"
+						},
+						{
+							"value": "300",
+							"label": "Light (300)"
+						},
+						{
+							"value": "400",
+							"label": "Regular (400)"
+						},
+						{
+							"value": "500",
+							"label": "Medium (500)"
+						},
+						{
+							"value": "600",
+							"label": "Semi Bold (600)"
+						},
+						{
+							"value": "700",
+							"label": "Bold (700)"
+						},
+						{
+							"value": "800",
+							"label": "Extra Bold (800)"
+						},
+						{
+							"value": "900",
+							"label": "Black (900)"
+						}
+					]
+				},
+				{
+					"variable": "--font-weight-heading",
+					"label": "Heading Weight",
+					"type": "select",
+					"default": "700",
+					"options": [
+						{
+							"value": "100",
+							"label": "Thin (100)"
+						},
+						{
+							"value": "200",
+							"label": "Extra Light (200)"
+						},
+						{
+							"value": "300",
+							"label": "Light (300)"
+						},
+						{
+							"value": "400",
+							"label": "Regular (400)"
+						},
+						{
+							"value": "500",
+							"label": "Medium (500)"
+						},
+						{
+							"value": "600",
+							"label": "Semi Bold (600)"
+						},
+						{
+							"value": "700",
+							"label": "Bold (700)"
+						},
+						{
+							"value": "800",
+							"label": "Extra Bold (800)"
+						},
+						{
+							"value": "900",
+							"label": "Black (900)"
+						}
+					]
+				},
+				{
+					"variable": "--line-height-base",
+					"label": "Body Line Height",
+					"type": "range",
+					"default": "1.625",
+					"min": 1.0,
+					"max": 2.0,
+					"step": 0.025
+				},
+				{
+					"variable": "--line-height-heading",
+					"label": "Heading Line Height",
+					"type": "range",
+					"default": "1.33",
+					"min": 1.0,
+					"max": 1.8,
+					"step": 0.01
+				},
+				{
+					"variable": "--letter-spacing-base",
+					"label": "Body Letter Spacing",
+					"type": "range",
+					"default": "0",
+					"unit": "em",
+					"min": -0.05,
+					"max": 0.2,
+					"step": 0.005
+				},
+				{
+					"variable": "--letter-spacing-heading",
+					"label": "Heading Letter Spacing",
+					"type": "range",
+					"default": "0",
+					"unit": "em",
+					"min": -0.05,
+					"max": 0.2,
+					"step": 0.005
+				}
+			]
+		},
+		{
+			"id": "font-sizes",
+			"label": "Font Sizes",
+			"description": "Computed font size scale derived from base font size and type scale ratio.",
+			"settings": [
+				{
+					"variable": "--font-size-80",
+					"label": "Font Size 80",
+					"description": "Two steps below base in the type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), -2))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-90",
+					"label": "Font Size 90",
+					"description": "One step below base in the type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), -0.6))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-100",
+					"label": "Font Size 100",
+					"description": "Base font size.",
+					"type": "range",
+					"default": "var(--base-font-size)",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-200",
+					"label": "Font Size 200",
+					"description": "One step above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 1))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-300",
+					"label": "Font Size 300",
+					"description": "Two steps above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 2))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-400",
+					"label": "Font Size 400",
+					"description": "Three steps above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 3))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-500",
+					"label": "Font Size 500",
+					"description": "Four steps above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 4))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-600",
+					"label": "Font Size 600",
+					"description": "Five steps above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 5))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-700",
+					"label": "Font Size 700",
+					"description": "Six steps above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 6))",
+					"locked": true
+				},
+				{
+					"variable": "--font-size-800",
+					"label": "Font Size 800",
+					"description": "Seven steps above base in the legacy type scale.",
+					"type": "range",
+					"default": "calc(var(--base-font-size) * pow(min(var(--font-size-scale-ratio), 1.5), 7))",
+					"locked": true
+				}
+			]
+		},
+		{
+			"id": "borders",
+			"label": "Borders",
+			"description": "Border width tokens for UI elements.",
+			"settings": [
+				{
+					"variable": "--border-width",
+					"label": "Size",
+					"type": "range",
+					"default": "0.125",
+					"unit": "",
+					"min": 0,
+					"max": 0.5,
+					"step": 0.125
+				},
+				{
+					"variable": "--color--border-mix-amount",
+					"label": "Border Mix Amount",
+					"description": "Controls contrast intensity used when generating companion border colors.",
+					"type": "range",
+					"default": "10%",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"unit": "%"
+				}
+			]
+		},
+		{
+			"id": "space",
+			"label": "Spacing",
+			"description": "Spacing tokens for UI elements.",
+			"settings": [
+				{
+					"variable": "--space",
+					"label": "Size",
+					"description": "Base spacing unit. Used for padding and margin inside components.",
+					"type": "range",
+					"default": 1,
+					"unit": "",
+					"min": 0,
+					"max": 2,
+					"step": 0.25
+				},
+				{
+					"variable": "--outer-space",
+					"label": "Outer Space",
+					"description": "Spacing between components. Use --space for spacing inside components.",
+					"type": "range",
+					"default": 1,
+					"unit": "",
+					"min": 0,
+					"max": 3,
+					"step": 0.25
+				}
+			]
+		},
+		{
+			"id": "shadows",
+			"label": "Shadows",
+			"description": "Global shadow multipliers and color.",
+			"settings": [
+				{
+					"variable": "--shadow-color",
+					"label": "Shadow Color",
+					"type": "rgba",
+					"default": "rgba(0, 0, 0, 0.1)"
+				},
+				{
+					"variable": "--shadow-amount",
+					"label": "Drop Shadow Intensity",
+					"description": "Multiplier for elevation shadows. 0 = none, 1 = default.",
+					"type": "range",
+					"default": "0.7",
+					"min": 0,
+					"max": 2,
+					"step": 0.1
+				}
+			]
+		},
+		{
+			"id": "colors-brand",
+			"label": "Brand Colors",
+			"description": "Primary, secondary, and accent brand colors with contrast pairs.",
+			"settings": [
+				{
+					"variable": "--color--primary",
+					"label": "Primary",
+					"type": "color",
+					"default": "#2d2d2d",
+					"contrast": "--color--primary-contrast"
+				},
+				{
+					"variable": "--color--primary-contrast",
+					"label": "Primary Contrast",
+					"type": "color",
+					"default": "#ffffff"
+				},
+				{
+					"variable": "--color--primary-border",
+					"label": "Primary Border",
+					"description": "Manual companion token for primary border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--primary-contrast) var(--color--border-mix-amount), var(--color--primary))"
+				},
+				{
+					"variable": "--color--primary-alt",
+					"label": "Primary Alt",
+					"description": "Manual companion token for subtle primary surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--primary-contrast) var(--color--alt-mix-amount), var(--color--primary))"
+				},
+				{
+					"variable": "--color--secondary",
+					"label": "Secondary",
+					"type": "color",
+					"default": "#6e6e6e",
+					"contrast": "--color--secondary-contrast"
+				},
+				{
+					"variable": "--color--secondary-contrast",
+					"label": "Secondary Contrast",
+					"type": "color",
+					"default": "#ffffff"
+				},
+				{
+					"variable": "--color--secondary-border",
+					"label": "Secondary Border",
+					"description": "Manual companion token for secondary border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--secondary-contrast) var(--color--border-mix-amount), var(--color--secondary))"
+				},
+				{
+					"variable": "--color--secondary-alt",
+					"label": "Secondary Alt",
+					"description": "Manual companion token for subtle secondary surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--secondary-contrast) var(--color--alt-mix-amount), var(--color--secondary))"
+				}
+			]
+		},
+		{
+			"id": "colors-brand-palette",
+			"label": "Brand Palette",
+			"description": "Optional brand palette slots for reusable campaign and accent colors.",
+			"settings": [
+				{
+					"variable": "--color--palette-1",
+					"label": "Palette 1",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-1-contrast"
+				},
+				{
+					"variable": "--color--palette-1-contrast",
+					"label": "Palette 1 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-1-border",
+					"label": "Palette 1 Border",
+					"description": "Manual companion token for palette 1 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-1-contrast) var(--color--border-mix-amount), var(--color--palette-1))"
+				},
+				{
+					"variable": "--color--palette-1-alt",
+					"label": "Palette 1 Alt",
+					"description": "Manual companion token for subtle palette 1 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-1-contrast) var(--color--alt-mix-amount), var(--color--palette-1))"
+				},
+				{
+					"variable": "--color--palette-2",
+					"label": "Palette 2",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-2-contrast"
+				},
+				{
+					"variable": "--color--palette-2-contrast",
+					"label": "Palette 2 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-2-border",
+					"label": "Palette 2 Border",
+					"description": "Manual companion token for palette 2 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-2-contrast) var(--color--border-mix-amount), var(--color--palette-2))"
+				},
+				{
+					"variable": "--color--palette-2-alt",
+					"label": "Palette 2 Alt",
+					"description": "Manual companion token for subtle palette 2 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-2-contrast) var(--color--alt-mix-amount), var(--color--palette-2))"
+				},
+				{
+					"variable": "--color--palette-3",
+					"label": "Palette 3",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-3-contrast"
+				},
+				{
+					"variable": "--color--palette-3-contrast",
+					"label": "Palette 3 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-3-border",
+					"label": "Palette 3 Border",
+					"description": "Manual companion token for palette 3 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-3-contrast) var(--color--border-mix-amount), var(--color--palette-3))"
+				},
+				{
+					"variable": "--color--palette-3-alt",
+					"label": "Palette 3 Alt",
+					"description": "Manual companion token for subtle palette 3 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-3-contrast) var(--color--alt-mix-amount), var(--color--palette-3))"
+				},
+				{
+					"variable": "--color--palette-4",
+					"label": "Palette 4",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-4-contrast"
+				},
+				{
+					"variable": "--color--palette-4-contrast",
+					"label": "Palette 4 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-4-border",
+					"label": "Palette 4 Border",
+					"description": "Manual companion token for palette 4 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-4-contrast) var(--color--border-mix-amount), var(--color--palette-4))"
+				},
+				{
+					"variable": "--color--palette-4-alt",
+					"label": "Palette 4 Alt",
+					"description": "Manual companion token for subtle palette 4 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-4-contrast) var(--color--alt-mix-amount), var(--color--palette-4))"
+				},
+				{
+					"variable": "--color--palette-5",
+					"label": "Palette 5",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-5-contrast"
+				},
+				{
+					"variable": "--color--palette-5-contrast",
+					"label": "Palette 5 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-5-border",
+					"label": "Palette 5 Border",
+					"description": "Manual companion token for palette 5 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-5-contrast) var(--color--border-mix-amount), var(--color--palette-5))"
+				},
+				{
+					"variable": "--color--palette-5-alt",
+					"label": "Palette 5 Alt",
+					"description": "Manual companion token for subtle palette 5 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-5-contrast) var(--color--alt-mix-amount), var(--color--palette-5))"
+				},
+				{
+					"variable": "--color--palette-6",
+					"label": "Palette 6",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-6-contrast"
+				},
+				{
+					"variable": "--color--palette-6-contrast",
+					"label": "Palette 6 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-6-border",
+					"label": "Palette 6 Border",
+					"description": "Manual companion token for palette 6 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-6-contrast) var(--color--border-mix-amount), var(--color--palette-6))"
+				},
+				{
+					"variable": "--color--palette-6-alt",
+					"label": "Palette 6 Alt",
+					"description": "Manual companion token for subtle palette 6 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-6-contrast) var(--color--alt-mix-amount), var(--color--palette-6))"
+				},
+				{
+					"variable": "--color--palette-7",
+					"label": "Palette 7",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-7-contrast"
+				},
+				{
+					"variable": "--color--palette-7-contrast",
+					"label": "Palette 7 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-7-border",
+					"label": "Palette 7 Border",
+					"description": "Manual companion token for palette 7 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-7-contrast) var(--color--border-mix-amount), var(--color--palette-7))"
+				},
+				{
+					"variable": "--color--palette-7-alt",
+					"label": "Palette 7 Alt",
+					"description": "Manual companion token for subtle palette 7 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-7-contrast) var(--color--alt-mix-amount), var(--color--palette-7))"
+				},
+				{
+					"variable": "--color--palette-8",
+					"label": "Palette 8",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-8-contrast"
+				},
+				{
+					"variable": "--color--palette-8-contrast",
+					"label": "Palette 8 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-8-border",
+					"label": "Palette 8 Border",
+					"description": "Manual companion token for palette 8 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-8-contrast) var(--color--border-mix-amount), var(--color--palette-8))"
+				},
+				{
+					"variable": "--color--palette-8-alt",
+					"label": "Palette 8 Alt",
+					"description": "Manual companion token for subtle palette 8 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-8-contrast) var(--color--alt-mix-amount), var(--color--palette-8))"
+				},
+				{
+					"variable": "--color--palette-9",
+					"label": "Palette 9",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-9-contrast"
+				},
+				{
+					"variable": "--color--palette-9-contrast",
+					"label": "Palette 9 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-9-border",
+					"label": "Palette 9 Border",
+					"description": "Manual companion token for palette 9 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-9-contrast) var(--color--border-mix-amount), var(--color--palette-9))"
+				},
+				{
+					"variable": "--color--palette-9-alt",
+					"label": "Palette 9 Alt",
+					"description": "Manual companion token for subtle palette 9 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-9-contrast) var(--color--alt-mix-amount), var(--color--palette-9))"
+				},
+				{
+					"variable": "--color--palette-10",
+					"label": "Palette 10",
+					"type": "color",
+					"default": "transparent",
+					"contrast": "--color--palette-10-contrast"
+				},
+				{
+					"variable": "--color--palette-10-contrast",
+					"label": "Palette 10 Contrast",
+					"type": "color",
+					"default": "transparent"
+				},
+				{
+					"variable": "--color--palette-10-border",
+					"label": "Palette 10 Border",
+					"description": "Manual companion token for palette 10 border and hover states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-10-contrast) var(--color--border-mix-amount), var(--color--palette-10))"
+				},
+				{
+					"variable": "--color--palette-10-alt",
+					"label": "Palette 10 Alt",
+					"description": "Manual companion token for subtle palette 10 surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--palette-10-contrast) var(--color--alt-mix-amount), var(--color--palette-10))"
+				}
+			]
+		},
+		{
+			"id": "colors-layout",
+			"label": "Layout Colors",
+			"description": "Background and surface colors.",
+			"settings": [
+				{
+					"variable": "--color--alt-mix-amount",
+					"label": "Alt Mix Amount",
+					"description": "Controls contrast intensity used when generating companion alt colors.",
+					"type": "range",
+					"default": "4%",
+					"min": 0,
+					"max": 20,
+					"step": 1,
+					"unit": "%"
+				},
+				{
+					"variable": "--color--background",
+					"label": "Background",
+					"type": "color",
+					"default": "#f5f5f5",
+					"contrast": ["--color--background-contrast", "--color--background-contrast-muted"]
+				},
+				{
+					"variable": "--color--background-contrast",
+					"label": "Background Contrast",
+					"description": "Used for text and icons on background with less contrast.",
+					"type": "color",
+					"default": "#2d2d2d"
+				},
+				{
+					"variable": "--color--background-contrast-muted",
+					"label": "Background Contrast Muted",
+					"description": "Derived muted contrast for text and icons on background surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--background-contrast) 67.5%, var(--color--background))"
+				},
+				{
+					"variable": "--color--background-border",
+					"label": "Background Border",
+					"description": "Manual companion token for borders on background surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--background-contrast) var(--color--border-mix-amount), var(--color--background))"
+				},
+				{
+					"variable": "--color--background-alt",
+					"label": "Background Alt",
+					"description": "Manual companion token for subtle background surfaces.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--background-contrast-muted) var(--color--alt-mix-amount), var(--color--background))"
+				},
+				{
+					"variable": "--color--surface",
+					"label": "Surface",
+					"type": "color",
+					"default": "#ffffff",
+					"contrast": ["--color--surface-contrast", "--color--surface-contrast-muted"]
+				},
+				{
+					"variable": "--color--surface-contrast",
+					"label": "Surface Contrast",
+					"description": "Used for text and icons on surface backgrounds with less contrast.",
+					"type": "color",
+					"default": "#2d2d2d"
+				},
+				{
+					"variable": "--color--surface-contrast-muted",
+					"label": "Surface Contrast Muted",
+					"description": "Derived muted contrast for text and icons on surface backgrounds.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--surface-contrast) 67.5%, var(--color--surface))"
+				},
+				{
+					"variable": "--color--surface-border",
+					"label": "Surface Border",
+					"description": "Manual companion token for borders on surface elements.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--surface-contrast) var(--color--border-mix-amount), var(--color--surface))"
+				},
+				{
+					"variable": "--color--surface-alt",
+					"label": "Surface Alt",
+					"description": "Manual companion token for subtle surface backgrounds.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--surface-contrast-muted) var(--color--alt-mix-amount), var(--color--surface))"
+				}
+			]
+		},
+		{
+			"id": "colors-ui",
+			"label": "UI Colors",
+			"description": "Borders, focus, and interactive states.",
+			"settings": [
+				{
+					"variable": "--color--focus",
+					"label": "Focus",
+					"type": "color",
+					"default": "#4d90fe"
+				},
+				{
+					"variable": "--color--alpha",
+					"label": "Alpha Color",
+					"description": "Used for overlays. Includes opacity — set both color and alpha together.",
+					"type": "rgba",
+					"default": "rgba(0, 0, 0, .55)",
+					"contrast": "--color--alpha-contrast"
+				},
+				{
+					"variable": "--color--alpha-contrast",
+					"label": "Alpha Contrast",
+					"description": "Used for text and icons on alpha overlays.",
+					"type": "color",
+					"default": "#ffffff"
+				},
+				{
+					"variable": "--color--alpha-border",
+					"label": "Alpha Border",
+					"description": "Manual companion token for alpha overlay border states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--alpha-contrast) var(--color--border-mix-amount), var(--color--alpha))"
+				}
+			]
+		},
+		{
+			"id": "colors-state",
+			"label": "State Colors",
+			"description": "Feedback colors for success, warning, error, and info.",
+			"settings": [
+				{
+					"variable": "--color--success",
+					"label": "Success",
+					"type": "color",
+					"default": "#4caf50",
+					"contrast": "--color--success-contrast"
+				},
+				{
+					"variable": "--color--success-contrast",
+					"label": "Success Contrast",
+					"type": "color",
+					"default": "#ffffff"
+				},
+				{
+					"variable": "--color--success-border",
+					"label": "Success Border",
+					"description": "Auto-generated companion token for success border and emphasis states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--success-contrast) var(--color--border-mix-amount), var(--color--success))"
+				},
+				{
+					"variable": "--color--warning",
+					"label": "Warning",
+					"type": "color",
+					"default": "#ffb300",
+					"contrast": "--color--warning-contrast"
+				},
+				{
+					"variable": "--color--warning-contrast",
+					"label": "Warning Contrast",
+					"type": "color",
+					"default": "#2d2d2d"
+				},
+				{
+					"variable": "--color--warning-border",
+					"label": "Warning Border",
+					"description": "Auto-generated companion token for warning border and emphasis states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--warning-contrast) var(--color--border-mix-amount), var(--color--warning))"
+				},
+				{
+					"variable": "--color--danger",
+					"label": "Danger",
+					"type": "color",
+					"default": "#e53935",
+					"contrast": "--color--danger-contrast"
+				},
+				{
+					"variable": "--color--danger-contrast",
+					"label": "Danger Contrast",
+					"type": "color",
+					"default": "#ffffff"
+				},
+				{
+					"variable": "--color--danger-border",
+					"label": "Danger Border",
+					"description": "Manual companion token for danger border and emphasis states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--danger-contrast) var(--color--border-mix-amount), var(--color--danger))"
+				},
+				{
+					"variable": "--color--info",
+					"label": "Info",
+					"type": "color",
+					"default": "#039be5",
+					"contrast": "--color--info-contrast"
+				},
+				{
+					"variable": "--color--info-contrast",
+					"label": "Info Contrast",
+					"type": "color",
+					"default": "#ffffff"
+				},
+				{
+					"variable": "--color--info-border",
+					"label": "Info Border",
+					"description": "Auto-generated companion token for info border and emphasis states.",
+					"type": "color",
+					"locked": true,
+					"default": "color-mix(in srgb, var(--color--info-contrast) var(--color--border-mix-amount), var(--color--info))"
+				}
+			]
+		}
+	]
+}

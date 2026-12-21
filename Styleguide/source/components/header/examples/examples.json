@@ -1,0 +1,52 @@
+{
+	"basic": {
+		"heading": "Basic"
+	},
+	"primary": {
+		"heading": "Primary color"
+	},
+	"secondary": {
+		"heading": "Secondary color"
+	},
+	"primary-with-dropdown": {
+		"heading": "Primary color with dropdown navigation",
+		"description": "A nested navigation in a primary header. Expand a menu item to verify that the child panel uses the default surface."
+	},
+	"secondary-with-extended-dropdown": {
+		"heading": "Secondary color with extended dropdown navigation",
+		"description": "A secondary header with a full-width child panel using the primary popover color scheme. It demonstrates a child surface that differs from its trigger."
+	},
+	"accented": {
+		"heading": "Accented"
+	},
+	"primary-accented": {
+		"heading": "Primary color accented"
+	},
+	"secondary-accented": {
+		"heading": "Secondary color accented"
+	},
+	"with-logotype": {
+		"heading": "With logotype (auto-scale on)",
+		"description": "Header with a logotype. Logotype auto-scale is enabled by default - resize the browser to see the logotype scale fluidly between its minimum and maximum height."
+	},
+	"with-logotype-fixed": {
+		"heading": "With logotype (auto-scale off)",
+		"description": "Same header with the logotype auto-scale disabled. The logotype height is fixed regardless of screen or container size."
+	},
+	"with-brand": {
+		"heading": "With brand",
+		"description": "Header using the brand component instead of logotype while keeping the rest of the header layout unchanged."
+	},
+	"with-brand-text": {
+		"heading": "With brand and text",
+		"description": "Header using the brand component with accompanying text. The text is aligned to the right of the brand component and will wrap if necessary."
+	},
+	"with-brand-text-multiline": {
+		"heading": "With brand and multiline text",
+		"description": "Header using the brand component with accompanying text. The text is aligned to the right of the brand component and will wrap if necessary."
+	},
+	"no-margin": {
+		"heading": "No margin (x and y disabled)",
+		"description": "Header with both horizontal and vertical margins disabled via --padding-x-enabled and --padding-y-enabled set to 0."
+	}
+}

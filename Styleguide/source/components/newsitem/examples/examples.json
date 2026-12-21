@@ -1,0 +1,14 @@
+{
+    "newsitem": {
+        "heading": "Newsitem",
+        "text": "A plain newsitem component."
+    },
+    "standing": {
+        "heading": "Standing",
+        "text": "The standing variant of the newsitem component."
+    },
+    "stack": {
+        "heading": "Stack",
+        "text": "The stack variant of the newsitem component."
+    }
+}

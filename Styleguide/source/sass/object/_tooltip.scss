@@ -1,0 +1,66 @@
+@use "../mixin/tokens";
+
+$_: "o-tooltip";
+
+@include tokens.create(
+    $_,
+    ("base", "border-width", "color--alpha", "color--alpha-contrast", "color--alpha-border", "shadow", "shadow-amount", "shadow-color", "border-radius", "corner-shape")
+);
+
+.#{$_} {
+    --#{$_}--arrow-size: #{tokens.getRawValue($_, "base")};
+    --#{$_}--color--alpha-solid: color-mix(in srgb,rgb(from #{tokens.getRawValue($_, "color--alpha")} r g b / 1) 90%, transparent 10%);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    min-width: calc(tokens.getRawValue($_, "base") * 13);
+    max-width: min(calc(100vw - calc(tokens.getRawValue($_, "base") * 3)), calc(tokens.getRawValue($_, "base") * 38));
+    padding: tokens.getRawValue($_, "base") calc(tokens.getRawValue($_, "base") * 1.5);
+    background-color: var(--#{$_}--color--alpha-solid);
+    z-index: 11;
+    border: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--alpha-border");
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+    box-shadow: tokens.getCalculatedValue($_, "shadow", 1);
+    color: tokens.getRawValue($_, "color--alpha-contrast");
+    text-align: center;
+    white-space: pre-line;
+    will-change: translate, transform, opacity;
+    contain: layout style;
+    backface-visibility: hidden;
+    translate: var(--o-tooltip-x, 0) var(--o-tooltip-y, 0);
+    transform: translateY(calc(tokens.getRawValue($_, "base") * 0.5)) scale(0.98);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &:before,
+    &:after {
+        content: "";
+        position: absolute;
+        left: var(--o-tooltip-arrow-left, 50%);
+        transform: translateX(-50%);
+        border-left: var(--#{$_}--arrow-size) solid transparent;
+        border-right: var(--#{$_}--arrow-size) solid transparent;
+        clip-path: polygon(50% 100%, 0 0, 100% 0);
+    }
+
+    &:before {
+        top: 100%;
+        border-top: calc(var(--#{$_}--arrow-size) + tokens.getCalculatedValue($_, "border-width", 1)) solid tokens.getRawValue($_, "color--alpha-border");
+    }
+
+    &:after {
+        top: calc(100% - tokens.getCalculatedValue($_, "border-width", 1));
+        border-top: var(--#{$_}--arrow-size) solid var(--#{$_}--color--alpha-solid);
+        backdrop-filter: blur(tokens.getRawValue($_, "base"));
+    }
+
+    &.is-visible {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

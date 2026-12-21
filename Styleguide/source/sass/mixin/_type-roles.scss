@@ -1,0 +1,83 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+
+// Set the section-heading contrast at the two reference widths. Both headings
+// interpolate over the same widths, so the gap stays proportional in between.
+$h3-narrow: 21.5;
+$h3-wide: 26;
+$h2-narrow-ratio: 1.2;
+$h2-wide-ratio: 1.24;
+
+// Endpoints in CSS pixels at the reference root size of 16px.
+$roles: (
+    "h6": (16, 16),
+    "h5": (18, 18),
+    "h4": (20, 20),
+    "h3": ($h3-narrow, $h3-wide),
+    "h2": ($h3-narrow * $h2-narrow-ratio, $h3-wide * $h2-wide-ratio),
+    "display": (32, 56),
+    "lead": (18, 18),
+    "small": (14, 14),
+    "eyebrow": (12, 12),
+);
+
+// Saved ratios interpolate between the profile anchors and the slider maximum.
+$ratio: var(--font-size-scale-ratio, 1.25);
+$compact: clamp(-1, (#{$ratio} - 1.25) / 0.125, 0);
+$expressive: clamp(0, (#{$ratio} - 1.25) / 0.083, 1);
+// Above Expressive, increase the size offsets while keeping the H1 step ratio.
+// The last segment adds two more offset increments between 1.5 and 2.
+$above-expressive: clamp(0, (#{$ratio} - 1.333) / 0.167, 1);
+// Apply about the same proportional step to profile offsets.
+$h3-offset: 1;
+$h2-offset: $h3-offset * math.div($h2-narrow-ratio + $h2-wide-ratio, 2);
+$extended: clamp(0, (#{$ratio} - 1.5) * 4, 2);
+$profile-offsets: ("h3": $h3-offset, "h2": $h2-offset, "display": 6);
+
+// H1 takes a 1×, 1.5×, or 1.85× step from H2, using the H3-to-H2
+// gap at the current width and reading size as its reference.
+@function size($role, $axis: null) {
+    @if $role == "h1" {
+        $h2: size("h2", $axis);
+        $h3: size("h3", $axis);
+        $jump: calc(1.5 + 0.5 * #{$compact} + 0.35 * #{$expressive});
+        @return calc(#{$h2} + (#{$h2} - #{$h3}) * #{$jump});
+    }
+
+    $bounds: map.get($roles, $role);
+    $min: list.nth($bounds, 1);
+    $max: list.nth($bounds, 2);
+    $size: math.div($min, 16) * 1rem;
+
+    @if $axis != null and $min != $max {
+        $slope: math.div($max - $min, 960 - 320);
+        $intercept: math.div($min - $slope * 320, 16) * 1rem;
+        $size: clamp(#{$size}, #{$intercept} + #{$slope * 100}#{$axis}, #{math.div($max, 16) * 1rem});
+    }
+
+    $offset: map.get($profile-offsets, $role);
+    @if $offset != null {
+        $size: calc(#{$size} + #{math.div($offset, 16) * 1rem} * (#{$compact} + #{$expressive} + #{$above-expressive} + #{$extended}));
+    }
+
+    // Scale the resolved heading by a third of the relative reading-size
+    // increase. H6 already follows the body size through the heading floor.
+    @if list.index(("h2", "h3", "h4", "h5", "display"), $role) {
+        $size: calc(#{$size} * var(--c-typography--reading-size-factor, 1));
+    }
+
+    @if $role == "display" {
+        // Preserve the display tier when the heading scale is larger on narrow layouts.
+        @return max(#{$size}, calc(#{size("h1", $axis)} * 1.08));
+    }
+
+    @return $size;
+}
+
+@mixin roles($axis: null) {
+    --c-typography--role-size-h1: #{size("h1", $axis)};
+    @each $role, $bounds in $roles {
+        --c-typography--role-size-#{$role}: #{size($role, $axis)};
+    }
+}

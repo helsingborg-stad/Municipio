@@ -1,0 +1,112 @@
+@use "../../sass/mixin/tokens";
+
+/* Component name */
+$_: "c-icon";
+$sizes: xs, sm, md, lg, xl, xxl;
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    --#{$_}--size-xs: #{tokens.getCalculatedValue($_, "base", 1)};
+    --#{$_}--size-sm: #{tokens.getCalculatedValue($_, "base", 2)};
+    --#{$_}--size-md: #{tokens.getCalculatedValue($_, "base", 3)};
+    --#{$_}--size-lg: #{tokens.getCalculatedValue($_, "base", 4)};
+    --#{$_}--size-xl: #{tokens.getCalculatedValue($_, "base", 5)};
+    --#{$_}--size-xxl: #{tokens.getCalculatedValue($_, "base", 6)};
+    color: inherit;
+    line-height: 1;
+
+    &.#{$_}--placeholder {
+        visibility: hidden;
+
+        &:after {
+            content: "" !important;
+        }
+    }
+
+    &.#{$_}--svg-link {
+        width: 1em;
+        object-fit: contain;
+        aspect-ratio: 1/1;
+    }
+
+    &.#{$_}--svg-path {
+        display: inline-flex;
+
+        svg {
+            width: auto;
+
+            path {
+                stroke: currentColor;
+                fill: currentColor;
+                stroke-width: 1;
+            }
+        }
+    }
+
+    &.#{$_}--svg-material svg {
+        display: block;
+        width: 1em;
+        height: 1em;
+        fill: currentColor;
+    }
+
+    /* Set baseline to align icon to text */
+
+    &:after {
+        vertical-align: 12.5%;
+    }
+
+    /* Modifiers */
+    &.#{$_}--material {
+        display: inline-flex;
+    }
+
+    &.#{$_}--size-inherit {
+        font-size: inherit;
+
+        svg {
+            width: 1em;
+            height: 1em;
+        }
+    }
+
+    @each $size in $sizes {
+        &.#{$_}--size-#{$size} {
+            $icon-size: var(--c-icon-size, var(--#{$_}--size-#{$size}));
+            font-size: $icon-size;
+
+            &:after {
+                height: $icon-size;
+                width: $icon-size;
+                display: inline-block;
+            }
+
+            svg {
+                height: $icon-size;
+            }
+        }
+    }
+
+    /* Nested elements */
+
+    .#{$_}__label {
+        font-size: 1rem;
+        font-style: normal;
+        color: inherit;
+    }
+
+    &.#{$_}--fluid-label .#{$_}__label {
+        font-size: 1rem;
+    }
+
+}
+
+@media print {
+
+    .#{$_} {
+        display: none;
+    }
+
+}

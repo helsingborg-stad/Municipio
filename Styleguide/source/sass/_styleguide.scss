@@ -1,0 +1,112 @@
+// content - characters per row
+// https://en.wikipedia.org/wiki/Line_length
+// Longest - 95 CPL
+//--------
+
+/* * * * * * * * * *
+ *
+ *  Styleguide.scss
+ *
+ *  1. Settings
+ *  2. Tools
+ *  3. Generic
+ *  4. Elements
+ *  5. Objects
+ *  6. Components
+ *  7. Misc
+ *  8. Utilities
+ *
+ * * * * * * * * * */
+
+@use "sass:meta";
+@use "layers";
+
+// ***************************************************************
+// *** Layers
+// ***************************************************************
+// The shared layers module establishes order before any rules are emitted.
+
+// ***************************************************************
+// *** Settings
+// ***************************************************************
+@layer generic {
+    @include meta.load-css("setting/variables");
+    @include meta.load-css("setting/design-tokens");
+    @include meta.load-css("setting/var_export");
+}
+
+// ***************************************************************
+// *** Functions
+// ***************************************************************
+@include meta.load-css("function/strip-unit");
+@include meta.load-css("function/em");
+@include meta.load-css("function/rem");
+@include meta.load-css("function/px");
+@include meta.load-css("function/breakpoint-suffix");
+@include meta.load-css("function/next-breakpoint");
+@include meta.load-css("function/get-color");
+@include meta.load-css("function/remove-list-item");
+@include meta.load-css("function/validate-breakpoint-list");
+@include meta.load-css("function/mix-color-style-functions");
+@include meta.load-css("function/legacy-direction");
+@include meta.load-css("function/is-direction");
+@include meta.load-css("function/append-important");
+@include meta.load-css("function/heading");
+@include meta.load-css("function/string-replace");
+
+// ***************************************************************
+// *** Mixins
+// ***************************************************************
+@include meta.load-css("mixin/mq");
+@include meta.load-css("mixin/responsive-styles");
+@include meta.load-css("mixin/ratio");
+@include meta.load-css("mixin/button");
+@include meta.load-css("mixin/build-utility");
+@include meta.load-css("mixin/animations/slide");
+@include meta.load-css("mixin/animations/scale-up");
+@include meta.load-css("mixin/animations/fade-in");
+@include meta.load-css("mixin/stretch");
+@include meta.load-css("mixin/focus");
+@include meta.load-css("mixin/tokens");
+@include meta.load-css("mixin/compressed-typography");
+@include meta.load-css("mixin/animations/ken-burns");
+
+// ***************************************************************
+// *** Generic
+// ***************************************************************
+@layer generic {
+    @include meta.load-css("generic/normalize");
+    @include meta.load-css("generic/container");
+    @include meta.load-css("generic/layouts");
+    @include meta.load-css("generic/load-animation");
+    @include meta.load-css("generic/view-transitions");
+    @include meta.load-css("generic/reduced-motion");
+    @include meta.load-css("generic/divider");
+}
+
+// ***************************************************************
+// *** Elements
+// ***************************************************************
+@layer elements {
+    @include meta.load-css("element/html");
+    @include meta.load-css("element/body");
+    @include meta.load-css("element/paragraph");
+    @include meta.load-css("element/hr");
+    @include meta.load-css("element/list");
+    @include meta.load-css("element/strong");
+    @include meta.load-css("element/table");
+    @include meta.load-css("element/iframe");
+    @include meta.load-css("element/fieldset");
+    @include meta.load-css("element/blockquote");
+}
+
+// ***************************************************************
+// *** Objects
+// ***************************************************************
+@layer objects {
+    @include meta.load-css("object/article");
+    @include meta.load-css("object/container");
+    @include meta.load-css("object/grid");
+    @include meta.load-css("object/layout-grid");
+    @include meta.load-css("object/tooltip");
+}

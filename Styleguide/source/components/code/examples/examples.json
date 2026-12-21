@@ -1,0 +1,19 @@
+{
+    "code": {
+        "grid": "",
+        "heading": "Code block example",
+        "text": "The code component can be used to display a block of code with syntax highlighting. In this example the language parameter is defined as php."
+    },
+    "with-description": {
+        "heading": "Code block with description",
+        "text": "The content parameter adds a descriptive paragraph above the code block, giving context about what the code does."
+    },
+    "html": {
+        "heading": "HTML code block",
+        "text": "Setting escape to true HTML-encodes the slot content before output, allowing HTML markup to be displayed as literal code rather than rendered by the browser."
+    },
+    "css": {
+        "heading": "CSS code block",
+        "text": "The language parameter accepts any Prism.js language identifier, such as css, to apply the correct syntax highlighting."
+    }
+}

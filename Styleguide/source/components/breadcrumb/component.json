@@ -1,0 +1,13 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Breadcrumb",
+	"slug": "breadcrumb",
+	"tokens": ["space", "color--background-contrast-muted"],
+	"description": "The Breadcrumb component provides a reusable pattern for breadcrumb in the interface.",
+	"tags": ["breadcrumb", "component"],
+	"similarComponents": ["brand", "header", "progressbar"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "breakfast_dining"
+}

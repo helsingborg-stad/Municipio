@@ -1,0 +1,14 @@
+{
+    "dropzone-single": {
+        "heading": "Fileinput by drag and drop, single file",
+        "text": ""
+    },
+    "dropzone-multi": {
+        "heading": "Fileinput by drag and drop, multiple files",
+        "text": ""
+    },
+    "dropzone-filesMin": {
+        "heading": "Fileinput with minimum number of files",
+        "text": ""
+    }
+}

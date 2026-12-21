@@ -1,0 +1,167 @@
+@use "../../sass/mixin/focus";
+@use "../../sass/mixin/mq";
+@use "../../sass/mixin/tokens";
+@use "../../sass/setting/var_default";
+
+/* Component name */
+$_: "c-header";
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+
+/* Component */
+.#{$_} {
+    --#{$_}--logotype-height-multiplier-default: 1.5;
+    --#{$_}--brand-height-multiplier-default: 1.5;
+    --#{$_}--logotype-height-min-multiplier: 5;
+    --#{$_}--logotype-height-max-multiplier: 12;
+    --#{$_}--brand-height-min-multiplier: 5;
+    --#{$_}--brand-height-max-multiplier: 12;
+    --#{$_}--logotype-height-min-base: calc(var(--#{$_}--logotype-height-min-multiplier) * #{tokens.getCalculatedValue($_, "base", 1)});
+    --#{$_}--logotype-height-max-base: calc(var(--#{$_}--logotype-height-max-multiplier) * #{tokens.getCalculatedValue($_, "base", 1)});
+    --#{$_}--brand-height-min-base: calc(var(--#{$_}--brand-height-min-multiplier) * #{tokens.getCalculatedValue($_, "base", 1)});
+    --#{$_}--brand-height-max-base: calc(var(--#{$_}--brand-height-max-multiplier) * #{tokens.getCalculatedValue($_, "base", 1)});
+    --#{$_}--logotype-height-min: var(--#{$_}--logotype-height-min-base);
+    --#{$_}--logotype-height-max: var(--#{$_}--logotype-height-max-base);
+    --#{$_}--brand-height-min: var(--#{$_}--brand-height-min-base);
+    --#{$_}--brand-height-max: var(--#{$_}--brand-height-max-base);
+
+    /* Logotype */
+    --#{$_}--logotype-height: clamp(var(--#{$_}--logotype-height-min),
+    calc(var(--#{$_}--logotype-height-multiplier, var(--#{$_}--logotype-height-multiplier-default)) * (#{tokens.getCalculatedValue($_, "base", 6)} + var(--#{$_}--logotype-auto-scale, 1) * (calc(var(--#{$_}--logotype-auto-scale-curve-factor, 1) * 4vw) - #{tokens.getCalculatedValue($_, "base", 6)}))),
+    var(--#{$_}--logotype-height-max));
+
+    /* Brand */
+    --#{$_}--brand-height: clamp(var(--#{$_}--brand-height-min),
+    calc(var(--#{$_}--brand-height-multiplier, var(--#{$_}--brand-height-multiplier-default)) * (#{tokens.getCalculatedValue($_, "base", 6)} + var(--#{$_}--brand-auto-scale, 1) * (calc(var(--#{$_}--brand-auto-scale-curve-factor, 1) * 4vw) - #{tokens.getCalculatedValue($_, "base", 6)}))),
+    var(--#{$_}--brand-height-max));
+
+    /* Space */
+    --#{$_}--padding-x: calc(var(--#{$_}--padding-x-enabled, 1) * var(--#{$_}--inset-multiplier, 1) * #{tokens.getCalculatedValue($_, "outer-space", 2)});
+    --#{$_}--padding-y: calc(var(--#{$_}--padding-y-enabled, 1) * var(--#{$_}--inset-multiplier, 1) * #{tokens.getCalculatedValue($_, "outer-space", 2)});
+    --#{$_}--gap: calc(var(--#{$_}--inset-multiplier, 1) * #{tokens.getCalculatedValue($_, "space", 3)});
+    --#{$_}--container-max-width-default: var(--container-width);
+    --#{$_}--container-max-width-wide: var(--container-width-wide);
+    --#{$_}--container-max-width: var(--#{$_}--container-max-width-default);
+    --#{$_}--content-inset-inline: max(var(--c-header--padding-x), calc((100% - var(--c-header--content-max-width)) / 2));
+    --#{$_}--content-padding-inline: calc(var(--c-header--padding-x-enabled, 1) * var(--#{$_}--content-inset-inline));
+
+    /* Color */
+    --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface")};
+    --#{$_}--color: #{tokens.getRawValue($_, "color--surface-contrast")};
+    --#{$_}--border-color: #{tokens.getRawValue($_, "color--primary")};
+
+    position: relative;
+    inline-size: 100%;
+    padding-block: var(--#{$_}--padding-y);
+    padding-inline: var(--#{$_}--content-padding-inline);
+    gap: var(--#{$_}--gap);
+    background-color: var(--#{$_}--background-color);
+    color: var(--#{$_}--color);
+    display: grid;
+    // Width modes size a content area. They must not be affected by whether
+    // the header's visual horizontal padding is enabled.
+    --#{$_}--content-max-width: min(100vw, var(--#{$_}--container-max-width));
+    --#{$_}--content-padding-inline: var(--#{$_}--padding-x);
+
+    /*
+     * Container width modes are controlled by --c-header--container-max-width.
+     * Consumers with a dedicated content area use --c-header--content-max-width
+     * to size that area; header padding remains independent.
+     */
+    grid-template-columns: 1fr;
+
+    // Component examples use the header itself as their content area.
+
+    &.o-container {
+        inline-size: var(--#{$_}--content-max-width);
+    }
+
+    @include mq.mq("sm") {
+        --#{$_}--container-padding-inline: calc(#{var_default.$base} * 3);
+    }
+
+    #main-menu:target {
+        animation: blink 0.65s ease-in-out 3 both;
+        scroll-margin-top: tokens.getCalculatedValue($_, "space", 2);
+    }
+
+    &.#{$_}--sticky {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+    }
+
+    &.#{$_}--primary {
+        --c-header--background-color: #{tokens.getRawValue($_, "color--primary")};
+        --c-header--color: #{tokens.getRawValue($_, "color--primary-contrast")};
+        --c-header--border-color: #{tokens.getRawValue($_, "color--primary-border")};
+    }
+
+    &.#{$_}--secondary {
+        --c-header--background-color: #{tokens.getRawValue($_, "color--secondary")};
+        --c-header--color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+        --c-header--border-color: #{tokens.getRawValue($_, "color--secondary-border")};
+    }
+
+    // A Header supplies the initial Nav surface. Once a Nav enters a child or
+    // extended dropdown, that dropdown is its own surface and owns these
+    // inherited color roles. Content inside an inherit boundary (for example
+    // the Drawer, which is rendered inside the Header) owns them as well.
+    .c-nav:not(.#{$_} .c-card *, .#{$_} .c-paper *, .#{$_} .c-nav__child-container *, .#{$_} .c-nav__extended-dropdown-container *, .#{$_} [data-inherit-boundary], .#{$_} [data-inherit-boundary] *) {
+        --inherit-color-background: var(--c-header--background-color);
+        --inherit-color-contrast: var(--c-header--color);
+        --inherit-color-border: var(--c-header--border-color);
+    }
+
+    .c-link:not(.#{$_} .c-card *, .#{$_} .c-paper *, .#{$_} .c-nav__child-container *, .#{$_} .c-nav__extended-dropdown-container *, .#{$_} [data-inherit-boundary], .#{$_} [data-inherit-boundary] *) {
+        --inherit-color-contrast: var(--c-header--color);
+    }
+
+    [data-component="button"]:not(.#{$_} .c-card *, .#{$_} .c-paper *, .#{$_} .c-nav__child-container *, .#{$_} .c-nav__extended-dropdown-container *, .#{$_} [data-inherit-boundary], .#{$_} [data-inherit-boundary] *) {
+        --inherit-color-contrast: var(--c-header--color);
+
+        &.c-button__filled {
+            --inherit-color-background: var(--c-header--color);
+            --inherit-color-contrast: var(--c-header--background-color);
+        }
+
+    }
+
+    &.#{$_}--accented {
+        border-bottom: tokens.getCalculatedValue($_, "base", 1) solid var(--#{$_}--border-color);
+    }
+
+    &.#{$_}--text-primary *,
+    &.#{$_}--text-primary .c-nav .c-nav__link {
+        color: tokens.getRawValue($_, "color--primary");
+    }
+
+    &.#{$_}--text-secondary *,
+    &.#{$_}--text-secondary .c-nav .c-nav__link {
+        color: tokens.getRawValue($_, "color--secondary");
+    }
+
+    &__logotype {
+        height: var(--#{$_}--logotype-height);
+    }
+
+    .c-brand {
+        --c-brand--height: var(--#{$_}--brand-height, var(--#{$_}--logotype-height));
+    }
+}
+
+@keyframes blink {
+
+    0% {}
+
+    25% {
+        @include focus.focus();
+    }
+
+    75% {
+        @include focus.focus();
+    }
+
+    100% {}
+}

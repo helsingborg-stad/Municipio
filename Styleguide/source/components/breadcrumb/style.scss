@@ -1,0 +1,75 @@
+@use "../../sass/mixin/mq";
+@use "../../sass/mixin/tokens";
+
+/* Component name */
+$_: "c-breadcrumb";
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+
+/* Component */
+.#{$_} {
+    display: flex;
+    gap: tokens.getCalculatedValue($_, "space");
+
+    &__prefix {
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 0;
+    }
+
+    &__item {
+        padding-right: tokens.getCalculatedValue($_, "space");
+        margin: 0;
+        display: flex;
+        gap: tokens.getCalculatedValue($_, "space");
+        color: tokens.getRawValue($_, "color--background-contrast-muted");
+
+        @include mq.mq($until: "sm") {
+
+            &:not(:nth-last-child(2)) {
+                display: none;
+            }
+
+            &:nth-last-child(2) {
+
+                .c-icon--home {
+
+                    svg {
+                        display: none;
+                    }
+
+                    &:after {
+                        content: "›";
+                    }
+                }
+            }
+        }
+    }
+
+    &__link,
+    &__link:visited {
+        text-decoration: none;
+        color: tokens.getRawValue($_, "color--background-contrast-muted");
+    }
+
+    &__link:hover {
+        color: tokens.getRawValue($_, "color--background-contrast-muted");
+        text-decoration: underline;
+    }
+
+    .c-icon {
+        align-self: center;
+        color: tokens.getRawValue($_, "color--background-contrast-muted");
+
+        @include mq.mq($until: "sm") {
+            transform: scaleX(-1);
+        }
+    }
+}

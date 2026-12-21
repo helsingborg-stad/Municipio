@@ -1,0 +1,68 @@
+name: Build and deploy styleguide
+
+on:
+  push:
+    branches:
+    - "main-1.x"
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-node@v3
+      with:
+        node-version: '24.6'
+
+    - name: Setup PHP with composer v2
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        tools: composer:v2
+
+    - name: Configure npm for GitHub Packages
+      run: |
+        echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > .npmrc
+        echo "@helsingborg-stad:registry=https://npm.pkg.github.com" >> .npmrc
+
+
+    - name: Execute buildscript.
+      run: php ./build.php --cleanup
+
+    - name: rsync deploy files and set www-data user.
+      uses: burnett01/rsync-deployments@4.1
+      with:
+        switches: -avzrog --delete --backup --backup-dir=${{ secrets.BACKUP_PATH }}/$GITHUB_SHA --chown=www-data:www-data
+        path: .
+        remote_path: ${{ secrets.DEPLOY_PATH }}
+        remote_host: ${{ secrets.DEPLOY_HOST }}
+        remote_user: ${{ secrets.DEPLOY_USER }}
+        remote_key: ${{ secrets.DEPLOY_KEY }}
+        remote_port: ${{ secrets.DEPLOY_PORT }}
+
+    - name: Set file permissions.
+      uses: appleboy/ssh-action@master
+      with:
+        script: find ${{ secrets.DEPLOY_PATH }} -path ${{ secrets.DEPLOY_PATH }}/wp-content/uploads -prune -o ! -type l -exec chmod g+rw {} +
+        host: ${{ secrets.DEPLOY_HOST }}
+        username: ${{ secrets.DEPLOY_USER }}
+        key: ${{ secrets.DEPLOY_KEY }}
+        port: ${{ secrets.DEPLOY_PORT }}
+
+    - name: Clear all cache.
+      uses: appleboy/ssh-action@v0.1.4
+      with:
+        script: |
+          cd ${{ secrets.DEPLOY_PATH }}
+          rm -rf ${{ secrets.DEPLOY_PATH }}/../.cache/vhosts/Jelastic/* || true
+          rm /tmp/blade-cache/* || true
+          rm /tmp/blade-engine-cache/* || true
+        host: ${{ secrets.DEPLOY_HOST }}
+        username: ${{ secrets.DEPLOY_USER }}
+        key: ${{ secrets.DEPLOY_KEY }}
+        port: ${{ secrets.DEPLOY_PORT }}

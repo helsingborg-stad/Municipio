@@ -1,0 +1,15 @@
+@use "../setting/var_properties";
+@use "../../sass/mixin/build-utility";
+
+$display-utils: (
+    (
+        name: "display",
+        modifiers: var_properties.$display-states
+    )
+);
+
+@include build-utility.build-utilities($display-utils);
+
+.u-hide-empty:empty {
+    display: none !important;
+}

@@ -1,0 +1,13 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Table",
+	"slug": "table",
+	"tokens": ["space", "border-width", "color--surface", "color--primary", "color--surface-border", "color--surface-contrast-muted", "color--surface-contrast", "shadow-color", "shadow-amount", "color--surface-alt", "font-size-200"],
+	"description": "The Table component provides a reusable pattern for table in the interface.",
+	"tags": ["table", "component"],
+	"similarComponents": ["tabs", "fab", "gallery"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "table_chart"
+}

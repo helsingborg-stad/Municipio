@@ -1,0 +1,136 @@
+@use "../setting/var_colors";
+@use "../../sass/mixin/build-utility";
+@use "../../sass/mixin/tokens";
+
+$_: "u-color*";
+
+@include tokens.create(
+    $_,
+    (
+        "color-primary",
+        "color-primary-contrast",
+        "color-primary-border",
+        "color-secondary",
+        "color-secondary-contrast",
+        "color-secondary-border",
+        "color-success",
+        "color-success-contrast",
+        "color-success-border",
+        "color-danger",
+        "color-danger-contrast",
+        "color-danger-border",
+        "color-info",
+        "color-info-contrast",
+        "color-info-border",
+        "color-warning",
+        "color-warning-contrast",
+        "color-warning-border",
+        "color-surface",
+        "color-surface-alt",
+        "color-surface-contrast",
+        "color-surface-border",
+    )
+);
+
+$color-utils: (
+    (
+        name: "color__text",
+        modifiers: (
+            primary: (color: tokens.getRawValue($_, "color-primary")),
+            primary-contrast: (color: tokens.getRawValue($_, "color-primary-contrast")),
+            secondary: (color: tokens.getRawValue($_, "color-secondary")),
+            secondary-contrast: (color: tokens.getRawValue($_, "color-secondary-contrast")),
+            success: (color: tokens.getRawValue($_, "color-success")),
+            success-contrast: (color: tokens.getRawValue($_, "color-success-contrast")),
+            danger: (color: tokens.getRawValue($_, "color-danger")),
+            danger-contrast: (color: tokens.getRawValue($_, "color-danger-contrast")),
+            info: (color: tokens.getRawValue($_, "color-info")),
+            warning: (color: tokens.getRawValue($_, "color-warning")),
+            warning-contrast: (color: tokens.getRawValue($_, "color-warning-contrast")),
+            transparent: (color: tokens.getRawValue($_, "color-transparent")),
+            surface: (color: tokens.getRawValue($_, "color-surface")),
+            surface-alt: (color: tokens.getRawValue($_, "color-surface-alt")),
+            surface-contrast: (color: tokens.getRawValue($_, "color-surface-contrast")),
+            surface-border: (color: tokens.getRawValue($_, "color-surface-border")),
+        ),
+    ),
+    (
+        name: "color__bg",
+        modifiers: (
+            primary: (background-color: tokens.getRawValue($_, "color-primary")),
+            primary-contrast: (background-color: tokens.getRawValue($_, "color-primary-contrast")),
+            secondary: (background-color: tokens.getRawValue($_, "color-secondary")),
+            secondary-contrast: (background-color: tokens.getRawValue($_, "color-secondary-contrast")),
+            success: (background-color: tokens.getRawValue($_, "color-success")),
+            success-contrast: (background-color: tokens.getRawValue($_, "color-success-contrast")),
+            danger: (background-color: tokens.getRawValue($_, "color-danger")),
+            danger-contrast: (background-color: tokens.getRawValue($_, "color-danger-contrast")),
+            info: (background-color: tokens.getRawValue($_, "color-info")),
+            warning: (background-color: tokens.getRawValue($_, "color-warning")),
+            warning-contrast: (background-color: tokens.getRawValue($_, "color-warning-contrast")),
+            transparent: (background-color: tokens.getRawValue($_, "color-transparent")),
+            surface: (background-color: tokens.getRawValue($_, "color-surface")),
+            surface-contrast: (background-color: tokens.getRawValue($_, "color-surface-contrast")),
+            surface-alt: (background-color: tokens.getRawValue($_, "color-surface-alt")),
+        ),
+    ),
+    (
+        name: "color__border",
+        modifiers: (
+            primary: (border-color: tokens.getRawValue($_, "color-primary-border")),
+            secondary: (border-color: tokens.getRawValue($_, "color-secondary-border")),
+            success: (border-color: tokens.getRawValue($_, "color-success-border")),
+            danger: (border-color: tokens.getRawValue($_, "color-danger-border")),
+            info: (border-color: tokens.getRawValue($_, "color-info-border")),
+            warning: (border-color: tokens.getRawValue($_, "color-warning-border")),
+            surface: (border-color: tokens.getRawValue($_, "color-surface-border")),
+        ),
+    ),
+    (
+        name: "color",
+        modifiers: (
+            primary: (
+                color: tokens.getRawValue($_, "color-primary-contrast"),
+                background-color: tokens.getRawValue($_, "color-primary"),
+                border-color: tokens.getRawValue($_, "color-primary-border"),
+            ),
+            secondary: (
+                color: tokens.getRawValue($_, "color-secondary-contrast"),
+                background-color: tokens.getRawValue($_, "color-secondary"),
+                border-color: tokens.getRawValue($_, "color-secondary-border"),
+            ),
+            success: (
+                color: tokens.getRawValue($_, "color-success-contrast"),
+                background-color: tokens.getRawValue($_, "color-success"),
+                border-color: tokens.getRawValue($_, "color-success-border"),
+            ),
+            danger: (
+                color: tokens.getRawValue($_, "color-danger-contrast"),
+                background-color: tokens.getRawValue($_, "color-danger"),
+                border-color: tokens.getRawValue($_, "color-danger-border"),
+            ),
+            info: (
+                color: tokens.getRawValue($_, "color-info-contrast"),
+                background-color: tokens.getRawValue($_, "color-info"),
+                border-color: tokens.getRawValue($_, "color-info-border"),
+            ),
+            warning: (
+                color: tokens.getRawValue($_, "color-warning-contrast"),
+                background-color: tokens.getRawValue($_, "color-warning"),
+                border-color: tokens.getRawValue($_, "color-warning-border"),
+            ),
+            surface: (
+                color: tokens.getRawValue($_, "color-surface-contrast"),
+                background-color: tokens.getRawValue($_, "color-surface"),
+                border-color: tokens.getRawValue($_, "color-surface-border"),
+            ),
+            surface-alt: (
+                color: tokens.getRawValue($_, "color-surface"),
+                background-color: tokens.getRawValue($_, "color-surface-alt"),
+                border-color: tokens.getRawValue($_, "color-surface-border"),
+            ),
+        ),
+    )
+);
+
+@include build-utility.build-utilities($color-utils);

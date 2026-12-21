@@ -1,0 +1,19 @@
+{
+	"text": {
+		"heading": "Text",
+		"text": "Note: Attributes can both be set as component parameters and in attribute list. Using attributes implemented in component parameters, will result in a warning. Attributes set will automatically appear wherever suitable (on html-input or component level)."
+	},
+	"textOutsideCard": {
+		"heading": "Text (outside of card)",
+		"text": "",
+		"includePaper": false
+	},
+	"range": {
+		"heading": "Range",
+		"text": ""
+	},
+	"color": {
+		"heading": "Color",
+		"text": ""
+	}
+}
