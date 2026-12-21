@@ -1,0 +1,1 @@
+{!! $applyScope($slot) !!}

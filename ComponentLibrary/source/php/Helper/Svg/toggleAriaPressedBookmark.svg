@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="24px" width="24px" viewBox="0 0 960 960" class="toggle-aria-pressed-bookmark" aria-hidden="true" focusable="false">
+  <style>
+    .toggle-aria-pressed-bookmark path {
+      fill: var(--icon-color, currentColor);
+      transition: opacity 200ms ease;
+    }
+
+    .toggle-aria-pressed-bookmark .icon-bookmark-pressed {
+      opacity: 0;
+    }
+
+    button[aria-pressed="true"] .toggle-aria-pressed-bookmark .icon-bookmark-unpressed,
+    [role="button"][aria-pressed="true"] .toggle-aria-pressed-bookmark .icon-bookmark-unpressed {
+      opacity: 0;
+    }
+
+    button[aria-pressed="true"] .toggle-aria-pressed-bookmark .icon-bookmark-pressed,
+    [role="button"][aria-pressed="true"] .toggle-aria-pressed-bookmark .icon-bookmark-pressed {
+      opacity: 1;
+    }
+  </style>
+  <path class="icon-bookmark-unpressed" d="M200 840V200Q200 167 223.5 143.5Q247 120 280 120H680Q713 120 736.5 143.5Q760 167 760 200V840L480 720ZM280 718 480 632 680 718V200H280Z"/>
+  <path class="icon-bookmark-pressed" d="M200 840V200Q200 167 223.5 143.5Q247 120 280 120H680Q713 120 736.5 143.5Q760 167 760 200V840L480 720Z"/>
+</svg>
