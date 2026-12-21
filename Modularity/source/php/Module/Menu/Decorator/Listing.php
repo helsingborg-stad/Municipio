@@ -19,7 +19,7 @@ class Listing implements DataDecoratorInterface
 
     public function __construct(
         private array $fields,
-        private NativeWpService|null $wpService
+        private ?NativeWpService $wpService,
     ) {
         self::$index++;
     }
@@ -103,7 +103,7 @@ class Listing implements DataDecoratorInterface
             }
 
             if (!empty($item['children'])) {
-                foreach($item['children'] as &$child) {
+                foreach ($item['children'] as &$child) {
                     if (!empty($child['label'])) {
                         [$child['label'], $child['lastWord']] = $this->splitLabel($child);
                     }
@@ -111,7 +111,7 @@ class Listing implements DataDecoratorInterface
                 unset($child);
             }
 
-            $children = $item['children'] ?? [];
+            $children = $item['children'] ?: [];
             $item['visibleChildren'] = array_slice($children, 0, $visibleChildren);
             $item['hiddenChildren'] = array_slice($children, $visibleChildren);
             $item['hasHiddenChildren'] = !empty($item['hiddenChildren']);
@@ -161,7 +161,7 @@ class Listing implements DataDecoratorInterface
             return max(1, $amountOfItems);
         }
 
-        if ($maxColumns >= 3 && $amountOfItems % 3 === 0 && $amountOfItems % 4 !== 0) {
+        if ($maxColumns >= 3 && ($amountOfItems % 3) === 0 && ($amountOfItems % 4) !== 0) {
             return 3;
         }
 
