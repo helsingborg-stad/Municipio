@@ -13,18 +13,13 @@
  * Domain Path:       /languages
  */
 
-use ComponentLibrary\Init as ComponentLibraryInit;
+define(
+    'COMPONENTLIBRARY_PATH',
+    function_exists('get_template_directory') ? get_template_directory() . '/ComponentLibrary/' : __DIR__ . '/',
+);
 
- // Protect agains direct file access
-if (! defined('WPINC')) {
-    //die;
-}
-
-if(function_exists('plugin_dir_path') && function_exists('plugin_url')) {
-    define('COMPONENTLIBRARY_PATH', plugin_dir_path(__FILE__));
-    define('COMPONENTLIBRARY_URL', plugins_url('', __FILE__));
-} else {
-    define('COMPONENTLIBRARY_PATH', dirname(__FILE__) . '/');
+if (function_exists('get_template_directory_uri')) {
+    define('COMPONENTLIBRARY_URL', get_template_directory_uri() . '/ComponentLibrary');
 }
 
 define('COMPONENTLIBRARY_TEMPLATE_PATH', COMPONENTLIBRARY_PATH . 'templates/');
@@ -38,12 +33,9 @@ if (function_exists('add_filter')) {
                 is_array($viewPaths) ? $viewPaths : [],
             )));
         },
+        // Child themes load first. Register before their default-priority overrides.
+        9,
     );
 }
 
-if(function_exists('plugin_basename')) {
-    load_plugin_textdomain('component-library', false, plugin_basename(dirname(__FILE__)) . '/languages');
-}
-
-require_once COMPONENTLIBRARY_PATH . 'load.php';
 require_once COMPONENTLIBRARY_PATH . 'Public.php';
