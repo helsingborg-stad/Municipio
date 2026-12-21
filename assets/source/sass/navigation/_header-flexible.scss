@@ -1,7 +1,7 @@
 @use "sass:map";
-@use "../../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/tokens" as tokens;
-@use "../../../../vendor/helsingborg-stad/styleguide/source/sass/setting/var_default";
-@use "../../../../vendor/helsingborg-stad/styleguide/source/sass/mixin/mq";
+@use "../../../../Styleguide/source/sass/mixin/tokens" as tokens;
+@use "../../../../Styleguide/source/sass/setting/var_default";
+@use "../../../../Styleguide/source/sass/mixin/mq";
 
 // Must match MenuItemClasses::MAX_MOBILE_INDEX.
 $header-item-max-mobile-index: 24;

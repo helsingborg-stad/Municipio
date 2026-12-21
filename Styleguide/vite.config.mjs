@@ -3,6 +3,9 @@ import * as sass from 'sass';
 import postcss from 'postcss';
 import { createViteConfig } from 'vite-config-factory';
 
+// Keep the standalone browser targets when the build runs inside Municipio.
+process.env.BROWSERSLIST ??= 'defaults';
+
 const entries = {
 	'js/styleguide-js': './source/js/main.js',
 	'css/styleguide-css': './source/sass/main.scss',
@@ -14,7 +17,7 @@ const materialIconSpritePlugin = () => ({
     name: 'material-icon-sprite',
     apply: 'build',
     writeBundle() {
-        const directory = 'vendor/helsingborg-stad/material-design-icons-json-svg-font-reduced/outlined/400';
+        const directory = '../vendor/helsingborg-stad/material-design-icons-json-svg-font-reduced/outlined/400';
         const symbols = fs.readdirSync(directory)
             .filter((name) => name.endsWith('.svg'))
             .sort()
