@@ -8,6 +8,7 @@ if (php_sapi_name() !== 'cli') {
 /* Parameters:
  --no-composer      Does not install vendors. Just create the autoloader.
  --cleanup          Remove removeables.
+ --release          Keep only the bundled runtime files when cleaning up.
 */
 
 // Any command needed to run and build plugin assets when newly cheched out of repo.
@@ -23,7 +24,7 @@ if (file_exists('composer.json')) {
     $buildCommands[] = 'composer dump-autoload';
 }
 
-//Run npm if package.json is found
+// The npm build builds Styleguide before Municipio and Modularity.
 if (file_exists('package.json') && file_exists('package-lock.json')) {
 	$buildCommands[] = 'npm ci --no-progress --no-audit';
     $buildCommands[] = 'npm run build';
@@ -87,12 +88,60 @@ foreach ($buildCommands as $buildCommand) {
 
 // Remove files and directories if '--cleanup' argument is supplied to save local developers from disasters.
 if (is_array($argv) && in_array('--cleanup', $argv)) {
+    if (in_array('--release', $argv)) {
+        $removables = array_merge(
+            $removables,
+            ['build/docs', 'ComponentLibrary/source/php/Renderer/views'],
+            getReleaseRemovables('ComponentLibrary', [
+                'component-library.php' => true,
+                'Public.php' => true,
+                'LICENSE' => true,
+                'source' => true,
+            ]),
+            getReleaseRemovables('Styleguide', [
+                'LICENSE' => true,
+                'component-design-tokens.json' => true,
+                'source' => ['data' => ['design-tokens.json' => true]],
+            ]),
+        );
+
+        $componentFiles = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator('ComponentLibrary/source/php', FilesystemIterator::SKIP_DOTS),
+        );
+        foreach ($componentFiles as $file) {
+            if (str_ends_with($file->getFilename(), 'Test.php')) {
+                $removables[] = $file->getPathname();
+            }
+        }
+    }
+
     foreach ($removables as $removable) {
         if (file_exists($removable)) {
             print "Removing $removable from $dirName\n";
-            shell_exec("rm -rf $removable");
+            $exitCode = executeCommand('rm -rf -- ' . escapeshellarg($removable));
+            if ($exitCode !== 0) {
+                exit($exitCode);
+            }
         }
     }
+}
+
+/**
+ * Collect paths outside the release allowlist. A value of true keeps the whole entry.
+ */
+function getReleaseRemovables(string $directory, array $keep): array
+{
+    $paths = [];
+    foreach (new FilesystemIterator($directory) as $entry) {
+        $allowed = $keep[$entry->getFilename()] ?? false;
+        if ($allowed === false) {
+            $paths[] = $entry->getPathname();
+        } elseif (is_array($allowed)) {
+            array_push($paths, ...getReleaseRemovables($entry->getPathname(), $allowed));
+        }
+    }
+
+    return $paths;
 }
 
 /**
