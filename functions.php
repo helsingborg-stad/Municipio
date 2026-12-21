@@ -1,6 +1,7 @@
 <?php
 
 define('MUNICIPIO_PATH', get_template_directory() . '/');
+define('MUNICIPIO_STYLEGUIDE_PATH', MUNICIPIO_PATH . 'Styleguide/');
 
 require_once MUNICIPIO_PATH . '/library/Bootstrap.php';
 

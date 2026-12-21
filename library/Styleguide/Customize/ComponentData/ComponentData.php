@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace Municipio\Styleguide\Customize\ComponentData;
 
-use Composer\InstalledVersions;
 use WpService\Contracts\ApplyFilters;
 use WpService\Contracts\_x;
 
 class ComponentData
 {
-    private const STYLEGUIDE_PACKAGE = 'helsingborg-stad/styleguide';
-
     public function __construct(
         private ApplyFilters&_x $wpService,
     ) {}
@@ -31,13 +28,8 @@ class ComponentData
         return $this->wpService->applyFilters('Municipio/Styleguide/Customize/ComponentData', $contents);
     }
 
-    private static function getStyleguidePath(): string
-    {
-        return InstalledVersions::getInstallPath(self::STYLEGUIDE_PACKAGE) ?? null;
-    }
-
     public static function getFilePath(): string
     {
-        return realpath(static::getStyleguidePath()) . '/component-design-tokens.json';
+        return MUNICIPIO_STYLEGUIDE_PATH . 'component-design-tokens.json';
     }
 }
