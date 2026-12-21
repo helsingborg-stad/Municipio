@@ -245,6 +245,9 @@ class View
     private function getVendorPackagePath($package): string
     {
         $path = rtrim(BASEPATH, '/') . '/vendor/' . $package;
+        if ($package === 'helsingborg-stad/component-library' && is_dir(dirname(BASEPATH) . '/ComponentLibrary')) {
+            $path = dirname(BASEPATH) . '/ComponentLibrary';
+        }
         if (!is_dir($path)) {
             throw new \Exception('Package not found at ' . $path);
         }

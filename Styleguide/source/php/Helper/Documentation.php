@@ -1628,7 +1628,8 @@ class Documentation
     {
         $root = $projectRoot ?? (defined('BASEPATH') ? rtrim((string) BASEPATH, '/') : getcwd());
 
-        return rtrim((string) $root, '/') . '/vendor/helsingborg-stad/component-library/source/php/Component';
+        $bundled = dirname((string) $root) . '/ComponentLibrary/source/php/Component';
+        return is_dir($bundled) ? $bundled : rtrim((string) $root, '/') . '/vendor/helsingborg-stad/component-library/source/php/Component';
     }
 
     /**

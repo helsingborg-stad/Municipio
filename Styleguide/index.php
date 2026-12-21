@@ -24,7 +24,7 @@ if (!function_exists('__')) {
 
 define('BASEPATH', dirname(__FILE__) . '/');
 require_once BASEPATH . 'config.php';
-require_once __DIR__ . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 require BASEPATH . 'Public.php';
 
 $viewPaths = [BASEPATH . 'views', BASEPATH];
