@@ -7,9 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class CardTest extends TestCase
 {
-    /**
-     * @testdox Test that the class is added to the classList if image is truthy
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('Test that the class is added to the classList if image is truthy')]
     public function testImageClassIsAdded()
     {
         $controller = $this->getController(['image' => true]);
@@ -18,9 +16,7 @@ class CardTest extends TestCase
         $this->assertContains('c-card--has-image', $controller->getData()['classList']);
     }
 
-    /**
-     * @testdox Test that the class is added to the classList if hasPlaceholder and date is truthy
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('Test that the class is added to the classList if hasPlaceholder and date is truthy')]
     public function testImageClassIsAddedWithPlaceholder()
     {
         $controller = $this->getController(['hasPlaceholder' => true]);
@@ -29,10 +25,8 @@ class CardTest extends TestCase
         $this->assertContains('c-card--has-image', $controller->getData()['classList']);
     }
 
-    /**
-     * @testdox $contentHtmlElement is "div" if content contains html
-     * @dataProvider contentWithHtmlProvider
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('$contentHtmlElement is "div" if content contains html')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('contentWithHtmlProvider')]
     public function testContentHtmlElementIsDiv($content)
     {
         $controller = $this->getController(['content' => $content]);
@@ -41,10 +35,8 @@ class CardTest extends TestCase
         $this->assertEquals('div', $controller->getData()['contentHtmlElement']);
     }
 
-    /**
-     * @testdox $contentHtmlElement is "p" if content does not contain html
-     * @dataProvider contentWithoutHtmlProvider
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('$contentHtmlElement is "p" if content does not contain html')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('contentWithoutHtmlProvider')]
     public function testContentHtmlElementIsP($content)
     {
         $controller = $this->getController(['content' => $content]);
@@ -53,7 +45,7 @@ class CardTest extends TestCase
         $this->assertEquals('p', $controller->getData()['contentHtmlElement']);
     }
 
-    private function contentWithHtmlProvider(): array
+    public static function contentWithHtmlProvider(): array
     {
         return [
             ['<p>Test</p>'],
@@ -64,7 +56,7 @@ class CardTest extends TestCase
         ];
     }
 
-    private function contentWithoutHtmlProvider(): array
+    public static function contentWithoutHtmlProvider(): array
     {
         return [
             ['Test'],

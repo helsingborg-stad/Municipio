@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class DatebadgeTest extends TestCase
 {
-    /**
-     * @testdox class can be instantiated
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('class can be instantiated')]
     public function testCanBeCreated()
     {
         $instance = new Datebadge(
@@ -21,9 +19,7 @@ class DatebadgeTest extends TestCase
         $this->assertInstanceOf(Datebadge::class, $instance);
     }
 
-    /**
-     * @testdox sets month day and time from date
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('sets month day and time from date')]
     public function testSetsMonthDayAndTimeFromDate()
     {
         $data = $this->getDefaultData();
@@ -35,9 +31,7 @@ class DatebadgeTest extends TestCase
         $this->assertEquals('1', $instance->getData()['day']);
     }
 
-    /**
-     * @testdox accepts unix timestamp as date
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('accepts unix timestamp as date')]
     public function testAcceptsUnixTimestampAsDate()
     {
         $data = $this->getDefaultData();

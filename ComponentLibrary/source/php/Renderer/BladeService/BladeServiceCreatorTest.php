@@ -9,9 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class BladeServiceCreatorTest extends TestCase
 {
-    /**
-     * @testdox it creates a BladeServiceInterface instance
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it creates a BladeServiceInterface instance')]
     public function testCreatesBladeServiceInterface(): void
     {
         $bladeService = (new BladeServiceCreator())->create([__DIR__]);
@@ -19,9 +17,7 @@ class BladeServiceCreatorTest extends TestCase
         static::assertInstanceOf(BladeServiceInterface::class, $bladeService);
     }
 
-    /**
-     * @testdox it restores error reporting after creating the Blade service
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it restores error reporting after creating the Blade service')]
     public function testRestoresErrorReporting(): void
     {
         $originalErrorReporting = error_reporting();

@@ -5,9 +5,7 @@ use ComponentLibrary\Component\Accordion__item\AccordionItemData;
 
 class Accordion__itemTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @dataProvider emptyHeadingProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('emptyHeadingProvider')]
     public function testEmptyHeadingBecomesEmptyArray($heading)
     {
         $this->assertSame([], $this->getInitializedData(['heading' => $heading])['heading']);

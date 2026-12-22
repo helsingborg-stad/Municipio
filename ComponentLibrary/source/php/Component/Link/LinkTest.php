@@ -18,9 +18,7 @@ class LinkTest extends TestCase
             ->getMock();
     }
 
-    /**
-     * @testdox sanitizeHref sanitizes phone numbers and emails
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('sanitizeHref sanitizes phone numbers and emails')]
     public function testSanitizeHref()
     {
         $this->assertEquals('tel:1234567890', $this->component->sanitizeHref('tel: 123-456-7890'));
@@ -29,9 +27,7 @@ class LinkTest extends TestCase
         $this->assertEquals('', $this->component->sanitizeHref(''));
     }
 
-    /**
-     * @testdox sanitizeHref does not remove hyphens from email addresses
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('sanitizeHref does not remove hyphens from email addresses')]
     public function testSanitizeHrefDoesNotRemoveHyphensFromEmail()
     {
         $this->assertEquals(

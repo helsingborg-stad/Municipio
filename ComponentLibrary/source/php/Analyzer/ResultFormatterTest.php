@@ -10,9 +10,7 @@ require_once dirname(__DIR__, 3) . '/analyze-component-usage.php';
 
 class ResultFormatterTest extends TestCase
 {
-    /**
-     * @testdox it formats used components in table format
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it formats used components in table format')]
     public function testFormatTableShowsUsedComponents(): void
     {
         $formatter = new ResultFormatter();
@@ -39,9 +37,7 @@ class ResultFormatterTest extends TestCase
         $this->assertStringContainsString('@card', $output);
     }
 
-    /**
-     * @testdox it formats unused-only output correctly
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it formats unused-only output correctly')]
     public function testFormatTableUnusedOnly(): void
     {
         $formatter = new ResultFormatter();
@@ -64,9 +60,7 @@ class ResultFormatterTest extends TestCase
         $this->assertStringContainsString('@card', $output);
     }
 
-    /**
-     * @testdox it formats JSON output with correct structure
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it formats JSON output with correct structure')]
     public function testFormatJsonReturnsValidJson(): void
     {
         $formatter = new ResultFormatter();
@@ -101,9 +95,7 @@ class ResultFormatterTest extends TestCase
         $this->assertContains('card', $decoded['unused']);
     }
 
-    /**
-     * @testdox it shows summary with correct counts
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it shows summary with correct counts')]
     public function testFormatTableShowsSummary(): void
     {
         $formatter = new ResultFormatter();
@@ -121,9 +113,7 @@ class ResultFormatterTest extends TestCase
         $this->assertStringContainsString('Unused:           1', $output);
     }
 
-    /**
-     * @testdox it handles all components being unused
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it handles all components being unused')]
     public function testFormatTableAllUnused(): void
     {
         $formatter = new ResultFormatter();
@@ -141,9 +131,7 @@ class ResultFormatterTest extends TestCase
         $this->assertStringContainsString('Unused:           2', $output);
     }
 
-    /**
-     * @testdox it handles all components being used
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it handles all components being used')]
     public function testFormatTableAllUsed(): void
     {
         $formatter = new ResultFormatter();

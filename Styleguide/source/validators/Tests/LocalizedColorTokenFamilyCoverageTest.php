@@ -77,7 +77,7 @@ class LocalizedColorTokenFamilyCoverageTest extends TestCase
      *
      * @return void
      */
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testTokenBackedColorSettingsExposeFullFamilyCoverage(string $filePath): void
     {
         if ($filePath === '/dev/null') {

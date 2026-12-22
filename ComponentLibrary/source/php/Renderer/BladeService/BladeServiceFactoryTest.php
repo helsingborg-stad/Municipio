@@ -9,9 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class BladeServiceFactoryTest extends TestCase
 {
-    /**
-     * @testdox it should create a BladeServiceInterface instance with valid paths
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it should create a BladeServiceInterface instance with valid paths')]
     public function testCreateBladeServiceInterface()
     {
         $externalPaths = [__DIR__];
@@ -20,9 +18,7 @@ class BladeServiceFactoryTest extends TestCase
         static::assertInstanceOf(BladeServiceInterface::class, $bladeService);
     }
 
-    /**
-     * @testdox getInternalPaths() should return valid directory paths
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('getInternalPaths() should return valid directory paths')]
     public function testInternalPathsConstant()
     {
         $factory = new BladeServiceFactory();

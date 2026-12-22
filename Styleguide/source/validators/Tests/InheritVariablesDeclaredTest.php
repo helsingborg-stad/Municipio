@@ -80,7 +80,7 @@ class InheritVariablesDeclaredTest extends TestCase
      *
      * @return void
      */
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testInheritVariablesAreDeclaredWithInheritsOff(string $filePath): void
     {
         if ($filePath === '/dev/null') {

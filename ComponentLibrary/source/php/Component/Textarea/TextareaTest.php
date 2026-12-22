@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class TextareaTest extends TestCase
 {
-    /**
-     * @testdox component is deprecated
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('component is deprecated')]
     public function testComponentIsDeprecated()
     {
         try {

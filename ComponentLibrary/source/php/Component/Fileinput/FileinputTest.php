@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class FileinputTest extends TestCase
 {
-    /**
-     * @testdox can be instantiated
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('can be instantiated')]
     public function testCanBeInstantiated()
     {
         $cache = static::createCache();
@@ -19,9 +17,7 @@ class FileinputTest extends TestCase
         $this->assertInstanceOf(Fileinput::class, $fileinput);
     }
 
-    /**
-     * @testdox sets max number of files if provided
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('sets max number of files if provided')]
     public function testSetsMaxNumberOfFilesIfProvided()
     {
         $cache = static::createCache();
@@ -33,9 +29,7 @@ class FileinputTest extends TestCase
         static::assertSame(3, $resultData['attributeList']['data-js-file-max']);
     }
 
-    /**
-     * @testdox sets min number of files if provided
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('sets min number of files if provided')]
     public function testSetsMinNumberOfFilesIfProvided()
     {
         $cache = static::createCache();
@@ -47,9 +41,7 @@ class FileinputTest extends TestCase
         static::assertSame(3, $resultData['attributeList']['data-js-file-min']);
     }
 
-    /**
-     * @testdox Throws error if min number of files is negative
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('Throws error if min number of files is negative')]
     public function testThrowsErrorIfMinNumberOfFilesIsNegative()
     {
         static::expectException(\TypeError::class);
@@ -59,9 +51,7 @@ class FileinputTest extends TestCase
         new Fileinput(static::getData(['filesMin' => -1]), $cache, $tagSanitizer);
     }
 
-    /**
-     * @testdox Throws error if min number of files greater than max number of files
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('Throws error if min number of files greater than max number of files')]
     public function testThrowsErrorIfMinNumberOfFilesGreaterThanMaxNumberOfFiles()
     {
         static::expectException(\TypeError::class);
@@ -71,9 +61,7 @@ class FileinputTest extends TestCase
         new Fileinput(static::getData(['filesMin' => 5, 'filesMax' => 3]), $cache, $tagSanitizer);
     }
 
-    /**
-     * @testdox Throws error if min number is not an integer
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('Throws error if min number is not an integer')]
     public function testThrowsErrorIfMinNumberIsNotAnInteger()
     {
         static::expectException(\TypeError::class);

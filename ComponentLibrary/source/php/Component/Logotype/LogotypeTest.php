@@ -136,9 +136,7 @@ class LogotypeTest extends TestCase
     // resolveAspectRatio unit tests
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider validAspectRatioProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validAspectRatioProvider')]
     public function testResolveAspectRatioReturnsStringForValidValues(mixed $input, string $expected): void
     {
         $controller = $this->getController([]);
@@ -157,9 +155,7 @@ class LogotypeTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider invalidAspectRatioProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidAspectRatioProvider')]
     public function testResolveAspectRatioReturnsNullForInvalidValues(mixed $input): void
     {
         $controller = $this->getController([]);

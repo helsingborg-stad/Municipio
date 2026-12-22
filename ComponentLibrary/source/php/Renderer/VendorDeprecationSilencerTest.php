@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class VendorDeprecationSilencerTest extends TestCase
 {
-    /**
-     * @testdox it returns the callback result
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it returns the callback result')]
     public function testReturnsCallbackResult(): void
     {
         $result = (new VendorDeprecationSilencer())->run(
@@ -20,9 +18,7 @@ class VendorDeprecationSilencerTest extends TestCase
         static::assertSame('rendered', $result);
     }
 
-    /**
-     * @testdox it restores error reporting after a successful callback
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it restores error reporting after a successful callback')]
     public function testRestoresErrorReportingAfterSuccess(): void
     {
         $originalErrorReporting = error_reporting();
@@ -37,9 +33,7 @@ class VendorDeprecationSilencerTest extends TestCase
         }
     }
 
-    /**
-     * @testdox it restores error reporting after a failed callback
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it restores error reporting after a failed callback')]
     public function testRestoresErrorReportingAfterFailure(): void
     {
         $originalErrorReporting = error_reporting();
@@ -60,9 +54,7 @@ class VendorDeprecationSilencerTest extends TestCase
         }
     }
 
-    /**
-     * @testdox it passes application deprecations to the previous error handler
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it passes application deprecations to the previous error handler')]
     public function testPassesApplicationDeprecationsToPreviousErrorHandler(): void
     {
         $handledDeprecation = false;

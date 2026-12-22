@@ -71,7 +71,7 @@ class NoSassVariablesTest extends TestCase
         return $cases;
     }
 
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testNoSassVariablesInComponent(string $filePath): void
     {
         if ($filePath === '/dev/null') {

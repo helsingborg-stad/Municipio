@@ -1,6 +1,8 @@
 name: Test:PHP
 
 on:
+  push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -13,55 +15,65 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.3', '8.4']
+        # The root lock requires PHP 8.3 (Illuminate).
+        php-version: ['8.3', '8.4', '8.5']
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Setup PHP with composer v2
-        uses: shivammathur/setup-php@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-version }}
           tools: composer:v2
+          coverage: none
 
-      - name: Install dependencies
-        run: composer i
-
-      - name: Run tests
-        id: phpunit
-        continue-on-error: true
+      - name: Install root dependencies
+        id: install
         run: |
+          composer install --prefer-dist --no-interaction --no-progress
           mkdir -p test-results
-          set -o pipefail
-          composer run test -- --log-junit test-results/phpunit.xml 2>&1 | tee test-results/phpunit.log
+
+      # Separate processes keep the WordPress bootstrap out of the bundled suites.
+      - name: Municipio and Modularity
+        shell: bash
+        run: composer run test -- --log-junit test-results/phpunit.xml 2>&1 | tee test-results/phpunit.log
+
+      - name: Component Library
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ComponentLibrary
+        run: ../vendor/bin/phpunit --testdox --log-junit ../test-results/component-library.xml
+
+      - name: Styleguide
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: Styleguide
+        run: ../vendor/bin/phpunit --testdox --log-junit ../test-results/styleguide.xml
+
+      - name: Summarize suites
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          for suite in phpunit component-library styleguide; do
+            php Styleguide/.github/scripts/junit-summary.php "$suite" "test-results/$suite.xml"
+            test -s "test-results/$suite.xml"
+          done
 
       - name: Publish PHPUnit test report
-        if: ${{ !cancelled() && always() }}
-        continue-on-error: true
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]' && hashFiles('test-results/*.xml') != '' }}
         uses: dorny/test-reporter@v3
         with:
           name: PHPUnit (${{ matrix.php-version }})
-          path: test-results/phpunit.xml
+          path: test-results/*.xml
           reporter: phpunit-junit
           report-title: PHPUnit test results
           list-suites: failed
           list-tests: failed
           max-annotations: 50
-          fail-on-error: false
 
       - name: Upload PHPUnit test artifacts
-        if: ${{ !cancelled() && always() }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: phpunit-results-${{ matrix.php-version }}
           path: test-results/
-          if-no-files-found: warn
-
-      - name: Fail when PHPUnit tests fail
-        if: ${{ !cancelled() && steps.phpunit.outcome != 'success' }}
-        run: |
-          echo '::error title=PHPUnit tests failed::See the PHPUnit check report, job summary, or uploaded test artifacts for failure details.'
-          exit 1
+          if-no-files-found: error

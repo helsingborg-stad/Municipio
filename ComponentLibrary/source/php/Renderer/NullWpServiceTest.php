@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class NullWpServiceTest extends TestCase
 {
-    /**
-     * @testdox wpCacheGet() always returns false
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('wpCacheGet() always returns false')]
     public function testWpCacheGetAlwaysReturnsFalse()
     {
         $nullWpService = new NullWpService();
@@ -18,9 +16,7 @@ class NullWpServiceTest extends TestCase
         static::assertFalse($result);
     }
 
-    /**
-     * @testdox wpCacheSet() always returns false
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('wpCacheSet() always returns false')]
     public function testWpCacheSetAlwaysReturnsFalse()
     {
         $nullWpService = new NullWpService();
@@ -28,9 +24,7 @@ class NullWpServiceTest extends TestCase
         static::assertFalse($result);
     }
 
-    /**
-     * @testdox applyFilters() returns the provided value unchanged without applying any filters
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('applyFilters() returns the provided value unchanged without applying any filters')]
     public function testApplyFiltersReturnsValueUnchanged()
     {
         $nullWpService = new NullWpService();

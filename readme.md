@@ -67,7 +67,10 @@ $ composer install
 
 ### Composer scripts
 ```bash
-composer run test # Run phpunit tests
+composer run test # Municipio and Modularity
+# Run bundled suites separately with the root Composer installation (PHP 8.3+).
+(cd ComponentLibrary && ../vendor/bin/phpunit --testdox)
+(cd Styleguide && ../vendor/bin/phpunit --testdox)
 ```
 ```bash
 composer run test:coverage # Run phpunit tests with code coverage

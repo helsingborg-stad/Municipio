@@ -2,18 +2,11 @@
 
 namespace ComponentLibrary\Component\Notice;
 
-use ComponentLibrary\Component\BaseController;
-use Mockery;
-
 class NoticeTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @testdox init() - Should convert $message to array if is object.
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('init() - Should convert $message to array if is object.')]
     public function testConvertsMessageToArrayIfIsObject()
     {
-        $baseControllerMock = Mockery::mock(BaseController::class)->makePartial();
-        $baseControllerMock->shouldReceive('__construct')->once();
         $message = (object) ['title' => 'Title', 'message' => 'Message'];
         $data = ['type' => null, 'stretch' => null, 'message' => $message, 'action' => null, 'dismissable' => null];
 
@@ -28,10 +21,8 @@ class NoticeTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($data['message']['message'], 'Message');
     }
 
-    /**
-     * @testdox init() - Should add a state class for supported types and fall back to info.
-     * @dataProvider typeProvider
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('init() - Should add a state class for supported types and fall back to info.')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('typeProvider')]
     public function testAddsStateClassForType(?string $type, string $expectedClass)
     {
         $this->assertContains($expectedClass, $this->createNotice(['type' => $type])['classList']);
@@ -45,9 +36,7 @@ class NoticeTest extends \PHPUnit\Framework\TestCase
         ];
     }
 
-    /**
-     * @testdox init() - Should add the alt modifier when altColor is true.
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('init() - Should add the alt modifier when altColor is true.')]
     public function testAddsAltModifierWhenAltColorIsTrue()
     {
         $classList = $this->createNotice(['type' => 'danger', 'altColor' => true])['classList'];
@@ -56,9 +45,7 @@ class NoticeTest extends \PHPUnit\Framework\TestCase
         $this->assertContains('c-notice--alt', $classList);
     }
 
-    /**
-     * @testdox init() - Should not add the alt modifier by default.
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('init() - Should not add the alt modifier by default.')]
     public function testDoesNotAddAltModifierByDefault()
     {
         $this->assertNotContains('c-notice--alt', $this->createNotice(['type' => 'danger'])['classList']);

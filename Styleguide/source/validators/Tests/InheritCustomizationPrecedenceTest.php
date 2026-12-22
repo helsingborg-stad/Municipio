@@ -76,7 +76,7 @@ class InheritCustomizationPrecedenceTest extends TestCase
      *
      * @return void
      */
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testTokenBackedComponentSettingsOutrankInheritFallbacks(string $filePath): void
     {
         if ($filePath === '/dev/null') {
