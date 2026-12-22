@@ -2791,6 +2791,7 @@
       "color--secondary",
       "color--secondary-contrast",
       "color--secondary-border",
+      "color--surface-contrast-muted",
       "color--surface",
       "color--danger",
       "color--success",
@@ -3268,6 +3269,17 @@
             "default": "118",
             "min": 32,
             "max": 200,
+            "step": 1,
+            "unit": ""
+          },
+          {
+            "variable": "--grid-min-column-width-multiplier",
+            "label": "Grid Minimum Column Width",
+            "description": "Narrow only sliders laid out as a grid use fewer columns rather than columns narrower than this, measured in base units.",
+            "type": "range",
+            "default": "32",
+            "min": 16,
+            "max": 64,
             "step": 1,
             "unit": ""
           }
