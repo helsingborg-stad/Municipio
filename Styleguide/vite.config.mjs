@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import * as sass from 'sass';
 import postcss from 'postcss';
 import { createViteConfig } from 'vite-config-factory';
+import { findMaterialSymbols } from '../build/materialSymbols.mjs';
 
 // Keep the standalone browser targets when the build runs inside Municipio.
 process.env.BROWSERSLIST ??= 'defaults';
@@ -13,11 +14,10 @@ const entries = {
 	'css/design-builder-external': './source/design-builder/design-builder-external.css',
 };
 
-const materialIconSpritePlugin = () => ({
+const materialIconSpritePlugin = (directory) => ({
     name: 'material-icon-sprite',
     apply: 'build',
     writeBundle() {
-        const directory = '../vendor/helsingborg-stad/material-design-icons-json-svg-font-reduced/outlined/400';
         const symbols = fs.readdirSync(directory)
             .filter((name) => name.endsWith('.svg'))
             .sort()
@@ -28,6 +28,7 @@ const materialIconSpritePlugin = () => ({
                 if (!viewBox || !body) throw new Error(`Invalid Material Symbol: ${name}`);
                 return `<symbol id="${name.slice(0, -4)}" viewBox="${viewBox}">${body}</symbol>`;
             });
+        if (!symbols.length) throw new Error(`No Material Symbol SVGs found in ${directory}`);
         fs.mkdirSync('assets/dist/icons', { recursive: true });
         fs.writeFileSync('assets/dist/icons/material-symbols-outlined.svg',
             `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor">${symbols.join('')}</svg>`);
@@ -128,9 +129,14 @@ export default ({ command, mode }) => {
 		outDir: 'assets/dist',
 		manifestFile: 'manifest.json',
 	})({ command, mode });
+	const materialSymbols = findMaterialSymbols();
 	return {
 		...config,
-		plugins: [...(config.plugins ?? []), utilityClassMapPlugin(), materialIconSpritePlugin()],
+		resolve: {
+			...config.resolve,
+			alias: { ...config.resolve?.alias, '@material-symbols': materialSymbols },
+		},
+		plugins: [...(config.plugins ?? []), utilityClassMapPlugin(), materialIconSpritePlugin(`${materialSymbols}/outlined/400`)],
 		css: {
 			...config.css,
 			preprocessorOptions: {

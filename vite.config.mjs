@@ -2,6 +2,7 @@ import path from "path";
 import fs from "node:fs";
 import copy from "rollup-plugin-copy";
 import { defineConfig } from "vite";
+import { findMaterialSymbols } from "./build/materialSymbols.mjs";
 import { collectEditorColorTokens } from "./build/styleguideEditorTokens.mjs";
 
 const { manifestPlugin } = await import("vite-plugin-simple-manifest").then(
@@ -227,6 +228,7 @@ export default defineConfig(({ mode }) => {
 			extensions: [".tsx", ".ts", ".js", ".scss", ".css"],
 			alias: {
 				"~": path.resolve(process.cwd(), "node_modules"),
+				"@material-symbols": findMaterialSymbols(),
 			},
 			dedupe: ["leaflet"],
 		},
