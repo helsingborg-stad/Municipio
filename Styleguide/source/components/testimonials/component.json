@@ -1,0 +1,22 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Testimonials",
+	"slug": "testimonials",
+	"tokens": [
+		"base",
+		"color--primary",
+		"border-radius",
+		"corner-shape",
+		"color--surface-border",
+		"color--surface-contrast",
+		"shadow-color",
+		"shadow-amount"
+	],
+	"description": "The Testimonials component provides a reusable pattern for testimonials in the interface.",
+	"tags": ["testimonials", "component"],
+	"similarComponents": ["modal", "collection", "button"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "rate_review"
+}

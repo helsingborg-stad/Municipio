@@ -1,0 +1,18 @@
+{
+    "type": {
+        "heading": "Type",
+        "text": "The type parameter is meant to be seen as sort of severity indicator. It's value either success, info, warning or danger."
+    },
+    "icon": {
+        "heading": "Icon",
+        "text": "The icon parameter is an array that can configured just as the icon component. It could also be left out completely."
+    },
+    "title": {
+        "heading": "Title",
+        "text": "The title to show above the message"
+    },
+    "actions": {
+        "heading": "Actions & dismiss",
+        "text": "These can have an action, and be dismissable."
+    }
+}

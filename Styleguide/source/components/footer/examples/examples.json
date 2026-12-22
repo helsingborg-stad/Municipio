@@ -1,0 +1,23 @@
+{
+	"footer": {
+		"grid": "",
+		"heading": "Footer",
+		"text": "Renders a footer in default mode with a logotype and grouped navigation links."
+	},
+	"lorem-columns-with-subfooter": {
+		"heading": "Footer with three columns and subfooter",
+		"text": "Renders a slot-only footer with a three-column content area and a horizontal subfooter link list, using lorem ipsum placeholder content."
+	},
+	"slot-only": {
+		"heading": "Footer with slot content",
+		"text": "Renders the footer in slot-only mode, where arbitrary content is placed inside the component tags instead of using the built-in links structure."
+	},
+	"with-subfooter": {
+		"heading": "Footer with subfooter",
+		"text": "Renders the footer with a subfooter bar containing a list of contact items, demonstrating the subfooter section with horizontal layout."
+	},
+	"with-prefooter": {
+		"heading": "Footer with prefooter and postfooter",
+		"text": "Renders the footer in slot-only mode with prefooter content placed above and postfooter content placed below the main slot area."
+	}
+}

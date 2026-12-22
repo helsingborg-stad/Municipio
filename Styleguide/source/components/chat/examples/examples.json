@@ -1,0 +1,14 @@
+{
+  "chat": {
+    "heading": "Chat",
+    "text": "A chat with a banner at the top that is removed after 5 seconds. Send a message to see the typing indicator while the reply is on its way."
+  },
+  "chat-footer": {
+    "heading": "Footer and typing indicator",
+    "text": "The footer floats at the bottom of the message area, just above the input. Use chat.showTypingIndicator(label) and chat.hideTypingIndicator() to show that a reply is on its way. In this example the indicator is shown for 5 seconds before the first reply. Other content can be placed in the footer with chat.addFooterContent(node) and chat.removeFooterContent(node), and the footer itself is toggled with chat.showFooter() and chat.hideFooter()."
+  },
+  "chat-footer-reserve-space": {
+    "heading": "Footer content that takes up space",
+    "text": "Footer content floats over the messages by default. Pass { reserveSpace: true } to chat.addFooterContent(node, options) or chat.setFooterContent(node, options) to let the footer take up space instead, so the content pushes the input down and never covers a message. In this example the conversation ends after 5 seconds and two buttons are added to the footer."
+  }
+}

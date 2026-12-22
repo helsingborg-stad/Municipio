@@ -1,0 +1,143 @@
+@use "../../sass/mixin/tokens";
+@use "../../sass/mixin/focus";
+
+$_: "c-option";
+
+@include tokens.create($_, getComponentTokens($_));
+
+.#{$_} {
+    --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-100")};
+    --#{$_}--background-color: unset;
+    --#{$_}--border-color: unset;
+    --#{$_}--inner-padding--size-multiplier: 2;
+    --#{$_}--inner-padding--multiplier: 0;
+    --#{$_}--border-color: none;
+    --#{$_}--border-size: 0px;
+    --#{$_}--icon-color: inherit;
+    --#{$_}--font-color: inherit;
+    --#{$_}--validity-font-color: inherit;
+    --#{$_}--validity-icon-color: inherit;
+    --#{$_}--font-color-muted: #{tokens.getRawValue($_, "color--surface-contrast-muted")};
+    --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-90")};
+
+    display: inline flex;
+    width: 100%;
+    background-color: var(--#{$_}--background-color);
+    outline: var(--#{$_}--border-size) solid var(--#{$_}--border-color);
+    outline-offset: calc(var(--#{$_}--border-size) * -1);
+    border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
+    transition: outline-color var(--duration-180) var(--ease-out), background-color var(--duration-180) var(--ease-out);
+    --icon-color: var(--#{$_}--validity-icon-color, var(--#{$_}--icon-color));
+
+    :focus-visible+label {
+        @include focus.focus();
+    }
+
+    .#{$_}__input {
+        appearance: none;
+        pointer-events: none;
+    }
+
+    .#{$_}__label {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: tokens.getCalculatedValue($_, "space", 1);
+        width: 100%;
+        padding: calc(var(--#{$_}--inner-padding--multiplier) * var(--#{$_}--inner-padding--size-multiplier) * #{tokens.getRawValue($_, "base")});
+    }
+
+    .#{$_}__label-main {
+        display: flex;
+        align-items: center;
+        gap: tokens.getCalculatedValue($_, "space", 1.5);
+    }
+
+    .#{$_}__label-text,
+    .#{$_}__aside {
+        font-size: var(--#{$_}--font-size);
+        color: var(--#{$_}--validity-font-color, var(--#{$_}--font-color));
+    }
+
+    .#{$_}__description {
+        font-size: var(--#{$_}--description-font-size);
+        color: var( --#{$_}--font-color-muted);
+    }
+
+    .#{$_}__label-main-inner {
+        display: flex;
+        flex-direction: column;
+    }
+
+    // Sizes, sm, md, lg
+    &.#{$_}--sm {
+        --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-90")};
+        --#{$_}--inner-padding--size-multiplier: 1;
+    }
+
+    &.#{$_}--md {
+        --#{$_}--inner-padding--size-multiplier: 2;
+    }
+
+    &.#{$_}--lg {
+        --#{$_}--description-font-size: #{tokens.getRawValue($_, "font-size-100")};
+        --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-200")};
+        --#{$_}--inner-padding--size-multiplier: 2.5;
+    }
+
+    // Filled
+    &.#{$_}--filled {
+        --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface")};
+
+        &:hover {
+            --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface-alt")};
+        }
+
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--background-color: #{tokens.getRawValue($_, "color--secondary")};
+            --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--font-color: #{tokens.getRawValue($_, "color--secondary-contrast")};
+            --#{$_}--font-color-muted: color-mix(in srgb, var(--#{$_}--background-color) 25%, var(--#{$_}--font-color) 75%);
+        }
+    }
+
+    &.#{$_}--filled:not(.#{$_}--bordered) {
+        --#{$_}--inner-padding--multiplier: 0.5;
+    }
+
+    // Bordered
+    &.#{$_}--bordered {
+        --#{$_}--inner-padding--multiplier: 1;
+        --#{$_}--border-color: #{tokens.getRawValue($_, "color--surface-border")};
+        --#{$_}--border-size: #{tokens.getCalculatedValue($_, "border-width")};
+
+        &:hover,
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--border-color: #{tokens.getRawValue($_, "color--secondary-border")};
+        }
+
+        &:has(.#{$_}__input:checked) {
+            --#{$_}--border-size: #{tokens.getCalculatedValue($_, "border-width", 2)};
+        }
+    }
+
+    // Basic states, checked, invalid, valid
+    &:has(.#{$_}__input:checked) {
+        --#{$_}--icon-color: #{tokens.getRawValue($_, "color--secondary")};
+    }
+
+    &.is-invalid {
+        --#{$_}--validity-font-color: #{tokens.getRawValue($_, "color--danger")};
+        --#{$_}--validity-icon-color: #{tokens.getRawValue($_, "color--danger")};
+
+        .#{$_}__label-text {
+            font-style: italic;
+        }
+    }
+
+    &.is-valid {
+        --#{$_}--validity-icon-color: #{tokens.getRawValue($_, "color--success")};
+        --#{$_}--validity-font-color: #{tokens.getRawValue($_, "color--success")};
+    }
+}

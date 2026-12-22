@@ -1,0 +1,20 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"name": "Display",
+	"slug": "display",
+	"state": "stable",
+	"entries": {
+		"display": {
+			"format": "u-display--{state}",
+			"modifiers": {
+				"state": "none, inline, inline-block, block, table, table-cell, table-row, flex, inline-flex"
+			},
+			"description": {
+				"state": "Sets display state."
+			},
+			"responsive": true
+		}
+	},
+	"icon": "view_compact"
+}

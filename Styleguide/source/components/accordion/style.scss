@@ -1,0 +1,104 @@
+@use "sass:meta";
+@use "../../sass/mixin/button";
+@use "../../sass/mixin/inherit";
+@use "../../sass/mixin/tokens";
+@use "../../sass/mixin/inset-multiplier" as insetMultiplier;
+
+@include insetMultiplier.property();
+@include inherit.property("shadow");
+@include inherit.property("outline-width");
+
+/* Component name */
+$_: "c-accordion";
+
+/* Design tokens */
+@include tokens.create($prefix: $_, $tokens: getComponentTokens($_), $emitDefaultTokenVariables: true);
+
+.#{$_} {
+    @include insetMultiplier.consume($_);
+    @include inherit.consume($_, "shadow", tokens.getCalculatedValue($_, "shadow", 1));
+    --#{$_}--heading-columns: repeat(var(--#{$_}--heading-count, auto-fill), 1fr);
+    @include inherit.consume($_, "outline-width", tokens.getRawValue($_, "border-width"), "outline-width-value");
+    --#{$_}--outline-border: calc(var(--#{$_}--outline-width-value) * var(--base)) solid #{tokens.getRawValue($_, "color--surface-border")};
+    --#{$_}--border: #{tokens.getCalculatedValue($_, "border-width", 1)} solid #{tokens.getRawValue($_, "color--surface-border")};
+    --#{$_}--background-color: #{tokens.getRawValue($_, "color--surface")};
+    --#{$_}--color: #{tokens.getRawValue($_, "color--surface-contrast")};
+    --#{$_}--padding-x: #{calc(tokens.getRawValue($_, "base") *  2)};
+    --#{$_}--padding-y: #{calc(tokens.getRawValue($_, "base") *  2)};
+
+    container-type: inline-size;
+    contain: paint;
+    border-radius: #{tokens.getCalculatedValue($_, "border-radius", 1)};
+    corner-shape: #{tokens.getCalculatedValue($_, "corner-shape", 1)};
+    display: grid;
+    color: var(--#{$_}--color);
+    background-color: var(--#{$_}--background-color);
+    filter: var(--#{$_}--shadow);
+
+    @include insetMultiplier.responsive-resolve($_, $selector: ".#{$_}__heading");
+    @include insetMultiplier.responsive-resolve($_, $selector: ".#{$_}__item");
+
+    .#{$_}__heading {
+        display: grid;
+        gap: calc(tokens.getRawValue($_, "base") * 2);
+        grid-template-columns: var(--#{$_}--heading-columns);
+        padding: calc(var(--#{$_}--inset-padding-y, var(--#{$_}--padding-y)) * 0.5) var(--#{$_}--inset-padding-x, var(--#{$_}--padding-x));
+        padding-right: calc(var(--#{$_}--inset-padding-x, var(--#{$_}--padding-x)) * 2);
+        background-color: tokens.getRawValue($_, "color--surface-alt");
+        color: tokens.getRawValue($_, "color--surface-contrast-muted");
+        text-transform: uppercase;
+    }
+
+    .#{$_}__heading-item {
+        font-size: #{tokens.getRawValue($_, "font-size-90")};
+    }
+
+    /* Modifiers */
+    &.#{$_}--bordered {
+        border: var(--#{$_}--outline-border);
+
+        details {
+            border-top: var(--#{$_}--border);
+        }
+
+        &:not(.#{$_}--spaced)>details:first-child {
+            border-top: none;
+        }
+
+        >* {
+            border-radius: 0;
+        }
+    }
+
+    &.#{$_}--divided details {
+
+        &:not(:first-child) {
+            border-top: var(--#{$_}--border);
+        }
+    }
+
+    &.#{$_}--spaced {
+        gap: calc(tokens.getRawValue($_, "space") * 4);
+        background-color: unset;
+        filter: none;
+        contain: layout;
+
+        >* {
+            background-color: var(--#{$_}--background-color);
+            filter: var(--#{$_}--shadow);
+        }
+
+        &.#{$_}--bordered {
+            border: unset;
+            border-radius: unset;
+
+            >* {
+                border: var(--#{$_}--outline-border);
+                background-color: var(--#{$_}--background-color);
+                border-radius: #{tokens.getCalculatedValue($_, "border-radius", 1)};
+            }
+        }
+    }
+}
+
+@include meta.load-css("./accordion-item");

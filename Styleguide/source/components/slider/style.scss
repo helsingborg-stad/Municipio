@@ -1,0 +1,595 @@
+@use "sass:meta";
+@use "sass:string";
+@use "../../sass/mixin/tokens";
+
+$_: "c-slider";
+$container-width-md: 640px;
+
+@property --c-slider--bleed {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --c-slider--peek-fade-left-opacity {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+@property --c-slider--peek-fade-right-opacity {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@include tokens.create($_, getComponentTokens($_));
+
+.c-slider {
+    --#{$_}--gap-multiplier: 2;
+    --#{$_}--padding-multiplier: 0;
+    --#{$_}--shadow-clearance-multiplier: 1.5;
+    --#{$_}--peek-width-multiplier: 6;
+    --#{$_}--peek-fade-width-multiplier: 3;
+    --#{$_}--header-column-gap-multiplier: 4;
+    --#{$_}--header-row-gap-multiplier: 1;
+    --#{$_}--header-bottom-gap-multiplier: 2;
+    --#{$_}--preamble-max-width: 75ch;
+    --#{$_}--item-container-max-width-multiplier: 118;
+    --#{$_}--grid-min-column-width-multiplier: 32;
+    --#{$_}--overlay-opacity: 0.8;
+    --#{$_}--control-offset-multiplier: -1.5;
+    --#{$_}--control-inset-multiplier: 2.5;
+    --#{$_}--control-gap-multiplier: 1;
+    --#{$_}--autoplay-control-size-multiplier: 5;
+    --#{$_}--autoplay-icon-background-size-multiplier: 3;
+    --#{$_}--autoplay-control-inset-multiplier: 1.5;
+    --#{$_}--autoplay-control-margin-multiplier: 1;
+    --#{$_}--autoplay-control-margin-large-multiplier: 3;
+    --#{$_}--slide-fade-duration: var(--duration-100);
+    --#{$_}--peek-fade-duration: var(--duration-180);
+    --#{$_}--autoplay-control-fade-duration: var(--duration-180);
+    --#{$_}--gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--gap-multiplier));
+    --#{$_}--padding: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--padding-multiplier));
+    --#{$_}--shadow-clearance: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--shadow-clearance-multiplier));
+    --#{$_}--grid-min-column-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--grid-min-column-width-multiplier));
+    --#{$_}--configured-columns: 1;
+    --#{$_}--font-family-heading: #{tokens.getRawValue($_, "font-family-heading")};
+    --#{$_}--font-size-heading: #{tokens.getRawValue("", "font-size-400")};
+    --#{$_}--font-family: #{tokens.getRawValue($_, "font-family-base")};
+    --#{$_}--font-size: #{tokens.getRawValue($_, "font-size-100")};
+    --#{$_}--item-container-max-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--item-container-max-width-multiplier));
+    --#{$_}--color--overlay: rgba(from #{tokens.getRawValue($_, "color--alpha")} r g b / var(--#{$_}--overlay-opacity)); // Ensures text is background is dark enough for text to be readable.
+    --#{$_}--color--overlay-contrast: #{tokens.getRawValue($_, "color--alpha-contrast")};
+    position: relative;
+    border-radius: tokens.getCalculatedValue($_, "border-radius", 1);
+    container-name: slider;
+    container-type: inline-size;
+
+    &.c-slider--compact-navigation {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__header {
+        display: block;
+    }
+
+    &__title {
+        margin: 0 0 calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--header-bottom-gap-multiplier));
+    }
+
+    &__preamble {
+        margin: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--header-bottom-gap-multiplier)) 0 0;
+        max-width: var(--#{$_}--preamble-max-width);
+    }
+
+    .c-slider__container {
+        min-height: 0;
+        position: relative;
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin-inline: calc(var(--#{$_}--bleed, 0px) * -1);
+        padding-block: var(--#{$_}--shadow-clearance);
+        scroll-padding-inline: var(--#{$_}--bleed, 0px);
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        order: 1;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        .c-slider__inner {
+            --#{$_}--columns: 1;
+            --#{$_}--track-gap: var(--#{$_}--scroll-gap, var(--#{$_}--gap));
+            --#{$_}--slide-width: calc((100% - (var(--#{$_}--columns) - 1) * var(--#{$_}--track-gap)) / var(--#{$_}--columns));
+            display: grid;
+            gap: var(--#{$_}--track-gap);
+            grid-auto-columns: var(--#{$_}--slide-width);
+            grid-auto-flow: column;
+            grid-template-rows: minmax(0, 1fr);
+            height: 100%;
+            min-width: 100%;
+            padding-inline: calc(var(--#{$_}--padding) + var(--#{$_}--bleed, 0px));
+            position: relative;
+            width: 100%;
+
+            > [data-js-slider-slide] {
+                // Custom slides marked for the script snap like slider items.
+                min-width: 0;
+                scroll-snap-align: start;
+            }
+
+            .c-slider__item {
+                inline-size: 100%;
+                min-width: 0;
+                width: 100%;
+                opacity: var(--#{$_}--slide-progress, 1);
+                transition: opacity var(--#{$_}--slide-fade-duration) linear;
+                will-change: opacity;
+            }
+        }
+    }
+
+    @container slider (min-width: 24rem) {
+
+        .c-slider__container .c-slider__inner {
+            --#{$_}--columns: var(--#{$_}--columns-2, 1);
+        }
+    }
+
+    @container slider (min-width: 36rem) {
+
+        .c-slider__container .c-slider__inner {
+            --#{$_}--columns: var(--#{$_}--columns-3, 1);
+        }
+    }
+
+    @container slider (min-width: 48rem) {
+
+        .c-slider__container .c-slider__inner {
+            --#{$_}--columns: var(--#{$_}--columns-4, 1);
+        }
+    }
+
+    &.c-slider--shadow {
+
+        .c-slider__container {
+            filter: tokens.getCalculatedValue($_, "shadow", 1);
+        }
+    }
+
+    .c-slider__arrows {
+        width: 100%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+
+        .c-slider__arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 1;
+
+            &.c-slider__arrow--prev {
+                left: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--control-offset-multiplier));
+                transform: translateY(-50%);
+            }
+
+            &.c-slider__arrow--next {
+                right: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--control-offset-multiplier));
+                transform: translateY(-50%);
+            }
+
+            @container slider (min-width: #{$container-width-md}) {
+
+                &.c-slider__arrow--prev {
+                    left: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--control-inset-multiplier));
+                }
+
+                &.c-slider__arrow--next {
+                    right: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--control-inset-multiplier));
+                }
+            }
+        }
+    }
+
+    &.c-slider--has-header {
+
+        .c-slider__header {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            column-gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--header-column-gap-multiplier));
+            row-gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--header-row-gap-multiplier));
+            margin-bottom: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--header-bottom-gap-multiplier));
+        }
+
+        .c-slider__title {
+            grid-column: 1;
+            grid-row: 1;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .c-slider__preamble {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .c-slider__arrows {
+            align-self: start;
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            position: relative;
+            top: auto;
+            left: auto;
+            width: auto;
+            flex: 0 0 auto;
+            transform: none;
+
+            .c-slider__arrow {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                transform: none;
+
+                &.c-slider__arrow--prev,
+                &.c-slider__arrow--next {
+                    left: auto;
+                    right: auto;
+                    transform: none;
+                }
+            }
+        }
+    }
+
+    @container slider (max-width: #{$container-width-md - 1px}) {
+
+        &.c-slider--compact-navigation:not(.c-slider--has-title) .c-slider__arrows {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none;
+            display: flex;
+            justify-content: flex-end;
+            gap: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--control-gap-multiplier));
+            margin-top: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--header-bottom-gap-multiplier));
+            order: 2;
+
+            .c-slider__arrow {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                transform: none;
+                flex: 0 0 auto;
+
+                &.c-slider__arrow--prev,
+                &.c-slider__arrow--next {
+                    left: auto;
+                    right: auto;
+                    transform: none;
+                }
+            }
+        }
+
+    }
+
+    // Narrow only: a slider in narrow containers, a plain grid from the medium container width.
+    @container slider (min-width: #{$container-width-md}) {
+
+        &.c-slider--narrow-only {
+
+            .c-slider__container {
+                overflow: visible;
+                margin-inline: 0;
+                padding-block: 0;
+                scroll-snap-type: none;
+                mask-image: none;
+
+                .c-slider__inner {
+                    --#{$_}--track-gap: var(--#{$_}--gap);
+                    grid-auto-flow: row;
+                    grid-auto-columns: auto;
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(
+                            min(100%, max(var(--#{$_}--grid-min-column-width), calc((100% - (var(--#{$_}--columns) - 1) * var(--#{$_}--gap)) / var(--#{$_}--columns)))),
+                            1fr
+                        )
+                    );
+                    grid-template-rows: none;
+                    padding-inline: 0;
+
+                    .c-slider__item {
+                        opacity: 1;
+                        transition: none;
+                    }
+                }
+            }
+
+            .c-slider__arrows {
+                display: none;
+            }
+        }
+    }
+
+    @mixin peek-styles {
+
+        .c-slider__inner {
+            --#{$_}--peek-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--peek-width-multiplier));
+            --#{$_}--slide-width: max(0px, calc((100% - var(--#{$_}--columns) * var(--#{$_}--track-gap) - var(--#{$_}--peek-width)) / var(--#{$_}--columns)));
+        }
+
+        .c-slider__container .c-slider__inner .c-slider__item {
+            opacity: 1;
+            transition: none;
+        }
+
+        .c-slider__container {
+            --#{$_}--peek-fade-width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--peek-fade-width-multiplier));
+            --#{$_}--peek-fade-left-opacity: 1;
+            --#{$_}--peek-fade-right-opacity: 0;
+            transition: --#{$_}--peek-fade-left-opacity var(--#{$_}--peek-fade-duration) ease,
+                --#{$_}--peek-fade-right-opacity var(--#{$_}--peek-fade-duration) ease;
+            mask-image: linear-gradient(to right,
+            rgb(0 0 0 / var(--#{$_}--peek-fade-left-opacity)) 0,
+            #000 var(--#{$_}--peek-fade-width) calc(100% - var(--#{$_}--peek-fade-width)),
+            rgb(0 0 0 / var(--#{$_}--peek-fade-right-opacity)) 100%);
+        }
+
+        &[data-js-slider-at-end] .c-slider__container,
+        &:has(.c-slider__arrow--next:disabled) .c-slider__container {
+            --#{$_}--peek-fade-left-opacity: 0;
+            --#{$_}--peek-fade-right-opacity: 1;
+        }
+    }
+
+    &.c-slider__peek--always {
+        @include peek-styles;
+    }
+
+    @container slider (max-width: #{$container-width-md - 1px}) {
+
+        &.c-slider__peek:not(.c-slider__peek--always) {
+            @include peek-styles;
+
+            .c-slider__inner {
+                --#{$_}--slide-width: calc(100% - var(--#{$_}--track-gap) - var(--#{$_}--peek-width));
+            }
+        }
+    }
+
+    &__controls {
+        display: inline-flex;
+        position: absolute;
+        top: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-control-inset-multiplier));
+        right: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-control-inset-multiplier));
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    &--hero {
+
+        .c-slider__controls {
+            top: var(--#{$_}--gap);
+        }
+    }
+
+    &__autoslide-toggle {
+        pointer-events: none;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-control-size-multiplier));
+        height: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-control-size-multiplier));
+        color: tokens.getRawValue($_, "color--primary");
+        z-index: 1;
+        margin: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-control-margin-multiplier));
+        opacity: 0;
+        transition: opacity var(--#{$_}--autoplay-control-fade-duration) ease;
+
+        @container slider (min-width: #{$container-width-md}) {
+            margin: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-control-margin-large-multiplier));
+        }
+
+        .c-slider__autoslide-play {
+            display: none;
+            color: tokens.getRawValue($_, "color--primary");
+        }
+
+        .c-slider__autoslide-pause {
+            display: inline-flex;
+            color: tokens.getRawValue($_, "color--primary");
+        }
+
+        &:before {
+            content: "";
+            display: block;
+            background: #{tokens.getRawValue($_, "color--surface")};
+            width: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-icon-background-size-multiplier));
+            height: calc(#{tokens.getCalculatedValue($_, "base")} * var(--#{$_}--autoplay-icon-background-size-multiplier));
+            border-radius: 50%;
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &:focus-within .c-slider__autoslide-toggle {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+        &:hover .c-slider__autoslide-toggle {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+
+    @media (hover: none) {
+
+        .c-slider__autoslide-toggle {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+
+    // Touch devices swipe, so the arrows can be left out there.
+    @media (hover: none) and (pointer: coarse) {
+
+        &.c-slider--hide-navigation-on-touch {
+
+            .c-slider__arrows,
+            &.c-slider--compact-navigation:not(.c-slider--has-title) .c-slider__arrows {
+                display: none;
+            }
+        }
+    }
+
+    /** Modifiers */
+
+    &--is-paused {
+
+        .c-slider__autoslide-play {
+            display: inline-flex;
+        }
+
+        .c-slider__autoslide-pause {
+            display: none;
+        }
+    }
+
+    &.c-slider--16-9,
+    &.c-slider--4-3,
+    &.c-slider--10-3,
+    &.c-slider--36-7 {
+
+        .c-slider__container {
+
+            .c-slider__item__container {
+                max-height: unset;
+            }
+        }
+    }
+
+    /** Aspect ratio */
+    @each $modifier, $ratio in ("16-9": "16/9", "4-3": "4/3", "10-3": "10/3", "36-7": "36/7") {
+        &.c-slider--#{$modifier} .c-slider__item:not(.c-slider__item--post) {
+            aspect-ratio: string.unquote($ratio);
+        }
+    }
+
+    // Posts as slider
+
+    &.c-slider--post {
+
+        .c-slider__item {
+            max-height: unset;
+        }
+
+        .c-slider__item__container {
+            color: var(--#{$_}--color--overlay);
+        }
+
+        .c-slider__shadow {
+
+            .c-slider__container {
+                filter: tokens.getCalculatedValue($_, "shadow", 1);
+            }
+        }
+
+        .c-card {
+            filter: none;
+        }
+
+        .c-slider__arrows .c-slider__arrow--prev {
+            left: tokens.getCalculatedValue($_, "base", -1);
+        }
+
+        .c-slider__arrows .c-slider__arrow--next {
+            right: tokens.getCalculatedValue($_, "base", -1);
+        }
+
+        .c-slider__item {
+
+            .c-slider__item__container {
+                width: 100%;
+                position: static;
+                // height: 100%;
+                grid-template-rows: none;
+                background-color: transparent;
+            }
+        }
+
+        .c-slider__container {
+            padding-top: 0;
+
+            .c-slider__inner {
+                position: static;
+            }
+        }
+    }
+
+    &.c-slider--flat {
+
+        .c-slider__item--post {
+
+            .c-slider__item__container {
+                background-color: unset;
+                color: unset;
+            }
+        }
+    }
+
+    &__steppers {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .c-slider .c-slider__container .c-slider__inner .c-slider__item {
+        opacity: 1;
+        transition: none;
+    }
+
+    .c-slider .c-slider__autoslide-toggle {
+        transition: none;
+    }
+
+    .c-slider.c-slider__peek .c-slider__container {
+        transition: none;
+    }
+}
+
+// Printing
+@media print {
+
+    .c-slider {
+        display: none;
+    }
+}
+
+@include meta.load-css("./slider-item");
+
+@media (prefers-reduced-motion: reduce) {
+
+    .c-slider__container {
+        scroll-behavior: auto;
+    }
+}

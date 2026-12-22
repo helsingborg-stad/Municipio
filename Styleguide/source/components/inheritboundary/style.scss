@@ -1,0 +1,32 @@
+// CSS has no prefix wildcard for custom properties. Keep this list in sync with
+// the public --inherit-* hooks, including those published through Sass mixins.
+
+// The entry emits these root-only resets in the final inherit-boundaries layer.
+// Descendants remain free to publish their own context.
+
+:where([data-inherit-boundary]) {
+    --inherit-active: initial;
+    --inherit-border: initial;
+    --inherit-border-radius: initial;
+    --inherit-button-padding: initial;
+    --inherit-color: initial;
+    --inherit-color-background: initial;
+    --inherit-color-background-active: initial;
+    --inherit-color-background-hover: initial;
+    --inherit-color-border: initial;
+    --inherit-color-contrast: initial;
+    --inherit-color-contrast-muted: initial;
+    --inherit-color-primary: initial;
+    --inherit-filter: initial;
+    --inherit-font-size: initial;
+    --inherit-hover: initial;
+    --inherit-inset-multiplier: initial;
+    --inherit-letter-spacing: initial;
+    --inherit-line-height: initial;
+    --inherit-link-color: initial;
+    --inherit-margin-bottom: initial;
+    --inherit-margin-top: initial;
+    --inherit-outline-width: initial;
+    --inherit-padding: initial;
+    --inherit-shadow: initial;
+}

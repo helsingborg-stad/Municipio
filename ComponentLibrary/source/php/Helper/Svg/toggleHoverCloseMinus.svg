@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="24px" width="24px" viewBox="0 0 960 960" class="toggle-hover-close-minus" aria-hidden="true" focusable="false">
+  <style>
+    .toggle-hover-close-minus path {
+      fill: var(--icon-color, currentColor);
+      transform-box: view-box;
+      transform-origin: 480px 480px;
+      transition: transform 250ms ease;
+    }
+
+    .toggle-hover-close-minus .icon-close-minus-a {
+      transform: rotate(45deg) scaleX(1.2728);
+    }
+
+    .toggle-hover-close-minus .icon-close-minus-b {
+      transform: rotate(-45deg) scaleX(1.2728);
+    }
+
+    button:hover .toggle-hover-close-minus .icon-close-minus-a,
+    button:hover .toggle-hover-close-minus .icon-close-minus-b,
+    button:focus-visible .toggle-hover-close-minus .icon-close-minus-a,
+    button:focus-visible .toggle-hover-close-minus .icon-close-minus-b,
+    [role="button"]:hover .toggle-hover-close-minus .icon-close-minus-a,
+    [role="button"]:hover .toggle-hover-close-minus .icon-close-minus-b,
+    [role="button"]:focus-visible .toggle-hover-close-minus .icon-close-minus-a,
+    [role="button"]:focus-visible .toggle-hover-close-minus .icon-close-minus-b {
+      transform: rotate(0deg) scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toggle-hover-close-minus path {
+        transition: none;
+      }
+    }
+  </style>
+  <path class="icon-close-minus-a" d="M200 520V440H760V520Z"/>
+  <path class="icon-close-minus-b" d="M200 520V440H760V520Z"/>
+</svg>

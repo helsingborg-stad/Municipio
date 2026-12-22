@@ -1,0 +1,61 @@
+@use "../../sass/mixin/tokens";
+
+/* Component name */
+$_: "c-avatar";
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+
+/* Component */
+.#{$_} {
+    border-radius: 50%;
+    background: tokens.getRawValue($_, "color--secondary");
+    line-height: 0;
+    position: relative;
+    contain: layout paint;
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+
+    &--size-sm {
+        width: tokens.getCalculatedValue($_, "base", 5);
+        height: tokens.getCalculatedValue($_, "base", 5);
+    }
+
+    &--size-md {
+        width: tokens.getCalculatedValue($_, "base", 9);
+        height: tokens.getCalculatedValue($_, "base", 9);
+    }
+
+    &--size-lg {
+        width: tokens.getCalculatedValue($_, "base", 14);
+        height: tokens.getCalculatedValue($_, "base", 14);
+    }
+
+    &--size-full {
+        width: 100%;
+        aspect-ratio: 1;
+    }
+
+    &__image,
+    &__initials *,
+    &__icon {
+        color: tokens.getRawValue($_, "color--secondary-contrast");
+        fill: tokens.getRawValue($_, "color--secondary-contrast");
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    &__image img.c-image__image {
+        border-radius: inherit;
+        width: 100%;
+    }
+
+    &__icon {
+        display: grid;
+        place-items: center;
+    }
+
+    &--image {
+        background: none;
+    }
+}

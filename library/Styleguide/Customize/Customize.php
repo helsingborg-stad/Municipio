@@ -4,26 +4,16 @@ declare(strict_types=1);
 
 namespace Municipio\Styleguide\Customize;
 
-use Composer\InstalledVersions;
 use Municipio\HooksRegistrar\Hookable;
 use WpService\WpService;
 use WpUtilService\Features\Enqueue\EnqueueManagerInterface;
 
 class Customize implements Hookable
 {
-    private const STYLEGUIDE_PACKAGE = 'helsingborg-stad/styleguide';
-
-    private ?string $styleguidePath = null;
-
     public function __construct(
         private readonly WpService $wpService,
         private readonly EnqueueManagerInterface $enqueue,
-    ) {
-        $this->styleguidePath =
-            InstalledVersions::getInstallPath(
-                self::STYLEGUIDE_PACKAGE,
-            ) ?? null;
-    }
+    ) {}
 
     /* Registers the necessary hooks for adding customizer properties to components.
      *

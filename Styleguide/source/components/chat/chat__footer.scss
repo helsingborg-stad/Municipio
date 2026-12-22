@@ -1,0 +1,49 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-chat__footer";
+$token: "c-chat";
+
+/*
+ * Floating footer: takes no space in the layout and overlays the bottom of
+ * the message area, just above the input. Height 0 + flex-end makes the
+ * content overflow upwards.
+ *
+ * With the --reserve-space modifier (content added with reserveSpace) the
+ * visible footer gets its natural height and pushes the input down instead.
+ */
+.#{$_} {
+    --#{$_}--color: #{tokens.getRawValue($token, "color--surface-contrast")};
+    --#{$_}--offset: calc(#{tokens.getRawValue($token, "base")} * 1);
+
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 0;
+    padding-inline: var(--#{$token}--section-padding-inline);
+    color: var(--#{$_}--color);
+    opacity: 0;
+    transform: translateY(var(--#{$_}--offset));
+    pointer-events: none;
+    transition: opacity var(--duration-300) var(--ease-out),
+        transform var(--duration-300) var(--ease-out);
+
+    > * {
+        margin-bottom: var(--#{$_}--offset);
+    }
+
+    &.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+
+        // Content added with reserveSpace pushes the input down instead of covering the messages.
+        &.#{$_}--reserve-space {
+            height: auto;
+        }
+
+        > * {
+            pointer-events: auto;
+        }
+    }
+}

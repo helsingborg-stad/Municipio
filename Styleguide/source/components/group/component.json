@@ -1,0 +1,13 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Group",
+	"slug": "group",
+	"tokens": ["base", "border-radius", "corner-shape", "shadow-amount", "shadow-color"],
+	"description": "The Group component provides a reusable pattern for group in the interface.",
+	"tags": ["group", "component"],
+	"similarComponents": ["logotype", "hero", "typography"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "group_work"
+}

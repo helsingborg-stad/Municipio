@@ -1,0 +1,12 @@
+{
+    "default": {
+        "grid": "",
+        "heading": "AppHeader",
+        "text": "The bar at the top of a site shown as an app, with a title."
+    },
+    "with-actions": {
+        "grid": "",
+        "heading": "AppHeader - Back button and actions",
+        "text": "With a back button and actions (share, favorite) in the after slot, as basic buttons that inherit the bar colour, in the primary colour."
+    }
+}

@@ -46,6 +46,19 @@ $userHelper = new User(
 $userHelper::set($userHelper);
 
 /**
+ * Component Library
+ */
+if (function_exists('component_library')) {
+    error_log('[Municipio] Remove the separate Component Library installation before loading the theme.');
+} else {
+    require_once MUNICIPIO_PATH . 'ComponentLibrary/component-library.php';
+    $componentSource = (new \ReflectionClass(\ComponentLibrary\Init::class))->getFileName();
+    if (!str_starts_with((string) $componentSource, realpath(COMPONENTLIBRARY_PATH) . DIRECTORY_SEPARATOR)) {
+        error_log('[Municipio] Component Library classes and views are loaded from different installations.');
+    }
+}
+
+/**
  * Modularity
  */
 require_once MUNICIPIO_PATH . 'Modularity/modularity.php';

@@ -1,0 +1,14 @@
+{
+    "single":{
+        "heading": "A Single Testimonial",
+        "text": "You cna include a name, occupation and a quote"
+    },
+    "multiple":{
+        "heading": "Multiple Testimonials",
+        "text": "You can show up to 8 testimonials in a fully responsive manner"
+    },
+    "carousel":{
+        "heading": "Testimonial Carousel",
+        "text": "Even here you can show up to 8 testimonials with the carousel"
+    }
+}

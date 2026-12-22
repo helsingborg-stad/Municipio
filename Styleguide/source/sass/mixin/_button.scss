@@ -1,0 +1,66 @@
+@use "../setting/var_properties";
+
+// Button Focus, Hover - Color, Background, Borders
+@mixin button-mix($color, $background, $hoverColor) {
+    color: $color;
+    white-space: nowrap;
+
+    &:visited {
+        color: $color;
+
+        &:hover,
+        &:active {
+            color: $color;
+        }
+    }
+
+    &:hover,
+    &:active {
+        color: $color;
+    }
+
+    @if $background {
+        border: 1px solid $background;
+        background-color: $background;
+
+        &:hover {
+            background-color: $hoverColor;
+            border-color: $hoverColor;
+        }
+    }
+}
+
+// Button sizes
+@mixin button-size($padding-vertical, $padding-horizontal, $font-size, $border-radius ) {
+    padding-left: $padding-horizontal;
+    padding-right: $padding-horizontal;
+    font-size: $font-size;
+    border-radius: $border-radius;
+    height: calc(#{$padding-vertical} * 3);
+
+    &:after {
+        border-radius: $border-radius;
+    }
+}
+
+// Reset button styles
+@mixin button-unstyled() {
+    white-space: normal;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    filter: var_properties.$drop-shadow-0;
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+
+    &:hover,
+    &:active {
+        background-color: transparent;
+        box-shadow: none;
+        filter: var_properties.$drop-shadow-0;
+        text-decoration: underline;
+    }
+}

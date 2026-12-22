@@ -1,0 +1,13 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Signature",
+	"slug": "signature",
+	"tokens": ["space", "color--background-contrast-muted", "font-size-100"],
+	"description": "The Signature component provides a reusable pattern for signature in the interface.",
+	"tags": ["signature", "component"],
+	"similarComponents": ["segment", "sidebar", "newsitem"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "draw"
+}

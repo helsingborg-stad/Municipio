@@ -1,0 +1,22 @@
+{
+    "default": {
+        "grid": "",
+        "heading": "Datebadge",
+        "text": "Display a datebadge in it's simpliest form."
+    },
+    "small": {
+        "grid": "",
+        "heading": "Datebadge - Small",
+        "text": "Display a datebadge in it's simpliest form, small variant."
+    },
+    "large": {
+        "grid": "",
+        "heading": "Datebadge - Large",
+        "text": "Display a datebadge in it's simpliest form, large variant."
+    },
+    "translucent": {
+        "grid": "",
+        "heading": "Datebadge - Translucent",
+        "text": "Display a datebadge in it's simpliest form, translucent variant."
+    }
+}

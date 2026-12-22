@@ -1,0 +1,34 @@
+// ***************************************************************
+// *** Colors
+// ***************************************************************
+
+// Monotone Colors
+$color-white: var(--color-white, #ffffff) !default;
+$color-black: var(--color-black, #000000) !default;
+$color-dark: var(--color-dark, #707070) !default;
+$color-darkest: var(--color-darkest, #3d3d3d) !default;
+$color-lighter: var(--color-lighter, #e5e5e5) !default;
+
+// Disabled colors
+$color-disabled-bg: var(--color-disabled-bg, $color-lighter) !default;
+$color-disabled-text: var(--color-disabled-text, $color-dark) !default;
+$color-disabled-border: var(--color-disabled-border, $color-black) !default;
+
+// Primary Colors
+$color-primary: var(--color-primary, #ae0b05) !default;
+$color-secondary-dark: var(--color-secondary-dark, #b23700) !default;
+
+// Alpha
+$color-alpha: var(--color-alpha, rgba(#000000, .55)) !default;
+$color-alpha-contrasting: var(--color-alpha-contrasting, $color-white) !default;
+
+// Deprecated aliases
+$color-gray-light: var(--color-lighter, $color-lighter) !default; // To be deprecated
+
+// Component Colors
+$color-background-card: var(--color-background-card, $color-white) !default;
+$color-default-dimmed: var(--color-default-dimmed, #eee) !default;
+
+// Accessibility
+$color-shadow-sharp: #000000 !default;
+$color-focus-outline: var(--color--focus, var(--color-focus-outline, #4d90fe));

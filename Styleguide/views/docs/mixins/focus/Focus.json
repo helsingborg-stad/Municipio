@@ -1,0 +1,10 @@
+{
+    "description": {
+        "focus": "No parameters",
+        "focus-remove-default": "No parameters"
+    },
+    "attributes": {
+        "focus": "",
+        "focus-remove-default": ""
+    }
+}

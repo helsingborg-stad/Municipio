@@ -1,0 +1,22 @@
+{
+    "size": {
+        "heading": "Size",
+        "grid": "",
+        "text": ""
+    },
+    "style": {
+        "heading": "Style",
+        "grid": "",
+        "text": ""
+    },
+    "title": {
+        "heading": "Title",
+        "grid": "",
+        "text": ""
+    },
+    "title-with-frame": {
+        "heading": "Title with Frame",
+        "grid": "",
+        "text": ""
+    }
+}

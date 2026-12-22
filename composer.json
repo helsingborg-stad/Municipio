@@ -43,15 +43,22 @@
 		"enshrined/svg-sanitize": "dev-master",
 		"helsingborg-stad/acf-select-image-field": "1.6.3",
 		"landrok/language-detector": "dev-master",
-		"league/commonmark": "2.10.13",
+		"league/commonmark": "2.11.1",
 		"league/config": "v1.2.0",
 		"freshleafmedia/autofocus": "^1.0",
 		"astrotomic/php-deepface": "0.6.0",
 		"helsingborg-stad/wputilservice": "0.3.7",
-		"helsingborg-stad/styleguide": "5.2.0",
+		"helsingborg-stad/blade": "^3.5.0",
+		"helsingborg-stad/material-design-icons-json-svg-font-reduced": "^1.0",
+		"erusev/parsedown": "^1.7",
+		"ramsey/uuid": "4.10.0",
 		"firebase/php-jwt": "v7.3.1",
 		"algolia/algoliasearch-client-php": "4.58.0",
 		"helsingborg-stad/psr-logger": "^0.2.9"
+	},
+	"conflict": {
+		"helsingborg-stad/component-library": "*",
+		"helsingborg-stad/styleguide": "*"
 	},
 	"scripts": {
 		"test": "php -d memory_limit=512M vendor/bin/phpunit --no-coverage",
@@ -65,7 +72,7 @@
 		"clear:blade-cache": "@php utils/clear-blade-cache.php",
 		"post-update-cmd": [],
 		"pre-autoload-dump": "HelsingborgStad\\MaterialSymbols\\Script\\Composer\\Prune::run",
-		"make-pot": "wp i18n make-pot . languages/municipio.pot --domain=municipio --allow-root --include=library,assets/dist/blocks,Modularity/source/php,views/v3/partials/schema/sponsor",
+		"make-pot": "wp i18n make-pot . languages/municipio.pot --domain=municipio --allow-root --include=library,assets/dist/blocks,Modularity/source/php,ComponentLibrary/source/php,views/v3/partials/schema/sponsor",
 		"update-po": "wp i18n update-po languages/municipio.pot languages/sv_SE.po --allow-root",
 		"make-mo": "wp i18n make-mo languages/sv_SE.po languages/sv_SE.mo --allow-root",
 		"pin-all-latest": [
@@ -91,7 +98,7 @@
 				"type:acf-plugin"
 			]
 		},
-		"helsingborg-stad/material-design-icons-json-svg-font": {
+		"helsingborg-stad/material-design-icons-json-svg-font-reduced": {
 			"variants": ["outlined", "rounded", "sharp"],
 			"weights": [200, 400, 600],
 			"formats": ["svg", "woff2"],
@@ -111,7 +118,10 @@
 		"psr-4": {
 			"Municipio\\": "library/",
 			"Modularity\\": "Modularity/source/php/",
-			"Municipio\\Test\\": "Test/"
+			"Municipio\\Test\\": "Test/",
+			"ComponentLibrary\\": "ComponentLibrary/source/php/",
+			"MunicipioStyleGuide\\": "Styleguide/source/php/",
+			"MunicipioStyleGuide\\Validators\\": "Styleguide/source/validators/"
 		}
 	},
 	"autoload-dev": {

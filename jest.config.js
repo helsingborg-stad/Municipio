@@ -27,6 +27,7 @@ module.exports = {
 		"/node_modules/",
 		"/assets/dist/",
 		"/vendor/",
+		"<rootDir>/Styleguide/",
 		// Run with node --test by `npm run test:blocks`.
 		"/build/",
 		// Validates built CSS, so it runs after a build via `npm run test:css-validator`.

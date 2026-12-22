@@ -1,0 +1,102 @@
+@use "../../sass/mixin/tokens";
+@use "../../sass/mixin/compressed-typography";
+@use "../../sass/mixin/focus";
+
+/* Component name */
+$_: "c-accordion__item";
+$token: "c-accordion";
+
+details.#{$_} {
+    --#{$_}--heading-columns: repeat(var(--#{$_}--heading-count, auto-fill), 1fr);
+    position: relative;
+    display: grid;
+    padding: var(--#{$token}--inset-padding-y, var(--#{$token}--padding-y)) var(--#{$token}--inset-padding-x, var(--#{$token}--padding-x));
+    contain: paint;
+
+    summary {
+        position: relative;
+        padding: var(--#{$token}--inset-padding-y, var(--#{$token}--padding-y)) var(--#{$token}--inset-padding-x, var(--#{$token}--padding-x));
+        padding-right: calc(var(--#{$token}--inset-padding-x, var(--#{$token}--padding-x)) + tokens.getRawValue($token, "base") * 4);
+        margin: calc(var(--#{$token}--inset-padding-y, var(--#{$token}--padding-y)) * -1) calc(var(--#{$token}--inset-padding-x, var(--#{$token}--padding-x)) * -1);
+        list-style: none;
+        cursor: pointer;
+        display: grid;
+        gap: calc(tokens.getRawValue($token, "base") * 2);
+        grid-template-columns: var(--#{$_}--heading-columns);
+
+        .c-accordion__item__heading-item {
+            --inherit-font-size: #{tokens.getRawValue($_, "font-size-200")};
+            --inherit-margin-bottom: 0;
+            --inherit-margin-top: 0;
+        }
+    }
+
+    .#{$_}__icon {
+        position: absolute;
+        z-index: 2;
+        right: calc(var(--#{$token}--inset-padding-x, var(--#{$token}--padding-x)));
+        top: 50%;
+        transform: translateY(-50%);
+        transition: transform var(--duration-180) var(--ease-out);
+    }
+
+    .#{$_}__content {
+        @include compressed-typography.apply();
+
+        opacity: 0;
+        margin-top: calc(var(--#{$token}--inset-padding-y, var(--#{$token}--padding-y)) * 2);
+        transition: opacity var(--duration-160) ease;
+    }
+
+    &::details-content {
+        transition: height var(--duration-180) var(--ease-out), content-visibility var(--duration-180) ease allow-discrete;
+        height: 0;
+        overflow: clip;
+    }
+
+    /* States */
+    &[open] .#{$_}__icon {
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    &[open]::details-content {
+        height: auto;
+    }
+
+    &[open] .#{$_}__content {
+        opacity: 1;
+    }
+
+    &:first-of-type summary {
+        border-top-left-radius: #{tokens.getCalculatedValue($token, "border-radius", 1)};
+        border-top-right-radius: #{tokens.getCalculatedValue($token, "border-radius", 1)};
+        corner-shape: #{tokens.getRawValue($token, "corner-shape")};
+    }
+
+    &:last-of-type summary {
+        border-bottom-right-radius: #{tokens.getCalculatedValue($token, "border-radius", 1)};
+        border-bottom-left-radius: #{tokens.getCalculatedValue($token, "border-radius", 1)};
+        corner-shape: #{tokens.getRawValue($token, "corner-shape")};
+    }
+
+    &[open] summary {
+        background-color: #{tokens.getRawValue($token, "color--surface-alt")};
+        box-shadow: inset 0 0 0 2px #{tokens.getRawValue($token, "color--surface-border")};
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+        &:hover summary {
+            background-color: #{tokens.getRawValue($token, "color--surface-alt")};
+            box-shadow: inset 0 0 0 2px #{tokens.getRawValue($token, "color--surface-border")};
+        }
+    }
+
+    summary:focus-visible {
+        background-color: #{tokens.getRawValue($token, "color--surface-alt")};
+        @include focus.focus-remove-default();
+        @include focus.focus();
+        outline-offset: -2px;
+        z-index: 1;
+    }
+}

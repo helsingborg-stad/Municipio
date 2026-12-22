@@ -1,0 +1,18 @@
+@use "../mixin/tokens";
+
+/* Object name */
+$_: "o-body";
+
+/* Design tokens */
+@include tokens.create($_, ("color--background", "color--background-contrast"));
+
+/* Object */
+.#{$_},
+body {
+    background-color: tokens.getRawValue($_, "color--background");
+    color: tokens.getRawValue($_, "color--background-contrast");
+    font-size: var(--base-font-size);
+    font-family: var(--font-family-base);
+    line-height: var(--line-height-base);
+    font-weight: var(--font-weight-normal);
+}

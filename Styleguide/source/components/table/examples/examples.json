@@ -1,0 +1,26 @@
+{
+	"basic": {
+		"heading": "A basic table",
+		"text": "Table in it's simplest form."
+	},
+	"multidimensional": {
+		"heading": "Multidimensional",
+		"text": "A table with two dimensions, locked first column when scrolling and an indicator showing the user where they are horizontally. This also makes the first column is also collapsible."
+	},
+	"filterable": {
+		"heading": "A filterable table",
+		"text": "Renders a searchbar above the table for realtime filtering."
+	},
+	"sortable": {
+		"heading": "Sortable columns",
+		"text": "Makes it possible to  sort each column by clicking the headers."
+	},
+	"sum": {
+		"heading": "Sum row",
+		"text": "Renders a row at the bottom of the table showing the sum of each cell in corresponding column."
+	},
+	"fullscreen": {
+		"heading": "Fullscreen",
+		"text": "Renders an icon in the top right corner, that when clicked opens up the table in fullscreen."
+	}
+}

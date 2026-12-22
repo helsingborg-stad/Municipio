@@ -1,0 +1,6 @@
+@use "sass:meta";
+@use "../../sass/layers";
+
+@layer inherit-boundaries {
+    @include meta.load-css("style");
+}

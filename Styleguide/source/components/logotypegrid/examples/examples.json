@@ -1,0 +1,14 @@
+{
+    "logotypegrid": {
+        "heading": "Logotypegrid",
+        "text": ""
+    },
+    "slider": {
+        "heading": "Sliding logotypes",
+        "text": "A manually scrollable logotype grid with a peek at the next logo at every width."
+    },
+    "autoplay": {
+        "heading": "Sliding logotypes with autoplay",
+        "text": "A logotype slider that advances automatically and can be paused."
+    }
+}

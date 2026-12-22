@@ -1,0 +1,137 @@
+@use "../../sass/mixin/tokens";
+
+/* Component name */
+$_: "c-box";
+
+/* Design tokens */
+@include tokens.create($_, getComponentTokens($_));
+
+/* Component */
+.#{$_} {
+    --#{$_}--shadow: #{tokens.getCalculatedValue($_, "shadow", 1)};
+    --#{$_}--shadow-hover: #{tokens.getCalculatedValue($_, "shadow", 1.5)};
+    contain: layout;
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+    filter: var(--#{$_}--shadow);
+    background-color: tokens.getRawValue($_, "color--primary");
+    color: tokens.getRawValue($_, "color--primary-contrast");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: inline-size;
+    container-name: box;
+    transition: background-color var(--duration-180) ease, color var(--duration-180) ease, filter var(--duration-180) ease, transform var(--duration-180) var(--ease-out);
+
+    .#{$_}__heading {
+        --inherit-font-size: #{tokens.getRawValue($_, "font-size-400")};
+        min-width: 0;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+    }
+
+    .#{$_}__body {
+        padding: tokens.getCalculatedValue($_, "space", 3);
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: tokens.getCalculatedValue($_, "space", 2);
+        text-align: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .#{$_}__image {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: tokens.getCalculatedValue($_, "space", 20);
+    }
+
+    @container box (max-width: 650px) {
+        .#{$_}__image {
+            max-width: tokens.getCalculatedValue($_, "space", 15);
+        }
+    }
+
+    @container box (max-width: 450px) {
+        .#{$_}__image {
+            max-width: tokens.getCalculatedValue($_, "space", 10);
+        }
+    }
+
+    @container box (max-width: 225px) {
+        .#{$_}__content,
+        .#{$_}__date,
+        .#{$_}__meta {
+            display: none;
+        }
+
+        .#{$_}__icon+.#{$_}__heading {
+            display: none;
+        }
+    }
+
+    .#{$_}__icon.c-icon {
+        font-size: tokens.getCalculatedValue($_, "space", 10);
+        line-height: 60px;
+    }
+
+    .#{$_}__image.c-image--type-svg {
+        width: clamp(tokens.getCalculatedValue($_, "space", 6), 30%, tokens.getCalculatedValue($_, "space", 20));
+    }
+
+    .#{$_}__heading,
+    .#{$_}__meta,
+    .#{$_}__date,
+    .#{$_}__content {
+        margin: 0;
+    }
+
+    .#{$_}__content {
+        text-align: left;
+    }
+
+    &--ratio-1-1 {
+        aspect-ratio: 1/1;
+    }
+
+    &--ratio-4-3 {
+        aspect-ratio: 4/3;
+    }
+
+    &--ratio-12-16 {
+        aspect-ratio: 12/16;
+    }
+}
+
+a.#{$_} {
+    text-decoration: none;
+    color: tokens.getRawValue($_, "color--primary-contrast");
+    transition: filter var(--duration-180) ease, transform var(--duration-180) var(--ease-out);
+
+    .#{$_}__image {
+        position: relative;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+        &:hover {
+            transform: translateY(tokens.getCalculatedValue($_, "space", -0.25));
+            filter: brightness(0.9) var(--#{$_}--shadow-hover);
+
+            .#{$_}__heading {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &:active { transform: scale(0.98); }
+}
+
+.o-grid--no-gutter>[class*="o-grid-"] .#{$_},
+.o-grid--no-gutter>[class*="o-grid-"] .#{$_} [class*="#{$_}"],
+.o-grid--no-gutter>[class*="o-grid-"] .#{$_} [class*="#{$_}"]:after {
+    border-radius: unset;
+    filter: none;
+}

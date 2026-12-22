@@ -1,0 +1,72 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"state": "stable",
+	"name": "Text",
+	"slug": "text",
+
+	"description": "A collection of utility classes for controlling text decoration, appearance, flow, sizing, and transformation.",
+	"entries": {
+		"text-decoration": {
+			"title": "Text Decoration",
+			"description": {
+				"default": "Removes text decoration and prevents it from appearing on hover and focus. Use u-inherit-color to inherit text color from the parent."
+			},
+			"modifiers": {
+				"default": "u-no-decoration, u-inherit-color"
+			},
+			"format": ".u-no-decoration"
+		},
+		"text-appearance": {
+			"title": "Text Appearance",
+			"description": {
+				"style": "Applies font weight or style to text."
+			},
+			"modifiers": {
+				"style": "bold, strong, italic"
+			},
+			"format": ".u-{style}"
+		},
+		"text-flow": {
+			"title": "Text Flow",
+			"description": {
+				"flow": "Controls how text wraps or overflows its container. u-nowrap prevents wrapping, u-truncate clips text with an ellipsis."
+			},
+			"modifiers": {
+				"flow": "nowrap, truncate"
+			},
+			"format": ".u-{flow}"
+		},
+		"text-size": {
+			"title": "Text Size",
+			"description": {
+				"size": "Sets relative text size as a percentage of the base font size."
+			},
+			"modifiers": {
+				"size": "small, normal, large, xlarge"
+			},
+			"format": ".u-text-{size}"
+		},
+		"text-transform": {
+			"title": "Text Transform",
+			"description": {
+				"transform": "Transforms the case of text."
+			},
+			"modifiers": {
+				"transform": "uppercase, lowercase, capitalize"
+			},
+			"format": ".u-text-{transform}"
+		},
+		"font-size": {
+			"title": "Font Size",
+			"description": {
+				"name": "Sets the font size using a named design token."
+			},
+			"modifiers": {
+				"name": "base, lead, caption, marketing, headline, title, subtitle, subtitle-small, meta, brand"
+			},
+			"format": ".u-font-size--{name}"
+		}
+	},
+	"icon": "text_fields"
+}

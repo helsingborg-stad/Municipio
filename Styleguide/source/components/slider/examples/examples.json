@@ -1,0 +1,47 @@
+{
+    "slider_item": {
+        "grid": "",
+        "heading": "Using the slider item component",
+        "text": ""
+    },
+    "single_slide": {
+        "grid": "",
+        "heading": "Single slide",
+        "text": ""
+    },
+    "repeat_slide": {
+        "grid": "",
+        "heading": "Native scroll slider",
+        "text": "Uses native scrolling and scroll snapping. The slider stops at the first and last slide rather than cloning slides for an infinite loop."
+    },
+    "autoplay": {
+        "grid": "",
+        "heading": "Autoplay slider",
+        "text": "Advances every five seconds. Use the Pause button to stop movement; it becomes Play when paused."
+    },
+    "button_styling": {
+        "grid": "",
+        "heading": "Button styling",
+        "text": ""
+    },
+    "slider_with_cards": {
+        "grid": "",
+        "heading": "Responsive columns",
+        "text": "The maximum is four cards per page. CSS container queries set one, two, three or four columns based on the slider's own width, so a slider in a narrow column adapts independently of the viewport. This example uses slideByPage, so each control moves every visible card at once."
+    },
+    "compact_navigation": {
+        "grid": "",
+        "heading": "Compact navigation with a next-slide peek",
+        "text": "This example is deliberately constrained to a 32 rem container, so the next-card peek is visible here too. Below a 640 px slider container, the arrows move below the content for 44 px touch targets. When a title is supplied, the arrows instead share its row."
+    },
+    "narrow_only": {
+        "grid": "",
+        "heading": "Narrow only",
+        "text": "Set narrowOnly to use the slider only in narrow containers. Below a 640 px slider container it scrolls sideways like any slider. From 640 px it becomes a plain grid with the same responsive columns, but never narrower than --c-slider--grid-min-column-width, the arrows are hidden and the track is no longer announced or focusable as a carousel. Set --c-slider--bleed to let the scrolling track run into the surrounding gutter while slides still snap in line with the content, and --c-slider--scroll-gap to use another gap while the slider scrolls. hideNavigationOnTouch leaves out the arrows on touch devices, where users swipe."
+    },
+    "slider_with_segment": {
+        "grid": "",
+        "heading": "Slider with Segment",
+        "text": ""
+    }
+}

@@ -1,0 +1,301 @@
+{
+	"title": "JSON schema for Helsingborg Styleguide Components",
+	"type": "object",
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"apiVersion": {
+			"description": "The version of the component API this component uses.",
+			"type": "integer",
+			"const": 1
+		},
+		"state": {
+			"description": "The development state of the component.",
+			"type": "string",
+			"enum": ["alpha", "beta", "stable", "deprecated"]
+		},
+		"name": {
+			"description": "This is the display title for your component.",
+			"type": "string"
+		},
+		"slug": {
+			"description": "The name of the component. The name may only contain lowercase letters, numbers, and dashes, and must begin with a letter. The name must be unique across all registered components.",
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9-]*$"
+		},
+		"description": {
+			"description": "This is a short description for your component.",
+			"type": "string"
+		},
+		"tags": {
+			"description": "This is an array of tags that can be used to categorize the component.",
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-z0-9-]+$"
+			}
+		},
+		"similarComponents": {
+			"description": "An array of component slugs that are similar to this component.",
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9-]*$"
+			}
+		},
+		"standalone": {
+			"description": "Indicates if the component can be used without any other component as a parent.",
+			"type": "boolean"
+		},
+		"icon": {
+			"description": "Optional icon identifier for this component.",
+			"type": "string"
+		},
+		"tokens": {
+			"description": "This is an array of tokens that the component uses. Token names correspond to CSS custom property names from design-tokens.json with the leading '--' stripped.",
+			"type": "array",
+			"items": {
+				"$ref": "./design-tokens-schema.json#/$defs/validToken"
+			}
+		},
+		"componentSettings": {
+			"description": "Optional component-local design builder controls. Settings can either declare a custom local variable or reference a token from the same file's tokens array. Variables are declared without the component prefix and will be localized automatically, for example '--font-size-multiplier' becomes '--c-brand--font-size-multiplier'.",
+			"type": "array",
+			"items": {
+				"$ref": "#/$defs/componentSettingCategory"
+			}
+		},
+		"requires": {
+			"description": "An array of component slugs that this component depends on.",
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9-]*$"
+			}
+		},
+		"requiredBy": {
+			"description": "An array of component slugs that depend on this component.",
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9-]*$"
+			}
+		}
+	},
+	"required": ["apiVersion", "name", "slug"],
+	"additionalProperties": false,
+	"$defs": {
+		"componentSettingCategory": {
+			"type": "object",
+			"properties": {
+				"id": {
+					"type": "string",
+					"pattern": "^[a-z][a-z0-9-]*$"
+				},
+				"label": {
+					"type": "string"
+				},
+				"description": {
+					"type": "string"
+				},
+				"present": {
+					"type": "string",
+					"enum": ["swatch"]
+				},
+				"settings": {
+					"type": "array",
+					"items": {
+						"oneOf": [
+							{
+								"$ref": "#/$defs/componentVariableSetting"
+							},
+							{
+								"$ref": "#/$defs/componentTokenReferenceSetting"
+							}
+						]
+					}
+				}
+			},
+			"required": ["id", "label", "settings"],
+			"additionalProperties": false
+		},
+		"componentVariableSetting": {
+			"type": "object",
+			"properties": {
+				"variable": {
+					"description": "CSS custom property name. Must start with '--' followed by a lowercase letter.",
+					"type": "string",
+					"pattern": "^--[a-z][a-z0-9-]*$"
+				},
+				"outputs": {
+					"description": "Additional CSS custom property names updated by the same control.",
+					"type": "array",
+					"items": {
+						"type": "string",
+						"pattern": "^--[a-z][a-z0-9-]*$"
+					}
+				},
+				"label": {
+					"type": "string"
+				},
+				"description": {
+					"type": "string"
+				},
+				"type": {
+					"type": "string",
+					"enum": ["range", "minmaxrange", "select", "font", "color"]
+				},
+				"pairWith": {
+					"description": "For minmaxrange settings, references the related minimum variable setting.",
+					"type": "string",
+					"pattern": "^--[a-z][a-z0-9-]*$"
+				},
+				"default": {},
+				"unit": {
+					"type": "string"
+				},
+				"locked": {
+					"type": "boolean"
+				},
+				"themeable": {
+					"description": "Makes this component setting available in Dark and High Contrast theme variants.",
+					"type": "boolean"
+				},
+				"min": {
+					"type": "number"
+				},
+				"max": {
+					"type": "number"
+				},
+				"step": {
+					"type": "number"
+				},
+				"rangeConstraint": {
+					"description": "Links range controls into a shared constrained group (for example min/max pairs).",
+					"type": "object",
+					"properties": {
+						"group": {
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9-]*$"
+						},
+						"role": {
+							"type": "string",
+							"enum": ["min", "max"]
+						}
+					},
+					"required": ["group", "role"],
+					"additionalProperties": false
+				},
+				"options": {
+					"type": "array",
+					"items": {
+						"$ref": "./design-tokens-schema.json#/$defs/option"
+					}
+				},
+				"optionsFromObject": {
+					"description": "Reference select options from an object definition in source/objects/<object>/object.json.",
+					"type": "object",
+					"properties": {
+						"object": {
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9-]*$"
+						},
+						"setting": {
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9-]*$"
+						}
+					},
+					"required": ["object", "setting"],
+					"additionalProperties": false
+				},
+				"visibleWhen": {
+					"$ref": "#/$defs/componentSettingVisibilityCondition"
+				}
+			},
+			"required": ["variable", "label", "type", "default"],
+			"additionalProperties": false
+		},
+		"componentTokenReferenceSetting": {
+			"type": "object",
+			"properties": {
+				"token": {
+					"description": "Design token name. Must be a valid token and must also be declared in this component's top-level tokens array.",
+					"$ref": "./design-tokens-schema.json#/$defs/validToken"
+				},
+				"label": {
+					"type": "string"
+				},
+				"description": {
+					"type": "string"
+				},
+				"includeStateColors": {
+					"type": "boolean"
+				},
+				"visibleWhen": {
+					"$ref": "#/$defs/componentSettingVisibilityCondition"
+				}
+			},
+			"required": ["token", "label"],
+			"additionalProperties": false
+		},
+		"componentSettingVisibilityCondition": {
+			"type": "object",
+			"properties": {
+				"settingEquals": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"variable": {
+								"type": "string",
+								"pattern": "^--[a-z][a-z0-9-]*$"
+							},
+							"value": {
+								"type": "string"
+							}
+						},
+						"required": ["variable", "value"],
+						"additionalProperties": false
+					}
+				},
+				"settingNotEquals": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"variable": {
+								"type": "string",
+								"pattern": "^--[a-z][a-z0-9-]*$"
+							},
+							"value": {
+								"type": "string"
+							}
+						},
+						"required": ["variable", "value"],
+						"additionalProperties": false
+					}
+				},
+				"hasClass": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"hasAnyClass": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"doesNotHaveClass": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			},
+			"additionalProperties": false
+		}
+	}
+}

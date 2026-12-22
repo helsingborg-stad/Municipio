@@ -1,0 +1,10 @@
+{
+  "basic": {
+    "heading": "Basic icon section",
+    "text": "A simple icon section with three items and supporting content."
+  },
+  "withGap": {
+    "heading": "Icon section with spacing",
+    "text": "Use the gap setting to control spacing between icon section items."
+  }
+}

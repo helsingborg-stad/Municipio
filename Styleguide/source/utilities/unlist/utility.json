@@ -1,0 +1,20 @@
+{
+    "$schema": "../../utility-schema.json",
+    "apiVersion": 1,
+    "name": "Unlist",
+    "slug": "unlist",
+    "entries": {
+        "unlist": {
+            "format": ".u-unlist",
+            "description": {
+                "default": "Removes list styling"
+            },
+            "modifiers": {
+                "default": ""
+            },
+            "responsive": false,
+            "examples": ["unlist"]
+        }
+    },
+    "icon": "format_list_bulleted"
+}

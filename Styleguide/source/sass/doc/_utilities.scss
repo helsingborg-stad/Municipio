@@ -1,0 +1,32 @@
+@use "../setting/var_colors" as colors;
+
+.d-shadows {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: 100px;
+    grid-column-gap: 20px;
+
+    div {
+        text-align: center;
+        line-height: 60px;
+    }
+}
+
+.d-border {
+    display: grid;
+    grid-template-columns: 100px 100px 100px;
+    grid-template-rows: 100px;
+    grid-column-gap: 20px;
+
+    &--sides {
+        grid-template-columns: 100px 100px 100px 100px;
+    }
+
+    &--colors {
+        grid-template-columns: 100px 100px 100px 100px 100px 100px;
+    }
+
+    div {
+        background-color: colors.$color-gray-light;
+    }
+}

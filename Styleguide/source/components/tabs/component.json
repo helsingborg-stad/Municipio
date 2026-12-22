@@ -1,0 +1,25 @@
+{
+  "$schema": "../../component-schema.json",
+  "apiVersion": 1,
+  "name": "Tabs",
+  "slug": "tabs",
+  "tokens": [
+    "base",
+    "border-width",
+    "color--primary",
+    "color--surface-border"
+  ],
+  "description": "The Tabs component provides a reusable pattern for tabs in the interface.",
+  "tags": [
+    "tabs",
+    "component"
+  ],
+  "similarComponents": [
+    "tags",
+    "table",
+    "toast"
+  ],
+  "requires": [],
+  "requiredBy": [],
+  "icon": "tab"
+}

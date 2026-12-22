@@ -1,0 +1,42 @@
+{
+    "base": {
+        "grid": "",
+        "heading": "Signature Component",
+        "text": "The signature component allows you to display credits and dates"
+    },
+    "small": {
+        "grid": "",
+        "heading": "Signature Component - Small Avatar",
+        "text" : "Give credit to someone that barely deserves it."
+    },
+    "link": {
+        "grid": "",
+        "heading": "Linked Signature Component",
+        "text" : "Give credit, with a link."
+    },
+    "date": {
+        "grid": "",
+        "heading": "Signature Component - With dates",
+        "text" : "Give credit, with dates."
+    },
+    "dateonly": {
+        "grid": "",
+        "heading": "Signature Component - Without a name",
+        "text" : "Do not give credit, just some dates."
+    },
+    "with-avatar": {
+        "grid": "",
+        "heading": "Signature Component - With Avatar",
+        "text" : "Displays the author with a real avatar image instead of the generated placeholder."
+    },
+    "no-avatar": {
+        "grid": "",
+        "heading": "Signature Component - No Avatar",
+        "text" : "Renders the author name and role without any avatar by disabling the placeholder."
+    },
+    "published-only": {
+        "grid": "",
+        "heading": "Signature Component - Published Date Only",
+        "text" : "Shows a single published date alongside the author, without an updated date."
+    }
+}

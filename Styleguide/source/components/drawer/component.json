@@ -1,0 +1,101 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Drawer",
+	"slug": "drawer",
+	"tokens": ["space", "base", "color--primary", "color--primary-contrast", "color--secondary", "color--secondary-contrast", "color--surface", "shadow-color", "shadow-amount", "color--surface-contrast", "color--surface-border", "color--alpha"],
+	"componentSettings": [
+		{
+			"id": "colors",
+			"label": "Colors",
+			"description": "Component-local color choices for drawer panels and navigation areas.",
+			"settings": [
+				{
+					"label": "Main Panel Color",
+					"description": "Controls the default drawer background, text contrast, field colors, and surface borders.",
+					"token": "color--surface",
+					"includeStateColors": false,
+					"visibleWhen": {
+						"doesNotHaveClass": ["c-drawer--duotone"]
+					}
+				},
+				{
+					"label": "Main Panel Color",
+					"description": "Controls the main drawer background when the drawer is duotone.",
+					"token": "color--primary",
+					"includeStateColors": false,
+					"visibleWhen": {
+						"hasClass": ["c-drawer--duotone"]
+					}
+				},
+				{
+					"label": "Secondary Navigation Color",
+					"description": "Controls the secondary navigation area when the drawer is duotone.",
+					"token": "color--secondary",
+					"includeStateColors": false,
+					"visibleWhen": {
+						"hasClass": ["c-drawer--duotone"]
+					}
+				},
+				{
+					"label": "Overlay Color",
+					"description": "Controls the dimmed backdrop shown behind an open drawer, including its opacity.",
+					"token": "color--alpha",
+					"includeStateColors": false
+				}
+			]
+		},
+		{
+			"id": "layout",
+			"label": "Layout",
+			"description": "Component-local sizing and spacing for the drawer panel and its navigation items.",
+			"settings": [
+				{
+					"variable": "--padding-multiplier",
+					"label": "Padding Multiplier",
+					"description": "Scales drawer padding locally while keeping vertical nav padding slightly tighter on the y-axis.",
+					"type": "range",
+					"default": "2",
+					"min": 0.5,
+					"max": 3,
+					"step": 0.125,
+					"unit": ""
+				},
+				{
+					"variable": "--width-multiplier",
+					"label": "Width Multiplier",
+					"description": "Multiplies the default drawer width without changing the global base unit.",
+					"type": "range",
+					"default": "1",
+					"min": 0.75,
+					"max": 1.5,
+					"step": 0.125,
+					"unit": ""
+				}
+			]
+		},
+		{
+			"id": "elevation",
+			"label": "Elevation",
+			"description": "Component-local shadow controls for the open drawer state.",
+			"settings": [
+				{
+					"label": "Shadow Color",
+					"description": "Controls the color used by the drawer shadow.",
+					"token": "shadow-color"
+				},
+				{
+					"label": "Shadow Intensity",
+					"description": "Controls how strong the drawer shadow appears when open.",
+					"token": "shadow-amount"
+				}
+			]
+		}
+	],
+	"description": "A drawer includes its own popover. Connect an external trigger to its generated ID using popovertarget.",
+	"tags": ["drawer", "component"],
+	"similarComponents": ["paper", "header", "loader"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "menu_open"
+}

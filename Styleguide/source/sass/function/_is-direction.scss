@@ -1,0 +1,25 @@
+@use "sass:list";
+@use "sass:math";
+@use "sass:meta";
+@function is-direction($value) {
+    $is-keyword: list.index(
+        (
+            to top,
+            to top right,
+            to right top,
+            to right,
+            to bottom right,
+            to right bottom,
+            to bottom,
+            to bottom left,
+            to left bottom,
+            to left,
+            to left top,
+            to top left
+        ),
+        $value
+    );
+    $is-angle: meta.type-of($value) == "number" and list.index("deg" "grad" "turn" "rad", math.unit($value));
+
+    @return $is-keyword or $is-angle;
+}

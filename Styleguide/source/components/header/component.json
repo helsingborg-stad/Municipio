@@ -1,0 +1,187 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Header",
+	"slug": "header",
+	"tokens": ["space", "outer-space", "color--surface", "color--surface-contrast", "color--primary", "color--primary-contrast", "color--primary-border", "color--secondary", "color--secondary-contrast", "color--secondary-border", "base"],
+	"componentSettings": [
+		{
+			"id": "colors",
+			"label": "Colors",
+			"description": "Header color scheme.",
+			"settings": [
+				{
+					"label": "Color Scheme",
+					"description": "Controls the header background, text contrast, and border color.",
+					"token": "color--surface",
+					"includeStateColors": false
+				}
+			]
+		},
+		{
+			"id": "branding",
+			"label": "Branding",
+			"description": "Component-local branding adjustments.",
+			"settings": [
+				{
+					"variable": "--logotype-height-min-multiplier",
+					"outputs": ["--brand-height-min-multiplier"],
+					"label": "Min Height",
+					"description": "Minimum height multiplier (times base 8px) used for both logotype and brand.",
+					"type": "range",
+					"default": "5",
+					"min": 4,
+					"max": 12,
+					"step": 0.5,
+					"unit": "",
+					"visibleWhen": {
+						"settingEquals": [
+							{
+								"variable": "--logotype-auto-scale",
+								"value": "1"
+							}
+						]
+					}
+				},
+				{
+					"variable": "--logotype-height-max-multiplier",
+					"outputs": ["--brand-height-max-multiplier"],
+					"label": "Max Height",
+					"description": "Maximum height multiplier (times base 8px) used for both logotype and brand.",
+					"type": "minmaxrange",
+					"pairWith": "--logotype-height-min-multiplier",
+					"default": "12",
+					"min": 5,
+					"max": 16,
+					"step": 0.5,
+					"unit": "",
+					"visibleWhen": {
+						"settingEquals": [
+							{
+								"variable": "--logotype-auto-scale",
+								"value": "1"
+							}
+						]
+					}
+				},
+				{
+					"variable": "--logotype-auto-scale-curve-factor",
+					"outputs": ["--brand-auto-scale-curve-factor"],
+					"label": "Auto Scale Curve",
+					"description": "Selects how quickly the logotype and brand scale with viewport width when auto scale is enabled.",
+					"type": "select",
+					"default": "1",
+					"options": [
+						{
+							"value": "0.85",
+							"label": "Gentle"
+						},
+						{
+							"value": "1",
+							"label": "Balanced"
+						},
+						{
+							"value": "1.2",
+							"label": "Strong"
+						}
+					],
+					"visibleWhen": {
+						"settingEquals": [
+							{
+								"variable": "--logotype-auto-scale",
+								"value": "1"
+							}
+						]
+					}
+				},
+				{
+					"variable": "--logotype-auto-scale",
+					"outputs": ["--brand-auto-scale"],
+					"label": "Logotype Auto Scale",
+					"description": "Enables fluid scaling of the logotype or brand component based on available space or screen size. Uses a min/max/scale clamp calculation for smooth mobile adaptation.",
+					"type": "select",
+					"default": "1",
+					"options": [
+						{
+							"value": "0",
+							"label": "Off"
+						},
+						{
+							"value": "1",
+							"label": "On"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "layout",
+			"label": "Layout",
+			"description": "Controls header spacing and margin presence.",
+			"settings": [
+				{
+					"variable": "--container-max-width",
+					"label": "Container Width",
+					"description": "Controls the rendered width of header containers.",
+					"type": "select",
+					"default": "",
+					"optionsFromObject": {
+						"object": "container",
+						"setting": "width"
+					}
+				},
+				{
+					"variable": "--inset-multiplier",
+					"label": "Inset Multiplier",
+					"description": "Scales the inner padding and gap of the header proportionally.",
+					"type": "range",
+					"default": "1",
+					"min": 0,
+					"max": 4,
+					"step": 0.125,
+					"unit": ""
+				},
+				{
+					"variable": "--padding-x-enabled",
+					"label": "Horizontal Margin",
+					"description": "Enables or disables horizontal (left and right) margin on the header.",
+					"type": "select",
+					"default": "1",
+					"options": [
+						{
+							"value": "0",
+							"label": "Disabled"
+						},
+						{
+							"value": "1",
+							"label": "Enabled"
+						}
+					]
+				},
+				{
+					"variable": "--padding-y-enabled",
+					"label": "Vertical Margin",
+					"description": "Enables or disables vertical (top and bottom) margin on the header.",
+					"type": "select",
+					"default": "1",
+					"options": [
+						{
+							"value": "0",
+							"label": "Disabled"
+						},
+						{
+							"value": "1",
+							"label": "Enabled"
+						}
+					]
+				}
+			]
+		}
+	],
+	"description": "The Header component provides a reusable pattern for header in the interface.",
+	"tags": ["header", "component"],
+	"similarComponents": ["loader", "hero", "paper"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "web"
+}

@@ -1,0 +1,38 @@
+{
+    "vertical": {
+        "heading": "Vertical navigation",
+        "text": ""
+    },
+    "vertical-bordered": {
+        "heading": "Vertical navigation (with border)",
+        "text": ""
+    },
+    "vertical-indented": {
+        "heading": "Vertical navigation (with border and indented)",
+        "text": ""
+    },
+    "horizontal": {
+        "heading": "Horizontal navigation",
+        "text": ""
+    },
+    "horizontal-dropdown": {
+        "heading": "Horizontal navigation (with dropdown)",
+        "text": ""
+    },
+    "horizontal-extended-dropdown": {
+        "heading": "Horizontal navigation (extended dropdown)",
+        "text": "Horizontal navigation with the extended mega-menu dropdown enabled via isExtendedDropdown, presenting child items in a full-width panel."
+    },
+    "tiles": {
+        "heading": "Navigation with tile-style items",
+        "text": "Horizontal navigation where each item uses the tiles style, rendering links as card-like tiles with an icon and label."
+    },
+    "button-style": {
+        "heading": "Navigation with button-style items",
+        "text": "Navigation mixing button-style items with default links, demonstrating how individual items can be rendered as filled or outlined buttons."
+    },
+    "with-active-state": {
+        "heading": "Vertical navigation with active and ancestor state",
+        "text": "Vertical navigation with a current-page item (active) and its expanded parent (ancestor), showing how the component highlights the active trail."
+    }
+}

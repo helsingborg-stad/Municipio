@@ -1,0 +1,35 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"name": "Position",
+	"slug": "position",
+	"state": "stable",
+	"entries": {
+		"type": {
+			"format": "u-position--{type}",
+			"summary": ["Position an element absolute to a side of the ancestor stacking context."],
+			"modifiers": {
+				"type": "absolute, fixed, relative, sticky"
+			},
+			"description": {
+				"type": "Sets element's position type to absolute, fixed, relative, or sticky."
+			},
+			"responsive": false
+		},
+		"side": {
+			"format": "u-{side}--{size}",
+			"summary": ["Position an element to a side of the ancestor stacking context."],
+			"modifiers": {
+				"side": "top, right, bottom, left",
+				"size": "0, 1, 2, 3, 4"
+			},
+			"description": {
+				"side": "Sets element positioned to a specified side",
+				"size": "Sets the offset distance from the specified side, with 0 being flush against the edge and 1-4 applying incremental spacing values from the design system."
+			},
+			"responsive": false,
+			"examples": ["side"]
+		}
+	},
+	"icon": "my_location"
+}

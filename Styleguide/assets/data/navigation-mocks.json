@@ -1,0 +1,45 @@
+{
+	"topLevel": [
+		{ "id": 1, "name": "Arbete", "href": "#", "children": false },
+		{ "id": 1, "name": "Bo, bygga och miljö", "href": "#", "children": false },
+		{ "id": 1, "name": "Förskola och utbildning", "href": "#", "children": false },
+		{ "id": 1, "name": "Kommun och politik", "href": "#", "children": false },
+		{ "id": 1, "name": "Omsorg och stöd", "href": "#", "children": false }
+	],
+	"multiLevel": [
+		{
+			"id": 1,
+			"name": "Arbete",
+			"href": "#",
+			"children": [
+				{
+					"id": 1,
+					"name": "Arbete - Child 1 with a long name",
+					"href": "#",
+					"children": [{ "id": 1, "name": "Arbete - Granchild 1", "href": "#", "children": false }, { "id": 1, "name": "Arbete - Granchild 2", "href": "#", "children": false }]
+				},
+				{
+					"id": 1,
+					"name": "Arbete - Child 2",
+					"href": "#",
+					"children": false
+				}
+			]
+		},
+		{ "id": 1, "name": "Bo, bygga och miljö", "href": "#", "children": false },
+		{ "id": 1, "name": "Förskola och utbildning", "href": "#", "children": false },
+		{
+			"id": 1,
+			"name": "Kommun och politik",
+			"href": "#",
+			"children": [{ "id": 1, "name": "About", "href": "#", "children": false }, { "id": 1, "name": "Contact", "href": "#", "children": false }, { "id": 1, "name": "Links", "href": "#", "children": false }, { "id": 1, "name": "More info", "href": "#", "children": false }]
+		},
+		{
+			"id": 1,
+			"name": "Omsorg och stöd",
+			"href": "#",
+			"children": false,
+			"style": "button"
+		}
+	]
+}

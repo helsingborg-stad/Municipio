@@ -1,0 +1,56 @@
+{
+	"title": "Container",
+	"summary": [
+		"The container object (.o-container) controls readable content width, horizontal centering, and spacing."
+	],
+	"description": {
+		"main": "Use .o-container as the outer wrapper for page sections. Apply modifier classes to adjust width behavior for specific layout needs."
+	},
+	"attributes": {
+		"class": "The base class and optional modifiers for container behavior."
+	},
+	"available": {
+		"class": "o-container | o-container--content | o-container--remove-spacing | o-container--wide | o-container--fullwidth"
+	},
+	"examples": {
+		"default": {
+			"description": {
+				"heading": "Default container",
+				"description": "Standard centered container with default spacing."
+			},
+			"component": "docs.objects.container.examples.default",
+			"html": {
+				"code": "<div class=\"o-container\"><div>Content</div></div>"
+			},
+			"blade": {
+				"code": "<div class=\"o-container\">\n    @paper(['padding' => '4'])\n        ...\n    @endpaper\n</div>"
+			}
+		},
+		"wide": {
+			"description": {
+				"heading": "Wide container",
+				"description": "Expanded container width while preserving centered layout flow."
+			},
+			"component": "docs.objects.container.examples.wide",
+			"html": {
+				"code": "<div class=\"o-container o-container--wide\"><div>Content</div></div>"
+			},
+			"blade": {
+				"code": "<div class=\"o-container o-container--wide\">\n    @paper(['padding' => '4'])\n        ...\n    @endpaper\n</div>"
+			}
+		},
+		"fullwidth": {
+			"description": {
+				"heading": "Fullwidth container",
+				"description": "Edge-to-edge container that spans the full viewport width."
+			},
+			"component": "docs.objects.container.examples.fullwidth",
+			"html": {
+				"code": "<div class=\"o-container o-container--fullwidth\"><div>Content</div></div>"
+			},
+			"blade": {
+				"code": "<div class=\"o-container o-container--fullwidth\">\n    @paper(['padding' => '4'])\n        ...\n    @endpaper\n</div>"
+			}
+		}
+	}
+}

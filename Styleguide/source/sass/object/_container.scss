@@ -1,0 +1,43 @@
+@use "../mixin/mq";
+@use "../setting/var_default";
+
+.o-container {
+    width: min(100%, var(--container-width));
+    --o-container--gutter: clamp(1rem, 4vw, 2rem);
+    margin-inline: auto;
+    padding-inline: var(--o-container--gutter);
+
+    @include mq.mq("sm") {
+        --o-container--gutter: calc(#{var_default.$base} * 3);
+        padding: 0 var(--o-container--gutter);
+    }
+
+    @include mq.mq("sm", "md") {
+        max-width: calc(#{var_default.$base} * 90);
+    }
+
+    /* If first child is taking margin adjustments */
+
+    > :first-child {
+        --inherit-margin-top: 0;
+    }
+}
+
+.o-container.o-container--content {
+    max-width: 75ch;
+}
+
+.o-container.o-container--remove-spacing {
+    --o-container--gutter: 0;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.o-container.o-container--wide {
+    width: min(100%, var(--container-width-wide));
+}
+
+.o-container.o-container--fullwidth {
+    width: 100%;
+    max-width: 100%;
+}

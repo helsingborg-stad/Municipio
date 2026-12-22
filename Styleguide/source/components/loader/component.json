@@ -1,0 +1,25 @@
+{
+  "$schema": "../../component-schema.json",
+  "apiVersion": 1,
+  "name": "Loader",
+  "slug": "loader",
+  "tokens": [
+    "base",
+    "color--primary",
+    "color--secondary",
+    "color--surface-contrast"
+  ],
+  "description": "The Loader component provides a reusable pattern for loader in the interface.",
+  "tags": [
+    "loader",
+    "component"
+  ],
+  "similarComponents": [
+    "header",
+    "slider",
+    "code"
+  ],
+  "requires": [],
+  "requiredBy": [],
+  "icon": "progress_activity"
+}

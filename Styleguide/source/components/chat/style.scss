@@ -1,0 +1,84 @@
+@use "../../sass/mixin/tokens";
+@use "./chat__message";
+@use "./chat__input";
+@use "./chat__info";
+@use "./chat__banner";
+@use "./chat__footer";
+@use "./chat__typing-indicator";
+
+$_: "c-chat";
+
+@include tokens.create($_, getComponentTokens($_));
+
+/* Variable definitions */
+.#{$_} {
+    --#{$_}--background: #{tokens.getRawValue($_, "color--surface-alt")};
+    --#{$_}--border: 1px solid #{tokens.getRawValue($_, "color--surface-border")};
+    --#{$_}--padding-multiplier: 1;
+    --#{$_}--section-padding-inline: calc(#{tokens.getRawValue($_, "base")} * 2 * var(--#{$_}--padding-multiplier));
+    --#{$_}--section-padding-block: calc(#{tokens.getRawValue($_, "base")} * 1);
+
+    &.#{$_}--flat {
+        --#{$_}--background: unset;
+        --#{$_}--border: unset;
+        --#{$_}--padding-multiplier: 0;
+    }
+}
+
+.#{$_} {
+    overflow: auto;
+
+    .#{$_}__title-area {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: max-content;
+        gap: calc(tokens.getRawValue($_, "base") * 1.5);
+        z-index: 1;
+        padding: var(--#{$_}--section-padding-block) var(--#{$_}--section-padding-inline);
+        background-color: var(--#{$_}--background);
+        border-bottom: var(--#{$_}--border);
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+    }
+
+    .#{$_}__message-area {
+        overflow: auto;
+        padding: calc(tokens.getRawValue($_, "base") * 2.5) calc(tokens.getRawValue($_, "base") * 2 * var(--#{$_}--padding-multiplier));
+        height: min(70vh, calc(var(--base, 8px) * 105));
+    }
+
+    &.#{$_}--md {
+        .#{$_}__message-area {
+            height: min(60vh, calc(var(--base, 8px) * 80));
+        }
+    }
+
+    &.#{$_}--sm {
+        .#{$_}__message-area {
+            height: min(50vh, calc(var(--base, 8px) * 65));
+        }
+    }
+
+    &.#{$_}--xs {
+        .#{$_}__message-area {
+            height: min(40vh, calc(var(--base, 8px) * 50));
+        }
+    }
+
+    .#{$_}__messages {
+        display: grid;
+        gap: calc(tokens.getRawValue($_, "base") * 2);
+    }
+
+    .#{$_}__input-area {
+        background-color: var(--#{$_}--background);
+        border-top: var(--#{$_}--border);
+        padding: calc(tokens.getRawValue($_, "base") * 1.5) calc(tokens.getRawValue($_, "base") * 2 * var(--#{$_}--padding-multiplier));
+        position: sticky;
+        bottom: 0;
+    }
+}

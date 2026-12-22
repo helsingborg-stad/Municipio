@@ -1,0 +1,17 @@
+{
+    "image": {
+        "heading": "Image",
+        "text": "",
+        "grid": "grid-s-12 grid-sm-4 grid-md-4"
+    },
+    "name": {
+        "heading": "Name",
+        "text": "",
+        "grid": "grid-s-12 grid-sm-4 grid-md-4"
+    },
+    "icon": {
+        "heading": "Icon",
+        "text": "",
+        "grid": "grid-s-12 grid-sm-4 grid-md-4"
+    }
+}

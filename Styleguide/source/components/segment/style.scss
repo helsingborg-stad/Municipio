@@ -1,0 +1,197 @@
+@use "../../sass/mixin/tokens";
+@use "./layout/card";
+@use "./layout/featured";
+@use "./layout/fullwidth";
+@use "./layout/split";
+@use "./text";
+@use "../../sass/mixin/stretch";
+
+$c: "c-segment";
+$_breakpoint-md: 896px;
+$_observe-breakpoint-sm: 576px;
+$_observe-breakpoint-md: 768px;
+
+@include tokens.create($c, getComponentTokens($c));
+
+.#{$c} {
+    --#{$c}--min-height-card: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    contain: layout;
+    container-name: segment;
+    container-type: inline-size;
+
+    .#{$c}__slot {
+        order: 3;
+        justify-content: center;
+        z-index: 2;
+
+        >.o-grid {
+            justify-content: center;
+        }
+    }
+
+    .#{$c}__content {
+        container-name: segment-content;
+        container-type: inline-size;
+    }
+
+    .#{$c}__meta {
+        font-size: tokens.getRawValue($c, "font-size-90");
+        display: block;
+    }
+
+    .#{$c}__text {
+        position: relative;
+    }
+
+    .#{$c}__title {
+
+        a {
+            text-decoration: none;
+            color: tokens.getRawValue($c, "color--surface-contrast");
+
+            &:hover,
+            &:focus,
+            &:active {
+                text-decoration: underline;
+                color: tokens.getRawValue($c, "color--primary");
+            }
+        }
+    }
+
+    .#{$c}__date {
+        font-size: tokens.getRawValue($c, "font-size-90");
+        display: block;
+    }
+
+    .#{$c}__buttons {
+        margin-top: tokens.getCalculatedValue($c, "space", 4);
+    }
+
+    .#{$c}__image {
+        --inherit-border-radius: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+
+        .c-image__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .#{$c}__floating {
+        position: absolute;
+        right: tokens.getCalculatedValue($c, "space", 1);
+        top: tokens.getCalculatedValue($c, "space", 1);
+        z-index: 1;
+        cursor: pointer;
+    }
+}
+
+/**
+* Modifiers
+*/
+.#{$c}.#{$c}--stretch {
+    @include stretch.stretch();
+}
+
+.#{$c}.#{$c}--svg-background {
+    .#{$c}__image {
+        background-size: clamp(tokens.getCalculatedValue($c, "base", 3), 50%, tokens.getCalculatedValue($c, "base", 8));
+        background-repeat: no-repeat;
+        background-color: tokens.getRawValue($c, "color--secondary");
+    }
+}
+
+.#{$c}.#{$c}--text {
+    &-large .#{$c}__content {
+        @container segment (min-width: #{$_breakpoint-md}) {
+            font-size: tokens.getRawValue("", "font-size-200");
+        }
+    }
+}
+
+.#{$c}.#{$c}--height {
+
+    &-full-screen {
+        min-height: 100vh;
+
+        .#{$c}__content {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+    }
+}
+
+.#{$c}.#{$c}--has-overlay {
+    color: tokens.getRawValue($c, "color--alpha-contrast");
+
+    .#{$c}__image {
+        z-index: 0;
+    }
+
+    .#{$c}__content {
+        z-index: 1;
+    }
+
+    .#{$c}__image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-color: tokens.getRawValue($c, "color--alpha");
+    }
+}
+
+.#{$c}.#{$c}--has-overlay .#{$c}__title,
+.#{$c}.#{$c}--has-overlay .#{$c}__text {
+    color: tokens.getRawValue($c, "color--alpha-contrast");
+}
+
+.#{$c}.#{$c}--has-overlay .#{$c}__title a {
+    color: inherit;
+
+    &:hover,
+    &:focus,
+    &:active {
+        color: inherit;
+    }
+}
+
+.#{$c}.#{$c}--highlight {
+
+    &:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        border-left: tokens.getCalculatedValue($c, "base", 1) solid tokens.getRawValue($c, "color--primary");
+        height: 100%;
+    }
+
+    @container segment (max-width: #{$_breakpoint-md - 1px}) {
+        .#{$c}__image {
+            z-index: 2;
+        }
+
+        &:after {
+            left: 0;
+        }
+    }
+
+    @container segment (min-width: #{$_breakpoint-md}) {
+
+        &:after {
+            left: 50%;
+        }
+
+        &.#{$c}--reverse::after {
+            left: 0;
+        }
+    }
+}

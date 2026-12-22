@@ -1,0 +1,58 @@
+{
+	"eyebrow": {
+		"heading": "Eyebrow",
+		"text": ""
+	},
+	"metaBeforeTitle": {
+		"heading": "Meta first",
+		"text": ""
+	},
+	"onlySlot": {
+		"heading": "Only slot",
+		"text": "Here we've only sent data to the slot and nothing with the parameters."
+	},
+	"collapsible": {
+		"heading": "Card with a collapsible body",
+		"text": ""
+	},
+	"image": {
+		"heading": "Card images",
+		"text": " The images can be set to cover 100% of the width or if you wish set padded to true to keep the image in the middle. You can also set a background color which can be seen in the example with padding."
+	},
+	"datebadge": {
+		"heading": "Card with date badge",
+		"text": " Cards with date badges can be used to show the date of the card."
+	},
+	"buttons": {
+		"heading": "Buttons",
+		"text": "You can configure a card with buttons that will be rendered in the footer."
+	},
+	"linked": {
+		"heading": "Linked card",
+		"text": "Links whole card."
+	},
+	"containeraware": {
+		"heading": "Container Aware",
+		"text": "Enables container awareness on the component (adjusts layout depending on available space)."
+	},
+	"insetinherit": {
+		"heading": "Inset Inherit",
+		"text": "Demonstrate inset inheritance on the component & subcomponents (adjusts padding depending on available space)."
+	},
+	"action": {
+		"heading": "Card has action",
+		"text": "Adds visual effect to indicate that the card has an action attached (i.e. a link)"
+	},
+	"highlight": {
+		"heading": "Hightlight Card",
+		"text": "A modifier to highlight the card."
+	},
+	"accented": {
+		"heading": "Accent",
+		"text": "Gives the card a more plain styling with accent colors"
+	},
+	"flat": {
+		"heading": "Flat UI",
+		"text": "Gives the card a flat style"
+	}
+}

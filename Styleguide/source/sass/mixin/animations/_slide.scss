@@ -1,0 +1,48 @@
+@use "sass:map";
+@use "../../setting/var_default";
+
+@mixin slide($direction, $animationDirection: normal) {
+    animation-duration: 0.7s;
+    animation-name: $direction;
+    animation-timing-function: ease-in-out;
+    animation-direction: $animationDirection;
+}
+
+@keyframes left {
+
+    0% {
+        left:-110%;
+        position:fixed;
+
+    }
+
+    70% {
+        left: map.get(var_default.$spacers, "4");
+        position:fixed;
+    }
+
+    100% {
+        left: map.get(var_default.$spacers, "2");
+        position:fixed;
+    }
+}
+
+@keyframes right {
+
+    0% {
+        right:-110%;
+        position:fixed;
+
+    }
+
+    70% {
+        right: map.get(var_default.$spacers, "4");
+        position:fixed;
+    }
+
+    100% {
+        right: map.get(var_default.$spacers, "2");
+        position:fixed;
+
+    }
+}

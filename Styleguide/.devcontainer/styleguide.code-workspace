@@ -1,0 +1,12 @@
+{
+    "folders": [
+        {
+            "path": "..",
+            "name": "styleguide"
+        },
+        {
+            "path": "../vendor/helsingborg-stad/component-library",
+            "name": "component-library"
+        }
+    ]
+}

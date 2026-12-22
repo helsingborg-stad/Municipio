@@ -2,6 +2,7 @@ import path from "path";
 import fs from "node:fs";
 import copy from "rollup-plugin-copy";
 import { defineConfig } from "vite";
+import { findMaterialSymbols } from "./build/materialSymbols.mjs";
 import { collectEditorColorTokens } from "./build/styleguideEditorTokens.mjs";
 
 const { manifestPlugin } = await import("vite-plugin-simple-manifest").then(
@@ -9,7 +10,7 @@ const { manifestPlugin } = await import("vite-plugin-simple-manifest").then(
 );
 
 const copyStyleguideAssets = () => {
-	const source = "vendor/helsingborg-stad/styleguide/assets/dist";
+	const source = "Styleguide/assets/dist";
 
 	if (fs.existsSync(source)) {
 		fs.cpSync(source, "assets/dist/styleguide", { recursive: true });
@@ -63,14 +64,14 @@ const wrapStandaloneEntryScripts = () => ({
 });
 
 const entries = {
-	"layer-order": "./vendor/helsingborg-stad/styleguide/source/sass/_layers.scss",
-	"js/styleguide": "./vendor/helsingborg-stad/styleguide/source/js/main.js",
+	"layer-order": "./Styleguide/source/sass/_layers.scss",
+	"js/styleguide": "./Styleguide/source/js/main.js",
 	"styleguide":
-		"./vendor/helsingborg-stad/styleguide/source/sass/main.scss",
+		"./Styleguide/source/sass/main.scss",
 	"designbuilder":
-		"./vendor/helsingborg-stad/styleguide/source/design-builder/design-builder-external.css",
+		"./Styleguide/source/design-builder/design-builder-external.css",
 	"js/designbuilder":
-		"./vendor/helsingborg-stad/styleguide/source/design-builder/index.ts",
+		"./Styleguide/source/design-builder/index.ts",
 	"js/designbuilder-preview":
 		"./library/Styleguide/Customize/js/designbuilderPreview.ts",
 	"js/customize": "./library/Styleguide/Customize/js/customize.ts", // This is a PHP file, but we will extract the inline script from it
@@ -185,9 +186,9 @@ export default defineConfig(({ mode }) => {
 				},
 				treeshake: {
 					moduleSideEffects: (id) =>
-						id.includes("/vendor/helsingborg-stad/styleguide/source/js/") ||
+						id.includes("/Styleguide/source/js/") ||
 						id.includes(
-							"/vendor/helsingborg-stad/styleguide/source/design-builder/",
+							"/Styleguide/source/design-builder/",
 						),
 				},
 			},
@@ -227,6 +228,7 @@ export default defineConfig(({ mode }) => {
 			extensions: [".tsx", ".ts", ".js", ".scss", ".css"],
 			alias: {
 				"~": path.resolve(process.cwd(), "node_modules"),
+				"@material-symbols": findMaterialSymbols(),
 			},
 			dedupe: ["leaflet"],
 		},

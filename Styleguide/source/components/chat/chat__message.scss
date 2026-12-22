@@ -1,0 +1,48 @@
+@use "../../sass/mixin/tokens";
+
+$_: "c-chat__message";
+$token: "c-chat";
+
+.#{$_} {
+    max-width: 80%;
+    display: grid;
+    position: relative;
+
+    &.#{$_}--user {
+        margin-left: auto;
+
+        .#{$_}__message {
+            color: tokens.getRawValue($token, "color--secondary-contrast");
+            background-color: tokens.getRawValue($token, "color--secondary");
+            border: tokens.getCalculatedValue($token, "border-width") solid tokens.getRawValue($token, "color--secondary-border");
+        }
+    }
+
+    &.#{$_}--reply {
+        margin-right: auto;
+
+        .#{$_}__message {
+            color: tokens.getRawValue($token, "color--surface-contrast");
+            background-color: tokens.getRawValue($token, "color--surface-alt");
+            border: tokens.getCalculatedValue($token, "border-width") solid tokens.getRawValue($token, "color--surface-border");
+        }
+    }
+
+    .#{$_}__message {
+        padding-block: calc(tokens.getRawValue($token, "base") * 1.25);
+        padding-inline: calc(tokens.getRawValue($token, "base") * 2);
+        display: inline-block;
+        corner-shape: tokens.getRawValue($token, "corner-shape");
+        border-radius: calc(tokens.getCalculatedValue($token, "border-radius") * 2.5);
+        word-break: break-word;
+        white-space: pre-line;
+
+        &>* {
+            display: inline-block;
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+    }
+}

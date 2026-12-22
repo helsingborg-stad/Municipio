@@ -1,0 +1,34 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"state": "stable",
+	"name": "Spacing",
+	"slug": "spacing",
+	"entries": {
+		"margin": {
+			"format": "u-margin__{side}--{spacing}",
+			"modifiers": {
+				"side": "left, right, top, bottom, y, x",
+				"spacing": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, auto"
+			},
+			"description": {
+				"side": "Selects side or axis",
+				"spacing": "Selects spacing"
+			},
+			"responsive": true
+		},
+		"padding": {
+			"format": "u-padding__{side}--{spacing}",
+			"modifiers": {
+				"side": "left, right, top, bottom, y, x",
+				"spacing": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, auto"
+			},
+			"description": {
+				"side": "Selects side or axis",
+				"spacing": "Selects spacing"
+			},
+			"responsive": true
+		}
+	},
+	"icon": "space_bar"
+}

@@ -1,0 +1,23 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Gallery",
+	"slug": "gallery",
+	"tokens": [
+		"base",
+		"space",
+		"color--alpha",
+		"border-radius",
+		"shadow-color",
+		"shadow-amount",
+		"corner-shape",
+		"color--alpha-contrast",
+		"color--surface-contrast-muted"
+	],
+	"description": "The Gallery component provides a reusable pattern for gallery in the interface.",
+	"tags": ["gallery", "component"],
+	"similarComponents": ["gallery--modal", "paper", "table"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "photo_library"
+}

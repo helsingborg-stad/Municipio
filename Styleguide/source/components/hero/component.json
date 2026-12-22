@@ -1,0 +1,348 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Hero",
+	"slug": "hero",
+	"tokens": [
+		"base",
+		"border-radius",
+		"color--primary",
+		"corner-shape",
+		"font-size-100",
+		"space",
+		"color--alpha",
+		"shadow-amount",
+		"color--alpha-contrast",
+		"color--primary-contrast",
+		"color--surface",
+		"color--surface-contrast"
+	],
+	"description": "The Hero component provides a reusable pattern for hero in the interface.",
+	"tags": [
+		"hero",
+		"component"
+	],
+	"similarComponents": [
+		"header",
+		"group",
+		"paper"
+	],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "star",
+	"componentSettings": [
+		{
+			"id": "colors",
+			"label": "Colors",
+			"settings": [
+				{
+					"variable": "--content-background-enabled",
+					"label": "Content Background",
+					"description": "Show the content color and its contrast color behind the text.",
+					"type": "select",
+					"default": "0",
+					"options": [
+						{
+							"value": "0",
+							"label": "Off"
+						},
+						{
+							"value": "1",
+							"label": "On"
+						}
+					]
+				},
+				{
+					"token": "color--surface",
+					"label": "Content Container Color",
+					"description": "Background and text contrast for the enabled content container.",
+					"includeStateColors": false
+				},
+				{
+					"token": "color--primary",
+					"label": "Media Controls Color",
+					"includeStateColors": false
+				}
+			]
+		},
+		{
+			"id": "colors-layout",
+			"label": "Layout Colors",
+			"settings": [
+				{
+					"token": "color--alpha",
+					"label": "Background Color",
+					"includeStateColors": false,
+					"description": "Hero background and unboxed text contrast. The overlay uses the global alpha color."
+				}
+			]
+		},
+		{
+			"id": "typography",
+			"label": "Typography",
+			"settings": [
+				{
+					"variable": "--title-size-multiplier",
+					"label": "Title Size Multiplier",
+					"type": "range",
+					"default": "1",
+					"min": 0.5,
+					"max": 2,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--byline-size-multiplier",
+					"label": "Byline Size Multiplier",
+					"type": "range",
+					"default": "1",
+					"min": 0.5,
+					"max": 2,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--body-size-multiplier",
+					"label": "Body Size Multiplier",
+					"type": "range",
+					"default": "1",
+					"min": 0.5,
+					"max": 2,
+					"step": 0.05,
+					"unit": ""
+				}
+			]
+		},
+		{
+			"id": "alignment",
+			"label": "Content Alignment",
+			"description": "Alignment in containers at least 744px wide. Component arguments supply the initial alignment.",
+			"settings": [
+				{
+					"variable": "--horizontal-alignment",
+					"label": "Horizontal Alignment",
+					"type": "select",
+					"default": "flex-start",
+					"options": [
+						{
+							"value": "flex-start",
+							"label": "Left"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "flex-end",
+							"label": "Right"
+						}
+					]
+				},
+				{
+					"variable": "--vertical-alignment",
+					"label": "Vertical Alignment",
+					"type": "select",
+					"default": "flex-end",
+					"options": [
+						{
+							"value": "flex-start",
+							"label": "Top"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "flex-end",
+							"label": "Bottom"
+						}
+					]
+				},
+				{
+					"variable": "--text-alignment",
+					"label": "Text Alignment",
+					"type": "select",
+					"default": "left",
+					"options": [
+						{
+							"value": "left",
+							"label": "Left"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "right",
+							"label": "Right"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "layout",
+			"label": "Layout and Spacing",
+			"settings": [
+				{
+					"variable": "--height-multiplier",
+					"label": "Height Multiplier",
+					"description": "Scales preferred viewport height and media proportions. Minimum height and content can make the Hero taller.",
+					"type": "range",
+					"default": "1",
+					"min": 0.5,
+					"max": 3,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--content-width-scale",
+					"label": "Content Width Multiplier",
+					"description": "Scales the initial content width for each view.",
+					"type": "range",
+					"default": "1",
+					"min": 0.5,
+					"max": 3,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--container-padding-multiplier",
+					"label": "Container Padding Multiplier",
+					"description": "Scales initial container padding while retaining responsive inset inheritance.",
+					"type": "range",
+					"default": "1",
+					"min": 0.25,
+					"max": 3,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--content-whitespace-multiplier",
+					"label": "Content Element Whitespace Multiplier",
+					"description": "Scales the initial whitespace between content elements.",
+					"type": "range",
+					"default": "1",
+					"min": 0.25,
+					"max": 3,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--vertical-whitespace-multiplier",
+					"label": "Vertical Whitespace Multiplier",
+					"description": "Scales the initial whitespace above and below content in each view.",
+					"type": "range",
+					"default": "1",
+					"min": 0.25,
+					"max": 3,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"token": "space",
+					"label": "Size"
+				}
+			],
+			"description": "Shared adjustments to each view’s built-in proportions. 1 preserves the initial appearance."
+		},
+		{
+			"id": "appearance",
+			"label": "Appearance",
+			"settings": [
+				{
+					"variable": "--rounded-enabled",
+					"label": "Rounded Content Corners",
+					"type": "select",
+					"default": "1",
+					"options": [
+						{
+							"value": "0",
+							"label": "Off"
+						},
+						{
+							"value": "1",
+							"label": "On"
+						}
+					]
+				},
+				{
+					"variable": "--shadow-enabled",
+					"label": "Content Shadow",
+					"type": "select",
+					"default": "1",
+					"options": [
+						{
+							"value": "0",
+							"label": "Off"
+						},
+						{
+							"value": "1",
+							"label": "On"
+						}
+					]
+				},
+				{
+					"token": "border-radius",
+					"label": "Corner Radius"
+				},
+				{
+					"token": "corner-shape",
+					"label": "Corner Shape"
+				},
+				{
+					"token": "shadow-amount",
+					"label": "Shadow Amount"
+				}
+			]
+		},
+		{
+			"id": "controls",
+			"label": "Media Controls",
+			"settings": [
+				{
+					"variable": "--control-inset-multiplier",
+					"label": "Control Inset",
+					"type": "range",
+					"default": "1.5",
+					"min": 0,
+					"max": 8,
+					"unit": "",
+					"step": 0.25
+				}
+			]
+		},
+		{
+			"id": "motion",
+			"label": "Motion",
+			"settings": [
+				{
+					"variable": "--text-duration",
+					"label": "Text Entrance Duration",
+					"type": "range",
+					"default": "1000",
+					"min": 0,
+					"max": 2000,
+					"unit": "ms",
+					"step": 50
+				},
+				{
+					"variable": "--image-animation",
+					"label": "Image Animation",
+					"type": "select",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "ken-burns-animation 40s ease infinite",
+							"label": "Ken Burns"
+						}
+					]
+				}
+			]
+		}
+	]
+}

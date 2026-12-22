@@ -1,0 +1,59 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Brand",
+	"slug": "brand",
+	"tokens": ["space", "base", "color--primary", "font-family-heading", "font-size-400"],
+	"componentSettings": [
+		{
+			"id": "settings",
+			"label": "Settings",
+			"description": "Component-local adjustments.",
+			"settings": [
+				{
+					"label": "Space",
+					"description": "Adjusts the spacing between logo and text.",
+					"token": "space"
+				},
+				{
+					"label": "Text Color",
+					"description": "Overrides the default text color for the brand component.",
+					"token": "color--primary"
+				},
+				{
+					"variable": "--line-height",
+					"label": "Line Height",
+					"description": "Adjusts the line height of the brand text locally.",
+					"type": "range",
+					"default": "1.2",
+					"min": 1,
+					"max": 2,
+					"step": 0.1,
+					"unit": ""
+				},
+				{
+					"variable": "--font-size-multiplier",
+					"label": "Font Size Multiplier",
+					"description": "Scales the brand text size locally without changing the global typography scale.",
+					"type": "range",
+					"default": "1",
+					"min": 0.1,
+					"max": 4,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"label": "Font Family",
+					"description": "Overrides the default font family for the brand component.",
+					"token": "font-family-heading"
+				}
+			]
+		}
+	],
+	"description": "The Brand component provides a reusable pattern for brand in the interface.",
+	"tags": ["brand", "component"],
+	"similarComponents": ["breadcrumb", "card", "datebadge"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "branding_watermark"
+}

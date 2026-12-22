@@ -1,0 +1,50 @@
+@use "../../sass/mixin/inherit";
+@use "../../sass/mixin/tokens";
+
+@include inherit.property("color-contrast");
+@include inherit.property("color-primary");
+@include inherit.property("link-color");
+
+$_: "c-link";
+
+@include tokens.create($_, getComponentTokens($_));
+
+a,
+.#{$_} {
+    @include inherit.consume($_, "color-contrast", tokens.getRawValue($_, "color--background-contrast"), "mixable-color");
+    @include inherit.consume($_, "color-primary", tokens.getRawValue($_, "color--primary"), "mixable-color-saturated");
+    --#{$_}--link-color-mix: color-mix(in srgb, var(--#{$_}--mixable-color) var(--#{$_}--color-mix-amount, var(--#{$_}--color-mix-amount-default, 90%)), var(--#{$_}--mixable-color-saturated));
+    --#{$_}--state-link-color-mix: color-mix(in srgb, var(--#{$_}--mixable-color) var(--#{$_}--state-color-mix-amount, var(--#{$_}--state-color-mix-amount-default, 50%)), var(--#{$_}--mixable-color-saturated));
+}
+
+a:not([class^="c-"]):not([class*=" c-"]),
+.#{$_} {
+    text-decoration-style: solid;
+    transition: 100ms color;
+    color: var(--#{$_}--link-color-mix, var(--inherit-link-color));
+
+    i {
+        text-decoration: none;
+    }
+
+    &:hover {
+        text-decoration-style: solid;
+    }
+
+    &:active:not([data-component="nav"] *),
+    &:focus {
+        text-decoration: underline;
+        text-decoration-style: dotted;
+    }
+
+    &:active:not([data-component="nav"] *),
+    &:hover {
+        color: var(--#{$_}--state-link-color-mix, var(--inherit-link-color));
+    }
+
+    &:visited:not([data-component="nav"] *),
+    &:visited:hover:not([data-component="nav"] *),
+    &:visited:active:not([data-component="nav"] *) {
+        color: var(--#{$_}--state-link-color-mix, var(--inherit-link-color));
+    }
+}

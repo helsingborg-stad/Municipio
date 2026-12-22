@@ -2,7 +2,6 @@
 
 namespace Municipio\Styleguide\Customize\TokenData;
 
-use Composer\InstalledVersions;
 use Municipio\Styleguide\Customize\OverrideState\OverrideStateInterface;
 use WpService\Contracts\_x;
 use WpService\Contracts\AddFilter;
@@ -10,8 +9,6 @@ use WpService\Contracts\ApplyFilters;
 
 class TokenData
 {
-    private const STYLEGUIDE_PACKAGE = 'helsingborg-stad/styleguide';
-
     public function __construct(
         private ApplyFilters&AddFilter&_x $wpService,
         private OverrideStateInterface $overrideStateService,
@@ -34,13 +31,8 @@ class TokenData
         return $this->wpService->applyFilters('Municipio/Styleguide/Customize/TokenData', $contents);
     }
 
-    private static function getStyleguidePath(): string
-    {
-        return InstalledVersions::getInstallPath(self::STYLEGUIDE_PACKAGE) ?? null;
-    }
-
     public static function getFilePath(): string
     {
-        return realpath(static::getStyleguidePath()) . '/source/data/design-tokens.json';
+        return MUNICIPIO_STYLEGUIDE_PATH . 'source/data/design-tokens.json';
     }
 }

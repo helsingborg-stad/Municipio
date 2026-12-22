@@ -1,0 +1,422 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Footer",
+	"slug": "footer",
+	"tokens": [
+		"base",
+		"space",
+		"outer-space",
+		"border-width",
+		"color--surface",
+		"color--surface-contrast",
+		"color--surface-border",
+		"color--surface-alt",
+		"color--primary",
+		"color--primary-contrast",
+		"color--primary-border",
+		"color--primary-alt",
+		"color--secondary",
+		"color--secondary-contrast",
+		"color--secondary-border",
+		"color--secondary-alt",
+		"color--background",
+		"color--background-contrast",
+		"color--background-border",
+		"color--background-alt",
+		"font-size-90",
+		"font-size-200",
+		"font-size-300"
+	],
+	"componentSettings": [
+		{
+			"id": "colors",
+			"label": "Colors",
+			"description": "Footer color scheme.",
+			"settings": [
+				{
+					"label": "Color Scheme",
+					"description": "Controls the footer background, text contrast, border color, and alternate subfooter background.",
+					"token": "color--surface",
+					"includeStateColors": false
+				}
+			]
+		},
+		{
+			"id": "branding",
+			"label": "Branding",
+			"description": "Branding adjustments.",
+			"settings": [
+				{
+					"variable": "--logotype-height-multiplier",
+					"label": "Logotype Height Multiplier",
+					"description": "Scales the main footer logotype height locally without changing the global base size.",
+					"type": "range",
+					"default": "6",
+					"min": 2,
+					"max": 12,
+					"step": 0.25,
+					"unit": ""
+				},
+				{
+					"variable": "--subfooter-logotype-height-multiplier",
+					"label": "Subfooter Logotype Height Multiplier",
+					"description": "Scales the subfooter logotype height locally without changing the global base size.",
+					"type": "range",
+					"default": "6",
+					"min": 2,
+					"max": 12,
+					"step": 0.25,
+					"unit": ""
+				}
+			]
+		},
+		{
+			"id": "layout",
+			"label": "Layout",
+			"description": "Footer spacing, columns, and alignment.",
+			"settings": [
+				{
+					"variable": "--outer-padding-inset-multiplier",
+					"label": "Padding Multiplier",
+					"description": "Scales footer outer padding.",
+					"type": "range",
+					"default": "1",
+					"min": 0,
+					"max": 8,
+					"step": 0.125,
+					"unit": ""
+				},
+				{
+					"variable": "--gap-multiplier",
+					"label": "Gap Multiplier",
+					"description": "Scales footer gaps.",
+					"type": "range",
+					"default": "1",
+					"min": 1,
+					"max": 2.5,
+					"step": 0.125,
+					"unit": ""
+				},
+				{
+					"variable": "--subfooter-border-width",
+					"label": "Subfooter Top Border",
+					"description": "Toggles the subfooter top border between no border and the component border width token.",
+					"type": "select",
+					"default": "0",
+					"options": [
+						{
+							"value": "0",
+							"label": "Off"
+						},
+						{
+							"value": "var(--c-footer--subfooter-border-width-token)",
+							"label": "On"
+						}
+					]
+				},
+				{
+					"variable": "--subfooter-backdrop-filter",
+					"label": "Subfooter Backdrop Blur",
+					"description": "Toggles backdrop blur behind the subfooter.",
+					"type": "select",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "Off"
+						},
+						{
+							"value": "blur(2px)",
+							"label": "On"
+						}
+					]
+				},
+				{
+					"variable": "--columns-count",
+					"label": "Number of Columns",
+					"description": "How many columns to display in the footer.",
+					"type": "select",
+					"default": "3",
+					"options": [
+						{
+							"value": "1",
+							"label": "1"
+						},
+						{
+							"value": "2",
+							"label": "2"
+						},
+						{
+							"value": "3",
+							"label": "3"
+						},
+						{
+							"value": "4",
+							"label": "4"
+						}
+					]
+				},
+				{
+					"variable": "--logotype-justify-content",
+					"label": "Logotype Alignment",
+					"description": "How to align the footer logotype.",
+					"type": "select",
+					"default": "flex-start",
+					"options": [
+						{
+							"value": "flex-start",
+							"label": "Left"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "flex-end",
+							"label": "Right"
+						}
+					]
+				},
+				{
+					"variable": "--text-align",
+					"label": "Text Alignment",
+					"description": "How to align text in the footer columns.",
+					"type": "select",
+					"default": "left",
+					"options": [
+						{
+							"value": "left",
+							"label": "Left"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "right",
+							"label": "Right"
+						}
+					]
+				},
+				{
+					"variable": "--prefooter-text-align",
+					"label": "Text Alignment [Prefooter/Below Logotype]",
+					"description": "How to align text in the prefooter.",
+					"type": "select",
+					"default": "left",
+					"options": [
+						{
+							"value": "left",
+							"label": "Left"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "right",
+							"label": "Right"
+						}
+					]
+				},
+				{
+					"variable": "--subfooter-alignment",
+					"label": "Subfooter Alignment",
+					"description": "How to distribute the subfooter logo and links group.",
+					"type": "select",
+					"default": "center",
+					"options": [
+						{
+							"value": "flex-start",
+							"label": "Left"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "flex-end",
+							"label": "Right"
+						},
+						{
+							"value": "space-between",
+							"label": "Space Between"
+						},
+						{
+							"value": "space-around",
+							"label": "Space Around"
+						},
+						{
+							"value": "space-evenly",
+							"label": "Space Evenly"
+						}
+					]
+				},
+				{
+					"variable": "--subfooter-flex-direction",
+					"label": "Subfooter Direction",
+					"description": "Controls whether the subfooter wrapper displays the logo before or after the links.",
+					"type": "select",
+					"default": "row",
+					"options": [
+						{
+							"value": "row",
+							"label": "Default"
+						},
+						{
+							"value": "row-reverse",
+							"label": "Reversed"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "background",
+			"label": "Background Image",
+			"description": "Background image controls.",
+			"settings": [
+				{
+					"variable": "--background-opacity",
+					"label": "Background Opacity",
+					"description": "Controls the opacity of the footer background image layer.",
+					"type": "range",
+					"default": "1",
+					"min": 0,
+					"max": 1,
+					"step": 0.05,
+					"unit": ""
+				},
+				{
+					"variable": "--subfooter-background-opacity",
+					"label": "Subfooter Background Opacity",
+					"description": "Controls the opacity of the subfooter background layer.",
+					"type": "range",
+					"default": "100",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"unit": "%"
+				},
+				{
+					"variable": "--background-rotation",
+					"label": "Background Rotation",
+					"description": "Rotates the footer background image.",
+					"type": "range",
+					"default": "0",
+					"min": -7,
+					"max": 7,
+					"step": 0.5,
+					"unit": "deg"
+				},
+				{
+					"variable": "--background-position",
+					"label": "Background Position",
+					"description": "Controls the CSS background-position value.",
+					"type": "select",
+					"default": "center",
+					"options": [
+						{
+							"value": "left top",
+							"label": "Left Top"
+						},
+						{
+							"value": "center top",
+							"label": "Center Top"
+						},
+						{
+							"value": "right top",
+							"label": "Right Top"
+						},
+						{
+							"value": "center",
+							"label": "Center"
+						},
+						{
+							"value": "right bottom",
+							"label": "Right Bottom"
+						},
+						{
+							"value": "center bottom",
+							"label": "Center Bottom"
+						},
+						{
+							"value": "left bottom",
+							"label": "Left Bottom"
+						}
+					]
+				},
+				{
+					"variable": "--background-repeat",
+					"label": "Background Repeat",
+					"description": "Controls the CSS background-repeat value.",
+					"type": "select",
+					"default": "no-repeat",
+					"options": [
+						{
+							"value": "no-repeat",
+							"label": "No Repeat"
+						},
+						{
+							"value": "repeat",
+							"label": "Repeat"
+						},
+						{
+							"value": "repeat-x",
+							"label": "Repeat X"
+						},
+						{
+							"value": "repeat-y",
+							"label": "Repeat Y"
+						}
+					]
+				},
+				{
+					"variable": "--background-size",
+					"label": "Background Size",
+					"description": "Controls the CSS background-size value.",
+					"type": "select",
+					"default": "cover",
+					"options": [
+						{
+							"value": "cover",
+							"label": "Cover"
+						},
+						{
+							"value": "contain",
+							"label": "Contain"
+						},
+						{
+							"value": "auto",
+							"label": "Auto"
+						}
+					]
+				},
+				{
+					"variable": "--background-blend-mode",
+					"label": "Background Blend Mode",
+					"description": "Controls the CSS background-blend-mode.",
+					"type": "select",
+					"default": "normal",
+					"options": [
+						{
+							"value": "normal",
+							"label": "Normal"
+						},
+						{
+							"value": "overlay",
+							"label": "Overlay (mixes background image with background color)"
+						}
+					]
+				}
+			]
+		}
+	],
+	"description": "The Footer component provides a reusable pattern for footer in the interface.",
+	"tags": ["footer", "component"],
+	"similarComponents": ["logotype", "logotypegrid"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "vertical_align_bottom"
+}

@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "../setting/var_default";
+
+@function get-breakpoint-suffix($screen, $includeZero: null) {
+    @if map.has-key(var_default.$breakpoints-map, $screen) {
+        @if map.get(var_default.$breakpoints-map, $screen) == 0 and $includeZero == null {
+            @return "";
+        } @else {
+            @return \@#{$screen};
+        }
+    } @else if $screen == "print" {
+        @return \@#{$screen};
+    } @else {
+        @return "";
+    }
+}

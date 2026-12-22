@@ -1,0 +1,70 @@
+@use "../../sass/mixin/focus";
+@use "../../sass/mixin/tokens";
+
+$_: "c-appfooter";
+
+@include tokens.create($_, getComponentTokens($_));
+
+// The tab bar at the bottom of a site shown as an app: a horizontal @nav with one tab per menu item.
+// Sticky at the bottom of the screen, with room for the home indicator (safe area). It takes its own place
+// at the end of the page, so the page needs no room for it. On a short page, margin-top auto keeps it at the
+// bottom when its parent is a flex column at least as high as the screen.
+.#{$_} {
+    --#{$_}--active: #{tokens.getRawValue($_, "color--secondary")};
+    --#{$_}--items: 4;
+
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    margin-top: auto;
+    // The home indicator area is shared above and below the tabs, so they are centered in the bar.
+    padding-block: calc(env(safe-area-inset-bottom) / 2);
+    border-top: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--surface-border");
+    background: tokens.getRawValue($_, "color--surface");
+
+    &.#{$_}--primary {
+        --#{$_}--active: #{tokens.getRawValue($_, "color--primary")};
+    }
+
+    // The tab height is the Nav's own (height lg, or md with icon only). With icon only, the labels are
+    // kept for screen readers (u-sr__only).
+
+    // Equally wide tabs, so that the icons are evenly spaced and the bar is symmetric. Targets the Nav's own
+    // modifiers, so that the tab bar wins over the gap between items of a horizontal Nav.
+    .#{$_}__nav.c-nav--horizontal.c-nav--depth-1 {
+        display: grid;
+        grid-template-columns: repeat(var(--#{$_}--items), minmax(0, 1fr));
+        gap: 0;
+        padding-inline: tokens.getCalculatedValue($_, "space", 1);
+    }
+
+    // Scoped to __nav, so that these win over the Nav component's own rules.
+    .#{$_}__nav .c-nav__item,
+    .#{$_}__nav .c-nav__item-wrapper {
+        margin: 0;
+        padding: 0;
+    }
+
+    // Icon above the label.
+    .#{$_}__nav .c-nav__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: tokens.getCalculatedValue($_, "space", 0.5);
+        padding: 0;
+        color: tokens.getRawValue($_, "color--surface-contrast");
+        font-family: tokens.getRawValue($_, "font-family-heading");
+        font-size: tokens.getRawValue($_, "font-size-80");
+        font-weight: tokens.getRawValue($_, "font-weight-bold");
+        text-decoration: none;
+
+        &:focus-visible {
+            @include focus.focus();
+        }
+    }
+
+    .#{$_}__nav .c-nav__item.is-current .c-nav__link {
+        color: var(--#{$_}--active);
+    }
+}

@@ -1,0 +1,30 @@
+{
+	"$schema": "../../utility-schema.json",
+	"apiVersion": 1,
+	"state": "stable",
+	"name": "Sizing",
+	"slug": "sizing",
+	"entries": {
+		"sizing_height": {
+			"description": {
+				"size": "Sets height of element in percent"
+			},
+			"modifiers": {
+				"size": "25, 50, 75, 100, auto, unset"
+			},
+			"format": "u-height--{size}",
+			"responsive": true
+		},
+		"sizing_width": {
+			"description": {
+				"size": "Sets width of element in percent"
+			},
+			"modifiers": {
+				"size": "25, 50, 75, 100, auto, unset"
+			},
+			"format": "u-width--{size}",
+			"responsive": true
+		}
+	},
+	"icon": "straighten"
+}

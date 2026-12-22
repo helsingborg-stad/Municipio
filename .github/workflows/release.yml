@@ -113,6 +113,26 @@ jobs:
           !/Modularity/Public.php
           !/Modularity/templates
           !/Modularity/templates/**
+          !/ComponentLibrary
+          /ComponentLibrary/*
+          !/ComponentLibrary/component-library.php
+          !/ComponentLibrary/Public.php
+          !/ComponentLibrary/LICENSE
+          !/ComponentLibrary/source
+          /ComponentLibrary/source/*
+          !/ComponentLibrary/source/php
+          !/ComponentLibrary/source/php/**
+          /ComponentLibrary/source/php/**/*Test.php
+          /ComponentLibrary/source/php/Renderer/views/
+          !/Styleguide
+          /Styleguide/*
+          !/Styleguide/LICENSE
+          !/Styleguide/component-design-tokens.json
+          !/Styleguide/source
+          /Styleguide/source/*
+          !/Styleguide/source/data
+          /Styleguide/source/data/*
+          !/Styleguide/source/data/design-tokens.json
           EOF
 
 
@@ -125,6 +145,11 @@ jobs:
           git commit -m "Release build from $GITHUB_SHA" || echo "No changes to commit"
           git cat-file -e HEAD:assets/dist/manifest.json
           git cat-file -e HEAD:assets/dist/styleguide/manifest.json
+          git cat-file -e HEAD:ComponentLibrary/component-library.php
+          git cat-file -e HEAD:ComponentLibrary/Public.php
+          git cat-file -e HEAD:ComponentLibrary/source/php/Init.php
+          git cat-file -e HEAD:Styleguide/component-design-tokens.json
+          git cat-file -e HEAD:Styleguide/source/data/design-tokens.json
           git push origin release --force
 
       # --- Tag and create GitHub Release on release branch ---

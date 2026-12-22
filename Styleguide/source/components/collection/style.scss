@@ -1,0 +1,404 @@
+@use "../../sass/mixin/inset-multiplier" as insetMultiplier;
+@use "../../sass/mixin/tokens";
+
+$_: "c-collection";
+$insetTargets: "> .#{$_}__item, > .#{$_}__divider";
+
+@include insetMultiplier.property();
+@include tokens.create($_, getComponentTokens($_));
+
+// Reset
+.#{$_} {
+    @include insetMultiplier.consume($_);
+
+    --#{$_}--padding-x-compact: #{tokens.getCalculatedValue($_, "space", 2)};
+    --#{$_}--padding-y-compact: #{tokens.getCalculatedValue($_, "space", 1)};
+    --#{$_}--padding-x: #{tokens.getCalculatedValue($_, "space", 2)};
+    --#{$_}--padding-y: #{tokens.getCalculatedValue($_, "space", 2)};
+    --#{$_}--padding-y-inset-multiplier: 0.35;
+    --#{$_}--icon-gap-multiplier: 0.5;
+    --#{$_}--padding-x-inset: calc(var(--#{$_}--inset-padding-x) * 3.5);
+    container-type: inline-size;
+    padding: 0;
+    margin: 0;
+
+    p {
+        margin: 0;
+    }
+
+    a.#{$_}__item--action {
+        text-decoration: none;
+    }
+}
+
+.#{$_} {
+    border-radius: tokens.getCalculatedValue($_, "border-radius");
+    corner-shape: tokens.getRawValue($_, "corner-shape");
+
+    @include insetMultiplier.responsive-resolve($_, $selector: $insetTargets);
+
+    --#{$_}--inset-padding-y: calc(var(--#{$_}--padding-y) + ((var(--#{$_}--inset-padding-x) - var(--#{$_}--padding-x)) * var(--#{$_}--padding-y-inset-multiplier)));
+
+    #{$insetTargets} {
+        --#{$_}--inset-padding-y: calc(var(--#{$_}--padding-y) + ((var(--#{$_}--inset-padding-x) - var(--#{$_}--padding-x)) * var(--#{$_}--padding-y-inset-multiplier)));
+    }
+
+    &.#{$_}--bordered {
+        border: tokens.getCalculatedValue($_, "border-width", 2) solid tokens.getRawValue($_, "color--background-border");
+        padding-bottom: tokens.getCalculatedValue($_, "space");
+        padding-top: tokens.getCalculatedValue($_, "space");
+    }
+
+    // Item
+    .#{$_}__item {
+        display: flex;
+
+        &__floating {
+            position: absolute;
+            right: tokens.getCalculatedValue($_, "space", 2.75);
+            top: tokens.getCalculatedValue($_, "space");
+            z-index: 3;
+            cursor: pointer;
+        }
+
+        .#{$_}__content {
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                --inherit-font-size: #{tokens.getRawValue($_, "font-size-100")};
+            }
+        }
+
+        .#{$_}__item__before {
+            display: flex;
+
+            img {
+                aspect-ratio: 1/1;
+                border-radius: tokens.getRawValue($_, "border-radius");
+                corner-shape: tokens.getRawValue($_, "corner-shape");
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+                margin: 0;
+                max-width: tokens.getCalculatedValue($_, "base", 15);
+                min-width: tokens.getCalculatedValue($_, "base", 15);
+            }
+
+            .c-image {
+                margin: 0;
+                container-type: unset;
+            }
+
+            .c-image.c-image--is-placeholder {
+
+                img {
+                    max-width: unset;
+                    min-width: unset;
+                }
+
+                width: tokens.getCalculatedValue($_, "base", 15);
+                min-height: tokens.getCalculatedValue($_, "base", 15);
+            }
+        }
+
+        &.#{$_}__item--bordered {
+            padding: tokens.getCalculatedValue($_, "space", 3) 0;
+            border-bottom: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--background-border");
+            border-top: tokens.getCalculatedValue($_, "border-width", 1) solid tokens.getRawValue($_, "color--background-border");
+            margin-top: tokens.getCalculatedValue($_, "border-width", -1);
+        }
+
+        &.#{$_}__item--icon-last {
+            .#{$_}__icon {
+                order: 5;
+            }
+
+            .#{$_}__content {
+                padding-left: var(--#{$_}--padding-x);
+            }
+        }
+    }
+
+    .#{$_}__item.is-current {
+        background-color: tokens.getRawValue($_, "color--primary");
+        color: tokens.getRawValue($_, "color--primary-contrast");
+    }
+
+    // Divider
+    .#{$_}__divider {
+        border: none;
+        border-top: tokens.getCalculatedValue($_, "border-width", 1) solid;
+        border-color: tokens.getRawValue($_, "color--background-border");
+        margin-top: tokens.getCalculatedValue($_, "space");
+        margin-bottom: tokens.getCalculatedValue($_, "space");
+    }
+
+    // Fix single 1px messing up vertical rythm
+    .#{$_}__divider+* {
+        margin-top: -1px;
+    }
+
+    .#{$_}__divider.#{$_}__divider--inset {
+        margin-left: var(--#{$_}--padding-x-inset);
+    }
+
+    // Content
+    .#{$_}__content {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: var(--#{$_}--inset-padding-y, var(--#{$_}--padding-y)) var(--#{$_}--inset-padding-x, var(--#{$_}--padding-x));
+
+        &>*:first-child {
+            margin-top: 0;
+        }
+
+        &>*:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Content Modifier - Multiline
+    .#{$_}__content.#{$_}__content--icon {
+        padding-right: tokens.getCalculatedValue($_, "space", 5);
+        position: relative;
+
+        .#{$_}__secondary {
+            position: absolute;
+            top: tokens.getCalculatedValue($_, "space", 1.5);
+            right: tokens.getCalculatedValue($_, "space", 2);
+            float: none;
+        }
+    }
+
+    // Secondary
+    .#{$_}__item>.#{$_}__secondary {
+        padding: var(--#{$_}--inset-padding-y, var(--#{$_}--padding-y)) var(--#{$_}--inset-padding-x, var(--#{$_}--padding-x));
+        display: flex;
+    }
+
+    .#{$_}__content .#{$_}__secondary {
+        float: right;
+    }
+
+    // Icon
+    .#{$_}__icon {
+        padding: var(--#{$_}--inset-padding-y, var(--#{$_}--padding-y)) calc(var(--#{$_}--inset-padding-x, var(--#{$_}--padding-x)) * var(--#{$_}--icon-gap-multiplier)) var(--#{$_}--inset-padding-y, var(--#{$_}--padding-y)) var(--#{$_}--inset-padding-x, var(--#{$_}--padding-x));
+        display: flex;
+    }
+
+    .#{$_}__icon+.#{$_}__content {
+        padding-left: 0;
+    }
+
+    // Links, Buttons etc
+    .#{$_}__action,
+    .#{$_}__item--action {
+
+        &,
+        a {
+            color: tokens.getRawValue($_, "color--surface-contrast");
+
+            .#{$_}__content,
+            .#{$_}__icon {
+                transition: transform 400ms;
+            }
+
+            .#{$_}__icon {
+                transition: transform 300ms;
+            }
+        }
+
+        &:hover {
+
+            &,
+            a {
+                color: tokens.getRawValue($_, "color--surface-contrast");
+                background-color: tokens.getRawValue($_, "color--surface-border");
+
+                .#{$_}__content,
+                .#{$_}__icon {
+                    transform: translateX(tokens.getCalculatedValue($_, "space", 0.5));
+                }
+            }
+        }
+    }
+
+    // Nested
+    & .#{$_} {
+        padding-top: 0;
+        padding-bottom: 0;
+        padding-left: var(--#{$_}--padding-x);
+        border-top: none;
+        border-right: none;
+        border-bottom: none;
+        border-left: none;
+        display: none;
+    }
+}
+
+.#{$_}.#{$_}--compact {
+
+    &.#{$_}--bordered {
+        padding-top: tokens.getCalculatedValue($_, "space", 0.5);
+        padding-bottom: tokens.getCalculatedValue($_, "space", 0.5);
+    }
+
+    .#{$_}__content,
+    .#{$_}__icon,
+    .#{$_}__item>.#{$_}__secondary {
+        padding: var(--#{$_}--padding-y-compact) var(--#{$_}--padding-x-compact);
+    }
+
+    .#{$_}__icon+.#{$_}__content {
+        padding-left: 0;
+    }
+
+    .#{$_}__icon {
+        --c-icon-size: #{tokens.getCalculatedValue($_, "space", 2)};
+        padding-right: tokens.getCalculatedValue($_, "space", 0.5);
+        align-self: center;
+    }
+}
+
+// Modifiers - Bordered
+.#{$_}.#{$_}--bordered {
+    padding-bottom: 0;
+
+    .#{$_}__item {
+        border-top: tokens.getCalculatedValue($_, "border-width", 1) solid;
+        border-color: tokens.getRawValue($_, "color--background-border");
+    }
+
+    .#{$_}__item:first-child {
+        border-top: none;
+    }
+}
+
+//Modifiers - Sharp edges
+.#{$_}.#{$_}--sharp-top {
+    border-radius: 0 0 #{tokens.getCalculatedValue($_, "border-radius")} #{tokens.getCalculatedValue($_, "border-radius")};
+}
+
+.#{$_}.#{$_}--sharp-bot {
+    border-radius: #{tokens.getCalculatedValue($_, "border-radius")} #{tokens.getCalculatedValue($_, "border-radius")} 0 0;
+
+}
+
+.#{$_}.#{$_}--sharp {
+    border-radius: 0;
+}
+
+// Modifiers - unbox
+.#{$_}.#{$_}--unbox {
+    border: none;
+    border-radius: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+// Modifiers - Nav
+.#{$_}.#{$_}--nav {
+    border-radius: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+
+    .#{$_}__item {
+        border-top: tokens.getCalculatedValue($_, "border-width", 1) solid;
+        border-color: tokens.getRawValue($_, "color--background-border");
+    }
+
+    .#{$_}__item:first-child {
+        border-top: none;
+    }
+
+    .#{$_}__item .#{$_}__secondary {
+        display: flex;
+        align-items: center;
+
+        i {
+            transition: transform var(--duration-160) var(--ease-out);
+        }
+    }
+
+    .#{$_}__item.is-open>.#{$_}__secondary i {
+        transform: rotate(180deg);
+    }
+
+    .#{$_}__item+.#{$_} {
+        display: none;
+        opacity: 0;
+        transform: translateY(-0.25rem);
+        transition:
+            display 180ms allow-discrete,
+            opacity var(--duration-180) var(--ease-out),
+            transform var(--duration-180) var(--ease-out);
+        transition-behavior: allow-discrete;
+    }
+
+    .#{$_}__item.is-open+.#{$_} {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .#{$_}__item>.#{$_}__secondary {
+        border-left: tokens.getCalculatedValue($_, "border-width", 1) solid;
+    }
+
+    .#{$_} {
+        border-radius: 0;
+        padding-top: 0;
+        padding-left: unset;
+        border-left: solid tokens.getCalculatedValue($_, "base") tokens.getRawValue($_, "color--surface-border");
+        border-top: tokens.getCalculatedValue($_, "border-width", 1) solid;
+    }
+}
+
+@starting-style {
+
+    .#{$_}.#{$_}--nav .#{$_}__item.is-open+.#{$_} {
+        opacity: 0;
+        transform: translateY(-0.25rem);
+    }
+}
+
+.c-card {
+    .#{$_} {
+        border: none;
+    }
+}
+
+@media print {
+
+    .#{$_} {
+
+        .#{$_}__icon {
+            display: none;
+        }
+
+        .#{$_}__action:hover,
+        .#{$_}__action:hover a,
+        a.#{$_}__item.#{$_}__item--action:hover,
+        a.#{$_}__item.#{$_}__item--action:hover a,
+        button.#{$_}__item.#{$_}__item--action:hover,
+        button.#{$_}__item.#{$_}__item--action:hover a {
+            background: transparent;
+            transition: none;
+        }
+    }
+
+    .o-container,
+    .#{$_} {
+        display: unset;
+        overflow: visible;
+        page-break-before: avoid;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        break-before: avoid;
+    }
+
+}

@@ -1,0 +1,33 @@
+{
+	"accordion": {
+		"heading": "Accordion",
+		"text": "The accordion can be used to display larger lists of content on one page.",
+		"includePaper": false
+	},
+	"column-headings": {
+		"heading": "Using column headings",
+		"includePaper": false
+	},
+	"divider": {
+		"heading": "Using dividers between items",
+		"includePaper": false
+	},
+	"spacing": {
+		"heading": "Using spacing between items",
+		"includePaper": false
+	},
+	"no-border": {
+		"heading": "Using no border between items",
+		"includePaper": false
+	},
+	"content": {
+		"heading": "Larger content in the accordion item",
+		"includePaper": false
+	},
+	"card": {
+		"heading": "Accordion wrapped with a card component"
+	},
+	"paper": {
+		"heading": "Accordion wrapped with a paper component"
+	}
+}

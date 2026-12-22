@@ -1,0 +1,14 @@
+{
+    "iframe":{
+        "heading": "Acceptance: Known provider",
+        "text": "Known providers will output a well-formed name if the provider, and include the providers privacy policy. Unknown will just output domain."
+    },
+    "video": {
+        "heading": "Acceptance: Video",
+        "text": "Acceptance adapts to video URL's automatically to provide a familiar user interface."
+    },
+    "map": {
+        "heading": "Acceptance: Map",
+        "text": "Acceptance adapts to map URL's automatically to provide a familiar user interface."
+    }
+}

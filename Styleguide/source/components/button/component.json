@@ -1,0 +1,72 @@
+{
+	"$schema": "../../component-schema.json",
+	"apiVersion": 1,
+	"name": "Button",
+	"slug": "button",
+	"tokens": [
+		"base",
+		"border-radius",
+		"border-width",
+		"space",
+		"outer-space",
+		"color--primary",
+		"color--secondary",
+		"font-weight-medium",
+		"font-family-base",
+		"color--surface",
+		"color--surface-contrast",
+		"shadow-color",
+		"shadow-amount",
+		"color--primary-contrast",
+		"color--primary-border",
+		"color--secondary-contrast",
+		"color--secondary-border",
+		"color--surface-border",
+		"color--surface-alt",
+		"corner-shape",
+		"font-size-90",
+		"font-size-100"
+	],
+	"componentSettings": [
+		{
+			"id": "colors",
+			"label": "Colors",
+			"description": "Variant color selection for button surfaces.",
+			"settings": [
+				{
+					"token": "color--primary",
+					"label": "Button Color (Primary)",
+					"description": "Controls the background, text, border, hover, and active colors for primary buttons.",
+					"includeStateColors": true,
+					"visibleWhen": {
+						"hasAnyClass": ["c-button__filled--primary", "c-button__basic--primary", "c-button__outlined--primary"]
+					}
+				},
+				{
+					"token": "color--secondary",
+					"label": "Button Color (Secondary)",
+					"description": "Controls the background, text, border, hover, and active colors for secondary buttons.",
+					"includeStateColors": true,
+					"visibleWhen": {
+						"hasAnyClass": ["c-button__filled--secondary", "c-button__basic--secondary", "c-button__outlined--secondary"]
+					}
+				},
+				{
+					"token": "color--surface",
+					"label": "Button Color (Default)",
+					"description": "Controls the background, text, border, hover, and active colors for default buttons.",
+					"includeStateColors": true,
+					"visibleWhen": {
+						"doesNotHaveClass": ["c-button__filled--primary", "c-button__basic--primary", "c-button__outlined--primary", "c-button__filled--inherit", "c-button__basic--inherit", "c-button__outlined--inherit", "c-button__filled--secondary", "c-button__basic--secondary", "c-button__outlined--secondary"]
+					}
+				}
+			]
+		}
+	],
+	"description": "The Button component is used to trigger actions, submit forms, or navigate users through primary, secondary, and default button variants.",
+	"tags": ["button", "component"],
+	"similarComponents": ["option", "box", "testimonials"],
+	"requires": [],
+	"requiredBy": [],
+	"icon": "smart_button"
+}
