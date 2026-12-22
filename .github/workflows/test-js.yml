@@ -42,6 +42,10 @@ jobs:
 
   styleguide:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      checks: write
     defaults:
       run:
         working-directory: Styleguide
@@ -112,6 +116,22 @@ jobs:
         run: |
           ./node_modules/.bin/playwright install --only-shell chromium
           ./node_modules/.bin/playwright test --reporter=html,junit
+
+      - name: Publish Styleguide Jest results
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]' && hashFiles('Styleguide/reports/jest.xml') != '' }}
+        uses: dorny/test-reporter@v3
+        with:
+          name: Styleguide Jest
+          path: Styleguide/reports/jest.xml
+          reporter: jest-junit
+
+      - name: Publish Styleguide Playwright results
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]' && hashFiles('Styleguide/reports/playwright.xml') != '' }}
+        uses: dorny/test-reporter@v3
+        with:
+          name: Styleguide Playwright
+          path: Styleguide/reports/playwright.xml
+          reporter: java-junit
 
       - name: Summarize Styleguide checks
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

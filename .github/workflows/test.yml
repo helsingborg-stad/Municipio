@@ -24,6 +24,9 @@ jobs:
         cache: 'npm'
         cache-dependency-path: ./package-lock.json
 
+    - name: Test Material Symbols resolution
+      run: node --test build/materialSymbols.test.mjs
+
     - name: Verify generated Styleguide tokens
       run: |
         npm --prefix Styleguide run tokens
