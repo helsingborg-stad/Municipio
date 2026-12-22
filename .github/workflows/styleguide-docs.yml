@@ -1,0 +1,113 @@
+name: Standalone Styleguide
+
+on:
+  pull_request:
+    branches: [main, feat/cl-sl-migration]
+    paths:
+      - 'Styleguide/**'
+      - 'ComponentLibrary/**'
+      - 'composer.*'
+      - 'build/materialSymbols.mjs'
+      - '.github/workflows/styleguide-docs.yml'
+  workflow_dispatch:
+    inputs:
+      verify_image:
+        description: Build and smoke-test the production image
+        type: boolean
+        default: false
+      release_tag:
+        description: Municipio release tag (publishing disabled pending approval)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@helsingborg-stad'
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: imagick
+          tools: composer:v2
+      - run: python3 -B -m unittest discover -s Styleguide/docker -p test_image_release.py
+      - run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+      - run: npm --prefix Styleguide ci --ignore-scripts --no-audit
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+      - run: npm --prefix Styleguide run build
+      - name: Verify PHP docs without Docker
+        working-directory: Styleguide
+        run: |
+          mkdir -p cache
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright test -c docker/smoke.config.mjs 2>&1 | tee "$RUNNER_TEMP/docs.log"
+          ! grep -Ei 'PHP (Fatal error|Warning|Parse error|Notice|Deprecated)' "$RUNNER_TEMP/docs.log"
+        shell: bash
+      - name: Build and smoke-test image (manual opt-in only)
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker build --secret id=github_token,env=GH_TOKEN -f Styleguide/docker/Dockerfile -t styleguide-docs .
+          unset GH_TOKEN
+          docker run -d --name docs -p 127.0.0.1:8080:8080 styleguide-docs
+          trap 'docker logs docs; docker rm -f docs' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ -o /dev/null
+          cd Styleguide
+          IMAGE_SMOKE=1 npx --no-install playwright test -c docker/smoke.config.mjs
+          docker logs docs > "$RUNNER_TEMP/image.log" 2>&1
+          ! grep -Ei 'PHP (Fatal error|Warning|Parse error|Notice|Deprecated)' "$RUNNER_TEMP/image.log"
+
+  publish:
+    # Requires a reviewed workflow change and a protected environment before use.
+    if: false && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.release_tag != ''
+    needs: docs
+    environment: styleguide-publication
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: release
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          bash Styleguide/docker/image_release.sh
+          grep -q '^source=' "$GITHUB_OUTPUT"
+      - run: git checkout --detach '${{ steps.release.outputs.source }}'
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          context: .
+          file: Styleguide/docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/helsingborg-stad/municipio-styleguide:${{ steps.release.outputs.tag }}
+          labels: org.opencontainers.image.revision=${{ steps.release.outputs.source }}
+          secret-envs: github_token=GH_TOKEN
