@@ -57,8 +57,8 @@ jobs:
           npx --no-install playwright test -c docker/smoke.config.mjs 2>&1 | tee "$RUNNER_TEMP/docs.log"
           ! grep -Ei 'PHP (Fatal error|Warning|Parse error|Notice|Deprecated)' "$RUNNER_TEMP/docs.log"
         shell: bash
-      - name: Build and smoke-test image (manual opt-in only)
-        if: github.event_name == 'workflow_dispatch' && inputs.verify_image
+      - name: Build, start and smoke-test production image
+        if: github.event_name == 'pull_request' || inputs.verify_image
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -22,7 +22,7 @@ php -S 127.0.0.1:8080 -t . router.php
 
 Open http://127.0.0.1:8080/components/button. The development router serves local files directly; never expose it publicly. Use `npm run watch` inside Styleguide for asset changes. Stop the server before running `npx --no-install playwright install chromium` and `npx --no-install playwright test -c docker/smoke.config.mjs` there. The suite starts its own PHP server. Google Fonts and example images depend on external providers.
 
-## Optional production image
+## Production image for local development
 
 Use BuildKit from Municipio's root with the read token supplied as an environment secret (`GH_TOKEN`), not a build argument:
 
@@ -35,7 +35,7 @@ Only `/app/Styleguide/public` is served. Keep `/tmp`, `/app/Styleguide/cache`, `
 
 ## CI and release controls
 
-The Standalone Styleguide workflow runs PHP/Chromium checks on relevant PRs to main and feat/cl-sl-migration. Grant Municipio Actions read access to the private npm package; do not inject privileged credentials into fork builds. Docker verification is off unless explicitly requested via Run workflow → verify_image. It never pushes an image.
+The Standalone Styleguide workflow runs PHP/Chromium checks on relevant PRs to main and feat/cl-sl-migration. Grant Municipio Actions read access to the private npm package; do not inject privileged credentials into fork builds. After the PHP checks pass, each matching PR automatically builds the production image, starts it on the runner and runs the Chromium suite against FrankenPHP, including private-path and PHP log checks. Manual runs can opt in via Run workflow → verify_image. Neither verification path pushes an image.
 
 1. Before enabling publication, obtain owner approval, confirm GHCR naming and write access, restrict the styleguide-publication environment to approved main runs with reviewers, and review removal of the literal false guard. No deployment is included.
 2. Use the exact Municipio semver tag from a successful main release. The resolver requires a release build commit and checks its parent's main ancestry, docs bootstrap and package version. Stop if the release structure changes. Verify that exact source in staging before promotion. The prepared target is `ghcr.io/helsingborg-stad/municipio-styleguide` for amd64 and arm64; tag metadata uses underscores instead of plus signs.
