@@ -22,6 +22,11 @@ jobs:
         cache: 'npm'
         cache-dependency-path: ./package-lock.json
 
+    - name: Verify generated Styleguide tokens
+      run: |
+        npm --prefix Styleguide run tokens
+        git diff --exit-code -- Styleguide/component-design-tokens.json Styleguide/source/sass/setting/_design-tokens.scss
+
     - name: Setup PHP with composer v2
       uses: shivammathur/setup-php@v2
       with:
