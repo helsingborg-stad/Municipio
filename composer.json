@@ -43,7 +43,7 @@
 		"enshrined/svg-sanitize": "dev-master",
 		"helsingborg-stad/acf-select-image-field": "1.6.3",
 		"landrok/language-detector": "dev-master",
-		"league/commonmark": "2.10.13",
+		"league/commonmark": "2.11.1",
 		"league/config": "v1.2.0",
 		"freshleafmedia/autofocus": "^1.0",
 		"astrotomic/php-deepface": "0.6.0",
