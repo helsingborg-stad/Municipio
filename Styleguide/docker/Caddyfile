@@ -23,7 +23,9 @@
 :8080 {
 	# Only public/ is web-accessible. vendor/, source/, views/, cache/ and the
 	# PHP bootstrap files live one level up and are never served.
-	root * /app/public
+	root * /app/Styleguide/public
+	@private path /.env /composer.* /vendor/* /cache/* /source/* /views/* /config.php /Public.php
+	respond @private 404
 	encode zstd gzip
 
 	# php_server serves existing files and falls back to the front controller.

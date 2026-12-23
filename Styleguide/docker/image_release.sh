@@ -1,31 +1,7 @@
 #!/usr/bin/env bash
-# Validate a source tag before publishing its GHCR image.
+# Resolve a Municipio release build tag in a full checkout with tags.
 set -euo pipefail
-
-if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-    version="${GITHUB_REF#refs/tags/}"
-    git fetch origin "refs/tags/$version"
-    source_sha=$(git rev-parse 'FETCH_HEAD^{}')
-else
-    [[ "$RELEASE_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || {
-        echo "Missing release run source SHA" >&2
-        exit 1
-    }
-    git fetch origin refs/heads/main-1.x
-    branch_sha=$(git rev-parse FETCH_HEAD)
-    git merge-base --is-ancestor "$RELEASE_HEAD_SHA" "$branch_sha" || {
-        echo "Release source is no longer on main-1.x" >&2
-        exit 1
-    }
-    source_sha=$(git rev-list --ancestry-path --reverse "$RELEASE_HEAD_SHA..$branch_sha" | sed -n '1p')
-    source_sha=${source_sha:-$RELEASE_HEAD_SHA}
-    git fetch --tags origin
-    version=$(git show "$source_sha:package.json" | jq -r .version)
-    if [[ -z "$version" || "$version" == null ]]; then
-        echo "Release source lacks a version" >&2
-        exit 1
-    fi
-fi
+version=${RELEASE_TAG:?Missing Municipio release tag}
 
 if ! [[ "$version" =~ ^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+)(\.[0-9A-Za-z-]+)*)?(\+([0-9A-Za-z-]+)(\.[0-9A-Za-z-]+)*)?$ ]]; then
     echo "Not a semver tag: $version; skipping image"
@@ -43,16 +19,17 @@ if [[ "$version" == *-* ]]; then
     done
 fi
 
+release=$(git rev-parse --verify "refs/tags/$version^{commit}")
+[[ "$(git show -s --format=%s "$release")" =~ ^Release\ build\ from\ [0-9a-f]{40}$ ]] || {
+    echo "Expected a Municipio release build" >&2
+    exit 1
+}
+source_sha=$(git rev-parse "$release^")
+git merge-base --is-ancestor "$source_sha" origin/main
+git cat-file -e "$source_sha:Styleguide/index.php"
 [[ "$(git show "$source_sha:package.json" | jq -r .version)" == "${version#v}" ]] || {
-    echo "Tag $version does not match package.json version" >&2
+    echo "Tag $version does not match the pre-cleanup version" >&2
     exit 1
 }
-[[ "$(git rev-parse "refs/tags/$version^{}")" == "$source_sha" ]] || {
-    echo "Tag $version does not point at the release source" >&2
-    exit 1
-}
-git checkout --detach "$source_sha"
-
-echo "publish=true" >> "$GITHUB_OUTPUT"
+echo "source=$source_sha" >> "$GITHUB_OUTPUT"
 echo "tag=${version//+/_}" >> "$GITHUB_OUTPUT"
-echo "image=ghcr.io/$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"

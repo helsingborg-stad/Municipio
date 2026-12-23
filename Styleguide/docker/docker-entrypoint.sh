@@ -14,4 +14,9 @@ if ! (: > "$probe") 2>/dev/null; then
 fi
 rm -f "$probe"
 
+if [ ! -w /app/Styleguide/cache ]; then
+    echo "error: mount a writable volume at /app/Styleguide/cache" >&2
+    exit 1
+fi
+
 exec docker-php-entrypoint "$@"
