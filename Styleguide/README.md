@@ -582,7 +582,7 @@ Example:
 
 ```sh
 # PHP validator tests (SCSS/token contracts)
-./vendor/bin/phpunit source/validators/Tests
+../vendor/bin/phpunit source/validators/Tests
 
 # JavaScript unit tests
 npm test

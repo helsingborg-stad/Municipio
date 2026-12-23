@@ -10,9 +10,7 @@ require_once dirname(__DIR__, 3) . '/analyze-component-usage.php';
 
 class ParseArgumentsTest extends TestCase
 {
-    /**
-     * @testdox it parses token argument
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it parses token argument')]
     public function testParsesTokenArgument(): void
     {
         $args = ['script.php', '--token=ghp_test123'];
@@ -21,9 +19,7 @@ class ParseArgumentsTest extends TestCase
         $this->assertSame('ghp_test123', $options['token']);
     }
 
-    /**
-     * @testdox it parses format argument
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it parses format argument')]
     public function testParsesFormatArgument(): void
     {
         $args = ['script.php', '--format=json'];
@@ -32,9 +28,7 @@ class ParseArgumentsTest extends TestCase
         $this->assertSame('json', $options['format']);
     }
 
-    /**
-     * @testdox it parses unused-only flag
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it parses unused-only flag')]
     public function testParsesUnusedOnlyFlag(): void
     {
         $args = ['script.php', '--unused-only'];
@@ -43,9 +37,7 @@ class ParseArgumentsTest extends TestCase
         $this->assertTrue($options['unused_only']);
     }
 
-    /**
-     * @testdox it parses help flag
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it parses help flag')]
     public function testParsesHelpFlag(): void
     {
         $args = ['script.php', '--help'];
@@ -54,9 +46,7 @@ class ParseArgumentsTest extends TestCase
         $this->assertTrue($options['help']);
     }
 
-    /**
-     * @testdox it uses default values when no arguments provided
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it uses default values when no arguments provided')]
     public function testDefaultValues(): void
     {
         $args = ['script.php'];
@@ -67,9 +57,7 @@ class ParseArgumentsTest extends TestCase
         $this->assertFalse($options['help']);
     }
 
-    /**
-     * @testdox it reads token from environment variable
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it reads token from environment variable')]
     public function testReadsTokenFromEnvironment(): void
     {
         $previousValue = getenv('GITHUB_TOKEN');
@@ -88,9 +76,7 @@ class ParseArgumentsTest extends TestCase
         }
     }
 
-    /**
-     * @testdox CLI argument takes precedence over environment variable
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('CLI argument takes precedence over environment variable')]
     public function testCliTokenOverridesEnvToken(): void
     {
         $previousValue = getenv('GITHUB_TOKEN');

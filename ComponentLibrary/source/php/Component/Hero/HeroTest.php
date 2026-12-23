@@ -19,9 +19,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('_blank', $component->getData()['linkArgs']['target']);
     }
 
-    /**
-     * @dataProvider hasNoContentProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('hasNoContentProvider')]
     public function testHasContentIsFalseIfHasNoContent($meta, $title, $byline, $paragraph)
     {
         $data = $this->getComponentData([
@@ -41,7 +39,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($data['hasContent']);
     }
 
-    public function hasNoContentProvider()
+    public static function hasNoContentProvider()
     {
         return [
             ['', '', '', ''],
@@ -52,9 +50,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         ];
     }
 
-    /**
-     * @dataProvider hasContentProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('hasContentProvider')]
     public function testHasContentIsTrueIfHasContent($meta, $title, $byline, $paragraph)
     {
         $data = $this->getComponentData([
@@ -74,7 +70,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $this->assertTrue($data['hasContent']);
     }
 
-    public function hasContentProvider()
+    public static function hasContentProvider()
     {
         return [
             ['foo', 'foo', 'foo', 'foo'],
@@ -119,7 +115,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $this->assertNotContains('c-hero--has-contrast-color', $data['classList']);
     }
 
-    /** @dataProvider backgroundMediaProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('backgroundMediaProvider')]
     public function testMediaModifiersAndOverlayRequireMedia($image, $video, $modifier, $hasOverlay)
     {
         $component = new \ComponentLibrary\Component\Hero\Hero(
@@ -135,7 +131,7 @@ class HeroTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($hasOverlay, in_array('c-hero--overlay', $data['classList'], true));
     }
 
-    public function backgroundMediaProvider()
+    public static function backgroundMediaProvider()
     {
         return [
             'no media' => [false, false, null, false],

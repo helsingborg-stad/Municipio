@@ -2,9 +2,7 @@
 
 class BlockTest extends PHPUnit\Framework\TestCase
 {
-    /**
-     * @dataProvider hasContentDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('hasContentDataProvider')]
     public function testHasContentReturnsTrueIfHasContent($data)
     {
         $block = new ReflectionClass(\ComponentLibrary\Component\Block\Block::class);
@@ -18,9 +16,7 @@ class BlockTest extends PHPUnit\Framework\TestCase
         $this->assertTrue($hasContentMethod->invokeArgs($block, [$data]));
     }
 
-    /**
-     * @dataProvider hasNoContentDataProvider
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('hasNoContentDataProvider')]
     public function testHasContentReturnsFalseIfHasNoContent($data)
     {
         $block = new ReflectionClass(\ComponentLibrary\Component\Block\Block::class);
@@ -34,7 +30,7 @@ class BlockTest extends PHPUnit\Framework\TestCase
         $this->assertFalse($hasContentMethod->invokeArgs($block, [$data]));
     }
 
-    public function hasContentDataProvider(): array
+    public static function hasContentDataProvider(): array
     {
         return [
             [['meta' => 'Foo']],
@@ -44,7 +40,7 @@ class BlockTest extends PHPUnit\Framework\TestCase
         ];
     }
 
-    public function hasNoContentDataProvider(): array
+    public static function hasNoContentDataProvider(): array
     {
         return [
             [['meta' => '']],

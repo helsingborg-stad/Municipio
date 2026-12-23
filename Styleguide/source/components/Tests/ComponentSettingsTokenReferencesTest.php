@@ -14,7 +14,7 @@ class ComponentSettingsTokenReferencesTest extends TestCase
      * Verifies that every setting token is present in the component token list.
      */
     #[TestDox('component "$component" only references declared tokens in componentSettings')]
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testComponentSettingsOnlyReferenceDeclaredTokens(string $component, string $componentFile): void
     {
         $componentData = self::readComponentFile($componentFile);

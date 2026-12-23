@@ -10,9 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 class ScopeTest extends TestCase
 {
-    /**
-     * @testdox data['applyScope'] is a callable that takes an HtmlString and returns an HtmlString
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('data[\'applyScope\'] is a callable that takes an HtmlString and returns an HtmlString')]
     public function testApplyScopeIsCallable()
     {
         $scope = new Scope(['name' => ''], static::createCacheService(), static::createTagSanitizerService());
@@ -23,9 +21,7 @@ class ScopeTest extends TestCase
         $this->assertInstanceOf(HtmlString::class, $result);
     }
 
-    /**
-     * @testdox if name is empty, applyScope should return the inner HtmlString unchanged
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('if name is empty, applyScope should return the inner HtmlString unchanged')]
     public function testApplyScopeWithEmptyName()
     {
         $scope = new Scope(['name' => ''], static::createCacheService(), static::createTagSanitizerService());
@@ -38,10 +34,8 @@ class ScopeTest extends TestCase
         $this->assertEquals($input->toHtml(), $output->toHtml());
     }
 
-    /**
-     * @testdox applyScope accepts the ComponentSlot that Blade passes as $slot
-     * @dataProvider componentSlotCases
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('applyScope accepts the ComponentSlot that Blade passes as $slot')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentSlotCases')]
     public function testApplyScopeAcceptsComponentSlot(string $name, string $expected)
     {
         $scope = new Scope(['name' => $name], static::createCacheService(), static::createTagSanitizerService());
@@ -61,9 +55,7 @@ class ScopeTest extends TestCase
         ];
     }
 
-    /**
-     * @testdox if name is a string, applyScope should add the correct data-scope attribute to direct children
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('if name is a string, applyScope should add the correct data-scope attribute to direct children')]
     public function testApplyScopeWithStringName()
     {
         $scope = new Scope(['name' => 'example'], static::createCacheService(), static::createTagSanitizerService());
@@ -77,9 +69,7 @@ class ScopeTest extends TestCase
         $this->assertEquals($expected, $output->toHtml());
     }
 
-    /**
-     * @testdox if name is an array, applyScope should add the correct data-scope attribute with all scopes to direct children
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('if name is an array, applyScope should add the correct data-scope attribute with all scopes to direct children')]
     public function testApplyScopeWithArrayName()
     {
         $scope = new Scope(
@@ -97,9 +87,7 @@ class ScopeTest extends TestCase
         $this->assertEquals($expected, $output->toHtml());
     }
 
-    /**
-     * @testdox does not scramble swedish language characters
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('does not scramble swedish language characters')]
     public function testApplyScopeWithSwedishCharacters()
     {
         $scope = new Scope(['name' => 'example'], static::createCacheService(), static::createTagSanitizerService());

@@ -1,10 +1,13 @@
 name: Test:JS
 
 on:
+  push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   test:
@@ -24,7 +27,7 @@ jobs:
           echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> ~/.npmrc
 
       - name: Cache Node.js modules
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -36,3 +39,125 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+  styleguide:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      checks: write
+    defaults:
+      run:
+        working-directory: Styleguide
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.6'
+          cache: npm
+          cache-dependency-path: Styleguide/package-lock.json
+          registry-url: https://npm.pkg.github.com
+          scope: '@helsingborg-stad'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - name: Install root PHP dependencies
+        working-directory: .
+        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Install Styleguide dependencies
+        id: install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm ci --ignore-scripts
+          mkdir -p reports
+
+      - name: Jest
+        env:
+          JEST_JUNIT_OUTPUT_DIR: reports
+          JEST_JUNIT_OUTPUT_NAME: jest.xml
+        run: npm test -- --reporters=default --reporters=jest-junit --coverageReporters=html --coverageReporters=lcov --coverageReporters=json-summary
+
+      - name: TypeScript
+        id: types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck 2>&1 | tee reports/typecheck.log
+
+      - name: Stylelint
+        id: scss
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint:scss
+
+      - name: Build Styleguide once for browser and output tests
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+      - name: Built JavaScript console
+        id: console
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run test:js-console-validator 2>&1 | tee reports/console.log
+
+      - name: Built CSS
+        id: css
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run test:css-validator 2>&1 | tee reports/css-validation.log
+
+      - name: Playwright
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: reports/playwright.xml
+        run: |
+          ./node_modules/.bin/playwright install --only-shell chromium
+          ./node_modules/.bin/playwright test --reporter=html,junit
+
+      - name: Publish Styleguide Jest results
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]' && hashFiles('Styleguide/reports/jest.xml') != '' }}
+        uses: dorny/test-reporter@v3
+        with:
+          name: Styleguide Jest
+          path: Styleguide/reports/jest.xml
+          reporter: jest-junit
+
+      - name: Publish Styleguide Playwright results
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]' && hashFiles('Styleguide/reports/playwright.xml') != '' }}
+        uses: dorny/test-reporter@v3
+        with:
+          name: Styleguide Playwright
+          path: Styleguide/reports/playwright.xml
+          reporter: java-junit
+
+      - name: Summarize Styleguide checks
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          php .github/scripts/junit-summary.php Jest reports/jest.xml
+          php .github/scripts/junit-summary.php Playwright reports/playwright.xml
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
+          | Check | Status |
+          | --- | --- |
+          | TypeScript | ${{ steps.types.outcome }} |
+          | Stylelint | ${{ steps.scss.outcome }} |
+          | JS console | ${{ steps.console.outcome }} |
+          | CSS validator | ${{ steps.css.outcome }} |
+          SUMMARY
+          test -s reports/jest.xml
+          test -s reports/playwright.xml
+          test -s coverage/coverage-summary.json
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: styleguide-reports
+          path: |
+            Styleguide/reports/
+            Styleguide/coverage/
+            Styleguide/stylelint.log
+            Styleguide/test-results/
+            Styleguide/playwright-report/
+          if-no-files-found: error

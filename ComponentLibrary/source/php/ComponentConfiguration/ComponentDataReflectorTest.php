@@ -80,9 +80,7 @@ class ComponentDataReflectorTest extends TestCase
         static::assertSame('AccordionItemData', $definitions['list']['collectionType']);
     }
 
-    /**
-     * @dataProvider componentDataClassesWithSlots
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentDataClassesWithSlots')]
     public function testItReflectsHtmlStringAndComponentSlotTypes(string $dataClass): void
     {
         $types = (new ComponentDataReflector())->getArgumentTypes($dataClass);

@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class SelectTest extends TestCase
 {
-    /**
-     * @testdox can be instantiated
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('can be instantiated')]
     public function testCanBeInstantiated(): void
     {
         $select = new Select(
@@ -22,9 +20,7 @@ class SelectTest extends TestCase
         $this->assertInstanceOf(Select::class, $select);
     }
 
-    /**
-     * @testdox auto enables search when options exceed threshold
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('auto enables search when options exceed threshold')]
     public function testAutoEnablesSearchWhenOptionsExceedThreshold(): void
     {
         $createOption = fn(int $i) => ['value' => "option_{$i}", 'label' => "Option {$i}"];

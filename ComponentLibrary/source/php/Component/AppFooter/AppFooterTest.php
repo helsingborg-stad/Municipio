@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class AppFooterTest extends TestCase
 {
-    /**
-     * @testdox config describes the appFooter component
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('config describes the appFooter component')]
     public function testConfig()
     {
         $config = require_once __DIR__ . '/config.php';
@@ -20,9 +18,7 @@ class AppFooterTest extends TestCase
         $this->assertSame(AppFooterData::class, $config->data);
     }
 
-    /**
-     * @testdox keeps menu items for the nav, accepts icon names and skips incomplete items
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('keeps menu items for the nav, accepts icon names and skips incomplete items')]
     public function testItems()
     {
         $items = $this->create(['items' => [
@@ -40,9 +36,7 @@ class AppFooterTest extends TestCase
         $this->assertFalse($items[1]['active']);
     }
 
-    /**
-     * @testdox with icon only, the label is kept for screen readers
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('with icon only, the label is kept for screen readers')]
     public function testIconOnlyLabel()
     {
         $items = $this->create(['iconOnly' => true, 'items' => [['label' => 'Mitt kort', 'href' => '/mitt-kort/']]])->getData()['items'];
@@ -50,9 +44,7 @@ class AppFooterTest extends TestCase
         $this->assertSame('<span class="u-sr__only">Mitt kort</span>', $items[0]['label']);
     }
 
-    /**
-     * @testdox adds modifiers for colour and icon only
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('adds modifiers for colour and icon only')]
     public function testModifiers()
     {
         $classList = $this->create(['color' => 'primary', 'iconOnly' => true])->getData()['classList'];

@@ -8,9 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class AppHeaderTest extends TestCase
 {
-    /**
-     * @testdox config describes the appHeader component
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('config describes the appHeader component')]
     public function testConfig()
     {
         $config = require_once __DIR__ . '/config.php';
@@ -20,27 +18,21 @@ class AppHeaderTest extends TestCase
         $this->assertSame(AppHeaderData::class, $config->data);
     }
 
-    /**
-     * @testdox adds the colour modifier and falls back to secondary
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('adds the colour modifier and falls back to secondary')]
     public function testColorModifier()
     {
         $this->assertContains('c-appheader--primary', $this->create(['color' => 'primary'])->getData()['classList']);
         $this->assertContains('c-appheader--secondary', $this->create(['color' => 'hotpink'])->getData()['classList']);
     }
 
-    /**
-     * @testdox shows a back button only with a back link
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('shows a back button only with a back link')]
     public function testBackButton()
     {
         $this->assertTrue($this->create(['backHref' => '/kalender/'])->getData()['hasBackButton']);
         $this->assertFalse($this->create()->getData()['hasBackButton']);
     }
 
-    /**
-     * @testdox the before and after slots are empty by default
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('the before and after slots are empty by default')]
     public function testEmptySlots()
     {
         $data = $this->create()->getData();
@@ -49,9 +41,7 @@ class AppHeaderTest extends TestCase
         $this->assertFalse($data['afterHasData']);
     }
 
-    /**
-     * @testdox the title is a heading for assistive technology only with a heading level from 1 to 6
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('the title is a heading for assistive technology only with a heading level from 1 to 6')]
     public function testTitleHeadingLevel()
     {
         $this->assertSame([], $this->create()->getData()['titleAttributes']);

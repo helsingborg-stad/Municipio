@@ -20,9 +20,7 @@ class NavTest extends TestCase
     // normalizeItems – hasChildren
     // -------------------------------------------------------------------------
 
-    /**
-     * @testdox hasChildren is false when children is false (leaf item)
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasChildren is false when children is false (leaf item)')]
     public function testHasChildrenIsFalseForLeafItem(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -31,9 +29,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasChildren']);
     }
 
-    /**
-     * @testdox hasChildren is true for a non-empty children array
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasChildren is true for a non-empty children array')]
     public function testHasChildrenIsTrueForNonEmptyArray(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -44,9 +40,7 @@ class NavTest extends TestCase
         $this->assertTrue($items[0]['hasChildren']);
     }
 
-    /**
-     * @testdox hasChildren is false for an empty children array
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasChildren is false for an empty children array')]
     public function testHasChildrenIsFalseForEmptyArray(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -55,9 +49,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasChildren']);
     }
 
-    /**
-     * @testdox hasChildren is true when children is boolean true (async intent)
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasChildren is true when children is boolean true (async intent)')]
     public function testHasChildrenIsTrueForBooleanTrue(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -70,9 +62,7 @@ class NavTest extends TestCase
     // normalizeItems – hasToggle
     // -------------------------------------------------------------------------
 
-    /**
-     * @testdox hasToggle is false for leaf items (children === false)
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is false for leaf items (children === false)')]
     public function testHasToggleIsFalseForLeafItem(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -81,9 +71,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is true for items with a non-empty children array
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is true for items with a non-empty children array')]
     public function testHasToggleIsTrueForNonEmptyChildrenArray(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -94,9 +82,7 @@ class NavTest extends TestCase
         $this->assertTrue($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is false for items with an empty children array
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is false for items with an empty children array')]
     public function testHasToggleIsFalseForEmptyChildrenArray(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -105,9 +91,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is false when children is true but no async metadata
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is false when children is true but no async metadata')]
     public function testHasToggleIsFalseForBooleanTrueWithoutAsyncMetadata(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -116,9 +100,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is true when children is true and data-fetch-url is present
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is true when children is true and data-fetch-url is present')]
     public function testHasToggleIsTrueForBooleanTrueWithAsyncMetadata(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -132,9 +114,7 @@ class NavTest extends TestCase
         $this->assertTrue($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is false when children is true and data-fetch-url is empty
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is false when children is true and data-fetch-url is empty')]
     public function testHasToggleIsFalseForBooleanTrueWithEmptyFetchUrl(): void
     {
         $nav = $this->createNav(['includeToggle' => true]);
@@ -148,9 +128,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is false when includeToggle is disabled, even with children
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is false when includeToggle is disabled, even with children')]
     public function testHasToggleIsFalseWhenIncludeToggleIsDisabled(): void
     {
         $nav = $this->createNav(['includeToggle' => false]);
@@ -164,9 +142,7 @@ class NavTest extends TestCase
         $this->assertFalse($items[0]['hasToggle']);
     }
 
-    /**
-     * @testdox hasToggle is false when includeToggle is disabled for concrete children
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('hasToggle is false when includeToggle is disabled for concrete children')]
     public function testHasToggleIsFalseWhenIncludeToggleIsDisabledForConcreteChildren(): void
     {
         $nav = $this->createNav(['includeToggle' => false]);
@@ -181,9 +157,7 @@ class NavTest extends TestCase
     // Integration – item class list reflects toggle state
     // -------------------------------------------------------------------------
 
-    /**
-     * @testdox item class list does not include has-toggle for leaf items
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('item class list does not include has-toggle for leaf items')]
     public function testItemClassListDoesNotContainHasToggleForLeafItem(): void
     {
         $nav = $this->createNav([
@@ -197,9 +171,7 @@ class NavTest extends TestCase
         $this->assertStringNotContainsString('has-toggle', $itemClass);
     }
 
-    /**
-     * @testdox item class list includes has-toggle for items with concrete children
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('item class list includes has-toggle for items with concrete children')]
     public function testItemClassListContainsHasToggleForConcreteChildren(): void
     {
         $nav = $this->createNav([
@@ -218,9 +190,7 @@ class NavTest extends TestCase
         $this->assertStringContainsString('has-toggle', $itemClass);
     }
 
-    /**
-     * @testdox item class list does not include has-toggle when children is true without async URL
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('item class list does not include has-toggle when children is true without async URL')]
     public function testItemClassListDoesNotContainHasToggleForBooleanTrueWithoutAsyncUrl(): void
     {
         $nav = $this->createNav([
@@ -234,9 +204,7 @@ class NavTest extends TestCase
         $this->assertStringNotContainsString('has-toggle', $itemClass);
     }
 
-    /**
-     * @testdox item class list includes has-toggle when children is true with a valid async URL
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('item class list includes has-toggle when children is true with a valid async URL')]
     public function testItemClassListContainsHasToggleForBooleanTrueWithAsyncUrl(): void
     {
         $nav = $this->createNav([
@@ -260,9 +228,7 @@ class NavTest extends TestCase
     // Backward-compatibility – active/ancestor open-state behaviour
     // -------------------------------------------------------------------------
 
-    /**
-     * @testdox active ancestor item with concrete children gets is-open class in vertical nav
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('active ancestor item with concrete children gets is-open class in vertical nav')]
     public function testActiveAncestorWithConcreteChildrenGetsIsOpenClass(): void
     {
         $nav = $this->createNav([
@@ -282,9 +248,7 @@ class NavTest extends TestCase
         $this->assertStringContainsString('is-open', $itemClass);
     }
 
-    /**
-     * @testdox ancestor item without active state gets is-open class in vertical nav
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('ancestor item without active state gets is-open class in vertical nav')]
     public function testAncestorItemGetsIsOpenClass(): void
     {
         $nav = $this->createNav([

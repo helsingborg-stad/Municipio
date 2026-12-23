@@ -51,7 +51,7 @@ class CssVariablesNamespacedTest extends TestCase
         return $cases;
     }
 
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testCssVariablesAreNamespaced(string $filePath): void
     {
         if ($filePath === '/dev/null') {

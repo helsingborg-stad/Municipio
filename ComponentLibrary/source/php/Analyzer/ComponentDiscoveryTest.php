@@ -10,9 +10,7 @@ require_once dirname(__DIR__, 3) . '/analyze-component-usage.php';
 
 class ComponentDiscoveryTest extends TestCase
 {
-    /**
-     * @testdox it discovers component slugs from the component directory
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it discovers component slugs from the component directory')]
     public function testDiscoverSlugsReturnsArrayOfSlugs(): void
     {
         $componentPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'Component' . DIRECTORY_SEPARATOR;
@@ -24,9 +22,7 @@ class ComponentDiscoveryTest extends TestCase
         $this->assertNotEmpty($slugs);
     }
 
-    /**
-     * @testdox it finds known components like button, card, and icon
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it finds known components like button, card, and icon')]
     public function testDiscoverSlugsContainsKnownComponents(): void
     {
         $componentPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'Component' . DIRECTORY_SEPARATOR;
@@ -41,9 +37,7 @@ class ComponentDiscoveryTest extends TestCase
         $this->assertContains('typography', $slugs);
     }
 
-    /**
-     * @testdox it finds card child area components
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it finds card child area components')]
     public function testDiscoverSlugsContainsCardAreaComponents(): void
     {
         $componentPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'Component' . DIRECTORY_SEPARATOR;
@@ -58,9 +52,7 @@ class ComponentDiscoveryTest extends TestCase
         $this->assertContains('card__footer', $slugs);
     }
 
-    /**
-     * @testdox it returns sorted slugs
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it returns sorted slugs')]
     public function testDiscoverSlugsReturnsSortedArray(): void
     {
         $componentPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'Component' . DIRECTORY_SEPARATOR;
@@ -73,9 +65,7 @@ class ComponentDiscoveryTest extends TestCase
         $this->assertSame($sorted, $slugs);
     }
 
-    /**
-     * @testdox it returns empty array for non-existent directory
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it returns empty array for non-existent directory')]
     public function testDiscoverSlugsReturnsEmptyForInvalidPath(): void
     {
         $discovery = new ComponentDiscovery('/nonexistent/path');
@@ -87,9 +77,7 @@ class ComponentDiscoveryTest extends TestCase
         $this->assertEmpty($slugs);
     }
 
-    /**
-     * @testdox it returns empty array for directory with no components
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it returns empty array for directory with no components')]
     public function testDiscoverSlugsReturnsEmptyForEmptyDirectory(): void
     {
         $tempDir = sys_get_temp_dir() . '/component-test-empty-' . uniqid();
@@ -104,9 +92,7 @@ class ComponentDiscoveryTest extends TestCase
         rmdir($tempDir);
     }
 
-    /**
-     * @testdox it discovers a slug from a typed PHP configuration
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it discovers a slug from a typed PHP configuration')]
     public function testDiscoverSlugsReadsTypedPhpConfig(): void
     {
         $tempDir = sys_get_temp_dir() . '/component-test-typed-' . uniqid();
@@ -138,9 +124,7 @@ class ComponentDiscoveryTest extends TestCase
         rmdir($tempDir);
     }
 
-    /**
-     * @testdox it discovers a slug from an array-based PHP configuration
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it discovers a slug from an array-based PHP configuration')]
     public function testDiscoverSlugsReadsArrayPhpConfig(): void
     {
         $tempDir = sys_get_temp_dir() . '/component-test-array-' . uniqid();

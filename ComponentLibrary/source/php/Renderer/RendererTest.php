@@ -12,9 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 class RendererTest extends TestCase
 {
-    /**
-     * @testdox it should render a view with given data
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it should render a view with given data')]
     public function testRenderView()
     {
         $bladeServiceFactory = new BladeServiceFactory();
@@ -26,9 +24,7 @@ class RendererTest extends TestCase
         static::assertSame('Hello World!', trim($output));
     }
 
-    /**
-     * @testdox throws error if view does not exist
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('throws error if view does not exist')]
     public function testRenderNonExistentViewThrowsError()
     {
         $bladeServiceFactory = new BladeServiceFactory();
@@ -39,9 +35,7 @@ class RendererTest extends TestCase
         $renderer->render('non_existent_view', []);
     }
 
-    /**
-     * @testdox WP_DEBUG true should print error instead of throwing
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('WP_DEBUG true should print error instead of throwing')]
     public function testWpDebugTruePrintsError()
     {
         define('WP_DEBUG', true);
@@ -57,9 +51,7 @@ class RendererTest extends TestCase
         static::assertStringContainsString('View [non_existent_view] not found', $output);
     }
 
-    /**
-     * @testdox it renders a migrated component from a typed data object
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it renders a migrated component from a typed data object')]
     public function testRenderTypedButtonComponent(): void
     {
         $bladeServiceFactory = new BladeServiceFactory();
@@ -77,9 +69,7 @@ class RendererTest extends TestCase
         static::assertStringContainsString('href="mailto:test@example.com"', $output);
     }
 
-    /**
-     * @testdox it renders nested typed accordion data through the existing array-based views
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it renders nested typed accordion data through the existing array-based views')]
     public function testRenderTypedAccordionComponent(): void
     {
         $bladeServiceFactory = new BladeServiceFactory();
@@ -104,9 +94,7 @@ class RendererTest extends TestCase
         static::assertStringContainsString('c-accordion--spaced', $output);
     }
 
-    /**
-     * @testdox it keeps legacy array rendering for migrated components
-     */
+    #[\PHPUnit\Framework\Attributes\TestDox('it keeps legacy array rendering for migrated components')]
     public function testRenderMigratedComponentWithLegacyArrayData(): void
     {
         $bladeServiceFactory = new BladeServiceFactory();

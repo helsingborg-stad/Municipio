@@ -11,7 +11,7 @@ class UnusedTokensTest extends TestCase
     private const TOKEN_EXCEPTIONS = self::SHADOW_REQUIRED_TOKENS;
 
     #[TestDox('component "$component" utilizes all tokens declared in component.json')]
-    /** @dataProvider componentFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('componentFilesProvider')]
     public function testComponentUtilizeAllTokens(string $component, string $tokenFile, string $componentDir): void
     {
         $tokens = self::extractTokensFromTokenFile($tokenFile);

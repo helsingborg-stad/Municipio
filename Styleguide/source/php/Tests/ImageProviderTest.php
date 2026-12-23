@@ -9,9 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class ImageProviderTest extends TestCase
 {
-    /**
-     * @dataProvider providerUrls
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('providerUrls')]
     public function testBuildsProviderSpecificUrls(string $provider, string $expected): void
     {
         static::assertSame($expected, ImageProvider::url(800, 600, 'forest path', $provider));

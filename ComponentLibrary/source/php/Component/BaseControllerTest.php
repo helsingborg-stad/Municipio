@@ -11,7 +11,7 @@ class BaseControllerFilterNameFixture extends BaseController
 
 class BaseControllerTest extends PHPUnit\Framework\TestCase
 {
-    /** @runInSeparateProcess */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
     public function testListsAndStringsStayAlignedThroughFiltersAndRepeatedReads(): void
     {
         if (!function_exists('apply_filters')) {
@@ -64,7 +64,7 @@ class BaseControllerTest extends PHPUnit\Framework\TestCase
         self::assertSame(BaseController::buildAttributes($first['attributeList']), $first['attribute']);
     }
 
-    /** @runInSeparateProcess */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
     public function testFilterPipelinesCanBeDisabled(): void
     {
         if (!function_exists('apply_filters')) {

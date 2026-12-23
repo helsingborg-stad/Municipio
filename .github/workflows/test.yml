@@ -1,6 +1,8 @@
 name: Test:Build
 
 on:
+  push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -21,6 +23,9 @@ jobs:
         node-version: 24.6
         cache: 'npm'
         cache-dependency-path: ./package-lock.json
+
+    - name: Test Material Symbols resolution
+      run: node --test build/materialSymbols.test.mjs
 
     - name: Verify generated Styleguide tokens
       run: |

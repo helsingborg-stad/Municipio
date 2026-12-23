@@ -61,7 +61,7 @@ class TokenMixingTest extends TestCase
         return $cases;
     }
 
-    /** @dataProvider utilityFilesProvider */
+    #[\PHPUnit\Framework\Attributes\DataProvider('utilityFilesProvider')]
     public function testNoTokenMixinInUtility(string $filePath): void
     {
         if ($filePath === '/dev/null') {
