@@ -12,6 +12,7 @@ This class adds the required OpenStreetMap tile hosts to the `img-src` directive
 
 The integration whitelists the following domains:
 
+- `'self'` (the styleguide icon sprite used by map markers, injected by JS and therefore not detected by the markup scan)
 - `https://tile.openstreetmap.bzh`
 - `https://*.tile.openstreetmap.fr`
 - `https://tile.openstreetmap.org`

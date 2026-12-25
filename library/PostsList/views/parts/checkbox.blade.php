@@ -1,7 +1,6 @@
 @element([
     'componentElement' => 'fieldset',
     'classList' => [
-        'c-field',
         's-archive-filter__fieldset'
     ],
     'attributeList' => [

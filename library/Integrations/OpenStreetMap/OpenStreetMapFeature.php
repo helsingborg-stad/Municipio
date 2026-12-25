@@ -17,6 +17,9 @@ class OpenStreetMapFeature implements Hookable
                 $domains['img-src'] = [];
             }
 
+            // Map markers reference the styleguide icon sprite (served from this site) via JS-injected <svg><use>,
+            // which the markup-based img-src resolver cannot detect.
+            $domains['img-src'][] = "'self'";
             $domains['img-src'][] = 'https://tile.openstreetmap.bzh';
             $domains['img-src'][] = 'https://*.tile.openstreetmap.fr';
             $domains['img-src'][] = 'https://tile.openstreetmap.org';

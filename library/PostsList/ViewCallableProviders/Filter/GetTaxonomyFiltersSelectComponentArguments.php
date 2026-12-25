@@ -173,7 +173,9 @@ class GetTaxonomyFiltersSelectComponentArguments implements ViewCallableProvider
             'label'   => $this->formatTermLabel($term),
             'name'    => $name . '[]',
             'value'   => $term->slug,
-            'checked' => in_array($term->slug, $preselected, true),
+            'checked' => in_array($term->slug, $preselected, 
+            true),
+            'filled' => true
         ], array_values($terms));
     }
 
