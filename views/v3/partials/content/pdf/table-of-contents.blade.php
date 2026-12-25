@@ -1,9 +1,4 @@
 <section class="pdf-toc {{!empty($cover) ? 'pdf-page-break' : ''}}">
-<script class="pdf-script" type="text/php">
-    $GLOBALS['chapters'] = array();
-    $GLOBALS['max_object'] = 0;
-</script>
-
 <h2 class="pdf-heading--h1" style="margin-bottom:-4px;">{{ $lang['tableOfContents'] }}</h2>
 <ul class="pdf-toc__list">
     @php
@@ -26,8 +21,4 @@
         @endforeach
     @endforeach
 </ul>
-
-<script class="pdf-script" type="text/php">
-    $GLOBALS['max_object'] = count($pdf->get_cpdf()->objects);
-</script>
 </section>
