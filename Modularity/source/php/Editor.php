@@ -619,6 +619,10 @@ class Editor extends \Modularity\Options
             return;
         }
 
+        if (is_int($postIdOrArchiveString) && !current_user_can('edit_post', $postIdOrArchiveString)) {
+            wp_die(__('Sorry, you are not allowed to edit this item.'), 403);
+        }
+
         $this->savePost($postIdOrArchiveString);
 
         // If this is an ajax post, return "success" as plain text
