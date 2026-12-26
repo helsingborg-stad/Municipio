@@ -30,7 +30,7 @@ class ChatAdminPage implements Hookable
             'page_title' => $this->wpService->__('Chat Settings', 'municipio'),
             'menu_title' => $this->wpService->__('Chat Settings', 'municipio'),
             'menu_slug' => 'chat-settings',
-            'capability' => 'edit_posts',
+            'capability' => 'manage_options',
             'redirect' => true,
             'update_button' => $this->wpService->__('Save', 'municipio'),
             'updated_message' => $this->wpService->__('Chat settings has been saved.', 'municipio'),

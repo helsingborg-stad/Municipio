@@ -44,7 +44,7 @@ class ChatAdminPageTest extends TestCase
         static::assertCount(1, $acfService->methodCalls['addOptionsPage']);
         $options = $acfService->methodCalls['addOptionsPage'][0][0];
         static::assertSame('chat-settings', $options['menu_slug']);
-        static::assertSame('edit_posts', $options['capability']);
+        static::assertSame('manage_options', $options['capability']);
         static::assertSame('Chat Settings', $options['page_title']);
         static::assertSame('Chat Settings', $options['menu_title']);
         static::assertSame('dashicons-format-chat', $options['icon_url']);
