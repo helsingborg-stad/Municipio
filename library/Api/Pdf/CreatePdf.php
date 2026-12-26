@@ -2,11 +2,15 @@
 
 namespace Municipio\Api\Pdf;
 
+use Dompdf\Adapter\CPDF;
+use Dompdf\Canvas;
 use Dompdf\Dompdf;
-use Dompdf\Options;
+use Dompdf\Frame;
+use DOMElement;
 use Municipio\Helper\Image;
 use Municipio\Api\Pdf\PdfHelper as PDFHelper;
 use Municipio\Helper\FileConverters\FileConverterInterface;
+use WpService\Contracts\WpHttpValidateUrl;
 
 /**
  * Class CreatePdf
@@ -15,17 +19,20 @@ class CreatePdf
 {
     private PdfHelperInterface $pdfHelper;
     private FileConverterInterface $woffHelper;
+    private WpHttpValidateUrl $wpService;
 
     /**
      * CreatePdf construct
      *
      * @param PdfHelperInterface $pdfHelper PdfHelper instance.
      * @param FileConverterInterface $woffHelper FileConverter instance.
+     * @param WpHttpValidateUrl $wpService WpService instance.
     */
-    public function __construct(PdfHelperInterface $pdfHelper, FileConverterInterface $woffHelper)
+    public function __construct(PdfHelperInterface $pdfHelper, FileConverterInterface $woffHelper, WpHttpValidateUrl $wpService)
     {
         $this->pdfHelper  = $pdfHelper;
         $this->woffHelper = $woffHelper;
+        $this->wpService  = $wpService;
     }
 
     /**
@@ -50,7 +57,7 @@ class CreatePdf
                 'hasMoreThanOnePost' => count($sortedPostsArray) > 1 || count(reset($sortedPostsArray)) > 1
             ]);
 
-            $html = $this->replaceHtmlFromRegex([ '/<script(?!.*?class="pdf-script")[^>]*>.*?<\/script>/s', ], $html);
+            $html = $this->replaceHtmlFromRegex([ '/<script\b[^>]*>.*?<\/script\s*>/is', ], $html);
 
             if (!extension_loaded('gd')) {
                 $html = $this->replaceHtmlFromRegex([ '/<img(?![^>]*?\.jp(e)?g)[^>]*>/s', ], $html);
@@ -103,16 +110,88 @@ class CreatePdf
      */
     public function renderPdf(string $html, string $fileName = 'print')
     {
+        $this->createDocument($html)->stream($fileName, ['Attachment' => 0]);
+    }
+
+    /**
+     * Creates a rendered PDF document from the provided HTML content.
+     *
+     * @param string $html HTML content.
+     */
+    public function createDocument(string $html): Dompdf
+    {
         $dompdf = new Dompdf([
             'isRemoteEnabled'      => true,
-            'isPhpEnabled'         => true,
+            'isPhpEnabled'         => false,
             'isHtml5ParserEnabled' => true,
         ]);
+
+        $this->blockInternalUrls($dompdf);
+        $this->addTableOfContentsPageNumbers($dompdf);
 
         $dompdf->loadHtml($html);
         $dompdf->setPaper('A4', 'portrait');
         $dompdf->render();
 
-        $dompdf->stream($fileName, ['Attachment' => 0]);
+        return $dompdf;
+    }
+
+    /**
+     * Prevents content from making the server fetch images, styles and fonts from internal addresses.
+     *
+     * @param Dompdf $dompdf The document to restrict.
+     */
+    private function blockInternalUrls(Dompdf $dompdf): void
+    {
+        $rule = fn(string $url): array => $this->wpService->wpHttpValidateUrl($url) !== false
+            ? [true, null]
+            : [false, 'The URL is not allowed.'];
+
+        $dompdf->getOptions()
+            ->addAllowedProtocol('http://', $rule)
+            ->addAllowedProtocol('https://', $rule);
+    }
+
+    /**
+     * Replaces the %%CH{n}%% placeholders in the table of contents with the page number
+     * that the element with the matching data-pdf-chapter attribute starts on.
+     *
+     * @param Dompdf $dompdf The document to add page numbers to.
+     */
+    private function addTableOfContentsPageNumbers(Dompdf $dompdf): void
+    {
+        $pageNumbers = [];
+
+        $dompdf->setCallbacks([
+            [
+                'event' => 'begin_frame',
+                'f'     => static function (Frame $frame, Canvas $canvas) use (&$pageNumbers): void {
+                    $node = $frame->get_node();
+
+                    if (!$node instanceof DOMElement || !$node->hasAttribute('data-pdf-chapter')) {
+                        return;
+                    }
+
+                    $placeholder                 = '%%CH' . $node->getAttribute('data-pdf-chapter') . '%%';
+                    $pageNumbers[$placeholder] ??= (string) $canvas->get_page_number();
+                },
+            ],
+            [
+                'event' => 'end_document',
+                'f'     => static function (int $pageNumber, int $pageCount, Canvas $canvas) use (&$pageNumbers): void {
+                    if (empty($pageNumbers) || !$canvas instanceof CPDF) {
+                        return;
+                    }
+
+                    $cpdf = $canvas->get_cpdf();
+
+                    foreach ($cpdf->objects as $id => $object) {
+                        if (isset($object['c'])) {
+                            $cpdf->objects[$id]['c'] = strtr($object['c'], $pageNumbers);
+                        }
+                    }
+                },
+            ],
+        ]);
     }
 }
