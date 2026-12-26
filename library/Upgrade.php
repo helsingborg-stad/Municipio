@@ -41,6 +41,7 @@ use Municipio\Upgrade\V75\Version75;
 use Municipio\Upgrade\V76\Version76;
 use Municipio\Upgrade\V77\Version77;
 use Municipio\Upgrade\V78\Version78;
+use Municipio\Upgrade\V79\Version79;
 use Municipio\Upgrade\Palette\PopulateUsedColors;
 use WpService\Contracts\AddAction;
 use WpService\Contracts\DoAction;
@@ -57,7 +58,7 @@ use WpService\Contracts\UpdateOption;
  */
 class Upgrade
 {
-    private $dbVersion = 78; //The db version we want to achive
+    private $dbVersion = 79; //The db version we want to achive
     private $dbVersionKey = 'municipio_db_version';
     private $db;
 
@@ -1397,6 +1398,18 @@ class Upgrade
     {
         try {
             (new Version78(WpService::get(), $GLOBALS['wpdb']))->upgradeToVersion();
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /** Removes the manage_options capability from the editor role. */
+    public function v_79(): bool
+    {
+        try {
+            (new Version79(WpService::get()))->upgradeToVersion();
         } catch (\Throwable $exception) {
             error_log($exception->getMessage());
             return false;

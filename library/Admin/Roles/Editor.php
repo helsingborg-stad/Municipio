@@ -91,7 +91,6 @@ class Editor
 
         // Editors
         $editor->add_cap('edit_theme_options');
-        $editor->add_cap('manage_options');
         $editor->add_cap('gform_full_access');
         $editor->add_cap('unfiltered_html');
         $editor->add_cap('read_private_anys');
