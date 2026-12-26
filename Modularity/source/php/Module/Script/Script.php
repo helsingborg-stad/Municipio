@@ -20,6 +20,22 @@ class Script extends \Modularity\Module
         add_action('save_post', [$this, 'disableHTMLFiltering'], 5);
 
         add_filter('acf/validate_value/name=embed_code', [$this, 'validateEmbedCode'], 10, 4);
+        add_filter('register_mod-script_post_type_args', [$this, 'restrictToAdministrators']);
+    }
+
+    /**
+     * Only lets administrators manage script modules, since their content is not sanitized.
+     * The meta capabilities (edit_post, read_post and delete_post) must not be mapped to administrator.
+     */
+    public function restrictToAdministrators(array $args): array
+    {
+        $actions = ['create', 'edit', 'edit_others', 'edit_private', 'edit_published', 'publish', 'delete', 'delete_others', 'delete_private', 'delete_published'];
+
+        foreach ($actions as $action) {
+            $args['capabilities'][$action . '_posts'] = 'administrator';
+        }
+
+        return $args;
     }
 
     public function validateEmbedCode($valid, $value, $field, $input_name)
