@@ -122,7 +122,6 @@ class CreatePdf
     {
         $dompdf = new Dompdf([
             'isRemoteEnabled'      => true,
-            // Must stay disabled. The HTML contains editor content, which would otherwise be able to execute PHP.
             'isPhpEnabled'         => false,
             'isHtml5ParserEnabled' => true,
         ]);
@@ -173,7 +172,6 @@ class CreatePdf
                         return;
                     }
 
-                    // An element spanning several pages is rendered once per page, only the first is of interest.
                     $placeholder                 = '%%CH' . $node->getAttribute('data-pdf-chapter') . '%%';
                     $pageNumbers[$placeholder] ??= (string) $canvas->get_page_number();
                 },
