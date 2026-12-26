@@ -10,6 +10,7 @@ use DOMElement;
 use Municipio\Helper\Image;
 use Municipio\Api\Pdf\PdfHelper as PDFHelper;
 use Municipio\Helper\FileConverters\FileConverterInterface;
+use WpService\Contracts\WpHttpValidateUrl;
 
 /**
  * Class CreatePdf
@@ -18,17 +19,20 @@ class CreatePdf
 {
     private PdfHelperInterface $pdfHelper;
     private FileConverterInterface $woffHelper;
+    private WpHttpValidateUrl $wpService;
 
     /**
      * CreatePdf construct
      *
      * @param PdfHelperInterface $pdfHelper PdfHelper instance.
      * @param FileConverterInterface $woffHelper FileConverter instance.
+     * @param WpHttpValidateUrl $wpService WpService instance.
     */
-    public function __construct(PdfHelperInterface $pdfHelper, FileConverterInterface $woffHelper)
+    public function __construct(PdfHelperInterface $pdfHelper, FileConverterInterface $woffHelper, WpHttpValidateUrl $wpService)
     {
         $this->pdfHelper  = $pdfHelper;
         $this->woffHelper = $woffHelper;
+        $this->wpService  = $wpService;
     }
 
     /**
@@ -123,6 +127,7 @@ class CreatePdf
             'isHtml5ParserEnabled' => true,
         ]);
 
+        $this->blockInternalUrls($dompdf);
         $this->addTableOfContentsPageNumbers($dompdf);
 
         $dompdf->loadHtml($html);
@@ -130,6 +135,22 @@ class CreatePdf
         $dompdf->render();
 
         return $dompdf;
+    }
+
+    /**
+     * Prevents content from making the server fetch images, styles and fonts from internal addresses.
+     *
+     * @param Dompdf $dompdf The document to restrict.
+     */
+    private function blockInternalUrls(Dompdf $dompdf): void
+    {
+        $rule = fn(string $url): array => $this->wpService->wpHttpValidateUrl($url) !== false
+            ? [true, null]
+            : [false, 'The URL is not allowed.'];
+
+        $dompdf->getOptions()
+            ->addAllowedProtocol('http://', $rule)
+            ->addAllowedProtocol('https://', $rule);
     }
 
     /**

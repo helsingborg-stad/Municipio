@@ -7,6 +7,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use Municipio\Api\Pdf\PdfHelper as PDFHelper;
 use Municipio\Helper\FileConverters\WoffConverter as WoffConverterHelper;
+use Municipio\Helper\WpService;
 
 /**
  * Class PdfArchiveEndpoint
@@ -64,7 +65,7 @@ class PdfArchiveEndpoint extends RestApiEndpoint
 
             if (!empty($posts)) {
                 $cover = $pdfHelper->getCoverFieldsForPostType($postType);
-                $pdf   = new \Municipio\Api\Pdf\CreatePdf($pdfHelper, $woffHelper);
+                $pdf   = new \Municipio\Api\Pdf\CreatePdf($pdfHelper, $woffHelper, WpService::get());
                 $html  = $pdf->getHtmlFromView($posts, $cover);
                 $pdf->renderPdf($html, $postType);
                 return new WP_REST_Response(null, 200);

@@ -8,6 +8,7 @@ use Dompdf\Dompdf;
 use Municipio\Helper\FileConverters\FileConverterInterface;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
+use WpService\Contracts\WpHttpValidateUrl;
 
 class CreatePdfTest extends TestCase
 {
@@ -37,11 +38,38 @@ class CreatePdfTest extends TestCase
         static::assertStringNotContainsString('%%CH', $content);
     }
 
-    private function createDocument(string $body): Dompdf
+    #[TestDox('validates the URL of images, styles and fonts before fetching them')]
+    public function testValidatesRemoteUrls()
+    {
+        $urls      = [];
+        $wpService = $this->createStub(WpHttpValidateUrl::class);
+        $wpService->method('wpHttpValidateUrl')->willReturnCallback(static function (string $url) use (&$urls) {
+            $urls[] = $url;
+            return false;
+        });
+
+        $this->createDocument(
+            '<link rel="stylesheet" href="http://remote.test/link.css">'
+            . '<style>@import url("http://remote.test/import.css");'
+            . '@font-face { font-family: Remote; src: url(http://remote.test/font.ttf) format("truetype"); }</style>'
+            . '<img src="http://remote.test/image.png">'
+            . '<div style="background-image: url(https://remote.test/background.png)">Text</div>',
+            $wpService
+        );
+
+        static::assertContains('http://remote.test/link.css', $urls);
+        static::assertContains('http://remote.test/import.css', $urls);
+        static::assertContains('http://remote.test/font.ttf', $urls);
+        static::assertContains('http://remote.test/image.png', $urls);
+        static::assertContains('https://remote.test/background.png', $urls);
+    }
+
+    private function createDocument(string $body, ?WpHttpValidateUrl $wpService = null): Dompdf
     {
         $createPdf = new CreatePdf(
             $this->createStub(PdfHelperInterface::class),
-            $this->createStub(FileConverterInterface::class)
+            $this->createStub(FileConverterInterface::class),
+            $wpService ?? $this->createStub(WpHttpValidateUrl::class)
         );
 
         return $createPdf->createDocument('<html><body>' . $body . '</body></html>');
